@@ -333,7 +333,7 @@ ppokit-run eval --project .
 
 ---
 
-← [Flappy Bird, in Python](python-games.md) · [All the documentation](../README.md) · [Bring your own loop](your-own-loop.md) →
+← [Racing car, in Python](car-racing.md) · [All the documentation](../README.md) · [Bring your own loop](your-own-loop.md) →
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

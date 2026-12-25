@@ -562,7 +562,7 @@ const examples = {
         '"libraries"',
       ],
     ],
-    python: true,
+    python: "flappy-bird-gymnasium==0.4.0",
     run: "ppokit-run train --project . --updates 300 --until-passed flappy_validation\nppokit-run eval --project .\nppokit-run play --project .",
     proof: t(
       "18,4 tuyaux passés sur 20 en moyenne, sur 64 parties jamais vues, après 60 mises à jour. 55 parties sur 64 vont au bout.",
@@ -576,6 +576,100 @@ const examples = {
       t(
         "Jouez vous-même : le fichier play_yourself.py est dans le ZIP.",
         "Play it yourself: the file play_yourself.py is in the ZIP.",
+      ),
+    ],
+    lesson: true,
+  },
+  apex: {
+    name: "Apex",
+    tech: "Python · PPO",
+    film: "replays/apex",
+    lead: t(
+      "Une voiture de course apprend à piloter en une à deux minutes. Le circuit change à chaque partie : elle ne peut pas l’apprendre par cœur.",
+      "A racing car learns to drive in one to two minutes. The circuit changes in every game: it cannot learn it by heart.",
+    ),
+    sees: t(
+      "8 nombres : sa place sur la route, son cap, trois points de la route devant elle, sa vitesse, sa rotation et son dernier coup de volant.",
+      "8 numbers: its place on the road, its heading, three points of the road ahead, its speed, its spin and its last turn of the wheel.",
+    ),
+    does: t(
+      "Un choix entre sept positions du volant, dix fois par seconde. Une règle simple tient les pédales.",
+      "One choice between seven positions of the wheel, ten times a second. A simple rule holds the pedals.",
+    ),
+    earns: t(
+      "100 points pour toute la route, répartis morceau par morceau. +10 pour le tour fini, −10 pour une sortie de route.",
+      "100 points for the whole road, shared out piece by piece. +10 for the finished lap, −10 for leaving the road.",
+    ),
+    net: [
+      "road 5 · car 3",
+      "2 × 48 · tanh",
+      t("7 positions du volant", "7 positions of the wheel"),
+    ],
+    code: [
+      [
+        t("Voir la route en nombres", "See the road as numbers"),
+        t(
+          "Le jeu montre une image. Huit nombres suffisent, et l’IA apprend bien plus vite. Tous sont ramenés entre −1 et 1.",
+          "The game shows a picture. Eight numbers are enough, and the AI learns much faster. All are brought between −1 and 1.",
+        ),
+        "game.py",
+        "        seen = [",
+        "return numpy.clip(numpy.array(seen, numpy.float32), -1.0, 1.0)",
+      ],
+      [
+        t("Tenir les pédales", "Hold the pedals"),
+        t(
+          "Une règle écrite à la main freine avant les virages. L’IA n’apprend que le volant.",
+          "A hand-written rule brakes before the bends. The AI only learns the wheel.",
+        ),
+        "game.py",
+        "    def pedals(self):",
+        "(self.speed - wanted) / 30)",
+      ],
+      [
+        t("Compter les points", "Count the points"),
+        t(
+          "Un tour fini ou une sortie de route termine la partie. La minute écoulée la coupe seulement : PPOStudio fait la différence.",
+          "A finished lap or leaving the road ends the game. The minute running out only cuts it: PPOStudio tells the two apart.",
+        ),
+        "game.py",
+        "        lost = abs(self.offset)",
+        "self.time >= TIME_LIMIT, self.score(lap)",
+      ],
+      [
+        t("Garder le plus rapide", "Keep the fastest"),
+        t(
+          "Un examen sur 16 circuits toutes les 5 mises à jour. Le meilleur pilote finit le plus de tours, puis va le plus vite.",
+          "An exam on 16 circuits every 5 updates. The best driver finishes the most laps, then goes the fastest.",
+        ),
+        "eval/apex_validation.json",
+        '"gates"',
+        '"best"',
+        "\n    …",
+      ],
+    ],
+    python: '"gymnasium[box2d]==1.4.0"',
+    runText: t(
+      "Téléchargez PPOStudio et le ZIP de l’exemple, puis ouvrez un terminal dans son dossier. Il faut Python 3.10 à 3.13. Le jeu s’installe dans ce dossier seulement : PPOStudio n’en a pas besoin.",
+      "Download PPOStudio and the ZIP of the example, then open a terminal in its folder. You need Python 3.10 to 3.13. The game installs in this folder only: PPOStudio does not need it.",
+    ),
+    run: "ppokit-run train --project . --updates 60 --history-every 5\nppokit-run eval --project . --suite apex_confirmation --best\nppokit-run play --project . --best",
+    proof: t(
+      "64 tours finis sur 64 circuits jamais vus, en 22,0 secondes en moyenne. Avant l’entraînement : aucun tour, 2 % de la route.",
+      "64 laps finished on 64 circuits it had never seen, in 22.0 seconds on average. Before the training: no lap, 2% of the road.",
+    ),
+    ideas: [
+      t(
+        "Gagnez du temps : changez la vitesse voulue dans pedals(), puis entraînez de nouveau.",
+        "Go faster: change the wanted speed in pedals(), then train again.",
+      ),
+      t(
+        "Emportez le pilote en C99 : pilot.c et drive_with_c.py, dans le ZIP, le font rouler sans PPOStudio.",
+        "Take the driver away as C99: pilot.c and drive_with_c.py, in the ZIP, make it race without PPOStudio.",
+      ),
+      t(
+        "Le jeu d’origine est CarRacing-v3 de Gymnasium, créé par Oleg Klimov (licence MIT). Le film est une vraie course, redessinée en 3D.",
+        "The original game is CarRacing-v3 of Gymnasium, created by Oleg Klimov (MIT License). The film is a real race, drawn again in 3D.",
       ),
     ],
     lesson: true,
@@ -638,7 +732,7 @@ const examples = {
         '"agents"',
       ],
     ],
-    python: true,
+    python: "flappy-bird-gymnasium==0.4.0",
     run: "ppokit-run train --project . --updates 300 --until-passed flappyteam_validation\nppokit-run eval --project .\nppokit-run play --project .",
     proof: t(
       "19,6 tuyaux passés sur 20 en moyenne, sur 64 parties jamais vues, après 140 mises à jour. 60 parties sur 64 vont au bout.",

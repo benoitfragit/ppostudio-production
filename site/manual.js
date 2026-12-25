@@ -24,6 +24,7 @@ const sections = [
         t("Partir de zéro, en équipe", "From scratch, a team"),
       ],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
+      ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
       ["write-your-own-game", t("Écrire votre jeu", "Write your own game")],
       ["your-own-loop", t("Garder votre boucle", "Bring your own loop")],
       ["walking-robot", t("Le robot qui marche", "The robot that walks")],
