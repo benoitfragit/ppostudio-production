@@ -208,7 +208,7 @@ const pages = {
             ],
             link: [
               t("Dessiner ceux des exemples →", "Draw those of the examples →"),
-              at("example", "#pong/build"),
+              at("example", "&game=pong#build"),
             ],
             film: "studio-network",
           },
@@ -479,7 +479,6 @@ function film(parent, name, title) {
 }
 const main = document.querySelector("main");
 main.replaceChildren();
-document.title = page.title + " · PPOStudio";
 if (page.eyebrow) node(main, "small", page.eyebrow);
 node(main, "h1", page.title);
 node(main, "p", page.intro, "intro");

@@ -164,7 +164,7 @@ const topics = [
     links: [
       [
         t("L’exemple Catch expliqué", "The Catch example explained"),
-        at("example", "#catch"),
+        at("example", "&game=catch"),
       ],
     ],
   },
@@ -279,7 +279,7 @@ const topics = [
     links: [
       [
         t("L’exemple Cart expliqué", "The Cart example explained"),
-        at("example", "#cart"),
+        at("example", "&game=cart"),
       ],
     ],
   },
@@ -329,7 +329,7 @@ const topics = [
     links: [
       [
         t("L’exemple Starteam expliqué", "The Starteam example explained"),
-        at("example", "#starteam"),
+        at("example", "&game=starteam"),
       ],
     ],
   },
@@ -379,7 +379,7 @@ const topics = [
     links: [
       [
         t("L’exemple Flappy expliqué", "The Flappy example explained"),
-        at("example", "#flappy"),
+        at("example", "&game=flappy"),
       ],
       [
         t("Le tutoriel Python complet", "The full Python tutorial"),
@@ -528,7 +528,6 @@ const topics = [
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  document.title = t("API du SDK", "SDK API") + " · PPOStudio";
   node(main, "small", "PPOSTUDIO SDK 2.0 · C++17 · PYTHON · C99");
   node(main, "h1", t("Le SDK en une page", "The SDK on one page"));
   node(

@@ -3,6 +3,7 @@
 const french = lang === "fr";
 const root = document.querySelector("main");
 const order = Object.keys(examples);
+const game = (id) => at("example", "&game=" + id);
 function moving(parent, name, label) {
   const video = node(parent, "video");
   [video.width, video.height] = [960, 540];
@@ -27,7 +28,7 @@ const onScreen = new IntersectionObserver(
   { threshold: 0.3 },
 );
 function wall() {
-  document.title = t("Exemples", "Examples") + " · PPOStudio";
+  describe();
   node(
     root,
     "small",
@@ -80,7 +81,7 @@ function wall() {
     const grid = node(section, "div", "", "wall");
     for (const id of ids) {
       const { name, tech, film, lead } = examples[id];
-      const card = link(grid, "", "#" + id);
+      const card = link(grid, "", game(id));
       onScreen.observe(moving(card, film, name));
       node(card, "small", tech);
       node(card, "strong", name + " →");
@@ -315,7 +316,11 @@ function drawing(id, it) {
 }
 async function page(id) {
   const it = examples[id];
-  document.title = it.name + " · PPOStudio";
+  describe(
+    it.name + " · " + it.tech + " · PPOStudio",
+    it.lead,
+    "game=" + id,
+  );
   const files = await kitFiles(id, it.advanced ? "advanced/" : "examples/");
   root.replaceChildren();
   link(
@@ -454,14 +459,17 @@ async function page(id) {
     );
   link(actions, t("Page du SDK", "SDK page"), at("api"), "outline");
   const next = order[(order.indexOf(id) + 1) % order.length];
-  const more = link(root, "", "#" + next, "next");
+  const more = link(root, "", game(next), "next");
   node(more, "small", t("Exemple suivant", "Next example"));
   node(more, "strong", examples[next].name + " →");
 }
 async function show() {
   root.dataset.state = "";
   root.replaceChildren();
-  const [id, part] = location.hash.slice(1).split("/");
+  // example.html?game=pong#build, or the older example.html#pong/build
+  let [id, part] = location.hash.slice(1).split("/");
+  if (!Object.hasOwn(examples, id))
+    [id, part] = [new URLSearchParams(location.search).get("game"), id];
   if (Object.hasOwn(examples, id)) await page(id);
   else wall();
   if (part === "build") document.querySelector("#build")?.scrollIntoView();

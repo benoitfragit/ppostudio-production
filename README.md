@@ -1,6 +1,34 @@
-# PPOStudio · Distribution
+# PPOStudio
 
-Public website and release catalog for PPOStudio. The engine, SDK implementation and build pipeline stay upstream. This repository does not build PPOStudio.
+### ▶ [Website, live demos and downloads: benoitfragit.github.io/ppostudio-production](https://benoitfragit.github.io/ppostudio-production/)
+
+**Train an AI to play your game, and watch it learn.** PPOStudio is a reinforcement learning application and C++ SDK
+(PPO for one agent, MAPPO for a team), for Windows and Linux. It works with games in Python and C++.
+
+[![The same robot: it falls before its training, it runs after a few minutes](docs/before-after.gif)](https://benoitfragit.github.io/ppostudio-production/)
+
+The same robot, before its training and after a few minutes on a PC. Nobody showed it how to run.
+
+- [Try it without code](https://benoitfragit.github.io/ppostudio-production/start.html)
+- [Download for Windows or Linux](https://benoitfragit.github.io/ppostudio-production/downloads.html)
+- [Examples, from Pong to a 3D team game](https://benoitfragit.github.io/ppostudio-production/example.html)
+- [PPO and MAPPO tutorials](https://benoitfragit.github.io/ppostudio-production/learn.html)
+- [C++ SDK](https://benoitfragit.github.io/ppostudio-production/api.html)
+
+*Site et tutoriels aussi [en français](https://benoitfragit.github.io/ppostudio-production/?lang=fr).*
+
+## Licence
+
+Free for noncommercial use: personal projects, study, schools, public research, charities and public services.
+
+**In a company, the licence comes first.** There is no free trial: testing PPOStudio at work already needs a commercial
+licence. [Ask for one by e-mail](https://benoitfragit.github.io/ppostudio-production/?lang=en#licence) before you install it.
+The full terms are in [site/LICENSE.txt](site/LICENSE.txt).
+
+## About this repository
+
+This is the public website and release catalog. The engine, the SDK implementation and the build pipeline stay upstream:
+this repository does not build PPOStudio.
 
 Only publish verified release assets. Never add private headers, engine source archives, credentials or signing keys.
 
@@ -27,7 +55,8 @@ See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
 The thumbnails are frames from the recordings. The originals remain available as
-a fallback. The featured replay pauses offscreen and starts paused for visitors
+a fallback. The home page opens on replays/before-after: the Walker example at update 1 and at update 200, SDK 2.0.1.
+The featured replay pauses offscreen and starts paused for visitors
 who request reduced motion. The project does not train a model in the browser.
 
 ## Downloads
@@ -35,6 +64,14 @@ who request reduced motion. The project does not train a model in the browser.
 site/catalog.js reads and checks the catalog and detects the system of the visitor. The home page
 and the download page share it. To preview a full release, intercept releases.json with tests/stub.py
 as tests/browser.py does, and never edit the live file.
+
+## Search engines
+
+site/seo.js gives each page its title, summary and address in its language. The French words are in the head of the page,
+the English ones in `data-english`. An example has its own address (`example.html?game=pong`), and so has a complete guide.
+`python tools/indexing.py` writes site/sitemap.xml before each deployment, from the files of the site: a new example or
+guide is in it without any change. After the deployment, the workflow sends the changed pages to Bing through IndexNow.
+Start the workflow by hand to send them all. The key in tools/indexing.py is public by design.
 
 ## Learning center
 

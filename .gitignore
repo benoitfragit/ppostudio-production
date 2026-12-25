@@ -1,3 +1,4 @@
 # Public exercise bundles assembled and checked before deployment.
 /site/examples/*.zip
 __pycache__/
+/site/sitemap.xml

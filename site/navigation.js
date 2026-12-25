@@ -74,7 +74,9 @@
   }
   function update() {
     open(false);
-    locale.href = "?lang=" + t("en", "fr") + location.hash;
+    const query = new URLSearchParams(location.search);
+    query.set("lang", t("en", "fr"));
+    locale.href = "?" + query + location.hash;
     const route = location.hash.split("/")[0];
     const current =
       page === "learn"
