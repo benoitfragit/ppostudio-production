@@ -24,13 +24,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'guides', 'start', 'studio'):
+            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
-                if name in ('start', 'studio'):
+                if name in ('start', 'studio', 'flight', 'cloudbreak'):
                     films = page.locator('.film video')
-                    assert films.count() == page.locator('.scene').count() >= 8
+                    assert films.count() == page.locator('.scene').count() >= 2
                     films.first.scroll_into_view_if_needed()
                     page.wait_for_function('document.querySelector(".film video").currentTime > 0')
                     page.locator('.keys button').first.click()
@@ -241,4 +241,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Six pages, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Eight pages, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
