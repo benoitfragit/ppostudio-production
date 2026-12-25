@@ -65,13 +65,18 @@ async function start() {
       .querySelectorAll("[data-en]")
       .forEach((n) => (n.textContent = n.dataset.en));
     byId("expected").placeholder = byId("expected").dataset.placeholder;
-    byId("home").href += "?lang=en";
+
     Object.assign(byId("lang"), {
       textContent: "FR",
       href: "?lang=fr",
       lang: "fr",
     });
     byId("lang").setAttribute("aria-label", "Français");
+  }
+  for (const link of document.querySelectorAll("a[data-local]")) {
+    const url = new URL(link.href);
+    url.searchParams.set("lang", en ? "en" : "fr");
+    link.href = url.href;
   }
   const filters = ["product", "os", "arch"].map(byId);
   let entries,
@@ -86,21 +91,20 @@ async function start() {
       return n;
     };
     box.replaceChildren();
+    document.querySelector(".filters").hidden = !entries.length;
+    byId("detected").hidden = !entries.length;
     if (!entries.length) {
       add(
         box,
         "strong",
-        t(
-          "Première distribution en préparation",
-          "First distribution in preparation",
-        ),
+        t("Première distribution en préparation", "First release in progress"),
       );
       add(
         box,
         "p",
         t(
-          "Aucun binaire n’est encore publié. Les archives et leurs empreintes apparaîtront ici.",
-          "No binaries have been published yet. Archives and their checksums will appear here.",
+          "Les téléchargements et leurs empreintes SHA-256 apparaîtront ici dès la publication des binaires.",
+          "Downloads and SHA-256 checksums will appear here once binaries are published.",
         ),
       );
       return;
@@ -179,6 +183,7 @@ async function start() {
     const file = byId("file").files[0];
     const expected = byId("expected").value.toLowerCase();
     if (!file || file.size > 256 * 1024 * 1024) {
+      out.className = "error";
       out.textContent = t(
         "Choisissez un fichier de 256 Mio maximum.",
         "Choose a file up to 256 MiB.",
@@ -200,7 +205,7 @@ async function start() {
       out.className = hex === expected ? "" : "error";
       out.textContent =
         (hex === expected
-          ? t("Empreinte identique", "Match")
+          ? t("Empreinte identique", "Checksums match")
           : t(
               "Empreinte différente. N’exécutez pas ce fichier.",
               "Mismatch. Do not run this file.",
