@@ -254,6 +254,11 @@ demos.forEach(([file, title, desc], i) => {
 });
 const versions = [
   [
+    "2.0.1",
+    "Téléchargement prêt à l’emploi pour Windows et Linux, en 64 et 32 bits.",
+    "Ready-to-use downloads for Windows and Linux, in 64 and 32 bits.",
+  ],
+  [
     "2.0.0",
     "SDK C++ plus simple, avec 35 en-têtes publics. Vos agents entraînés et vos fichiers de projet sont lus comme avant. Prise en charge de Linux 32 bits.",
     "A simpler C++ SDK with 35 public headers. Your trained agents and project files are read as before. Support for 32-bit Linux.",
