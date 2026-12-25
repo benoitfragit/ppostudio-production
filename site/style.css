@@ -255,10 +255,11 @@ dialog {
   overflow: hidden;
   text-align: left;
 }
-.gallery img {
+.gallery video {
   width: 100%;
-  aspect-ratio: 460/260;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
   display: block;
   background: #141820;
 }
@@ -588,7 +589,7 @@ small {
 .deck video {
   display: block;
   width: 100%;
-  aspect-ratio: 460/260;
+  aspect-ratio: 16/9;
   cursor: pointer;
   background: #141820;
 }

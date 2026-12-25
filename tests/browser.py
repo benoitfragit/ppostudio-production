@@ -47,7 +47,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 if name == 'index':
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
                     page.locator('#featured .next').click()
-                    assert page.inner_text('#featured strong') == 'Starteam'
+                    assert page.inner_text('#featured strong') in ('Flappy en équipe', 'Flappy team')
                     page.locator('#featured .prev').click()
                     assert page.inner_text('#featured strong') == 'Walker'
                     for tab in page.locator('.tabs button').all():
@@ -58,8 +58,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
                     assert page.locator('.gallery button').count() == 6
-                    for img in page.locator('.gallery img').all():
-                        img.evaluate('img => {img.loading="eager"; return img.decode()}')
+                    for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
+                        for kind in ('jpg', 'webm', 'mp4'):
+                            assert os.path.isfile(f'site/replays/{name}.{kind}'), name
                     if lang == 'fr' and width == 1380:
                         for button in page.locator('.gallery button').all():
                             button.click()

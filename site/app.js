@@ -89,35 +89,41 @@ const demos = [
   [
     "robot",
     "Walker",
-    t("Garder l’équilibre en marchant", "Balance while walking"),
+    t("Un robot apprend à marcher sans tomber", "A robot learns to walk"),
+  ],
+  [
+    "flappy",
+    t("Flappy en équipe", "Flappy team"),
+    t(
+      "Deux oiseaux passent ensemble, sans se toucher",
+      "Two birds fly together and never touch",
+    ),
   ],
   [
     "starteam",
     "Starteam",
-    t("Coopérer pour ouvrir le passage", "Work together to open the gate"),
-  ],
-  [
-    "pong",
-    "Pong",
-    t("Renvoyer la balle avec la raquette", "Return the ball with the paddle"),
-  ],
-  [
-    "starbot",
-    "Starbot",
     t(
-      "Contourner le mur et atteindre l’étoile",
-      "Reach the star beyond the wall",
+      "L’un tient la porte ouverte, l’autre attrape l’étoile",
+      "One holds the door open, the other catches the star",
     ),
   ],
   [
     "lander",
     "Lander",
-    t("Freiner avant de toucher le sol", "Slow down before touchdown"),
+    t("Le vaisseau freine juste avant le sol", "The ship brakes just in time"),
   ],
   [
-    "flappy",
-    "Flappy",
-    t("Franchir les obstacles en vol", "Fly through the gaps"),
+    "starbot",
+    "Starbot",
+    t(
+      "Le robot trouve la porte, puis l’étoile",
+      "The robot finds the door, then the star",
+    ),
+  ],
+  [
+    "pong",
+    "Pong",
+    t("La raquette renvoie toutes les balles", "The paddle returns every ball"),
   ],
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -199,13 +205,14 @@ function player(target) {
     const [file, name, caption] = demos[index];
     const fallback = get(".fallback");
     fallback.hidden = false;
-    fallback.href = "media/" + file + ".gif";
-    fallback.textContent = t("Ouvrir en GIF", "Open GIF");
+    const type = video.canPlayType("video/webm") ? ".webm" : ".mp4";
+    fallback.href = "replays/" + file + type;
+    fallback.textContent = t("Ouvrir la vidéo", "Open the video");
     video.poster = "replays/" + file + ".jpg";
     video.onloadeddata = () => {
       fallback.hidden = true;
     };
-    video.src = "replays/" + file + ".webm";
+    video.src = "replays/" + file + type;
     video.setAttribute("aria-label", name + " · " + caption);
     get("strong").textContent = name;
     get(".deckhead span").textContent = "0" + (index + 1) + " / 06";
@@ -229,19 +236,27 @@ zoom.onclose = hero.sync;
 $(".shot").addEventListener("click", hero.sync);
 demos.forEach(([file, title, desc], i) => {
   const b = make(".gallery", "button", "");
-  const preview = new Image();
+  const preview = document.createElement("video");
   Object.assign(preview, {
-    loading: "lazy",
-    alt: "",
-    src: "replays/" + file + ".jpg",
+    muted: true,
+    loop: true,
+    playsInline: true,
+    preload: "none",
+    poster: "replays/" + file + ".jpg",
   });
+  for (const type of ["webm", "mp4"]) {
+    const source = document.createElement("source");
+    source.src = "replays/" + file + "." + type;
+    source.type = "video/" + type;
+    preview.append(source);
+  }
   const label = document.createElement("span");
   label.textContent = title;
   const caption = document.createElement("div");
   caption.textContent = desc;
   b.append(preview, label, caption);
   b.onclick = () => {
-    const kit = file === "robot" ? "walker" : file;
+    const kit = { robot: "walker", flappy: "flappyteam" }[file] || file;
     const source = $("#replay .project");
     source.href =
       "learn.html?lang=" + document.documentElement.lang + "#example/" + kit;
@@ -278,7 +293,7 @@ const films = new IntersectionObserver(
   },
   { threshold: 0.4 },
 );
-for (const film of document.querySelectorAll(".showroom video"))
+for (const film of document.querySelectorAll(".showroom video, .gallery video"))
   films.observe(film);
 const versions = [
   [
