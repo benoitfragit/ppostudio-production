@@ -6,7 +6,6 @@ const en =
   ).startsWith("fr") === false;
 const t = (fr, english) => (en ? english : fr);
 document.documentElement.lang = t("fr", "en");
-if (en) document.title = "PPOStudio · Teach an AI to play your game";
 if (en) {
   document
     .querySelectorAll("[data-en]")
@@ -129,12 +128,22 @@ const demos = [
     t("La raquette renvoie toutes les balles", "The paddle returns every ball"),
   ],
 ];
+// The home page opens on the same robot, before and after its training.
+const opening = [
+  "before-after",
+  "Walker",
+  t(
+    "Le même robot, avant et après son entraînement",
+    "The same robot, before and after its training",
+  ),
+];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const modal = $("#replay");
 function player(target) {
   const el = $(target);
   el.innerHTML = `<div class="deck"><div class="deckhead"><strong></strong><span></span></div>
  <video muted playsinline loop preload="metadata"></video><a class="fallback" hidden></a>
+ <div class="sides" hidden><span></span><span></span></div>
  <div class="transport"><button class="play"></button><input type="range" min="0" max="1" step="0.01" value="0">
  <output>0:00</output><button class="prev">←</button><button class="next">→</button></div>
  </div><div class="legend" aria-live="polite"></div>`;
@@ -142,6 +151,12 @@ function player(target) {
   const video = get("video"),
     play = get(".play"),
     slider = get("input");
+  const sides = get(".sides");
+  sides.children[0].textContent = t("Avant", "Before");
+  sides.children[1].textContent = t(
+    "Après quelques minutes",
+    "After a few minutes",
+  );
   let index = 0,
     visible = false,
     wanted = false;
@@ -205,7 +220,9 @@ function player(target) {
   };
   function load(i, autoplay) {
     index = (i + demos.length) % demos.length;
-    const [file, name, caption] = demos[index];
+    const split = target === "#featured" && index === 0;
+    const [file, name, caption] = split ? opening : demos[index];
+    sides.hidden = !split;
     const fallback = get(".fallback");
     fallback.hidden = false;
     const type = video.canPlayType("video/webm") ? ".webm" : ".mp4";
@@ -262,7 +279,7 @@ demos.forEach(([file, title, desc], i) => {
     const kit = { flappy: "flappyteam" }[file] || file;
     const source = $("#replay .project");
     source.href =
-      "example.html?lang=" + document.documentElement.lang + "#" + kit;
+      "example.html?lang=" + document.documentElement.lang + "&game=" + kit;
     source.textContent =
       t("Explorer le projet ", "Explore project ") + title + " →";
     modal.showModal();

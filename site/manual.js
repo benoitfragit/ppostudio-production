@@ -106,7 +106,7 @@ function resolve(href, page) {
   return path.endsWith(".html") ? path + "?lang=" + lang + url.hash : path;
 }
 function contents() {
-  document.title = t("Guides complets", "Complete guides") + " · PPOStudio";
+  describe();
   node(main, "small", t("Documentation", "Documentation"));
   node(main, "h1", t("Guides complets", "Complete guides"));
   node(
@@ -134,7 +134,6 @@ function contents() {
 }
 async function read(page) {
   const label = pages.find(([id]) => id === page)[1];
-  document.title = label + " · PPOStudio";
   const answer = await fetch("manual/" + page + ".md");
   if (!answer.ok) throw new Error(page + ": " + answer.status);
   const text = (await answer.text())
@@ -155,6 +154,16 @@ async function read(page) {
   const article = node(main, "article");
   article.lang = "en";
   article.innerHTML = marked.parse(text);
+  // The guides are in English only: one address for both languages.
+  const lead = [...article.querySelectorAll("p")]
+    .map((p) => p.textContent.replace(/\s+/g, " ").trim())
+    .find((words) => words.length > 40);
+  describe(
+    article.querySelector("h1").textContent + " · PPOStudio",
+    lead.length > 160 ? lead.slice(0, 157).replace(/ \S*$/, "") + "…" : lead,
+    "page=" + page,
+    "en",
+  );
   const used = new Set();
   for (const title of article.querySelectorAll("h1, h2, h3, h4, h5, h6"))
     title.id = name(title.textContent, used);
