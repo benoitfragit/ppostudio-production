@@ -37,6 +37,7 @@
     ["index", "#gallery", t("Démos", "Demos")],
     ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
     ["learn", "#examples", t("Exemples", "Examples")],
+    ["api", "", t("SDK", "SDK")],
     ["learn", "#reference", t("Référence", "Reference")],
     ["index", "#licence", t("Licence", "Licence")],
   ];

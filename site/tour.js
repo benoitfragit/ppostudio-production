@@ -314,12 +314,11 @@ const pages = {
 const sizes = {
   "flight-landing": [960, 540],
   "flight-deck": [960, 540],
-  "cloudbreak-3v3": [1120, 630],
-  "cloudbreak-patrol": [1120, 630],
-  "cloudbreak-1v1": [1120, 630],
-  "cloudbreak-pilot": [1120, 630],
+  "cloudbreak-3v3": [960, 540],
+  "cloudbreak-patrol": [960, 540],
+  "cloudbreak-1v1": [960, 540],
+  "cloudbreak-pilot": [960, 540],
   "cloudbreak-network": [1120, 594],
-  "cloudbreak-play": [1000, 612],
   "scratch-code": [1100, 560],
   "scratch-flappy": [900, 564],
   "scratch-pong": [800, 450],
@@ -364,9 +363,6 @@ const watcher = new IntersectionObserver(
 );
 function film(parent, name, title) {
   const box = node(parent, "div", "", "film");
-  // On a phone, a film with a side panel shows its scene; full screen shows it all.
-  if (/^cloudbreak-(1v1|3v3|patrol|pilot)/.test(name))
-    box.classList.add("panel");
   const video = node(box, "video");
   [video.width, video.height] = sizes[name];
   video.muted = video.loop = video.playsInline = true;

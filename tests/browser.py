@@ -27,7 +27,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak', 'manual'):
+            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak', 'manual', 'api'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -41,6 +41,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     for poster in films.evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/tour/{poster}.{kind}'), poster
+                if name == 'api':
+                    page.locator('main[data-state=ready]').wait_for()
+                    assert page.locator('.topic').count() == 9
+                    assert page.locator('.codebox').count() >= 13
+                    assert all(len(text) > 30 for text in page.locator('.codebox pre').all_inner_texts())
+                    for target in page.locator('.pick a').evaluate_all('a => a.map(e => e.hash)'):
+                        assert page.locator(target).count() == 1, target
                 if name == 'guides':
                     assert page.locator('.copy-toolbar button').count() >= 3
                     assert page.locator('.dl').get_attribute('href').endswith('?lang=' + lang)

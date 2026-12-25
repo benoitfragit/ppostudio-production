@@ -159,6 +159,10 @@ const showroom = (t, at) => ({
                 "86 parties gagnées sur 100, jamais vues à l’entraînement.",
                 "86 games won out of 100, never seen in training.",
               ),
+              t(
+                "Une vraie partie, redessinée en 3D et accélérée. Les avions sont agrandis pour rester visibles.",
+                "A real game, drawn again in 3D and sped up. The aircraft are enlarged so that you can see them.",
+              ),
             ],
             film: "cloudbreak-3v3",
           },
@@ -191,8 +195,8 @@ const showroom = (t, at) => ({
             id: "pilot",
             title: t("Le pilote exécute", "The pilot carries out"),
             text: t(
-              "En orange, le but reçu : un cap, une pente, une vitesse. En bleu, ce que fait l’avion. Le pilote choisit ses commandes dix fois par seconde.",
-              "In orange, the goal it receives: a heading, a climb, a speed. In blue, what the aircraft does. The pilot chooses its controls ten times a second.",
+              "Les anneaux orange montrent le but reçu : un cap, une pente, une vitesse. Le pilote choisit ses commandes dix fois par seconde pour le tenir.",
+              "The orange rings show the goal it receives: a heading, a climb, a speed. The pilot chooses its controls ten times a second to hold it.",
             ),
             film: "cloudbreak-pilot",
           },
@@ -271,15 +275,6 @@ const showroom = (t, at) => ({
               "The copilot has 30 blocks. Here the branches meet in “features”, then come the decisions.",
             ),
             film: "cloudbreak-network",
-          },
-          {
-            id: "play",
-            title: t("Lancez la partie", "Start the game"),
-            text: t(
-              "« Play » charge le modèle entraîné dans ce réseau et ouvre la vue 3D.",
-              "“Play” loads the trained model into this network and opens the 3D view.",
-            ),
-            film: "cloudbreak-play",
           },
         ],
       },
