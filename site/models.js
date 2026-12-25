@@ -277,7 +277,7 @@ policy_act(&state, seen, move);`,
     lang === "fr",
   );
   const act = await loadAgent(
-    await (await fetch("play/agent.wasm")).arrayBuffer(),
+    await (await fetch("play/agent.wasm", { cache: "no-cache" })).arrayBuffer(),
   );
   // How long a decision takes on the computer of the visitor.
   const count = 3000;
@@ -407,7 +407,7 @@ async function training() {
 }
 
 (async () => {
-  const data = await (await fetch("models.json")).json();
+  const data = await (await fetch("models.json", { cache: "no-cache" })).json();
   root.replaceChildren();
   gallery(data);
   timings(data);

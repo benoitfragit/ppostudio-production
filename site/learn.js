@@ -117,7 +117,7 @@ projects.apex = [
 const files = {};
 const json = async (path) => {
   if (!files[path]) {
-    const res = await fetch(path + ".json");
+    const res = await fetch(path + ".json", { cache: "no-cache" });
     if (!res.ok) throw Error(path);
     files[path] = await res.json();
   }

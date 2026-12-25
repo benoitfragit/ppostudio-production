@@ -13,7 +13,7 @@ const curveNotes = {
 };
 const curveData = {};
 const curveFile = (name) =>
-  (curveData[name] ||= fetch(name).then((answer) => {
+  (curveData[name] ||= fetch(name, { cache: "no-cache" }).then((answer) => {
     if (!answer.ok) throw Error(name);
     return answer.json();
   }));

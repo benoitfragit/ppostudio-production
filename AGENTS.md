@@ -13,3 +13,10 @@ and wait for the required GitHub checks to pass. Prefer squash merging. Respect
 branch protection and any required independent approvals. After a website change,
 check the Pages deployment and the live site. This authorization applies only to
 this repository.
+
+## Two versions in one browser
+
+GitHub Pages lets browsers keep each file for ten minutes, and a phone can bring back an older page. So `tools/stamp.py`
+adds `?v=<hash>` to every script and style when the site is deployed: never write it by hand. Every page loads `fresh.js`
+first, before the other scripts: at the first script error it takes the page again from the site, once. Data files are
+fetched with `{ cache: "no-cache" }`. `tests/versions.py` checks the repair.
