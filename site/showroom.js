@@ -99,10 +99,10 @@ const showroom = (t, at) => ({
             ),
           ],
           [
-            t("Guidez sans fausser", "Guide without distorting"),
+            t("Guidez sans tricher", "Guide without cheating"),
             t(
-              "Payez le rapprochement et reprenez autant quand elle s’éloigne. Tourner en rond ne rapporte alors rien.",
-              "Pay for getting closer and take as much back when it moves away. Going in circles then earns nothing.",
+              "Donnez des points quand l’avion se rapproche, retirez-en autant quand il s’éloigne. Tourner en rond ne rapporte alors rien.",
+              "Give points when the aircraft gets closer, take as many back when it moves away. Going in circles then earns nothing.",
             ),
           ],
           [

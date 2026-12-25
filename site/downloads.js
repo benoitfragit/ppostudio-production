@@ -107,7 +107,8 @@ async function start() {
       linux: "GCC (sudo apt install cmake g++)",
       "": t("un compilateur C++17", "a C++17 compiler"),
     }[os];
-    byId("needs").textContent = t("Avec CMake et ", "With CMake and ") + compiler;
+    byId("needs").textContent =
+      t("Avec CMake et ", "With CMake and ") + compiler;
   }
 
   function switches() {
@@ -178,7 +179,7 @@ async function start() {
         "Cliquez sur <b>Watch an AI learn Pong</b>. Elle apprend en quelques secondes.",
         "Click <b>Watch an AI learn Pong</b>. It learns in a few seconds.",
       ),
-      '<img src="replays/pong.jpg" width="460" height="260" alt="">',
+      '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="4" width="48" height="40" rx="4"/><path d="M26 37h14"/><circle cx="43" cy="14" r="3"/><path d="M40 21v.1M37.5 26v.1M35 31v.1"/></svg>',
     );
     add(
       terminal,
@@ -209,7 +210,8 @@ async function start() {
     if (windows) {
       target = add(terminal, "details");
       target.open = wasOpen;
-      target.ontoggle = () => (opened = target.isConnected ? target.open : opened);
+      target.ontoggle = () =>
+        (opened = target.isConnected ? target.open : opened);
       add(
         target,
         "summary",
@@ -423,8 +425,14 @@ async function start() {
   state(
     "ready",
     os
-      ? t("Une archive à extraire, et c’est parti.", "One archive to extract, and you are ready.")
-      : t("Pour un ordinateur Windows ou Linux.", "For a Windows or Linux computer."),
+      ? t(
+          "Une archive à extraire, et c’est parti.",
+          "One archive to extract, and you are ready.",
+        )
+      : t(
+          "Pour un ordinateur Windows ou Linux.",
+          "For a Windows or Linux computer.",
+        ),
   );
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
