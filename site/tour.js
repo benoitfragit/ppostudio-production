@@ -76,6 +76,10 @@ const pages = {
               t("Ce qui rapporte des points", "What earns points"),
             ],
             film: "scratch-code",
+            link: [
+              t("Suivre le tutoriel complet (en anglais)", "Follow the complete tutorial"),
+              at("manual", "&page=tutorials/from-scratch"),
+            ],
           },
           {
             id: "network",
@@ -103,6 +107,10 @@ const pages = {
               "Before, it hits the wall. After, it finds the door and catches the star.",
             ),
             film: "scratch-result",
+            link: [
+              t("Suivre le tutoriel complet (en anglais)", "Follow the complete tutorial"),
+              at("manual", "&page=tutorials/from-scratch"),
+            ],
           },
         ],
       },

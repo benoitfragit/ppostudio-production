@@ -253,12 +253,48 @@ function courses(parent) {
         : t("Commencer", "Start");
     node(desc, "b", action + "  →", featured ? "cta" : "");
     if (featured) {
-      const art = node(a, "div", "", "feature-art");
-      const img = node(art, "img");
-      img.src = "replays/" + id + ".jpg";
-      img.alt = "";
+      art(a, "replays/" + id + ".jpg");
+      fromScratch(grid);
     }
   }
+}
+function art(card, src) {
+  const img = node(node(card, "div", "", "feature-art"), "img");
+  img.src = src;
+  img.alt = "";
+}
+// The complete guide that starts from an empty folder: it is in manual/, not in lessons/.
+function fromScratch(grid) {
+  const a = link(
+    grid,
+    "",
+    "manual.html?lang=" + lang + "&page=tutorials/from-scratch",
+    "card featured scratch",
+  );
+  const desc = node(a, "div", "", "details");
+  node(
+    desc,
+    "small",
+    t(
+      "Partir de zéro  ·  C++ + Studio  ·  guide en anglais",
+      "From scratch  ·  C++ + Studio  ·  complete guide",
+    ),
+  );
+  node(
+    desc,
+    "h2",
+    t("Créer un jeu et son IA", "Make a game and its AI"),
+  );
+  node(
+    desc,
+    "p",
+    t(
+      "Partez d’un dossier vide. Écrivez le jeu en C++, dessinez le réseau dans Studio, puis entraînez votre agent.",
+      "Start from an empty folder. Write the game in C++, draw the network in Studio, then train your agent.",
+    ),
+  );
+  node(desc, "b", t("Commencer", "Start") + "  →", "cta");
+  art(a, "tour/scratch-code.jpg");
 }
 function snippet(parent, code, title, source = false) {
   const block = node(parent, "div", "", "sample");
