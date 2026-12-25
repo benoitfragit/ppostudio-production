@@ -1,11 +1,12 @@
 """Validate the public exercise data and build the matching student downloads."""
 import ast
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path('site/examples')
-projects = 'pong starbot starteam flappy catch walker cart lander flappyteam'.split()
+projects = 'pong starbot starteam flappy catch walker cart lander flappyteam apex'.split()
 assert {p.stem for p in root.glob('*.json')} == set(projects)
 for name in projects:
     project = json.loads((root / (name + '.json')).read_text())
@@ -16,7 +17,7 @@ for name in projects:
         for path, content in project.items():
             f = Path(path)
             assert not f.is_absolute() and '..' not in f.parts and '\\' not in path and ':' not in path
-            assert f.suffix in {'.cpp','.hpp','.xml','.py','.md','.txt','.json'} or path == 'LICENSE-dm_control'
+            assert f.suffix in {'.c','.cpp','.hpp','.xml','.py','.md','.txt','.json'} or path == 'LICENSE-dm_control'
             if f.suffix == '.json':
                 json.loads(content)
             if f.suffix == '.py':
@@ -27,13 +28,13 @@ for name in projects:
         assert not z.testzip()
         for path, content in project.items():
             assert z.read(name + '/' + path).decode() == content
-print('9 public example kits verified')
+print('10 public example kits verified')
 
 def localized(value):
     assert isinstance(value, list) and len(value) == 2 and all(isinstance(s, str) and s.strip() for s in value)
 
 total = 0
-for name in ['starbot', 'starteam', 'pong', 'flappy']:
+for name in ['starbot', 'starteam', 'pong', 'flappy', 'apex']:
     lesson = json.loads(Path('site/lessons',name+'.json').read_text())
     localized(lesson['title'])
     localized(lesson['summary'])
@@ -67,3 +68,14 @@ for path in Path('site').rglob('*'):
     if path.name not in ('reference.json', 'compatibility.md', 'troubleshooting.md'):  # they explain the move from 1.x
         assert 'runtime/collector.hpp' not in text and 'runtime/rollout.hpp' not in text, path
 print('No link to the private repository, no 1.x header')
+
+# The racing guide prints whole files: they are those of the kit.
+guide = (root.parent / 'manual/tutorials/car-racing.md').read_text(encoding='utf-8')
+kit = json.loads((root / 'apex.json').read_text(encoding='utf-8'))
+blocks = re.findall(r'```(python|json|c)\n(.*?)\n```', guide, re.S)
+python = [text for kind, text in blocks if kind == 'python']
+assert '\n\n'.join(python[:-1]).split() == kit['game.py'].split('\n', 2)[2].split() and python[-1].split() == kit['drive_with_c.py'].split()
+assert [text for kind, text in blocks if kind == 'c'][0].split() == kit['pilot.c'].split()
+order = ('task.json', 'network.json', 'project.json', 'training.json', 'eval/apex_validation.json', 'eval/apex_confirmation.json')
+assert [json.loads(text) for kind, text in blocks if kind == 'json'] == [json.loads(kit[name]) for name in order]
+print('The racing guide holds the files of its kit')

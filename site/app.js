@@ -102,6 +102,14 @@ const demos = [
     ),
   ],
   [
+    "apex",
+    "Apex",
+    t(
+      "Le pilote découvre le circuit et finit son tour",
+      "The driver discovers the circuit and finishes its lap",
+    ),
+  ],
+  [
     "starteam",
     "Starteam",
     t(
@@ -126,6 +134,22 @@ const demos = [
     "pong",
     "Pong",
     t("La raquette renvoie toutes les balles", "The paddle returns every ball"),
+  ],
+  [
+    "cart",
+    "Cart",
+    t(
+      "Le wagonnet s’arrête pile sur la marque",
+      "The cart stops right on the mark",
+    ),
+  ],
+  [
+    "catch",
+    "Catch",
+    t(
+      "Le panier arrive toujours à temps",
+      "The basket always gets there in time",
+    ),
   ],
 ];
 // The home page opens on the same robot, before and after its training.

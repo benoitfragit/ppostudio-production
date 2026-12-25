@@ -188,6 +188,22 @@ const networks = {
       [30.5, "Value", "value", [], ["trunk → in"]],
     ],
   },
+  apex: {
+    actor: [
+      [0.2, "Input", "road", ["Group observation.road"], []],
+      [2.4, "Input", "car", ["Group observation.car"], []],
+      [4.5, "Concat", "features", [], ["road → in1", "car → in2"]],
+      [6.9, "MLP", "trunk", ["Layers 2", "Width 48"], ["features → in"]],
+      [9.8, "Categorical head", "steering", [], ["trunk → in"]],
+    ],
+    critic: [
+      [12.2, "Input", "road", ["Group observation.road"], []],
+      [14.1, "Input", "car", ["Group observation.car"], []],
+      [16.2, "Concat", "features", [], ["road → in1", "car → in2"]],
+      [18.7, "MLP", "trunk", ["Layers 2", "Width 48"], ["features → in"]],
+      [21.5, "Value", "value", [], ["trunk → in"]],
+    ],
+  },
   pilot: {
     actor: [
       [0.4, "Input", "flight", ["Group observation.flight"], []],

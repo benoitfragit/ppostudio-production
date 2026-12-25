@@ -31,7 +31,7 @@ const names = {
   examples: t("Exemples", "Examples"),
   reference: t("Référence", "Reference"),
 };
-const tutorials = ["pong", "starbot", "starteam", "flappy"];
+const tutorials = ["pong", "starbot", "starteam", "flappy", "apex"];
 const projects = {
   pong: [
     "Pong",
@@ -106,6 +106,14 @@ const projects = {
     ),
   ],
 };
+projects.apex = [
+  "Apex",
+  "Python · PPO",
+  t(
+    "Piloter une voiture de course sur des circuits toujours nouveaux, puis emporter le pilote en C.",
+    "Drive a racing car on circuits that are always new, then take the driver away as C.",
+  ),
+];
 const files = {};
 const json = async (path) => {
   if (!files[path]) {
@@ -195,6 +203,13 @@ function courses(parent) {
       t(
         "Branchez un jeu Gymnasium et entraînez un oiseau à éviter les tuyaux.",
         "Connect a Gymnasium game and teach a bird to avoid the pipes.",
+      ),
+    ],
+    apex: [
+      t("Piloter une voiture de course", "Drive a racing car"),
+      t(
+        "Transformez une route en huit nombres et entraînez un pilote qui finit ses tours.",
+        "Turn a road into eight numbers and train a driver that finishes its laps.",
       ),
     ],
   };
@@ -385,7 +400,7 @@ async function lesson(parent, id, number) {
       node(
         hint,
         "p",
-        id === "flappy"
+        id === "flappy" || id === "apex"
           ? t(
               "Il vous faut l’application et cet exemple, extraits tous les deux.",
               "You need the application and this example, both extracted.",

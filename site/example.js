@@ -32,7 +32,7 @@ function wall() {
   node(
     root,
     "small",
-    t("12 JEUX, 12 IA ENTRAÎNÉES", "12 GAMES, 12 TRAINED AIS"),
+    t("13 JEUX, 13 IA ENTRAÎNÉES", "13 GAMES, 13 TRAINED AIS"),
   );
   node(root, "h1", t("Apprenez par l’exemple", "Learn by example"));
   node(
@@ -47,8 +47,11 @@ function wall() {
   for (const [title, text, ids] of [
     [
       t("Pour commencer", "To start"),
-      t("Rien ou presque à programmer.", "Little or nothing to program."),
-      ["pong", "catch", "flappy"],
+      t(
+        "Trois jeux très courts, pour comprendre le principe.",
+        "Three very short games, to get the idea.",
+      ),
+      ["pong", "catch", "cart"],
     ],
     [
       t("Créer son jeu", "Make your own game"),
@@ -56,15 +59,15 @@ function wall() {
         "Des petits jeux complets, à copier puis à modifier.",
         "Small complete games, to copy and then change.",
       ),
-      ["lander", "cart", "starbot"],
+      ["lander", "starbot", "starteam", "walker"],
     ],
     [
-      t("Aller plus loin", "Go further"),
+      t("Brancher un jeu Python", "Plug in a Python game"),
       t(
-        "Jouer en équipe, ou animer un corps avec de la physique.",
-        "Play as a team, or move a body with physics.",
+        "Des jeux qui existent déjà, branchés sans C++.",
+        "Games that already exist, plugged in without C++.",
       ),
-      ["starteam", "flappyteam", "walker"],
+      ["apex", "flappy", "flappyteam"],
     ],
     [
       t("Démos avancées", "Advanced demos"),
@@ -316,11 +319,7 @@ function drawing(id, it) {
 }
 async function page(id) {
   const it = examples[id];
-  describe(
-    it.name + " · " + it.tech + " · PPOStudio",
-    it.lead,
-    "game=" + id,
-  );
+  describe(it.name + " · " + it.tech + " · PPOStudio", it.lead, "game=" + id);
   const files = await kitFiles(id, it.advanced ? "advanced/" : "examples/");
   root.replaceChildren();
   link(
@@ -410,7 +409,7 @@ async function page(id) {
     const build = it.build
       ? 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"\ncmake --build build --config Release\n'
       : it.python
-        ? "python3 -m venv .venv\n.venv/bin/python -m pip install flappy-bird-gymnasium==0.4.0\n"
+        ? `python3 -m venv .venv\n.venv/bin/python -m pip install ${it.python}\n`
         : id === "walker"
           ? 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"\n'
           : "";

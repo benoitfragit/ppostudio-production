@@ -57,7 +57,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert page.locator(target).count() == 1, target
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.wall a').count() == 12
+                    assert page.locator('.wall a').count() == 13
                     for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/{name}.{kind}'), name
@@ -87,7 +87,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.keyboard.press('Escape')
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
-                    assert page.locator('.gallery button').count() == 6
+                    assert page.locator('.gallery button').count() == 9
                     for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name
@@ -132,7 +132,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 4
+            assert page.locator('.card').count() == 5
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')
             for os_name in ('Windows', 'Linux'):
@@ -319,4 +319,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Ten pages, the twelve examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Ten pages, the thirteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')

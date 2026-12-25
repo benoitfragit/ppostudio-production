@@ -701,6 +701,9 @@ For another Gymnasium game, make a new folder with its own `.venv`, as in step 1
 
 The name of the reward is yours to choose.
 
+**The game only shows a picture?** Turn it into a few numbers first: [Teach an AI to race](car-racing.md) does it, step by
+step, with a racing game of Gymnasium.
+
 4. **`network.json`**: the groups in the inputs, and the head: `categorical_head`, `bernoulli_head` or `gaussian_head`.
 5. **The metrics**, in `task.json`, and the pass mark, in `eval`. A metric is a name of the last `info` of the game. One
    needs nothing from the game: `"steps": { "kind": "number" }`, the length of a game.
@@ -738,7 +741,7 @@ Good to know:
 
 ---
 
-← [From scratch, part 2](from-scratch-team.md) · [All the documentation](../README.md) · [Write your own game](write-your-own-game.md) →
+← [From scratch, part 2](from-scratch-team.md) · [All the documentation](../README.md) · [Racing car, in Python](car-racing.md) →
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

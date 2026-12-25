@@ -1,0 +1,193 @@
+{
+  "title": [
+    "Apex · Apprendre à piloter une voiture de course",
+    "Apex · Learn to drive a racing car"
+  ],
+  "summary": [
+    "Prenez un jeu de course de Gymnasium, entraînez son pilote, puis testez-le sur 64 circuits inédits. Il faut Python 3.10 à 3.13 et PPOStudio. Rien à compiler, sauf l’export en C à la fin.",
+    "Take a racing game of Gymnasium, train its driver, then test it on 64 unseen circuits. You’ll need Python 3.10 to 3.13 and PPOStudio. Nothing to build, except the C export at the end."
+  ],
+  "steps": [
+    {
+      "title": ["Repérer le projet", "Locate the project"],
+      "body": [
+        "Gardez le même terminal pour toutes les commandes. PPOStudio est extrait dans $HOME/ppostudio.",
+        "Use the same terminal for every command. PPOStudio is extracted in $HOME/ppostudio."
+      ],
+      "code": "export PATH=\"$HOME/ppostudio/bin:$PATH\"\nppokit-run --help",
+      "windows": "$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\nppokit-run --help",
+      "file": "project.json",
+      "check": [
+        "Le champ environment désigne game.py.",
+        "The environment field points to game.py."
+      ],
+      "instructions": [
+        [
+          "Extrayez apex.zip et ouvrez un terminal dans apex, à côté de project.json.",
+          "Extract apex.zip and open a terminal in apex alongside project.json."
+        ],
+        [
+          "Dans project.json, repérez libraries : le jeu est un simple fichier Python.",
+          "Find libraries in project.json: the game is a plain Python file."
+        ]
+      ]
+    },
+    {
+      "title": ["Installer le jeu à part", "Install the game on its own"],
+      "body": [
+        "Le jeu et ses bibliothèques vont dans .venv, dans ce dossier seulement. PPOStudio n’en dépend pas, et le trouve sans activation.",
+        "The game and its libraries go in .venv, in this folder only. PPOStudio does not depend on them, and finds .venv without activation."
+      ],
+      "code": "python3 -m venv .venv\n.venv/bin/python -m pip install \"gymnasium[box2d]==1.4.0\"",
+      "windows": "python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install \"gymnasium[box2d]==1.4.0\"",
+      "check": [
+        "L’installation de gymnasium 1.4.0 et de Box2D se termine sans erreur.",
+        "Installation of gymnasium 1.4.0 and Box2D finishes without errors."
+      ],
+      "instructions": [
+        [
+          "Créez l’environnement virtuel dans le projet.",
+          "Create the virtual environment inside the project."
+        ],
+        [
+          "Installez la version du jeu indiquée dans la commande.",
+          "Install the game version specified in the command."
+        ]
+      ]
+    },
+    {
+      "title": [
+        "Transformer la route en huit nombres",
+        "Turn the road into eight numbers"
+      ],
+      "body": [
+        "Ce jeu montre une image. Une IA apprend bien plus vite avec quelques nombres : game.py les calcule à partir de la route.",
+        "This game shows a picture. An AI learns much faster from a few numbers: game.py works them out from the road."
+      ],
+      "file": "game.py",
+      "image": "apex-numbers.png",
+      "check": [
+        "Vous retrouvez les huit noms dans task.json, dans le même ordre.",
+        "You find the eight names in task.json, in the same order."
+      ],
+      "instructions": [
+        [
+          "Dans game.py, lisez la fonction look() : l’écart au milieu de la route, le cap, puis la direction de trois points plus loin.",
+          "In game.py, read look(): the distance to the middle of the road, the heading, then the direction of three points further on."
+        ],
+        [
+          "Repérez les trois derniers : la vitesse, la rotation et le dernier coup de volant.",
+          "Find the last three: the speed, the spin and the last turn of the wheel."
+        ]
+      ]
+    },
+    {
+      "title": ["Lire ce qu’elle gagne", "Read what it earns"],
+      "body": [
+        "La fonction step() compte les points. L’IA tient le volant ; une règle simple tient les pédales et freine avant les virages.",
+        "step() counts the points. The AI holds the wheel; a simple rule holds the pedals and brakes before the bends."
+      ],
+      "file": "game.py",
+      "code": ".venv/bin/python -c \"import game; g=game.make(); print(g.observation_space.shape, g.action_space); g.close()\"",
+      "windows": ".\\.venv\\Scripts\\python.exe -c \"import game; g=game.make(); print(g.observation_space.shape, g.action_space); g.close()\"",
+      "check": [
+        "Vous savez pourquoi une voiture arrêtée ne gagne rien : seule la route nouvelle rapporte.",
+        "You know why a parked car earns nothing: only new road pays."
+      ],
+      "instructions": [
+        [
+          "Repérez les points : 100 pour toute la route, 10 pour le tour fini, −10 pour une sortie de route.",
+          "Find the points: 100 for the whole road, 10 for the finished lap, −10 for leaving the road."
+        ],
+        [
+          "Distinguez les deux fins : lap ou lost termine la partie ; le temps écoulé la coupe seulement.",
+          "Tell the two ends apart: lap or lost ends the game; running out of time only cuts it."
+        ]
+      ]
+    },
+    {
+      "title": ["Entraîner le pilote", "Train the driver"],
+      "body": [
+        "Soixante mises à jour prennent une à deux minutes sur un ordinateur à quatre processeurs.",
+        "Sixty updates take one to two minutes on a computer with four processors."
+      ],
+      "file": "eval/apex_validation.json",
+      "code": "ppokit-run train --project . --updates 60 --history-every 5",
+      "check": [
+        "Une ligne apex_validation affiche « passed ». Le meilleur pilote est gardé sous le nom BEST.",
+        "An apex_validation line shows “passed”. The best driver is kept as BEST."
+      ],
+      "instructions": [
+        ["Lancez l’entraînement.", "Start the training."],
+        [
+          "Suivez lap.rate toutes les cinq mises à jour : c’est la part des tours finis sur 16 circuits.",
+          "Follow lap.rate every five updates: it is the share of finished laps on 16 circuits."
+        ]
+      ]
+    },
+    {
+      "title": [
+        "Tester sur 64 circuits inconnus",
+        "Test on 64 unknown circuits"
+      ],
+      "body": [
+        "Ces circuits n’ont servi ni à apprendre ni à choisir le meilleur pilote.",
+        "These circuits were used neither to learn nor to choose the best driver."
+      ],
+      "file": "eval/apex_confirmation.json",
+      "code": "ppokit-run eval --project . --suite apex_confirmation --best",
+      "check": [
+        "Le premier examen affiche « passed ». Le second affiche lap.rate 0.",
+        "The first exam shows “passed”. The second shows lap.rate 0."
+      ],
+      "instructions": [
+        ["Lancez l’examen.", "Run the exam."],
+        [
+          "Refaites-le avec --policy checkpoints/history/00000000/policy.ppokit pour voir le pilote d’avant l’entraînement.",
+          "Run it again with --policy checkpoints/history/00000000/policy.ppokit to see the driver before the training."
+        ]
+      ]
+    },
+    {
+      "title": ["Regarder la course", "Watch the race"],
+      "body": [
+        "Cette étape nécessite un écran.",
+        "You need a display for this step."
+      ],
+      "code": "ppokit-run play --project . --best",
+      "check": [
+        "La voiture ralentit avant les virages et finit son tour.",
+        "The car slows down before the bends and finishes its lap."
+      ],
+      "instructions": [
+        [
+          "Lancez une course et laissez l’IA conduire. Fermez la fenêtre pour arrêter.",
+          "Start a race and let the AI drive. Close the window to stop."
+        ]
+      ]
+    },
+    {
+      "title": ["Emporter le pilote en C", "Take the driver away as C"],
+      "body": [
+        "L’IA devient un fichier C99 sans PPOStudio. Ici, une petite bibliothèque la branche sur le même jeu. Sous Windows, compilez pilot.c en pilot.dll.",
+        "The AI becomes one C99 file without PPOStudio. Here, a small library plugs it into the same game. On Windows, build pilot.c as pilot.dll."
+      ],
+      "file": "pilot.c",
+      "code": "ppokit-run export --project . --output agent.h\ngcc -std=c99 -O2 -shared -fPIC pilot.c -o pilot.so -lm\n.venv/bin/python drive_with_c.py 4",
+      "check": [
+        "Le terminal affiche « Lap finished ».",
+        "The terminal shows “Lap finished”."
+      ],
+      "instructions": [
+        [
+          "Exportez, compilez, puis lancez une course sur le circuit 4.",
+          "Export, build, then start a race on circuit 4."
+        ],
+        [
+          "Lisez pilot.c : start() au départ, steer() à chaque décision.",
+          "Read pilot.c: start() at the start, steer() for each decision."
+        ]
+      ]
+    }
+  ]
+}
