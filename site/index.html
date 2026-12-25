@@ -8,6 +8,15 @@
       name="description"
       content="Entraînez des agents dans vos jeux et simulations, inspectez leurs décisions et exportez leur politique en C99."
     />
+    <meta property="og:title" content="PPOStudio · PPO &amp; MAPPO" />
+    <meta
+      property="og:description"
+      content="Explore six trained agents, design networks visually and export policies to C99."
+    />
+    <meta
+      property="og:image"
+      content="https://benoitfragit.github.io/ppostudio-production/media/demo.png"
+    />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
@@ -36,34 +45,35 @@
         <div class="wrap">
           <div class="art"><canvas aria-hidden="true"></canvas></div>
           <div class="intro">
-            <div class="tag">
-              <i></i
-              ><span data-en="Reinforcement learning"
-                >Apprentissage par renforcement</span
-              >
-            </div>
+            <div class="tag"><i></i>PPO &nbsp;/&nbsp; MAPPO</div>
             <h1 data-en="Train agents.<br><em>See them learn.</em>">
               Entraînez vos IA.<br /><em>Observez-les.</em>
             </h1>
             <p
-              data-en="Build a network, train one agent or a team in your simulation, then export the trained policy to C99."
+              data-en="Build a neural network visually. Train one agent or a team in your simulation, inspect their decisions and export the policy to C99."
             >
-              Dessinez un réseau, entraînez un agent ou une équipe dans votre
-              simulation, puis exportez la politique apprise en C99.
+              Dessinez votre réseau de neurones. Entraînez un agent ou une
+              équipe dans votre simulation, analysez leurs décisions et exportez
+              le modèle en C99.
             </p>
             <div class="actions">
-              <a href="downloads.html" class="button"
-                ><span>Studio & SDK</span> ↓</a
-              ><a class="outline" href="#gallery"
-                ><span data-en="Watch demos">Voir les démos</span> ▷</a
+              <a href="#studio" class="button" data-en="Explore Studio ↓"
+                >Découvrir Studio ↓</a
+              ><a
+                class="outline"
+                href="guides.html#pong"
+                data-en="First agent →"
+                >Premier agent →</a
               >
             </div>
           </div>
+          <div id="featured"></div>
         </div>
       </section>
       <section class="wrap" id="studio">
+        <div class="tag" data-en="Inside the editor">Dans l’éditeur</div>
         <div class="tabrow">
-          <div class="tag">PPOStudio</div>
+          <h2 data-en="Follow a training run">Suivre un entraînement</h2>
           <div class="tabs"></div>
         </div>
         <button class="shot" aria-label="Zoom">
@@ -73,9 +83,9 @@
       </section>
       <section class="wrap block" id="gallery">
         <div class="tag">PPO / MAPPO</div>
-        <h2 data-en="Before and after training">Avant et après entraînement</h2>
-        <p data-en="Choose a simulation to compare the agent’s behaviour.">
-          Choisissez une simulation pour comparer le comportement des agents.
+        <h2 data-en="Six training demos">Six démos en action</h2>
+        <p data-en="Open a replay and drag the timeline to inspect a decision.">
+          Ouvrez une démo et déplacez le curseur pour examiner une décision.
         </p>
         <div class="gallery"></div>
       </section>
@@ -105,7 +115,7 @@ using End = ppokit::host::StepEnd;
     game.Look().data());</code></pre>
       </section>
       <section class="wrap block" id="versions">
-        <div class="tag">Changelog</div>
+        <div class="tag" data-en="Release notes">Notes de version</div>
         <h2 data-en="Version history">Historique des versions</h2>
         <div class="history"></div>
         <button class="outline" id="older" data-en="Earlier versions ↓">
@@ -123,9 +133,13 @@ using End = ppokit::host::StepEnd;
         >
       </div>
     </footer>
-    <dialog>
+    <dialog id="zoom">
       <button aria-label="Close">×</button><img alt="" />
       <p></p>
+    </dialog>
+    <dialog id="replay">
+      <div class="mount"></div>
+      <button class="close">×</button>
     </dialog>
   </body>
 </html>

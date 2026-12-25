@@ -27,7 +27,14 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
+                if name == 'guides':
+                    assert page.locator('.copy-toolbar button').count() >= 3
+                    assert page.locator('.dl').get_attribute('href').endswith('?lang=' + lang)
                 if name == 'index':
+                    page.locator('#featured .next').click()
+                    assert page.inner_text('#featured strong') == 'Starteam'
+                    page.locator('#featured .prev').click()
+                    assert page.inner_text('#featured strong') == 'Walker'
                     for tab in page.locator('.tabs button').all():
                         tab.click()
                         page.locator('.shot img').evaluate('img => img.decode()')
@@ -38,6 +45,19 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('.gallery button').count() == 6
                     for img in page.locator('.gallery img').all():
                         img.evaluate('img => {img.loading="eager"; return img.decode()}')
+                    if lang == 'fr' and width == 1380:
+                        for button in page.locator('.gallery button').all():
+                            button.click()
+                            page.wait_for_function('document.querySelector("#replay video").currentTime > 0')
+                            page.locator('#replay .play').click()
+                            page.wait_for_function('document.querySelector("#replay video").paused')
+                            page.locator('#replay input').press('Home')
+                            page.wait_for_function('document.querySelector("#replay video").currentTime < 0.1')
+                            page.keyboard.press('Escape')
+                    else:
+                        page.locator('.gallery button').first.click()
+                        page.locator('#replay .close').click()
+                    assert not page.locator('#replay').is_visible()
                 if name == 'downloads':
                     page.wait_for_selector('#results > :not(noscript)')
                     assert 'indisponible' not in page.inner_text('#results')

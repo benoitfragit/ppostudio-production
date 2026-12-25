@@ -19,35 +19,52 @@
           >Studio</span
         ></a
       >
-      <a class="language-switch" href="?lang=fr" lang="fr" hreflang="fr"
-        >Français</a
+      <a
+        class="language-switch"
+        href="?lang=fr"
+        lang="fr"
+        hreflang="fr"
+        aria-label="Français"
+        >FR</a
+      >
+      <a class="dl" href="./downloads.html"
+        ><span lang="en">Downloads</span><span lang="fr">Téléchargements</span
+        ><b aria-hidden="true">↓</b></a
       >
     </header>
     <main class="guide-main">
-      <div class="guide-intro">
+      <div class="guide-intro" id="start">
         <small>PPOStudio 1.3.0 &nbsp; / &nbsp; Guides</small>
         <h1>
-          <span lang="en">Your first agent</span
-          ><span lang="fr">Votre premier agent</span>
+          <span lang="en">Choose your starting point</span
+          ><span lang="fr">Par où commencer ?</span>
         </h1>
         <p lang="en">
-          Start with a paddle, then try two cooperating robots. The steps assume
-          you already have PPOStudio installed.
+          If you have Studio installed, try the Pong demo without writing code.
+          Already have a simulation? Go straight to the C++ guide.
         </p>
         <p lang="fr">
-          Commencez avec une raquette, puis observez deux robots qui coopèrent.
-          Ces guides supposent que PPOStudio est déjà installé.
+          Si Studio est installé, lancez la démo Pong sans écrire de code. Vous
+          avez déjà une simulation ? Passez directement au guide C++.
         </p>
       </div>
       <div class="guide-grid">
         <nav class="guide-nav" aria-label="Guides">
-          <a href="#pong"><b>01</b>Pong</a>
-          <a href="#team"><b>02</b>Starteam</a>
-          <a href="#loop"
-            ><b>03</b><span lang="en">C++ loop</span
-            ><span lang="fr">Boucle C++</span></a
+          <a href="#pong"
+            ><b>01 &nbsp; / &nbsp; Pong</b><span lang="en">Train one agent</span
+            ><span lang="fr">Entraîner un agent</span></a
+          ><a href="#team"
+            ><b>02 &nbsp; / &nbsp; MAPPO</b
+            ><span lang="en">Evaluate a team</span
+            ><span lang="fr">Évaluer une équipe</span></a
+          ><a href="#loop"
+            ><b>03 &nbsp; / &nbsp; C++</b
+            ><span lang="en">Use your own loop</span
+            ><span lang="fr">Intégrer un agent</span></a
+          ><a href="#export"
+            ><b>04 &nbsp; / &nbsp; C99</b><span lang="en">Export a policy</span
+            ><span lang="fr">Exporter la politique</span></a
           >
-          <a href="#export"><b>04</b>Export C99</a>
         </nav>
         <div class="chapters">
           <section id="pong">
@@ -66,36 +83,60 @@
               droite. Sur la courbe de gauche, un score de 5 correspond à cinq
               renvois dans une partie.
             </p>
-            <h3 lang="en">Build a separate project from the terminal</h3>
-            <h3 lang="fr">Créer un projet distinct dans le terminal</h3>
-            <p lang="en">
-              Use CMake 3.21+, a C++17 compiler and the PPOStudio tools on your
-              PATH. Run these commands in a new directory. Replace
-              <code>$HOME/ppostudio</code> with your installation folder.
-            </p>
-            <p lang="fr">
-              Il faut CMake 3.21 ou plus récent, un compilateur C++17 et les
-              outils PPOStudio dans le PATH. Dans un dossier vide, lancez ces
-              commandes en remplaçant <code>$HOME/ppostudio</code> par votre
-              dossier d’installation.
-            </p>
-            <pre><code>ppokit-new mypong --template pong
+            <details>
+              <summary>
+                <span lang="en">Build and train your own Pong project</span
+                ><span lang="fr"
+                  >Créer et entraîner votre propre projet Pong</span
+                >
+              </summary>
+
+              <p lang="en">
+                Use CMake 3.21+, a C++17 compiler and the PPOStudio tools on
+                your PATH. Run these commands in a new directory. Replace
+                <code>$HOME/ppostudio</code> with your installation folder.
+              </p>
+              <p lang="fr">
+                Il faut CMake 3.21 ou plus récent, un compilateur C++17 et les
+                outils PPOStudio dans le PATH. Dans un dossier vide, lancez ces
+                commandes en remplaçant <code>$HOME/ppostudio</code> par votre
+                dossier d’installation.
+              </p>
+              <pre><code>ppokit-new mypong --template pong
 cd mypong
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
 cmake --build build --config Release</code></pre>
-            <p lang="en">
-              Train for up to 800 updates, then check performance on 64 fresh
-              games. Look for <code>success.rate</code> in the final evaluation.
-              A value of 1 means every game was won.
-            </p>
-            <p lang="fr">
-              Entraînez la raquette sur 800 mises à jour au maximum, puis
-              évaluez-la sur 64 parties inédites. Dans le bilan final,
-              <code>success.rate</code> vaut 1 si elle a gagné toutes les
-              parties.
-            </p>
-            <pre><code>ppokit-run train --project . --updates 800 --until-passed mypong_validation --history-every 10
+              <p lang="en">
+                Train for up to 800 updates, then check performance on 64 fresh
+                games. Look for <code>success.rate</code> in the final
+                evaluation. A value of 1 means every game was won.
+              </p>
+              <p lang="fr">
+                Entraînez la raquette sur 800 mises à jour au maximum, puis
+                évaluez-la sur 64 parties inédites. Dans le bilan final,
+                <code>success.rate</code> vaut 1 si elle a gagné toutes les
+                parties.
+              </p>
+              <pre><code>ppokit-run train --project . --updates 800 --until-passed mypong_validation --history-every 10
 ppokit-run eval --project . --suite mypong_confirmation</code></pre>
+              <p lang="en">
+                To review the training, open
+                <strong>Training → Time machine</strong> in Studio and select
+                <strong>Build timeline</strong>. Compare two snapshots on the
+                same games. Ready to deploy?
+                <a href="#export">Export the policy →</a>
+              </p>
+              <p lang="fr">
+                Pour revoir l’entraînement dans Studio, ouvrez
+                <strong>Training → Time machine</strong> puis
+                <strong>Build timeline</strong>. Comparez deux étapes sur les
+                mêmes parties. <a href="#export">Exporter la politique →</a>
+              </p>
+            </details>
+            <a class="top-link" href="#start"
+              ><span lang="fr">Tous les guides ↑</span
+              ><span lang="en">All guides ↑</span></a
+            >
           </section>
           <section id="team">
             <small>02 &nbsp; / &nbsp; MAPPO</small>
@@ -130,6 +171,10 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               proportion de parties où elle a atteint l’étoile.
             </p>
             <pre><code>ppokit-run eval --project . --suite starteam_confirmation</code></pre>
+            <a class="top-link" href="#start"
+              ><span lang="fr">Tous les guides ↑</span
+              ><span lang="en">All guides ↑</span></a
+            >
           </section>
           <section id="loop">
             <small>03 &nbsp; / &nbsp; C++17</small>
@@ -148,25 +193,65 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               taille et l’ordre des entrées et sorties dans
               <code>task.json</code>.
             </p>
-            <pre><code>find_package(PPOStudio CONFIG REQUIRED)
+            <p lang="en">
+              Add these lines after creating the target
+              <code>my_program</code> in your CMake project. Substitute the name
+              of your own target.
+            </p>
+            <p lang="fr">
+              Ajoutez ces lignes après la création de la cible
+              <code>my_program</code> dans votre projet CMake. Remplacez ce nom
+              par celui de votre cible.
+            </p>
+            <pre
+              data-type="CMakeLists.txt"
+            ><code>find_package(PPOStudio CONFIG REQUIRED)
 target_link_libraries(my_program PRIVATE PPOKit::Host)</code></pre>
             <p lang="en">
-              After creating the CMake target <code>my_program</code>, use the
-              two lines above. At each step, call <code>Act</code>, advance the
-              simulation, then call <code>Learn</code> with the reward, step
-              status and new observation <strong>before resetting</strong>. Use
+              At each step, call <code>Act</code>, advance the simulation, then
+              call <code>Learn</code> with the reward, step status and new
+              observation <strong>before resetting</strong>. Use
               <code>Terminated</code> for a true ending and
               <code>Truncated</code> for a time limit.
             </p>
             <p lang="fr">
-              Placez ces deux lignes après la création de la cible CMake
-              <code>my_program</code>. À chaque pas, appelez <code>Act</code>,
-              avancez la simulation puis appelez <code>Learn</code> avec la
-              récompense, l’état de fin et la nouvelle observation
-              <strong>avant la réinitialisation</strong>. Utilisez
-              <code>Terminated</code> pour une fin réelle et
+              À chaque pas, appelez <code>Act</code>, avancez la simulation puis
+              appelez <code>Learn</code> avec la récompense, l’état de fin et la
+              nouvelle observation <strong>avant la réinitialisation</strong>.
+              Utilisez <code>Terminated</code> pour une fin réelle et
               <code>Truncated</code> pour une limite de temps.
             </p>
+            <p lang="en">
+              For example, the Catch game takes one action. This snippet assumes
+              the agent and game already exist.
+            </p>
+            <p lang="fr">
+              Le jeu Catch attend une seule action. Ce fragment suppose que le
+              jeu et l’agent existent déjà.
+            </p>
+            <pre data-type="C++17"><code>using End = ppokit::host::StepEnd;
+float key = 0.F;
+agent.Act(game.Look().data(), &amp;key);
+game.Step(static_cast&lt;int&gt;(key));
+agent.Learn(game.Rewards().data(),
+    game.Over() ? End::Terminated : End::Running,
+    game.Look().data());
+if (game.Over()) game.Restart();</code></pre>
+            <p lang="en">
+              Call <code>agent.Finish()</code> when training ends to save the
+              last updates. This loop handles one agent in one world. For teams,
+              use an environment library.
+            </p>
+            <p lang="fr">
+              Appelez <code>agent.Finish()</code> en fin d’entraînement pour
+              sauvegarder les dernières mises à jour. Cette boucle gère un agent
+              dans un seul environnement. Pour une équipe, utilisez une
+              bibliothèque d’environnement.
+            </p>
+            <a class="top-link" href="#start"
+              ><span lang="fr">Tous les guides ↑</span
+              ><span lang="en">All guides ↑</span></a
+            >
           </section>
           <section id="export">
             <small>04 &nbsp; / &nbsp; C99</small>
@@ -198,6 +283,21 @@ target_link_libraries(my_program PRIVATE PPOKit::Host)</code></pre>
               <code>POLICY_IMPLEMENTATION</code> avant d’inclure cet en-tête
               dans un seul fichier source.
             </p>
+            <p lang="en">
+              On Linux, build the test from the export directory. Check that the
+              summary reports <code>0 failed</code>.
+            </p>
+            <p lang="fr">
+              Sous Linux, compilez le test depuis le dossier d’export. Vérifiez
+              que le bilan affiche <code>0 failed</code>.
+            </p>
+            <pre
+              data-type="Linux"
+            ><code>cc -std=c99 pong_policy_test.c -o pong_policy_test -lm &amp;&amp; ./pong_policy_test</code></pre>
+            <a class="top-link" href="#start"
+              ><span lang="fr">Tous les guides ↑</span
+              ><span lang="en">All guides ↑</span></a
+            >
           </section>
           <a href="./index.html">← PPOStudio</a>
         </div>

@@ -71,37 +71,187 @@ for (const [file, title, desc] of views) {
   };
 }
 $(".tabs button").click();
-const dialog = $("dialog");
-function zoom(img, desc) {
-  Object.assign($("dialog img"), { src: img.src, alt: img.alt });
-  $("dialog p").textContent = desc;
-  dialog.showModal();
+function linkLocale() {
+  $("#locale").href = t("?lang=en", "?lang=fr") + location.hash;
 }
-$("dialog button").onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
+linkLocale();
+addEventListener("hashchange", linkLocale);
+const zoom = $("#zoom");
+for (const modal of document.querySelectorAll("dialog")) {
+  const close = modal.querySelector("button");
+  close.setAttribute("aria-label", t("Fermer", "Close"));
+  close.onclick = () => modal.close();
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.close();
+  };
+}
+$(".shot").onclick = () => {
+  const img = $(".shot img");
+  Object.assign($("#zoom img"), { src: img.src, alt: img.alt });
+  $("#zoom p").textContent = $(".caption").textContent;
+  zoom.showModal();
 };
-$(".shot").onclick = () => zoom($(".shot img"), $(".caption").textContent);
-for (const [file, title] of Object.entries({
-  starteam: "Starteam",
-  robot: "Walker",
-  lander: "Lander",
-  starbot: "Starbot",
-  pong: "Pong",
-  flappy: "Flappy",
-})) {
+const demos = [
+  [
+    "robot",
+    "Walker",
+    t("Garder l’équilibre en marchant", "Balance while walking"),
+  ],
+  [
+    "starteam",
+    "Starteam",
+    t("Coopérer pour ouvrir le passage", "Work together to open the gate"),
+  ],
+  [
+    "pong",
+    "Pong",
+    t("Renvoyer la balle avec la raquette", "Return the ball with the paddle"),
+  ],
+  [
+    "starbot",
+    "Starbot",
+    t(
+      "Contourner le mur et atteindre l’étoile",
+      "Reach the star beyond the wall",
+    ),
+  ],
+  [
+    "lander",
+    "Lander",
+    t("Freiner avant de toucher le sol", "Slow down before touchdown"),
+  ],
+  [
+    "flappy",
+    "Flappy",
+    t("Franchir les obstacles en vol", "Fly through the gaps"),
+  ],
+];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const modal = $("#replay");
+function player(target) {
+  const el = $(target);
+  el.innerHTML = `<div class="deck"><div class="deckhead"><strong></strong><span></span></div>
+ <video muted playsinline loop preload="metadata"></video><a class="fallback" hidden></a>
+ <div class="transport"><button class="play"></button><input type="range" min="0" max="1" step="0.01" value="0">
+ <output>0:00</output><button class="prev">←</button><button class="next">→</button></div>
+ </div><div class="legend" aria-live="polite"></div>`;
+  const get = (sel) => el.querySelector(sel);
+  const video = get("video"),
+    play = get(".play"),
+    slider = get("input");
+  let index = 0,
+    visible = false,
+    wanted = false;
+  const label = (selector, fr, eng) =>
+    get(selector).setAttribute("aria-label", t(fr, eng));
+  label(".prev", "Démo précédente", "Previous demo");
+  label(".next", "Démo suivante", "Next demo");
+  label("input", "Position de lecture", "Playback position");
+  function refresh() {
+    play.classList.toggle("paused", video.paused);
+    label(
+      ".play",
+      video.paused ? "Lire" : "Pause",
+      video.paused ? "Play" : "Pause",
+    );
+  }
+  function sync() {
+    if (
+      visible &&
+      !document.hidden &&
+      wanted &&
+      (target === "#featured" ? !modal.open && !zoom.open : modal.open)
+    ) {
+      video.play().catch(refresh);
+    } else video.pause();
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  observer.observe(video);
+  document.addEventListener("visibilitychange", sync);
+  reduced.addEventListener("change", () => {
+    if (reduced.matches) {
+      wanted = false;
+      sync();
+    }
+  });
+  play.onclick = () => {
+    wanted = video.paused;
+    sync();
+  };
+  video.onclick = play.onclick;
+  video.onplay = video.onpause = refresh;
+  video.onloadedmetadata = () => {
+    slider.max = video.duration;
+  };
+  video.ontimeupdate = () => {
+    slider.value = video.currentTime;
+    slider.style.setProperty(
+      "--pos",
+      (100 * video.currentTime) / (video.duration || 1) + "%",
+    );
+    get("output").textContent =
+      "0:" + String(Math.floor(video.currentTime)).padStart(2, "0");
+  };
+  slider.oninput = () => {
+    wanted = false;
+    video.pause();
+    video.currentTime = +slider.value;
+  };
+  function load(i, autoplay) {
+    index = (i + demos.length) % demos.length;
+    const [file, name, caption] = demos[index];
+    const fallback = get(".fallback");
+    fallback.hidden = false;
+    fallback.href = "media/" + file + ".gif";
+    fallback.textContent = t("Ouvrir en GIF", "Open GIF");
+    video.poster = "replays/" + file + ".jpg";
+    video.onloadeddata = () => {
+      fallback.hidden = true;
+    };
+    video.src = "replays/" + file + ".webm";
+    video.setAttribute("aria-label", name + " · " + caption);
+    get("strong").textContent = name;
+    get(".deckhead span").textContent = "0" + (index + 1) + " / 06";
+    get(".legend").textContent = caption;
+    wanted = autoplay;
+    refresh();
+    sync();
+  }
+  get(".prev").onclick = () => load(index - 1, !reduced.matches);
+  get(".next").onclick = () => load(index + 1, !reduced.matches);
+  return { load, sync };
+}
+const hero = player("#featured"),
+  detailed = player("#replay .mount");
+hero.load(0, !reduced.matches);
+modal.onclose = () => {
+  detailed.sync();
+  hero.sync();
+};
+zoom.onclose = hero.sync;
+$(".shot").addEventListener("click", hero.sync);
+demos.forEach(([file, title, desc], i) => {
   const b = make(".gallery", "button", "");
-  const img = new Image();
-  Object.assign(img, {
+  const preview = new Image();
+  Object.assign(preview, {
     loading: "lazy",
-    alt: title,
-    src: "media/" + file + ".gif",
+    alt: "",
+    src: "replays/" + file + ".jpg",
   });
   const label = document.createElement("span");
-  label.textContent = title + " ↗";
-  b.append(img, label);
-  b.onclick = () => zoom(img, title + " · " + $("#gallery h2").textContent);
-}
+  label.textContent = title;
+  const caption = document.createElement("div");
+  caption.textContent = desc;
+  b.append(preview, label, caption);
+  b.onclick = () => {
+    modal.showModal();
+    hero.sync();
+    detailed.load(i, true);
+  };
+});
 const versions = [
   [
     "1.3.0",
@@ -167,7 +317,7 @@ $("#older").onclick = () => {
 };
 
 // Project a sampled surface. This decorative graphic is independent of training data.
-const canvas = $("canvas"),
+const canvas = $(".art canvas"),
   ctx = canvas.getContext("2d");
 function render() {
   const scale = Math.min(2, devicePixelRatio);
@@ -208,34 +358,6 @@ function render() {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
-  }
-  ctx.shadowColor = "#69ffde";
-  ctx.shadowBlur = 14;
-  ctx.strokeStyle = "#b9ffef";
-  ctx.lineWidth = 2.2;
-  const path = [
-    [135, 369],
-    [225, 288],
-    [330, 306],
-    [387, 225],
-    [467, 120],
-    [556, 160],
-    [664, 97],
-  ];
-  ctx.beginPath();
-  for (const p of path) ctx.lineTo(...p);
-  ctx.stroke();
-  for (const [x, y] of path) {
-    ctx.beginPath();
-    ctx.arc(x, y, 5, 0, 2 * Math.PI);
-    ctx.fillStyle = "#fff";
-    ctx.fill();
-  }
-  for (const r of [12, 25, 42]) {
-    ctx.globalAlpha = 8 / r;
-    ctx.beginPath();
-    ctx.arc(664, 97, r, 0, 2 * Math.PI);
-    ctx.stroke();
   }
 }
 new ResizeObserver(render).observe(canvas);

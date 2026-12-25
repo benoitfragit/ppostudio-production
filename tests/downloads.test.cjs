@@ -38,3 +38,18 @@ assert.equal(
 assert.equal(platform("Linux x86_64").arch, "x64");
 assert.deepEqual(platform("Linux Android 13"), {});
 assert.equal(platform("Linux x86_64", { architecture: "arm" }).arch, "");
+assert.deepEqual(check(), []);
+assert.equal(
+  check({ ...entry, href: "https://other.invalid" })[0].href,
+  check(entry)[0].href,
+);
+assert.equal(
+  platform("Windows NT 10.0", {
+    architecture: "x86",
+    bitness: "32",
+    wow64: false,
+  }).arch,
+  "x86",
+);
+assert.deepEqual(platform("iPhone"), {});
+assert.throws(() => catalog({ schema: 2, packages: [] }));

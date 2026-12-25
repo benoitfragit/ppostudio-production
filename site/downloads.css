@@ -26,7 +26,8 @@ article {
   gap: 18px;
 }
 header {
-  height: 80px;
+  height: 78px;
+  font-size: 14px;
   border-bottom: 1px solid var(--line);
 }
 a {
@@ -39,9 +40,10 @@ a:hover {
 #home {
   display: flex;
   align-items: center;
-  font-size: 20px;
-  letter-spacing: -0.8px;
-  font-weight: 720;
+  font-size: 23px;
+  margin-right: auto;
+  letter-spacing: -1px;
+  font-weight: 700;
 }
 #home img {
   margin-right: 9px;
@@ -72,6 +74,53 @@ p {
   color: var(--dim);
   max-width: 42rem;
   margin: 12px 0 28px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.choices a {
+  display: flex;
+  flex-direction: column;
+  background: #0f1a2a;
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 16px;
+}
+.choices a:hover {
+  border-color: var(--mint);
+}
+.choices h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.55rem;
+  letter-spacing: -0.03em;
+}
+.choices svg {
+  width: 24px;
+  stroke: var(--mint);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.choices span {
+  color: var(--mint);
+  font-size: 0.96rem;
+  font-weight: bold;
+  margin-top: auto;
+}
+.choices p {
+  margin: 10px 0 18px;
+}
+.verify p:not(.hint) {
+  margin-bottom: 8px;
+}
+.filters[hidden] {
+  display: none;
 }
 label {
   display: block;
@@ -162,6 +211,7 @@ output {
 }
 form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 button {
@@ -187,13 +237,21 @@ output.error {
   color: #ffa799;
 }
 @media (max-width: 680px) {
+  .choices,
   .filters {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
   header {
     height: 65px;
+    gap: 10px;
+  }
+  #home {
+    font-size: 20px;
+  }
+  #lang {
+    padding: 5px 8px;
   }
   .verify {
     margin-top: 36px;

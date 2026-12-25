@@ -24,3 +24,8 @@ for the initial catalog contract. The website has no credentials or access to th
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
 Guides and highlights cover the documented versions through 1.3.0.
 See site/LICENSE.txt for the original licence and copyright notice.
+
+The six replays use local, silent VP9 versions of the original gallery animations.
+The thumbnails are frames from the recordings. The originals remain available as
+a fallback. The featured replay pauses offscreen and starts paused for visitors
+who request reduced motion. The project does not train a model in the browser.
