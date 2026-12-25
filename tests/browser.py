@@ -32,7 +32,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'start', 'studio', 'flight', 'cloudbreak', 'manual', 'api', 'example'):
+            for name in ('index', 'downloads', 'start', 'studio', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -59,6 +59,25 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert all(len(text) > 30 for text in page.locator('.codebox pre').all_inner_texts())
                     for target in page.locator('.pick a').evaluate_all('a => a.map(e => e.hash)'):
                         assert page.locator(target).count() == 1, target
+                if name == 'models':
+                    page.locator('main[data-state=ready]').wait_for()
+                    assert page.locator('.games button').count() == page.locator('.timings tbody tr').count() == 10
+                    for game in page.locator('.games button').all():
+                        game.click()
+                        moments = page.locator('.moments button')
+                        for i in reversed(range(moments.count())):
+                            moments.nth(i).click()
+                            film = page.locator('.model video').evaluate('v => v.getAttribute("poster").slice(0, -4)')
+                            for kind in ('jpg', 'webm', 'mp4'):
+                                assert os.path.isfile(f'site/{film}.{kind}'), film
+                            assert page.locator('.curve .mark').nth(i).get_attribute('class') == 'mark on live'
+                    page.locator('.curve .mark').last.click()
+                    assert moments.last.get_attribute('aria-pressed') == 'true'
+                    page.locator('.curve svg').hover()
+                    assert page.locator('.curve output').is_visible()
+                    page.locator('.arcade canvas').scroll_into_view_if_needed()
+                    if lang == 'fr' and width == 1380:
+                        page.wait_for_function('document.querySelector(".arcade .keys b").textContent === "1 / 1"')
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
                     assert page.locator('.wall a').count() == 13
@@ -331,4 +350,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Ten pages, the thirteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Eleven pages, the thirteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')

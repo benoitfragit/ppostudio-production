@@ -34,7 +34,7 @@
   const routes = [
     ["start", "", t("Débuter", "Start")],
     ["studio", "", t("L’éditeur", "The editor")],
-    ["index", "#gallery", t("Démos", "Demos")],
+    ["models", "", t("Démos", "Demos")],
     ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
     ["example", "", t("Exemples", "Examples")],
     ["api", "", t("SDK", "SDK")],

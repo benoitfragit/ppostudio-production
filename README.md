@@ -37,7 +37,7 @@ Only publish verified release assets. Never add private headers, engine source a
 Run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8080/.
 No build or JavaScript packages are needed for the website.
 
-Run `node tests/downloads.test.cjs` and `python tests/examples.py`. For the browser tests install Playwright with
+Run `node tests/downloads.test.cjs`, `node tests/play.test.cjs` and `python tests/examples.py`. For the browser tests install Playwright with
 `python -m pip install playwright==1.56.0`, then `python -m playwright install chromium`
 and `python tests/browser.py`. Alternatively set BROWSER_BIN to the Chrome executable.
 
@@ -58,6 +58,18 @@ The thumbnails are frames from the recordings. The originals remain available as
 a fallback. The home page opens on replays/before-after: the Walker example at update 1 and at update 200, SDK 2.0.1.
 The featured replay pauses offscreen and starts paused for visitors
 who request reduced motion. The project does not train a model in the browser.
+
+## Trained models
+
+site/models.html shows ten examples trained from nothing with SDK 2.0.1 on a 4-core Intel Xeon (Linux, no graphics card).
+site/models.json holds the measurements: `updates`, `seconds`, `steps`, `curve` (seconds, average score of a game in the
+training, a little smoothed) and `marks` come from checkpoints/metrics.jsonl; `bytes` and `ns` (one decision, one core) from
+the exported C file. Films of the start (`-a`) and of the middle (`-b`) of a training are in site/moments/; the end is the
+film of site/replays/. site/curve.js draws a curve on any page.
+
+The game of site/play/ does not use PPOStudio. agent.h is the exported Starbot agent, agent.wasm the same file compiled
+with the command at the top of tools/agent_wasm.c. `node tests/play.test.cjs` plays the 256 games of the Starbot exam
+again and compares every move with the recording of `ppokit-run eval`.
 
 ## Downloads
 
