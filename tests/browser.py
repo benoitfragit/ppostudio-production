@@ -156,7 +156,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 5
+            assert page.locator('.card').count() == 6
+            assert page.locator('.card.scratch').get_attribute('href').endswith('page=tutorials/from-scratch')
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')
             for os_name in ('Windows', 'Linux'):

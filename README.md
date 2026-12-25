@@ -10,6 +10,7 @@
 The same robot, before its training and after a few minutes on a PC. Nobody showed it how to run.
 
 - [Try it without code](https://benoitfragit.github.io/ppostudio-production/start.html)
+- [From scratch: a game and its AI, from an empty folder](https://benoitfragit.github.io/ppostudio-production/manual.html?page=tutorials/from-scratch)
 - [Download for Windows or Linux](https://benoitfragit.github.io/ppostudio-production/downloads.html)
 - [Examples, from Pong to a 3D team game](https://benoitfragit.github.io/ppostudio-production/example.html)
 - [PPO and MAPPO tutorials](https://benoitfragit.github.io/ppostudio-production/learn.html)

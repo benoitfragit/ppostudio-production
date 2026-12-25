@@ -903,7 +903,7 @@ h2 {
   margin: 0;
 }
 @media (min-width: 1051px) {
-  .cards.courses:has(> .card:nth-child(5):last-child),
+  .cards.courses:has(> .card:nth-child(6):last-child),
   .wall:has(> a:nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
