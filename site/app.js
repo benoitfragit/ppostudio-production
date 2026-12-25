@@ -252,6 +252,23 @@ demos.forEach(([file, title, desc], i) => {
     detailed.load(i, true);
   };
 });
+// The address is written here in two parts: robots that collect addresses read pages, not this.
+const address = ["elm-deferral-size", "duck.com"].join("@");
+$("#address").textContent = address;
+$("#ask").href =
+  "mailto:" +
+  address +
+  "?subject=" +
+  encodeURIComponent(
+    t("Licence commerciale PPOStudio", "PPOStudio commercial licence"),
+  ) +
+  "&body=" +
+  encodeURIComponent(
+    t(
+      "Bonjour,\n\nMon entreprise ou mon nom :\nMon projet :\nTaille de l’équipe :\nDate prévue :\n\nMerci.",
+      "Hello,\n\nMy company or name:\nMy project:\nTeam size:\nPlanned date:\n\nThank you.",
+    ),
+  );
 // The films of the advanced demonstrations play while they are on screen.
 const films = new IntersectionObserver(
   (seen) => {

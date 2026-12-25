@@ -45,6 +45,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('.copy-toolbar button').count() >= 3
                     assert page.locator('.dl').get_attribute('href').endswith('?lang=' + lang)
                 if name == 'index':
+                    assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
                     page.locator('#featured .next').click()
                     assert page.inner_text('#featured strong') == 'Starteam'
                     page.locator('#featured .prev').click()
