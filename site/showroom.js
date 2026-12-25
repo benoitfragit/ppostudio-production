@@ -55,6 +55,28 @@ const showroom = (t, at) => ({
         id: "how",
         name: t("Explications", "How it works"),
         title: t("Comment il apprend", "How it learns"),
+        networks: [
+          [
+            "flight",
+            t(
+              "Construisez son réseau dans Studio",
+              "Build its network in Studio",
+            ),
+            t(
+              "Le vrai réseau de la démo, dessiné à la souris. Touchez une étape pour aller à ce moment du film.",
+              "The real network of the demo, drawn with the mouse. Pick a step to go to that moment of the film.",
+            ),
+          ],
+        ],
+        curves: [
+          [
+            "flight",
+            t(
+              "Treize exercices réussis en une heure",
+              "Thirteen exercises passed in one hour",
+            ),
+          ],
+        ],
         notes: [
           [
             t("Ce qu’il voit", "What it sees"),
@@ -193,6 +215,37 @@ const showroom = (t, at) => ({
         id: "how",
         name: t("Explications", "How it works"),
         title: t("Une tête et des mains", "A head and hands"),
+        networks: [
+          [
+            "pilot",
+            t(
+              "Construisez le réseau du pilote dans Studio",
+              "Build the network of the pilot in Studio",
+            ),
+            t(
+              "Le vrai réseau de la démo, dessiné à la souris. Touchez une étape pour aller à ce moment du film.",
+              "The real network of the demo, drawn with the mouse. Pick a step to go to that moment of the film.",
+            ),
+          ],
+          [
+            "copilot",
+            t(
+              "Construisez le réseau du copilote dans Studio",
+              "Build the network of the copilot in Studio",
+            ),
+            t(
+              "Plus grand, mais avec la même méthode : des entrées, des blocs, des fils.",
+              "Larger, but with the same method: inputs, blocks, wires.",
+            ),
+          ],
+        ],
+        curves: [
+          ["pilot", t("L’entraînement du pilote", "The training of the pilot")],
+          [
+            "copilot",
+            t("L’entraînement du copilote", "The training of the copilot"),
+          ],
+        ],
         scenes: [
           {
             id: "pilot",

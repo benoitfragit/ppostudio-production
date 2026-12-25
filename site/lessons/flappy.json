@@ -9,10 +9,7 @@
   ],
   "steps": [
     {
-      "title": [
-        "Repérer le projet",
-        "Locate the project"
-      ],
+      "title": ["Repérer le projet", "Locate the project"],
       "body": [
         "Gardez le même terminal pour toutes les commandes. PPOStudio est extrait dans $HOME/ppostudio.",
         "Use the same terminal for every command. PPOStudio is extracted in $HOME/ppostudio."
@@ -66,10 +63,7 @@
       ]
     },
     {
-      "title": [
-        "Interroger le jeu",
-        "Query the game"
-      ],
+      "title": ["Interroger le jeu", "Query the game"],
       "body": [
         "La fonction make() construit le jeu Gymnasium.",
         "The make() function creates the Gymnasium game."
@@ -120,32 +114,33 @@
     },
     {
       "title": [
-        "Suivre une décision dans le réseau",
-        "Trace a decision through the network"
+        "Construire le réseau dans Studio",
+        "Build the network in Studio"
       ],
       "body": [
-        "L’acteur et le critique reçoivent les mêmes observations.",
-        "The actor and critic receive the same observations."
+        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
+        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
+      ],
+      "network": true,
+      "check": [
+        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
+        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
       ],
       "file": "network.json",
-      "image": "flappy-network.png",
-      "check": [
-        "Le dernier bloc de l’acteur s’appelle wing et celui du critique s’appelle value.",
-        "The actor ends at wing and the critic ends at value."
-      ],
       "instructions": [
         [
-          "Dans network.json, suivez pipes et bird vers le bloc features qui les réunit.",
-          "In network.json, trace pipes and bird to features, where they join."
+          "Ouvrez Flappy dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
+          "Open Flappy in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
         ],
         [
-          "Repérez les deux couches de 64 neurones avant le choix du mouvement.",
-          "Find the two layers of 64 neurons before action selection."
+          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
+          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
         ],
         [
-          "Suivez le critique jusqu’à l’estimation du retour futur.",
-          "Follow the critic to the estimate of future return."
-        ]
+          "Le jeu envoie deux groupes, pipes et bird. Le bloc features les réunit.",
+          "The game sends two groups, pipes and bird. The features block joins them."
+        ],
+        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
       ]
     },
     {
@@ -172,13 +167,11 @@
           "Vérifiez si --until-passed interrompt le calcul dès que la moyenne atteint 18 tuyaux.",
           "Check whether --until-passed stops training once the average reaches 18 pipes."
         ]
-      ]
+      ],
+      "curve": true
     },
     {
-      "title": [
-        "Tester sur de nouvelles parties",
-        "Test on fresh games"
-      ],
+      "title": ["Tester sur de nouvelles parties", "Test on fresh games"],
       "body": [
         "L’oiseau choisit systématiquement son action préférée.",
         "The bird always chooses its preferred action."
@@ -190,10 +183,7 @@
         "Compare score.mean with the confirmation threshold of 15 pipes per game. Passing validation does not guarantee a pass here."
       ],
       "instructions": [
-        [
-          "Lancez flappy_confirmation.",
-          "Run flappy_confirmation."
-        ],
+        ["Lancez flappy_confirmation.", "Run flappy_confirmation."],
         [
           "Vérifiez ses 64 graines à partir de 7001, distinctes des 16 graines de validation.",
           "Check the 64 seeds starting at 7001, separate from the 16 validation seeds."
@@ -201,10 +191,7 @@
       ]
     },
     {
-      "title": [
-        "Observer l’oiseau en vol",
-        "Watch the bird fly"
-      ],
+      "title": ["Observer l’oiseau en vol", "Watch the bird fly"],
       "body": [
         "Cette étape nécessite un écran.",
         "You need a display for this step."

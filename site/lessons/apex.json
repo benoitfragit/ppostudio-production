@@ -106,6 +106,33 @@
       ]
     },
     {
+      "title": [
+        "Construire le réseau dans Studio",
+        "Build the network in Studio"
+      ],
+      "body": [
+        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
+        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
+      ],
+      "network": true,
+      "check": [
+        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
+        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
+      ],
+      "file": "network.json",
+      "instructions": [
+        [
+          "Ouvrez Apex dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
+          "Open Apex in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
+        ],
+        [
+          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
+          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
+        ],
+        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
+      ]
+    },
+    {
       "title": ["Entraîner le pilote", "Train the driver"],
       "body": [
         "Soixante mises à jour prennent une à deux minutes sur un ordinateur à quatre processeurs.",
@@ -123,7 +150,8 @@
           "Suivez lap.rate toutes les cinq mises à jour : c’est la part des tours finis sur 16 circuits.",
           "Follow lap.rate every five updates: it is the share of finished laps on 16 circuits."
         ]
-      ]
+      ],
+      "curve": true
     },
     {
       "title": [

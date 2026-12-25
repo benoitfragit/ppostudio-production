@@ -38,8 +38,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
                 assert head(page) == (f'{root}{"" if name == "index" else name + ".html"}?lang={lang}', 3), page.url
                 assert (page.title() == page.locator('title').get_attribute('data-english')) == (lang == 'en'), page.url
+                if name in ('flight', 'cloudbreak'):
+                    page.locator('.training svg').first.wait_for()
+                    count = 2 if name == 'cloudbreak' else 1
+                    assert page.locator('.training svg').count() == page.locator('.bench video').count() == count
                 if name in ('start', 'studio', 'flight', 'cloudbreak'):
-                    films = page.locator('.film video')
+                    films = page.locator('.scene .film video')
                     assert films.count() == page.locator('.scene').count() >= 2
                     page.locator('.film').first.scroll_into_view_if_needed()
                     page.wait_for_function('document.querySelector(".film video").currentTime > 0')
@@ -234,6 +238,14 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             assert not path or path[0] in files, (name, href)
         else:
             assert os.path.isfile('site/' + url.path), (name, href)
+    # Each tutorial shows its network being built in Studio, then its learning curve.
+    for lesson in ('pong', 'starbot', 'starteam', 'flappy', 'apex'):
+        with open(f'site/lessons/{lesson}.json', encoding='utf-8') as file:
+            steps = json.load(file)['steps']
+        for key, shown in (('network', '.bench video'), ('curve', '.training svg')):
+            number = next(i for i, step in enumerate(steps, 1) if key in step)
+            page.goto(f'{root}learn.html?lang=fr#lesson/{lesson}/{number}')
+            page.locator(f'article {shown}').wait_for()
     page.goto(f'{root}learn.html?lang=fr#lesson/pong')
     page.evaluate("() => { Storage.prototype.setItem = () => { throw Error('denied') } }")
     page.locator('.pager .cta').click()

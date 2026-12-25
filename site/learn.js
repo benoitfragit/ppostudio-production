@@ -420,6 +420,7 @@ async function lesson(parent, id, number) {
     const list = node(page, "ol");
     for (const text of step.instructions) node(list, "li", local(text));
   }
+  if (step.network) networkFilm(page, id);
   commands(page, step);
   if (step.file)
     link(
@@ -447,6 +448,10 @@ async function lesson(parent, id, number) {
   const verify = node(page, "div", "", "check");
   node(verify, "small", t("Résultat attendu", "What to look for"));
   node(verify, "p", local(step.check));
+  if (step.curve) {
+    node(page, "h2", t("Sa courbe chez nous", "Its curve on our computer"));
+    trainingCurve(page, id);
+  }
   const buttons = node(page, "div", "", "actions pager");
   if (n > 1) link(buttons, t("← Retour", "← Back"), url(n - 1), "outline");
   const save = node(buttons, "label");

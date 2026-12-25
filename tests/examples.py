@@ -56,6 +56,13 @@ for entry in entries:
     localized(entry['title'])
     localized(entry['body'])
     assert entry['group'] in ('cli','cpp','files','troubleshooting')
+lessons = {n: json.loads(Path('site/lessons', n + '.json').read_text())['steps'] for n in ('starbot', 'starteam', 'pong', 'flappy', 'apex')}
+assert all(sum('curve' in step for step in steps) == sum('network' in step for step in steps) == 1 for steps in lessons.values())
+curves = json.loads(Path('site/models.json').read_text()) | json.loads(Path('site/curves-advanced.json').read_text())
+assert set(projects) | {'pilot', 'copilot', 'flight'} == set(curves)
+for name, data in curves.items():
+    times = [point[0] for point in data['curve']]
+    assert times == sorted(times) and data['updates'] > 0 and abs(times[-1] - data['seconds']) <= 1, name
 print(total, 'steps,', len(entries), 'bilingual reference entries')
 
 # The upstream repository is private, and version 2 has other headers: the site must not send anyone there.

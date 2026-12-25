@@ -1,18 +1,12 @@
 {
-  "title": [
-    "Starbot · Franchir une porte",
-    "Starbot · Reach the star"
-  ],
+  "title": ["Starbot · Franchir une porte", "Starbot · Reach the star"],
   "summary": [
     "Entraînez un robot avec PPO. Rétrécissez progressivement le passage et vérifiez si le robot sait toujours rejoindre l’étoile.",
     "Train one robot with PPO. Gradually narrow a doorway and test whether the robot can still reach the star."
   ],
   "steps": [
     {
-      "title": [
-        "Repérer le projet",
-        "Locate the project"
-      ],
+      "title": ["Repérer le projet", "Locate the project"],
       "body": [
         "Les commandes cherchent le SDK dans $HOME/ppostudio.",
         "The commands look for the SDK in $HOME/ppostudio."
@@ -40,10 +34,7 @@
       ]
     },
     {
-      "title": [
-        "Lire les cinq observations",
-        "Read the five observations"
-      ],
+      "title": ["Lire les cinq observations", "Read the five observations"],
       "body": [
         "Le robot choisit un déplacement par pas.",
         "The robot picks one move per step."
@@ -70,10 +61,7 @@
       ]
     },
     {
-      "title": [
-        "Calculer le score d’une partie",
-        "Work out a game score"
-      ],
+      "title": ["Calculer le score d’une partie", "Work out a game score"],
       "body": [
         "La fonction Step calcule trois récompenses.",
         "The Step function calculates three rewards."
@@ -95,10 +83,7 @@
       ]
     },
     {
-      "title": [
-        "Compiler le jeu",
-        "Build the game"
-      ],
+      "title": ["Compiler le jeu", "Build the game"],
       "body": [
         "CMake génère le contrat de données depuis task.json et copie les bibliothèques près de project.json.",
         "CMake generates the data contract from task.json and copies the libraries next to project.json."
@@ -111,10 +96,7 @@
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nGet-ChildItem *.dll",
       "file": "CMakeLists.txt",
       "instructions": [
-        [
-          "Utilisez un compilateur C++17.",
-          "Use a C++17 compiler."
-        ],
+        ["Utilisez un compilateur C++17.", "Use a C++17 compiler."],
         [
           "Si CMake ne trouve pas PPOStudio, réglez CMAKE_PREFIX_PATH sur le dossier du SDK, celui qui contient bin.",
           "If CMake cannot find PPOStudio, point CMAKE_PREFIX_PATH to the SDK folder, the parent of bin."
@@ -127,28 +109,33 @@
     },
     {
       "title": [
-        "Comparer acteur et critique",
-        "Compare the actor and critic"
+        "Construire le réseau dans Studio",
+        "Build the network in Studio"
       ],
       "body": [
-        "Ouvrez Starbot dans ppokit-studio.",
-        "Open Starbot in ppokit-studio."
+        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
+        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
       ],
+      "network": true,
       "check": [
-        "L’acteur choisit le déplacement avec move. Le critique estime les récompenses futures avec value.",
-        "The actor selects a direction through move. The critic estimates future reward through value."
+        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
+        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
       ],
       "file": "network.json",
-      "image": "actor-critic.png",
       "instructions": [
         [
-          "Sous Network, suivez robot, star et door vers features, puis trunk.",
-          "Under Network, follow robot, star and door into features and then trunk."
+          "Ouvrez Starbot dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
+          "Open Starbot in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
         ],
         [
-          "Comparez Actor et Critic. Chacun a deux couches de 32 neurones.",
-          "Compare Actor and Critic. Each has two layers of 32 units."
-        ]
+          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
+          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
+        ],
+        [
+          "Comparez : l’acteur choisit le déplacement avec move, le critique estime les récompenses futures avec value.",
+          "Compare: the actor selects a direction through move, the critic estimates future reward through value."
+        ],
+        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
       ]
     },
     {
@@ -182,10 +169,7 @@
       ]
     },
     {
-      "title": [
-        "Lancer l’entraînement",
-        "Start training"
-      ],
+      "title": ["Lancer l’entraînement", "Start training"],
       "body": [
         "Chaque mise à jour utilise 2 048 pas et prévoit quatre passes sur les données.",
         "Each update uses 2,048 steps and schedules four passes over the data."
@@ -209,7 +193,8 @@
           "Suivez les étapes dans Training → Progress ou le terminal. Le score peut baisser quand la difficulté augmente.",
           "Track stages in Training → Progress or the terminal. Scores may dip as difficulty increases."
         ]
-      ]
+      ],
+      "curve": true
     },
     {
       "title": [
@@ -242,10 +227,7 @@
       ]
     },
     {
-      "title": [
-        "Isoler une difficulté",
-        "Test one difficulty at a time"
-      ],
+      "title": ["Isoler une difficulté", "Test one difficulty at a time"],
       "body": [
         "Le robot heurte le mur ? Faites varier la largeur du passage.",
         "Does the robot hit the wall? Try changing the doorway width."
