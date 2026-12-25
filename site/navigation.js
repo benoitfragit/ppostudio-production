@@ -55,7 +55,7 @@
   const row = document.createElement("div");
   row.textContent = "© 2026 benoitfragit";
   foot.append(row);
-  anchor(row, t("Guides rapides", "Quick guides"), path("guides"));
+  anchor(row, t("Page du SDK", "SDK page"), path("api"));
   anchor(row, t("Guides complets", "Complete guides"), path("manual"));
   anchor(row, "Versions", path("index", "#versions"));
   anchor(row, t("Licence", "Licence"), "LICENSE.txt");
@@ -81,9 +81,7 @@
         ? route === "#lesson" || !route
           ? "#tutorials"
           : route
-        : page === "guides"
-          ? ""
-          : route;
+        : route;
     links.forEach((a, i) => {
       if (routes[i][0] === page && (!routes[i][1] || routes[i][1] === current))
         a.setAttribute("aria-current", "page");

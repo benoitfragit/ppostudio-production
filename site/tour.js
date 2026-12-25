@@ -355,15 +355,80 @@ function link(parent, [label, href], cls) {
 const stopped = new WeakSet();
 const watcher = new IntersectionObserver(
   (entries) => {
-    for (const { target, isIntersecting } of entries)
-      if (!isIntersecting) target.pause();
-      else if (!stopped.has(target)) target.play().catch(() => {});
+    for (const { target, isIntersecting } of entries) {
+      const video = target.firstChild;
+      if (!isIntersecting) video.pause();
+      else if (!stopped.has(video)) video.play().catch(() => {});
+    }
   },
   { threshold: 0.35 },
 );
+// On a phone, a film of the editor follows what matters: [from this second, centre x, centre y, zoom].
+const focus = {
+  "studio-new": [
+    [0, 0.5, 0.35, 1.9],
+    [1.5, 0.5, 0.42, 1.8],
+    [5.5, 0.4, 0.3, 1.7],
+  ],
+  "studio-task": [
+    [0, 0.42, 0.4, 1.5],
+    [1.8, 0.4, 0.35, 1.7],
+    [4.6, 0.6, 0.65, 1.7],
+  ],
+  "studio-curriculum": [
+    [0, 0.42, 0.4, 1.5],
+    [1.4, 0.42, 0.33, 1.8],
+  ],
+  "studio-settings": [
+    [0, 0.42, 0.4, 1.5],
+    [1.8, 0.49, 0.35, 1.5],
+  ],
+  "studio-train": [
+    [0, 0.5, 0.3, 1.2],
+    [2, 0.8, 0.5, 1.8],
+    [6, 0.42, 0.55, 1.8],
+    [10, 0.55, 0.55, 1.4],
+  ],
+  "studio-evaluation": [
+    [0, 0.42, 0.4, 1.5],
+    [2, 0.45, 0.35, 1.7],
+    [5.5, 0.45, 0.82, 1.8],
+  ],
+  "studio-play": [
+    [0, 0.36, 0.5, 1.4],
+    [1.8, 0.86, 0.5, 2.2],
+  ],
+  "studio-timemachine": [
+    [0, 0.36, 0.4, 1.5],
+    [5, 0.7, 0.45, 1.5],
+  ],
+  "studio-xray": [
+    [0, 0.35, 0.5, 1.4],
+    [1.8, 0.8, 0.4, 2.1],
+  ],
+  "studio-demo": [
+    [0, 0.5, 0.35, 1.9],
+    [1.7, 0.83, 0.5, 1.9],
+  ],
+  "scratch-code": [[0, 0.32, 0.45, 1.5]],
+};
+const phone = matchMedia("(max-width: 700px)");
+function follow(video, steps) {
+  const draw = () => {
+    let [, x, y, zoom] = steps.findLast(([from]) => from <= video.currentTime);
+    if (!phone.matches) zoom = 1;
+    const shift = (c) =>
+      Math.min(0, Math.max(1 - zoom, 0.5 - c * zoom)) * 100 + "%";
+    video.style.transform = `translate(${shift(x)}, ${shift(y)}) scale(${zoom})`;
+  };
+  video.addEventListener("timeupdate", draw);
+  phone.addEventListener("change", draw);
+  draw();
+}
 function film(parent, name, title) {
   const box = node(parent, "div", "", "film");
-  const video = node(box, "video");
+  const video = node(node(box, "div", "", "view"), "video");
+  if (focus[name]) follow(video, focus[name]);
   [video.width, video.height] = sizes[name];
   video.muted = video.loop = video.playsInline = true;
   video.preload = "none";
@@ -406,7 +471,7 @@ function film(parent, name, title) {
     else video.webkitEnterFullscreen?.();
   };
   if (calm) stopped.add(video);
-  watcher.observe(video);
+  watcher.observe(video.parentNode); // The frame: a zoomed film is partly cut.
 }
 const main = document.querySelector("main");
 main.replaceChildren();
