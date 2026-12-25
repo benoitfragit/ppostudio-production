@@ -245,44 +245,6 @@ function courses(parent) {
     }
   }
 }
-function fileCards(parent) {
-  const filters = node(parent, "div", "", "actions");
-  const grid = node(parent, "div", "", "cards");
-  const cards = [];
-  for (const [id, [name, tech, desc]] of Object.entries(projects)) {
-    const a = link(grid, "", "#example/" + id, "card");
-    const cover = { walker: "robot", flappyteam: "flappy" }[id] || id;
-    if (!["catch", "cart"].includes(id)) {
-      const img = node(a, "img");
-      img.src = "replays/" + cover + ".jpg";
-      img.alt = "";
-    } else
-      node(
-        a,
-        "div",
-        id === "cart" ? "←  ▣  →" : "Act( )  →  Learn( )",
-        "symbol",
-      );
-    const content = node(a, "div", "", "details");
-    node(content, "small", tech);
-    node(content, "h2", name + " →");
-    node(content, "p", desc);
-    cards.push([a, tech]);
-  }
-  for (const key of ["", "C++", "Python", "MAPPO", "Studio"]) {
-    const control = button(
-      filters,
-      key || t("Tout", "All"),
-      () => {
-        for (const [a, tech] of cards) a.hidden = !tech.includes(key);
-        for (const b of filters.children)
-          b.setAttribute("aria-pressed", String(b === control));
-      },
-      "outline",
-    );
-    control.setAttribute("aria-pressed", String(!key));
-  }
-}
 function snippet(parent, code, title, source = false) {
   const block = node(parent, "div", "", "sample");
   const bar = node(block, "div", "", "bar");
@@ -572,7 +534,7 @@ async function example(parent, id, file) {
   file = initial;
   const [name, tech, desc] = projects[id];
   const row = node(parent, "div", "", "crumb");
-  link(row, "← " + names.examples, "#examples");
+  link(row, "← " + names.examples, "example.html?lang=" + lang + "#" + id);
   node(row, "span", "/");
   node(row, "strong", name);
   kit(row, id);
@@ -719,15 +681,8 @@ async function render() {
       await reference(root, id);
       manual(root);
     } else if (section === "examples") {
-      heading(
-        root,
-        t("Exemples à explorer", "Explore the examples"),
-        t(
-          "Ouvrez un projet pour lire son code et ses réglages ou télécharger ses fichiers.",
-          "Open a project to read its code and settings or download its files.",
-        ),
-      );
-      fileCards(root);
+      location.replace("example.html?lang=" + lang);
+      return;
     } else {
       await Promise.all(tutorials.map((id) => json("lessons/" + id)));
       heading(

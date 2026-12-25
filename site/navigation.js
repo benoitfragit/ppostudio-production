@@ -36,7 +36,7 @@
     ["studio", "", t("L’éditeur", "The editor")],
     ["index", "#gallery", t("Démos", "Demos")],
     ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
-    ["learn", "#examples", t("Exemples", "Examples")],
+    ["example", "", t("Exemples", "Examples")],
     ["api", "", t("SDK", "SDK")],
     ["learn", "#reference", t("Référence", "Reference")],
     ["index", "#licence", t("Licence", "Licence")],
@@ -80,9 +80,7 @@
       page === "learn"
         ? route === "#lesson" || !route
           ? "#tutorials"
-          : route === "#example"
-            ? "#examples"
-            : route
+          : route
         : page === "guides"
           ? ""
           : route;
