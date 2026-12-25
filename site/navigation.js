@@ -45,12 +45,7 @@
   );
   const locale = anchor(inner, t("EN", "FR"), "", "nav-lang");
   locale.setAttribute("aria-label", t("English", "Français"));
-  anchor(
-    inner,
-    t("Télécharger", "Download"),
-    path("downloads"),
-    "dl",
-  );
+  anchor(inner, t("Télécharger", "Download"), path("downloads"), "dl");
   const foot = document.createElement("div");
   foot.className = "sitefoot";
   foot.setAttribute("role", "contentinfo");
@@ -59,6 +54,7 @@
   row.textContent = "© 2026 benoitfragit";
   foot.append(row);
   anchor(row, t("Guides rapides", "Quick guides"), path("guides"));
+  anchor(row, t("Guides complets", "Complete guides"), path("manual"));
   anchor(row, "Versions", path("index", "#versions"));
   anchor(row, t("Licence", "Licence"), "LICENSE.txt");
   anchor(

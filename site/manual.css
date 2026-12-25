@@ -1,0 +1,150 @@
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin: 18px 0 44px;
+}
+.shelf a {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: white;
+  font-weight: bold;
+}
+.shelf a:hover {
+  border-color: var(--mint);
+}
+main.reading {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 48px;
+}
+.reading aside {
+  top: 80px;
+}
+.reading aside details {
+  margin: 0;
+  padding: 14px;
+}
+.reading aside details[open] {
+  overflow: visible;
+}
+.reading aside small {
+  margin: 16px 10px 4px;
+}
+.reading aside a {
+  display: block;
+  padding: 6px 10px;
+}
+.reading aside a[aria-current] {
+  color: var(--mint);
+  background: #143330;
+}
+.reading article h1 {
+  margin-top: 0;
+}
+.reading article h2 {
+  margin-top: 48px;
+}
+.reading article h3 {
+  margin: 30px 0 8px;
+  font-size: 20px;
+}
+.reading article :is(h1, h2, h3, h4) {
+  scroll-margin-top: 80px;
+}
+.reading article :is(p, ul, ol, blockquote) {
+  margin: 0 0 16px;
+}
+.reading article :is(li, blockquote) {
+  color: var(--muted);
+}
+.reading article li {
+  display: list-item;
+  min-height: 0;
+  margin: 5px 0;
+  padding: 0;
+}
+.reading article li::before {
+  content: none;
+}
+.reading article ul {
+  padding-left: 22px;
+}
+.reading article ol {
+  padding-left: 26px;
+  list-style: decimal;
+  counter-reset: none;
+}
+.reading article blockquote {
+  padding: 2px 18px;
+  border-left: 3px solid var(--mint);
+}
+.reading article p a,
+.reading article li a,
+.reading article td a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reading article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.reading article strong {
+  color: white;
+}
+.reading article :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #16222f;
+  font: 0.9em monospace;
+  overflow-wrap: anywhere;
+}
+.reading .code {
+  position: relative;
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.reading .code button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  font-size: 13px;
+}
+.reading .wide {
+  margin: 0 0 18px;
+  overflow-x: auto;
+}
+.reading table {
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.reading :is(th, td) {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-align: left;
+  vertical-align: top;
+}
+.reading th {
+  background: var(--panel);
+  color: white;
+}
+@media (max-width: 900px) {
+  main.reading {
+    display: block;
+  }
+  .reading aside {
+    position: static;
+    max-height: none;
+    margin-bottom: 28px;
+  }
+}
