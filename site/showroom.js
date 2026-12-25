@@ -31,6 +31,13 @@ const showroom = (t, at) => ({
                 "It also succeeds on starts it had never seen.",
               ),
             ],
+            link: [
+              t(
+                "Voir son réseau construit dans Studio →",
+                "See its network built in Studio →",
+              ),
+              at("example", "#flight/build"),
+            ],
             film: "flight-landing",
           },
           {
@@ -194,6 +201,13 @@ const showroom = (t, at) => ({
               "Les anneaux orange montrent le but reçu : un cap, une pente, une vitesse. Le pilote choisit ses commandes dix fois par seconde pour le tenir.",
               "The orange rings show the goal it receives: a heading, a climb, a speed. The pilot chooses its controls ten times a second to hold it.",
             ),
+            link: [
+              t(
+                "Voir son réseau construit dans Studio →",
+                "See its network built in Studio →",
+              ),
+              at("example", "#pilot/build"),
+            ],
             film: "cloudbreak-pilot",
           },
         ],
@@ -270,6 +284,10 @@ const showroom = (t, at) => ({
               "Le copilote compte 30 blocs. Ici, les branches se rejoignent dans « features », puis viennent les décisions.",
               "The copilot has 30 blocks. Here the branches meet in “features”, then come the decisions.",
             ),
+            link: [
+              t("Le construire bloc par bloc →", "Build it block by block →"),
+              at("example", "#copilot/build"),
+            ],
             film: "cloudbreak-network",
           },
         ],

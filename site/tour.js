@@ -206,6 +206,10 @@ const pages = {
                 "At the bottom, Studio says what is still missing.",
               ),
             ],
+            link: [
+              t("Dessiner ceux des exemples →", "Draw those of the examples →"),
+              at("example", "#pong/build"),
+            ],
             film: "studio-network",
           },
           {

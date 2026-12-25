@@ -58,6 +58,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.goto(f'{root}example.html?lang={lang}{card}')
                         page.locator('main[data-state=ready] .step').first.wait_for()
                         assert page.locator('.step').count() >= 3, card
+                        assert page.locator('.steps button').count() >= 6, card
+                        drawn = page.locator('.bench video').evaluate('v => v.getAttribute("poster").slice(0, -4)')
+                        for kind in ('jpg', 'webm', 'mp4'):
+                            assert os.path.isfile(f'site/{drawn}.{kind}'), drawn
                         assert all(len(text) > 10 for text in page.locator('.codebox pre').all_inner_texts()), card
                         assert page.evaluate('document.documentElement.scrollWidth') <= width, card
                 if name == 'index':
