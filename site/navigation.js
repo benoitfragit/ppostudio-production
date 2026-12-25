@@ -38,6 +38,7 @@
     ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
     ["learn", "#examples", t("Exemples", "Examples")],
     ["learn", "#reference", t("Référence", "Reference")],
+    ["index", "#licence", t("Licence", "Licence")],
   ];
   inner.append(toggle, menu);
   const links = routes.map(([p, hash, name]) =>

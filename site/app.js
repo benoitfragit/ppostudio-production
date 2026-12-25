@@ -252,6 +252,17 @@ demos.forEach(([file, title, desc], i) => {
     detailed.load(i, true);
   };
 });
+// The films of the advanced demonstrations play while they are on screen.
+const films = new IntersectionObserver(
+  (seen) => {
+    for (const { target, isIntersecting } of seen)
+      if (isIntersecting && !reduced.matches) target.play().catch(() => {});
+      else target.pause();
+  },
+  { threshold: 0.4 },
+);
+for (const film of document.querySelectorAll(".showroom video"))
+  films.observe(film);
 const versions = [
   [
     "2.0.1",
@@ -351,7 +362,8 @@ $("#older").onclick = () => {
       Catalog.pick(packages, "runtime", os);
     if (!app) return;
     $("#get").href = app.href;
-    button.textContent = t("Télécharger pour ", "Download for ") + Catalog.names[os];
+    button.textContent =
+      t("Télécharger pour ", "Download for ") + Catalog.names[os];
     line.textContent = `v${app.version} · ${app.arch === "x64" ? 64 : 32} bits · ${Catalog.size(app.size, document.documentElement.lang)}`;
     for (const [hash, text] of [
       ["#start", t("Comment démarrer", "How to start")],

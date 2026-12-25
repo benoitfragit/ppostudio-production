@@ -18,8 +18,9 @@
     />
     <meta
       property="og:image"
-      content="https://benoitfragit.github.io/ppostudio-production/media/demo.png"
+      content="https://benoitfragit.github.io/ppostudio-production/media/share.png"
     />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <script src="catalog.js" defer></script>
@@ -39,10 +40,10 @@
               Entraînez votre IA.<br /><em>Regardez-la apprendre.</em>
             </h1>
             <p
-              data-en="PPOStudio teaches an AI to play your game, and shows you how it learned."
+              data-en="Your game, your AI, your PC. PPOStudio trains it, shows you what it learns, and hands it over as a single file."
             >
-              PPOStudio apprend à une IA à jouer à votre jeu, et vous montre
-              comment elle a appris.
+              Votre jeu, votre IA, votre PC. PPOStudio l’entraîne, vous montre
+              ce qu’elle apprend, et vous la livre en un seul fichier.
             </p>
             <div class="actions">
               <a class="button big" id="get" href="downloads.html"
@@ -91,7 +92,49 @@
           <p data-en="A single C file">Un seul fichier C</p>
         </div>
       </section>
-      <section class="wrap" id="studio">
+      <section class="wrap block" id="advanced">
+        <h2 data-en="It can learn to fly">Elle peut apprendre à voler</h2>
+        <div class="showroom">
+          <a href="flight.html"
+            ><video
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="tour/show-flight.jpg"
+            >
+              <source src="tour/show-flight.webm" type="video/webm" />
+              <source src="tour/show-flight.mp4" type="video/mp4" /></video
+            ><b>95 %</b
+            ><strong data-en="It lands the aircraft">Elle pose l’avion</strong
+            ><span
+              data-en="95 landings out of 100, on approaches it had never seen."
+              >95 atterrissages réussis sur 100, sur des approches jamais
+              vues.</span
+            ><u data-en="See how it learned →"
+              >Voir comment elle a appris →</u
+            ></a
+          ><a href="cloudbreak.html"
+            ><video
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster="tour/show-cloudbreak.jpg"
+            >
+              <source src="tour/show-cloudbreak.webm" type="video/webm" />
+              <source src="tour/show-cloudbreak.mp4" type="video/mp4" /></video
+            ><b>86 %</b
+            ><strong data-en="It plays as a team">Elle joue en équipe</strong
+            ><span
+              data-en="86 games won out of 100, three against three, in a 3D game."
+              >86 parties gagnées sur 100, à trois contre trois, dans un jeu en
+              3D.</span
+            ><u data-en="Discover Cloudbreak →">Découvrir Cloudbreak →</u></a
+          >
+        </div>
+      </section>
+      <section class="wrap block" id="studio">
         <div class="tabrow">
           <h2 data-en="See everything it learns">
             Voyez tout ce qu’elle apprend
@@ -123,36 +166,6 @@
           >
         </div>
       </section>
-      <section class="wrap block" id="advanced">
-        <h2 data-en="Advanced demonstrations">Démonstrations avancées</h2>
-        <div class="showroom">
-          <a href="cloudbreak.html"
-            ><img
-              src="tour/cloudbreak-3v3.jpg"
-              alt=""
-              width="1120"
-              height="630"
-              loading="lazy"
-            /><strong>Cloudbreak <em>MAPPO</em></strong
-            ><span
-              data-en="A pilot and a copilot learn to play as a team, in 3D."
-              >Un pilote et un copilote apprennent à jouer en équipe, en
-              3D.</span
-            ></a
-          ><a href="flight.html"
-            ><img
-              src="tour/flight-landing.jpg"
-              alt=""
-              width="1120"
-              height="630"
-              loading="lazy"
-            /><strong>FlightControl3D <em>PPO</em></strong
-            ><span data-en="An AI learns to land an aircraft and stop it."
-              >Une IA apprend à poser un avion et à l’arrêter.</span
-            ></a
-          >
-        </div>
-      </section>
       <section class="block split wrap">
         <div>
           <h2 data-en="Two calls in your game">Deux appels dans votre jeu</h2>
@@ -172,6 +185,58 @@ game.Step(static_cast&lt;int&gt;(key));
     game.Over() ? End::Terminated
                 : End::Running,
     game.Look().data());</code></pre>
+      </section>
+      <section class="wrap block" id="licence">
+        <h2 data-en="Free to learn. Ready for business.">
+          Gratuit pour apprendre. Prêt pour vos produits.
+        </h2>
+        <div class="plans">
+          <div>
+            <small data-en="Personal">Personnel</small>
+            <strong data-en="Free">Gratuit</strong>
+            <ul>
+              <li data-en="Personal projects, study, research and teaching">
+                Projets personnels, études, recherche et enseignement
+              </li>
+              <li data-en="The whole application and the C++ SDK">
+                Toute l’application et le SDK C++
+              </li>
+              <li data-en="No account, no time limit">
+                Sans compte, sans limite de durée
+              </li>
+            </ul>
+            <a class="outline" href="downloads.html" data-en="Download for free"
+              >Télécharger gratuitement</a
+            >
+          </div>
+          <div class="pro">
+            <small data-en="Commercial">Commercial</small>
+            <strong data-en="On request">Sur demande</strong>
+            <ul>
+              <li data-en="Sell a game or a product that contains your agent">
+                Vendez un jeu ou un produit qui contient votre agent
+              </li>
+              <li data-en="Use PPOStudio in your company">
+                Utilisez PPOStudio dans votre entreprise
+              </li>
+              <li data-en="Written terms that fit your project">
+                Des conditions écrites, adaptées à votre projet
+              </li>
+            </ul>
+            <a
+              class="button"
+              href="https://github.com/benoitfragit/ppostudio-production/issues/new?template=commercial-licence.yml"
+              data-en="Ask for a licence"
+              >Demander une licence</a
+            >
+            <p
+              data-en="The request opens on GitHub and is public: leave out anything confidential."
+            >
+              La demande s’ouvre sur GitHub et reste publique : n’y mettez rien
+              de confidentiel.
+            </p>
+          </div>
+        </div>
       </section>
       <section class="wrap block" id="versions">
         <h2>Versions</h2>
