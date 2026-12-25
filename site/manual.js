@@ -135,7 +135,7 @@ function contents() {
 }
 async function read(page) {
   const label = pages.find(([id]) => id === page)[1];
-  const answer = await fetch("manual/" + page + ".md");
+  const answer = await fetch("manual/" + page + ".md", { cache: "no-cache" });
   if (!answer.ok) throw new Error(page + ": " + answer.status);
   const text = (await answer.text())
     .replace(/<!--[\s\S]*?-->/g, "")

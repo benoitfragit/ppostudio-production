@@ -570,7 +570,7 @@ async function draw() {
     if (topic.fetch)
       codeBlock(
         section,
-        (await (await fetch(topic.fetch)).text()).trim(),
+        (await (await fetch(topic.fetch, { cache: "no-cache" })).text()).trim(),
         topic.fetch.split("/").pop(),
         french,
       );
