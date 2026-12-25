@@ -247,6 +247,12 @@ demos.forEach(([file, title, desc], i) => {
   caption.textContent = desc;
   b.append(preview, label, caption);
   b.onclick = () => {
+    const kit = file === "robot" ? "walker" : file;
+    const source = $("#replay .project");
+    source.href =
+      "learn.html?lang=" + document.documentElement.lang + "#example/" + kit;
+    source.textContent =
+      t("Explorer le projet ", "Explore project ") + title + " →";
     modal.showModal();
     hero.sync();
     detailed.load(i, true);

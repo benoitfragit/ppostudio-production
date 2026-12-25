@@ -2,7 +2,7 @@
 
 Public website and release catalog for PPOStudio. The engine, SDK implementation and build pipeline stay upstream. This repository does not build PPOStudio.
 
-Only publish verified release assets. Never add private headers, source archives, credentials or signing keys.
+Only publish verified release assets. Never add private headers, engine source archives, credentials or signing keys.
 
 ## Local preview and tests
 
@@ -29,3 +29,13 @@ The six replays use local, silent VP9 versions of the original gallery animation
 The thumbnails are frames from the recordings. The originals remain available as
 a fallback. The featured replay pauses offscreen and starts paused for visitors
 who request reduced motion. The project does not train a model in the browser.
+
+## Learning center
+
+Run `python tests/examples.py` before local preview to generate and verify the
+nine downloadable exercise bundles. The public data in site/examples/ is from
+the educational examples in PPOStudio 1.3.0 (a6a4d05). These ZIPs contain only
+example files with licensing information, never the engine or SDK. Pong is a
+configuration set only. The site and CI do not read the upstream repository.
+Keep any additions to the example data under review as public source material.
+Figures are from the corresponding public tutorials for the same version.
