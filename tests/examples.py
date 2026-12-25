@@ -1,0 +1,55 @@
+"""Validate the public exercise data and build the matching student downloads."""
+import ast
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+root = Path('site/examples')
+projects = 'pong starbot starteam flappy catch walker cart lander flappyteam'.split()
+assert {p.stem for p in root.glob('*.json')} == set(projects)
+for name in projects:
+    project = json.loads((root / (name + '.json')).read_text())
+    assert {'project.json', 'network.json', 'task.json', 'training.json', 'README.md'} <= project.keys()
+    project['LICENSE.txt'] = Path('site/LICENSE.txt').read_text()
+    archive = root / (name + '.zip')
+    with ZipFile(archive, 'w') as z:
+        for path, content in project.items():
+            f = Path(path)
+            assert not f.is_absolute() and '..' not in f.parts and '\\' not in path and ':' not in path
+            assert f.suffix in {'.cpp','.hpp','.xml','.py','.md','.txt','.json'} or path == 'LICENSE-dm_control'
+            if f.suffix == '.json':
+                json.loads(content)
+            if f.suffix == '.py':
+                ast.parse(content)
+            info = ZipInfo(name + '/' + path)
+            z.writestr(info, content.encode(), compress_type=ZIP_DEFLATED)
+    with ZipFile(archive) as z:
+        assert not z.testzip()
+        for path, content in project.items():
+            assert z.read(name + '/' + path).decode() == content
+print('9 public example kits verified')
+
+def localized(value):
+    assert isinstance(value, list) and len(value) == 2 and all(isinstance(s, str) and s.strip() for s in value)
+
+total = 0
+for name in ['starbot', 'starteam', 'pong', 'flappy']:
+    lesson = json.loads(Path('site/lessons',name+'.json').read_text())
+    localized(lesson['title'])
+    localized(lesson['summary'])
+    project = json.loads((root / (name+'.json')).read_text())
+    for step in lesson['steps']:
+        for field in ('title','body','check'):
+            localized(step[field])
+        if 'file' in step:
+            assert step['file'] in project
+        if 'image' in step:
+            assert Path('site/figures',step['image']).is_file()
+        total += 1
+entries = json.loads(Path('site/lessons/reference.json').read_text())
+assert len({r['id'] for r in entries}) == len(entries)
+for entry in entries:
+    localized(entry['title'])
+    localized(entry['body'])
+    assert entry['group'] in ('cli','cpp','files','troubleshooting')
+print(total, 'steps,', len(entries), 'bilingual reference entries')

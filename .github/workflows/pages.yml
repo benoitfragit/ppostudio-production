@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - run: python tests/examples.py
       - run: node tests/downloads.test.cjs
       - run: python -m pip install playwright==1.56.0
       - run: python tests/browser.py

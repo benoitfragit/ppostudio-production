@@ -32,7 +32,10 @@
         <div class="links">
           <a href="#studio">Studio</a
           ><a href="#gallery" data-en="Demos">Démos</a
-          ><a href="guides.html">Guides</a><a href="#versions">Versions</a>
+          ><a href="learn.html#tutorials" data-en="Tutorials">Tutoriels</a
+          ><a href="learn.html#examples" data-en="Examples">Exemples</a
+          ><a href="learn.html#reference" data-en="Reference">Référence</a
+          ><a href="#versions">Versions</a>
         </div>
         <a id="locale" href="?lang=en" aria-label="English">EN</a
         ><a class="button small" href="downloads.html"
@@ -61,7 +64,7 @@
                 >Découvrir Studio ↓</a
               ><a
                 class="outline"
-                href="guides.html#pong"
+                href="learn.html#lesson/pong"
                 data-en="First agent →"
                 >Premier agent →</a
               >
@@ -88,6 +91,19 @@
           Ouvrez une démo et déplacez le curseur pour examiner une décision.
         </p>
         <div class="gallery"></div>
+        <div class="actions">
+          <a
+            class="button"
+            href="learn.html#examples"
+            data-en="Explore the examples →"
+            >Explorer les exemples →</a
+          ><a
+            class="outline"
+            href="learn.html#tutorials"
+            data-en="Step-by-step tutorials"
+            >Tutoriels pas à pas</a
+          >
+        </div>
       </section>
       <section class="block split wrap">
         <div>
@@ -139,6 +155,7 @@ using End = ppokit::host::StepEnd;
     </dialog>
     <dialog id="replay">
       <div class="mount"></div>
+      <a class="project"></a>
       <button class="close">×</button>
     </dialog>
   </body>

@@ -675,3 +675,40 @@ footer a:last-child {
 .fallback[hidden] {
   display: none;
 }
+@media (max-width: 1050px) {
+  .links {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .links {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 20px;
+    row-gap: 12px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 520px) {
+  .links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 5px;
+  }
+  .links a:nth-child(3n) {
+    text-align: right;
+  }
+  .links a:nth-child(3n + 2) {
+    text-align: center;
+  }
+}
+#replay .project {
+  display: block;
+  color: var(--mint);
+  text-align: center;
+  padding: 12px;
+  font-weight: bold;
+}

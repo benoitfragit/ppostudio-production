@@ -68,7 +68,40 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.locator('form button').click()
                         page.wait_for_function('hex=>document.querySelector("#result").textContent.includes(hex)', arg=digest)
                         assert bool(page.locator('#result.error').count()) == (expected != digest)
+            page.goto(f'{root}learn.html?lang={lang}#tutorials')
+            page.wait_for_selector('.cards a')
+            assert page.locator('.card').count() == 4
+            page.locator('a[href="#lesson/starbot"]').click()
+            page.wait_for_selector('article label input')
+            page.locator('article label input').check()
+            page.locator('article .actions .cta').click()
+            page.wait_for_selector('article .figure img')
+            assert page.locator('aside progress').get_attribute('value') == '1'
+            page.locator('article .source').click()
+            page.wait_for_selector('article pre')
+            assert 'ppokit.task' in page.inner_text('article pre')
+            page.locator('article a').first.click()
+            page.wait_for_selector('article .figure img')
+            assert page.url.endswith('/starbot/2')
+            page.locator('main > .actions .outline').click()
+            page.wait_for_selector('article pre')
+            assert page.url.endswith('README.md?step=2')
+            assert page.locator('article a').first.get_attribute('href') == '#lesson/starbot/2'
+            if width == 1380:
+                with page.expect_download() as downloaded:
+                    page.locator('a[download]').click()
+                assert downloaded.value.suggested_filename == 'starbot.zip'
+                assert downloaded.value.failure() is None
+            page.locator('#menu a[href="#examples"]').click()
+            page.wait_for_selector('.card')
+            assert page.locator('.card').count() == 9
+            page.locator('#menu a[href="#reference"]').click()
+            page.locator('input[type=search]').evaluate("el=>{el.value='ppokit-run';el.dispatchEvent(new Event('input'))}")
+            assert 0 < page.locator('details').count() < 23
+            page.locator('summary').first.click()
+            assert page.locator('details[open]').count() == 1
+            assert page.evaluate('document.documentElement.scrollWidth') <= width
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Three pages, two locales, three widths, gallery, history and file checks passed.')
+print('Four pages, two locales, three widths, gallery, history and file checks passed.')
