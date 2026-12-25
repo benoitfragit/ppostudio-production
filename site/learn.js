@@ -37,8 +37,8 @@ const projects = {
     "Pong",
     "Studio · PPO",
     t(
-      "Renvoyer cinq fois la balle. Configuration seule, à utiliser avec les bibliothèques de Pong installées.",
-      "Return the ball five times. Configuration only, for use with the installed Pong libraries.",
+      "Renvoyer cinq fois la balle. Configuration seule, à utiliser avec le Pong fourni dans PPOStudio.",
+      "Return the ball five times. Configuration only, for use with the Pong that comes with PPOStudio.",
     ),
   ],
   starbot: [
@@ -123,7 +123,7 @@ const chips = {
 };
 function heading(parent, title, sub, eyebrow) {
   document.title = title + " · PPOStudio";
-  node(parent, "small", eyebrow || "PPOStudio 1.3.0");
+  node(parent, "small", eyebrow || "PPOStudio 2");
   node(parent, "h1", title);
   if (sub) node(parent, "p", sub, "intro");
 }
@@ -151,6 +151,14 @@ function kit(parent, id) {
     "cta",
   );
   a.download = id + ".zip";
+}
+function getApp(parent) {
+  link(
+    parent,
+    t("Télécharger PPOStudio", "Download PPOStudio"),
+    "downloads.html?lang=" + lang,
+    "outline",
+  );
 }
 function resume(id) {
   const data = files["lessons/" + id];
@@ -410,20 +418,28 @@ async function lesson(parent, id, number) {
         hint,
         "p",
         t(
-          "Pour commencer, il suffit d’avoir Studio installé. À partir de l’étape 3, prévoyez CMake 3.21 ou plus récent et un compilateur C++17.",
-          "Start with Studio installed. From step 3 you’ll need CMake 3.21 or newer and a C++17 compiler.",
+          "L’application suffit pour commencer. À partir de l’étape 3, il faut le SDK, CMake 3.21 ou plus récent et un compilateur C++17.",
+          "The application is enough to start. From step 3 you’ll need the SDK, CMake 3.21 or newer and a C++17 compiler.",
         ),
       );
+      getApp(hint);
     } else {
       node(
         hint,
         "p",
-        t(
-          "Avec PPOStudio 1.3.0 installé, téléchargez l’exemple et décompressez le ZIP avant de commencer.",
-          "With PPOStudio 1.3.0 installed, download the example and extract the ZIP first.",
-        ),
+        id === "flappy"
+          ? t(
+              "Il vous faut l’application et cet exemple, extraits tous les deux.",
+              "You need the application and this example, both extracted.",
+            )
+          : t(
+              "Il vous faut le SDK et cet exemple, extraits tous les deux.",
+              "You need the SDK and this example, both extracted.",
+            ),
       );
-      kit(hint, id);
+      const both = node(hint, "div", "", "actions");
+      getApp(both);
+      kit(both, id);
     }
   }
   node(page, "p", local(step.body), "bodytext");
@@ -592,8 +608,8 @@ async function example(parent, id, file) {
       view,
       "p",
       t(
-        "Lecture libre. Pour exécuter ce projet, installez PPOStudio 1.3.0 et les dépendances indiquées. Le ZIP ne contient aucun binaire.",
-        "Browse freely. Running the project requires PPOStudio 1.3.0 and the listed dependencies. No binaries are included.",
+        "Lecture libre. Pour lancer ce projet, téléchargez PPOStudio : le ZIP ne contient que les fichiers de l’exemple.",
+        "Browse freely. To run the project, download PPOStudio: the ZIP holds the example files only.",
       ),
       "note",
     );
@@ -712,7 +728,7 @@ async function render() {
           "Choisissez un projet. Vous pourrez reprendre à la première étape non validée sur cet appareil.",
           "Choose a project. You can pick up at the first unfinished step on this device.",
         ),
-        t("Tutoriels · PPOStudio 1.3.0", "Tutorials · PPOStudio 1.3.0"),
+        t("Tutoriels", "Tutorials"),
       );
       courses(root);
     }

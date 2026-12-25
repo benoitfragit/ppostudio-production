@@ -1,16 +1,22 @@
-# Website catalog v1
+# Website catalog v2
 
-The checked-in site/releases.json has schema 1 and a packages array in display order, newest first. Empty means no published binaries. Add one entry per approved archive after the release is available.
+site/releases.json has schema 2 and a packages array that describes one version only, the newest. The release workflow of the build repository rewrites it once the archives are public. The checked-in file has an empty array: the website then shows its "coming soon" state.
+
+A full release has 16 packages: product x os x arch x config. The website offers what the catalog holds.
 
 | Field | Accepted values |
 |---|---|
-| product | sdk or runtime |
+| product | runtime (the programs, nothing to build) or sdk (the runtime plus the C++ headers, libraries and examples) |
 | os | windows or linux |
 | arch | x64 or x86 |
-| version | Three numeric components, without v |
-| file | Asset basename ending in .zip, .tar.gz, .deb or .msi. Include platform, architecture, toolchain and configuration in the filename. |
+| config | release or debug |
+| version | Three numeric components, without v. The same for all packages |
+| file | Exactly `ppostudio-<product>-<version>-<os>-<arch>-<config>`, then .zip on Windows or .tar.gz on Linux |
+| size | Size of the archive in bytes, a positive integer |
 | sha256 | 64 lowercase hexadecimal characters computed on the final archive |
 
-The link is always built from the production repository, tag v plus version and the asset basename. No external URL can be supplied. An invalid entry or duplicate version and filename rejects the entire catalog.
+The link is always built from the production repository, tag v plus version and the file name. No external URL can be supplied. An invalid entry, a duplicate, a second version or a file name that disagrees with the other fields rejects the entire catalog.
 
-Run `node tests/downloads.test.cjs` before deployment. Review checksums independently. This catalog is not a signature. The browser comparison uses Web Crypto with a 256 MiB limit to bound memory. Test data must stay outside the published site.
+Each archive holds one folder with its own name minus the extension: the start instructions of the download page rely on it.
+
+Run `node tests/downloads.test.cjs` before deployment. Review checksums independently. This catalog is not a signature. The browser comparison uses Web Crypto with a 256 MiB limit to bound memory. Test data stays in tests/stub.py, outside the published site.

@@ -19,19 +19,21 @@
     <main class="guide-main">
       <div class="guide-intro" id="start">
         <a href="./learn.html">← Documentation</a><br /><br /><small
-          >PPOStudio 1.3.0 &nbsp; / &nbsp; Guides</small
+          >PPOStudio 2 &nbsp; / &nbsp; Guides</small
         >
         <h1>
           <span lang="en">Choose your starting point</span
           ><span lang="fr">Par où commencer ?</span>
         </h1>
         <p lang="en">
-          If you have Studio installed, try the Pong demo without writing code.
-          Already have a simulation? Go straight to the C++ guide.
+          <a href="./downloads.html">Download PPOStudio</a> and try the Pong
+          demo, without writing code. Already have a simulation? Go straight to
+          the C++ guide.
         </p>
         <p lang="fr">
-          Si Studio est installé, lancez la démo Pong sans écrire de code. Vous
-          avez déjà une simulation ? Passez directement au guide C++.
+          <a href="./downloads.html">Téléchargez PPOStudio</a> et lancez la démo
+          Pong, sans écrire de code. Vous avez déjà une simulation ? Passez
+          directement au guide C++.
         </p>
       </div>
       <div class="guide-grid">
@@ -78,15 +80,16 @@
               </summary>
 
               <p lang="en">
-                Use CMake 3.21+, a C++17 compiler and the PPOStudio tools on
-                your PATH. Run these commands in a new directory. Replace
-                <code>$HOME/ppostudio</code> with your installation folder.
+                You need the <a href="./downloads.html">PPOStudio SDK</a>
+                extracted in <code>$HOME/ppostudio</code>, its
+                <code>bin</code> folder on your PATH, CMake 3.21+ and a C++17
+                compiler. Run these commands in a new directory.
               </p>
               <p lang="fr">
-                Il faut CMake 3.21 ou plus récent, un compilateur C++17 et les
-                outils PPOStudio dans le PATH. Dans un dossier vide, lancez ces
-                commandes en remplaçant <code>$HOME/ppostudio</code> par votre
-                dossier d’installation.
+                Il faut le <a href="./downloads.html">SDK PPOStudio</a> extrait
+                dans <code>$HOME/ppostudio</code>, son dossier
+                <code>bin</code> dans le PATH, CMake 3.21 ou plus récent et un
+                compilateur C++17. Lancez ces commandes dans un dossier vide.
               </p>
               <pre><code>ppokit-new mypong --template pong
 cd mypong

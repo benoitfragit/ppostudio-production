@@ -32,13 +32,10 @@
     t("Navigation principale", "Main navigation"),
   );
   const routes = [
-    ["index", "#studio", "Studio"],
     ["index", "#gallery", t("Démos", "Demos")],
     ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
     ["learn", "#examples", t("Exemples", "Examples")],
     ["learn", "#reference", t("Référence", "Reference")],
-    ["guides", "", t("Guides rapides", "Quick guides")],
-    ["index", "#versions", "Versions"],
   ];
   inner.append(toggle, menu);
   const links = routes.map(([p, hash, name]) =>
@@ -48,9 +45,24 @@
   locale.setAttribute("aria-label", t("English", "Français"));
   anchor(
     inner,
-    t("Téléchargements", "Downloads") + " ↓",
+    t("Télécharger", "Download"),
     path("downloads"),
     "dl",
+  );
+  const foot = document.createElement("div");
+  foot.className = "sitefoot";
+  foot.setAttribute("role", "contentinfo");
+  document.body.append(foot);
+  const row = document.createElement("div");
+  row.textContent = "© 2026 benoitfragit";
+  foot.append(row);
+  anchor(row, t("Guides rapides", "Quick guides"), path("guides"));
+  anchor(row, "Versions", path("index", "#versions"));
+  anchor(row, t("Licence", "Licence"), "LICENSE.txt");
+  anchor(
+    row,
+    t("Aide ↗", "Help ↗"),
+    "https://github.com/benoitfragit/ppostudio-production/issues",
   );
   function open(active) {
     bar.classList.toggle("open", active);

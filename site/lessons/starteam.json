@@ -14,8 +14,8 @@
         "Locate the project"
       ],
       "body": [
-        "Les commandes supposent que PPOStudio 1.3.0 est installé dans $HOME/ppostudio.",
-        "The commands assume PPOStudio 1.3.0 is installed in $HOME/ppostudio."
+        "Les commandes cherchent le SDK dans $HOME/ppostudio.",
+        "The commands look for the SDK in $HOME/ppostudio."
       ],
       "check": [
         "CMake affiche une version 3.21 ou plus récente et ppokit-run liste ses commandes.",
@@ -112,8 +112,8 @@
           "Use a C++17 compiler."
         ],
         [
-          "Si CMake ne trouve pas PPOStudio, réglez CMAKE_PREFIX_PATH sur le dossier qui contient bin.",
-          "If CMake cannot find PPOStudio, point CMAKE_PREFIX_PATH to the parent of bin."
+          "Si CMake ne trouve pas PPOStudio, réglez CMAKE_PREFIX_PATH sur le dossier du SDK, celui qui contient bin.",
+          "If CMake cannot find PPOStudio, point CMAKE_PREFIX_PATH to the SDK folder, the parent of bin."
         ],
         [
           "Après toute modification de task.json, fermez Studio et le lecteur, puis recompilez.",

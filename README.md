@@ -17,12 +17,12 @@ and `python tests/browser.py`. Alternatively set BROWSER_BIN to the Chrome execu
 
 Select GitHub Actions under Settings → Pages → Build and deployment. Pushes to main
 deploy only site/ after tests. PRs run checks without publishing. See RELEASES.md
-for the initial catalog contract. The website has no credentials or access to the build repository.
+for the catalog contract. The website has no credentials or access to the build repository.
 
 ## Content
 
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
-Guides and highlights cover the documented versions through 1.3.0.
+Guides and lessons cover PPOStudio 2.0. They only rely on the published downloads: the build repository is private.
 See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
@@ -30,17 +30,23 @@ The thumbnails are frames from the recordings. The originals remain available as
 a fallback. The featured replay pauses offscreen and starts paused for visitors
 who request reduced motion. The project does not train a model in the browser.
 
+## Downloads
+
+site/catalog.js reads and checks the catalog and detects the system of the visitor. The home page
+and the download page share it. To preview a full release, intercept releases.json with tests/stub.py
+as tests/browser.py does, and never edit the live file.
+
 ## Learning center
 
 Run `python tests/examples.py` before local preview to generate and verify the
 nine downloadable exercise bundles. The public data in site/examples/ is from
-the educational examples in PPOStudio 1.3.0 (a6a4d05). These ZIPs contain only
+the educational examples in PPOStudio 2.0. These ZIPs contain only
 example files with licensing information, never the engine or SDK. Pong is a
 configuration set only. The site and CI do not read the upstream repository.
 Keep any additions to the example data under review as public source material.
 Figures are from the corresponding public tutorials for the same version.
 
-The shared navigation links to `learn.html#tutorials`, `#examples` and `#reference`.
+navigation.js writes the header and the footer of every page. The navigation links to `learn.html#tutorials`, `#examples` and `#reference`.
 Each lesson has bilingual instructions and an expected result. The tutorial
 list resumes at the first unchecked step. Completion and command platform
 preferences use browser storage. When writes fail, completion lasts only

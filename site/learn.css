@@ -48,12 +48,10 @@ button {
 main:focus {
   outline: none;
 }
-main,
-footer {
+main {
   width: min(1120px, 91%);
   margin: auto;
 }
-footer,
 .actions,
 .bar {
   display: flex;
@@ -337,14 +335,6 @@ summary small {
 }
 details p {
   margin: 16px 0;
-}
-footer {
-  border-top: 1px solid var(--line);
-  padding: 25px 0;
-  color: var(--muted);
-  font-size: 14px;
-  flex-wrap: wrap;
-  justify-content: space-between;
 }
 @media (max-width: 850px) {
   .cards {
@@ -904,4 +894,11 @@ details {
   .pager input {
     margin: 5px;
   }
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+.start .actions {
+  margin: 0;
 }

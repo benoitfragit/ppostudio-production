@@ -4,6 +4,7 @@ import http.server
 import os
 import threading
 from playwright.sync_api import sync_playwright
+import stub
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -20,7 +21,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     root = f'http://127.0.0.1:{server.server_port}/site/'
     digest = hashlib.sha256(b'abc').hexdigest()
-    for width in (1380, 390, 320):
+    for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
             for name in ('index', 'downloads', 'guides'):
@@ -59,9 +60,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.locator('#replay .close').click()
                     assert not page.locator('#replay').is_visible()
                 if name == 'downloads':
-                    page.wait_for_selector('#results > :not(noscript)')
-                    assert 'indisponible' not in page.inner_text('#results')
-                    assert 'unavailable' not in page.inner_text('#results')
+                    # The live catalog, whatever it holds, must be a valid one.
+                    page.wait_for_selector('main[data-state=ready], main[data-state=empty]')
+                    page.locator('#verify').evaluate('el => { el.style.display = "block"; el.open = true }')
                     page.set_input_files('#file', dict(name='a', mimeType='text/plain', buffer=b'abc'))
                     for expected in (digest, '0' * 64):
                         page.locator('#expected').evaluate('(el,v)=>el.value=v', expected)
@@ -85,7 +86,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 choice.click()
                 assert choice.get_attribute('aria-pressed') == 'true'
             page.locator('article label input').check()
-            page.locator('article .actions .cta').click()
+            page.locator('article .pager .cta').click()
             page.wait_for_selector('article .figure img')
             assert page.locator('aside progress').get_attribute('value') == '1'
             assert page.locator('article h1').bounding_box()['y'] < 310
@@ -135,7 +136,99 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     page.locator('.skip').click()
     page.wait_for_url('**/pong/3')
     assert page.locator('aside progress').get_attribute('value') == '1'
+    page.close()
+
+    # Downloads, with a made-up catalog of 16 packages, then with none.
+    release = f'https://github.com/benoitfragit/ppostudio-production/releases/download/v{stub.VERSION}/'
+    packages = stub.catalog()['packages']
+    systems = {
+        'windows': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140 Safari/537.36',
+        'linux': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140 Safari/537.36',
+        '': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/140 Mobile Safari/537.36',
+        'mac': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.0 Safari/605.1.15',
+    }
+
+    def link(product, system, arch='x64', config='release'):
+        return release + next(p['file'] for p in packages if (p['product'], p['os'], p['arch'], p['config'])
+                              == (product, system, arch, config))
+
+    def visit(name, agent, data, lang='fr', width=1280):
+        context = browser.new_context(user_agent=agent, viewport=dict(width=width, height=800))
+        # Only the user agent speaks: Chromium would add the hints of this machine.
+        context.add_init_script("Object.defineProperty(navigator, 'userAgentData', { get() {} })")
+        view = context.new_page()
+        view.on('pageerror', lambda e: errors.append(str(e)))
+        view.route('**/releases.json', lambda route: route.fulfill(json=data))
+        view.goto(f'{root}{name}.html?lang={lang}')
+        return view
+
+    def links(view, selector):
+        return view.locator(selector).evaluate_all('all => all.map(a => a.href)')
+
+    for system, agent in systems.items():
+        for lang in ('fr', 'en'):
+            for width in (1280, 390, 360):
+                view = visit('downloads', agent, stub.catalog(), lang, width)
+                view.wait_for_selector('main[data-state=ready]')
+                assert view.evaluate('document.documentElement.scrollWidth') <= width
+                shown = [system] if system in ('windows', 'linux') else ['windows', 'linux']
+                for product in ('runtime', 'sdk'):
+                    assert links(view, f'.get[data-product={product}] a') == [link(product, s) for s in shown]
+                assert links(view, '.matrix a') and sorted(links(view, '.matrix a')) == sorted(
+                    release + p['file'] for p in packages)
+                assert view.locator('.steps li').count() == 3
+                for a in view.locator('.matrix a').all():
+                    assert a.bounding_box()['height'] >= 44
+                view.context.close()
+
+    view = visit('downloads', systems['windows'], stub.catalog())
+    view.wait_for_selector('main[data-state=ready]')
+    assert view.locator('#terminal details').count() == 1
+    view.locator('#system button[value=linux]').focus()
+    view.keyboard.press('Enter')
+    assert links(view, '.get[data-product=runtime] a') == [link('runtime', 'linux')]
+    assert '-runtime-9.8.7-linux-x64-release.tar.gz' in view.inner_text('#terminal pre')
+    assert view.evaluate('document.activeElement.value') == 'linux'
+    # The steps follow the archive taken in the table.
+    view.evaluate("document.addEventListener('click', e => e.target.closest('a') && e.preventDefault())")
+    view.locator(f'.matrix a[href="{link("sdk", "windows", "x86", "debug")}"]').click()
+    view.locator('#terminal summary').click()
+    assert '-sdk-9.8.7-windows-x86-debug.zip' in view.inner_text('#terminal pre')
+    # A known file name fills in its checksum, even renamed by the browser.
+    view.locator('#verify summary').click()
+    name = packages[5]['file']
+    view.set_input_files('#file', dict(name=name.replace('.zip', ' (1).zip').replace('.tar.gz', '(1).tar.gz'),
+                                       mimeType='application/zip', buffer=b'abc'))
+    assert view.input_value('#expected') == packages[5]['sha256']
+    view.locator('form button').click()
+    view.wait_for_selector('#result.error')
+    view.context.close()
+
+    empty = dict(schema=2, packages=[])
+    for system, agent in systems.items():
+        view = visit('downloads', agent, empty, width=390)
+        view.wait_for_selector('main[data-state=empty]')
+        assert view.locator('.soon').count() == 2
+        assert view.locator('.waiting').is_visible()
+        assert not view.locator('.get a, .get button').count()
+        assert not view.locator('.filled:visible, .os:visible').count()
+        view.context.close()
+        view = visit('index', agent, empty)
+        view.wait_for_selector('#get[href="#gallery"]')
+        view.context.close()
+        view = visit('index', agent, stub.catalog())
+        if system in ('windows', 'linux'):
+            view.wait_for_selector(f'#get[href="{link("runtime", system)}"]')
+            assert {'windows': 'Windows', 'linux': 'Linux'}[system] in view.inner_text('#get')
+        else:
+            view.wait_for_load_state('networkidle')
+            assert '/downloads.html' in view.locator('#get').get_attribute('href')
+        view.context.close()
+    # An invalid catalog leads to GitHub.
+    view = visit('downloads', systems['linux'], dict(schema=1, packages=[]))
+    view.wait_for_selector('main[data-state=error] #lead a')
+    view.context.close()
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Four pages, two locales, three widths, gallery, history and file checks passed.')
+print('Four pages, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
