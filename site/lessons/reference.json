@@ -274,8 +274,8 @@
       "The game does not load in 32 or 64 bits"
     ],
     "body": [
-      "Un jeu et PPOStudio doivent avoir la même taille. Un jeu 32 bits demande le SDK 32 bits. Sous Windows, utilisez aussi la même configuration, Release ou Debug.",
-      "A game and PPOStudio must have the same size. A 32-bit game needs the 32-bit SDK. On Windows, also use the same configuration, Release or Debug."
+      "Un jeu et PPOStudio doivent avoir la même taille. Un jeu 32 bits demande le SDK 32 bits. À la première ligne cmake, ajoutez -A Win32 sous Windows, ou -DCMAKE_CXX_FLAGS=-m32 sous Linux. Sous Windows, utilisez aussi la même configuration, Release ou Debug. ppokit-new affiche les bonnes lignes.",
+      "A game and PPOStudio must have the same size. A 32-bit game needs the 32-bit SDK. On the first cmake line, add -A Win32 on Windows, or -DCMAKE_CXX_FLAGS=-m32 on Linux. On Windows, also use the same configuration, Release or Debug. ppokit-new prints the right lines."
     ]
   },
   {

@@ -723,7 +723,7 @@ async function render() {
       await Promise.all(tutorials.map((id) => json("lessons/" + id)));
       heading(
         root,
-        t("Que voulez-vous apprendre ?", "What would you like to learn?"),
+        t("Que voulez‑vous apprendre ?", "What would you like to learn?"),
         t(
           "Choisissez un projet. Vous pourrez reprendre à la première étape non validée sur cet appareil.",
           "Choose a project. You can pick up at the first unfinished step on this device.",

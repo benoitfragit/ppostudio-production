@@ -100,8 +100,11 @@ async function start() {
       }
     }
     const compiler = {
-      windows: "Visual Studio 2022",
-      linux: "GCC",
+      windows: t(
+        "Visual Studio 2022 (« Développement Desktop en C++ »)",
+        "Visual Studio 2022 (“Desktop development with C++”)",
+      ),
+      linux: "GCC (sudo apt install cmake g++)",
       "": t("un compilateur C++17", "a C++17 compiler"),
     }[os];
     byId("needs").textContent = t("Avec CMake et ", "With CMake and ") + compiler;
@@ -133,6 +136,8 @@ async function start() {
     byId("system").hidden = !packages.length || !os;
   }
 
+  // The PowerShell lines stay open when the steps change.
+  let opened = false;
   function steps() {
     switches();
     const list = document.querySelector(".steps");
@@ -175,6 +180,20 @@ async function start() {
       ),
       '<img src="replays/pong.jpg" width="460" height="260" alt="">',
     );
+    add(
+      terminal,
+      "p",
+      windows
+        ? t(
+            "Pour suivre les tutoriels, renommez le dossier extrait « ppostudio » et placez-le dans votre dossier personnel (C:\\Users\\votre-nom).",
+            "To follow the tutorials, rename the extracted folder “ppostudio” and move it to your home folder (C:\\Users\\your-name).",
+          )
+        : t(
+            "Les tutoriels utilisent ce dossier ppostudio.",
+            "The tutorials use this ppostudio folder.",
+          ),
+      "hint",
+    );
     if (windows)
       add(
         terminal,
@@ -186,8 +205,11 @@ async function start() {
         "hint",
       );
     let target = terminal;
+    const wasOpen = opened;
     if (windows) {
       target = add(terminal, "details");
+      target.open = wasOpen;
+      target.ontoggle = () => (opened = target.isConnected ? target.open : opened);
       add(
         target,
         "summary",
@@ -209,14 +231,16 @@ async function start() {
             `tar -xzf ${chosen.file} -C "$HOME/ppostudio" --strip-components=1`,
             '"$HOME/ppostudio/bin/ppokit-studio"',
           ],
-      windows ? "PowerShell" : "Terminal",
+      (windows ? "PowerShell" : "Terminal") +
+        " · " +
+        (chosen.product === "sdk" ? "SDK C++" : "Application"),
     );
     add(
       target,
       "p",
       t(
-        "Les tutoriels utilisent ce dossier ppostudio. Pour une mise à jour, supprimez d’abord l’ancien.",
-        "The tutorials use this ppostudio folder. To update, delete the old one first.",
+        "Nouvelle version, ou passage au SDK ? Supprimez d’abord l’ancien dossier ppostudio. Fichier introuvable ? Allez dans le dossier du téléchargement.",
+        "New version, or moving to the SDK? Delete the old ppostudio folder first. File not found? Go to the folder of your download.",
       ),
       "hint",
     );

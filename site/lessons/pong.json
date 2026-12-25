@@ -26,8 +26,8 @@
       ],
       "instructions": [
         [
-          "Lancez Studio et cliquez sur « Watch an AI learn Pong ».",
-          "Start Studio and click “Watch an AI learn Pong”."
+          "Lancez Studio (double-clic sur bin\\ppokit-studio.exe sous Windows) et cliquez sur « Watch an AI learn Pong ».",
+          "Start Studio (double-click bin\\ppokit-studio.exe on Windows) and click “Watch an AI learn Pong”."
         ],
         [
           "Observez la raquette à droite et les points par partie sur la courbe à gauche.",
@@ -70,8 +70,8 @@
         "Build the game"
       ],
       "body": [
-        "Il faut le SDK, extrait dans $HOME/ppostudio.",
-        "This takes the SDK, extracted in $HOME/ppostudio."
+        "Il faut le SDK C++, qui contient aussi l’application : supprimez l’ancien dossier ppostudio et extrayez le SDK à sa place. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
+        "This takes the C++ SDK, which also holds the application: delete the old ppostudio folder and extract the SDK in its place. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release",
