@@ -5,7 +5,11 @@ const lang = (
   ? "fr"
   : "en";
 document.documentElement.lang = lang;
-const t = (fr, en) => (lang === "fr" ? fr : en);
+// French sets a space that never breaks inside its quotes and before : ; ! ?
+const t = (fr, en) =>
+  lang === "fr"
+    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?])/g, "\u00a0$1")
+    : en;
 const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
 const pages = {
   start: {
@@ -141,8 +145,8 @@ const pages = {
   studio: {
     title: t("L’éditeur en images", "The editor in motion"),
     intro: t(
-      "Tout se fait dans une seule fenêtre. Chaque animation est filmée dans le vrai Studio, dont l’interface est en anglais.",
-      "Everything happens in one window. Each animation is filmed in the real Studio.",
+      "Tout se pilote depuis une seule fenêtre. Chaque animation est filmée dans le vrai Studio, dont l’interface est en anglais.",
+      "Everything is controlled from one window. Each animation is filmed in the real Studio.",
     ),
     parts: [
       {
@@ -182,8 +186,8 @@ const pages = {
             ),
             list: [
               t(
-                "« Ready to train » : le dessin est complet.",
-                "“Ready to train”: the drawing is complete.",
+                "En bas, Studio indique ce qui manque encore.",
+                "At the bottom, Studio says what is still missing.",
               ),
             ],
             film: "studio-network",
@@ -270,8 +274,8 @@ const pages = {
             id: "xray",
             title: t("Lire dans ses pensées", "Read its mind"),
             text: t(
-              "Pendant une rediffusion, la touche X montre ce qu’elle voit et ce qu’elle hésite à faire.",
-              "During a replay, the X key shows what it sees and what it hesitates to do.",
+              "Dans la rediffusion ouverte par « Time machine », appuyez sur X : vous voyez ce qu’elle observe et entre quoi elle hésite.",
+              "In the replay opened from “Time machine”, press X: you see what it observes and what it hesitates between.",
             ),
             film: "studio-xray",
           },
