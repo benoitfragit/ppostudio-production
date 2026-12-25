@@ -17,9 +17,11 @@ html[lang="fr"] body :not(.language-switch)[lang="en"] {
   display: none;
 }
 body {
-  margin: 0 auto;
+  margin: 0;
+}
+main {
   width: min(90%, 1050px);
-  padding-bottom: 4rem;
+  margin: auto;
 }
 a {
   color: inherit;
@@ -208,6 +210,7 @@ details {
   margin: 1rem 0;
 }
 section p a,
+.guide-intro p a,
 .top-link {
   color: var(--mint);
   text-decoration: underline;
@@ -308,4 +311,8 @@ section p a,
   .guide-brand img {
     display: none;
   }
+}
+h1,
+h2 {
+  text-wrap: balance;
 }

@@ -1,12 +1,38 @@
 html {
   scroll-padding-top: 82px;
 }
-body:has(.topbar[data-page="downloads"]) {
-  width: auto;
+.sitefoot {
+  margin-top: 88px;
+  border-top: 1px solid #24313d;
+  padding: 26px 0;
+  color: #a9bacb;
+  font:
+    14px/1.5 Arial,
+    sans-serif;
 }
-.topbar[data-page="downloads"] + main {
-  width: min(92%, 980px);
+.sitefoot div {
+  width: min(1180px, 92%);
   margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 26px;
+}
+.sitefoot a {
+  padding: 10px 0;
+  color: #d5e1ec;
+  text-decoration: none;
+}
+.sitefoot a:first-of-type {
+  margin-left: auto;
+}
+.sitefoot a:hover {
+  color: #6af2cd;
+}
+@media (max-width: 600px) {
+  .sitefoot a:first-of-type {
+    margin-left: 0;
+  }
 }
 .topbar {
   position: sticky;
@@ -28,6 +54,7 @@ body:has(.topbar[data-page="downloads"]) {
   align-items: center;
 }
 .topbar .nav-brand {
+  text-decoration: none;
   display: flex;
   align-items: center;
   font-size: 21px;
@@ -71,6 +98,7 @@ body:has(.topbar[data-page="downloads"]) {
   background: #6af2cd;
   border: none;
   padding: 11px 15px;
+  text-decoration: none;
   display: inline-block;
   font:
     700 14px/1.25 Arial,

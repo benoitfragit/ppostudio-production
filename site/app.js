@@ -6,6 +6,7 @@ const en =
   ).startsWith("fr") === false;
 const t = (fr, english) => (en ? english : fr);
 document.documentElement.lang = t("fr", "en");
+if (en) document.title = "PPOStudio · Teach an AI to play your game";
 if (en) {
   document
     .querySelectorAll("[data-en]")
@@ -253,6 +254,16 @@ demos.forEach(([file, title, desc], i) => {
 });
 const versions = [
   [
+    "2.0.1",
+    "Téléchargement prêt à l’emploi pour Windows et Linux, en 64 et 32 bits.",
+    "Ready-to-use downloads for Windows and Linux, in 64 and 32 bits.",
+  ],
+  [
+    "2.0.0",
+    "SDK C++ plus simple, avec 35 en-têtes publics. Vos agents entraînés et vos fichiers de projet sont lus comme avant. Prise en charge de Linux 32 bits.",
+    "A simpler C++ SDK with 35 public headers. Your trained agents and project files are read as before. Support for 32-bit Linux.",
+  ],
+  [
     "1.3.0",
     "Export C99 avec test sur cible et estimation des besoins en mémoire.",
     "C99 export with an on-device test and memory estimates.",
@@ -308,12 +319,51 @@ function historyRows(n) {
     row.append(num, t(fr, english));
   }
 }
-historyRows(4);
+historyRows(3);
 $("#older").onclick = () => {
   historyRows(versions.length);
   $("#older").hidden = true;
   $("#older").style.display = "none";
 };
+
+// The main button gives the application for this computer, or leads to the download page.
+(async () => {
+  const button = $("#get span");
+  const line = $("#release");
+  const page = $("#get").href;
+  try {
+    const [packages, { os, arch }] = await Promise.all([
+      Catalog.load(),
+      Catalog.detect(),
+    ]);
+    if (!packages.length) {
+      $("#get").href = "#gallery";
+      $("#get svg").remove();
+      button.textContent = t("Voir les démos", "Watch the demos");
+      line.textContent = t(
+        "Téléchargement bientôt disponible",
+        "Download available soon",
+      );
+      return;
+    }
+    const app =
+      Catalog.pick(packages, "runtime", os, arch) ||
+      Catalog.pick(packages, "runtime", os);
+    if (!app) return;
+    $("#get").href = app.href;
+    button.textContent = t("Télécharger pour ", "Download for ") + Catalog.names[os];
+    line.textContent = `v${app.version} · ${app.arch === "x64" ? 64 : 32} bits · ${Catalog.size(app.size, document.documentElement.lang)}`;
+    for (const [hash, text] of [
+      ["#start", t("Comment démarrer", "How to start")],
+      ["#all", t("Autres versions", "Other versions")],
+    ]) {
+      const a = document.createElement("a");
+      a.href = page + hash;
+      a.textContent = text;
+      line.append(a);
+    }
+  } catch {}
+})();
 
 // Project a sampled surface. This decorative graphic is independent of training data.
 const canvas = $(".art canvas"),

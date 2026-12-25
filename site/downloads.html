@@ -4,122 +4,175 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <title>Téléchargements · PPOStudio</title>
+    <title>Télécharger PPOStudio</title>
+    <meta
+      name="description"
+      content="Télécharger PPOStudio pour Windows et Linux. Gratuit pour un usage non commercial."
+    />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="downloads.css" />
-    <script defer src="downloads.js"></script>
     <link rel="stylesheet" href="navigation.css" />
-    <script src="navigation.js" defer></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="downloads.js"></script>
+    <script defer src="navigation.js"></script>
   </head>
   <body>
     <div class="topbar" role="banner" data-page="downloads"></div>
-    <main>
-      <h1 data-en="Downloads">Téléchargements</h1>
-      <div class="choices">
-        <a href="./learn.html#lesson/pong" data-local>
-          <h2>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M6 4L20 12 6 20Z" /></svg
-            >Runtime
-          </h2>
-          <p data-en="Train and evaluate an agent in an existing project.">
-            Entraînez et évaluez un agent dans un projet existant.
-          </p>
-          <span data-en="Train a Pong player →"
-            >Entraîner une raquette de Pong →</span
-          >
-        </a>
-        <a href="./guides.html#loop" data-local>
-          <h2>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M7 7L2 12 7 17M17 7L22 12 17 17M14 4L10 20" /></svg
-            >SDK C++
-          </h2>
-          <p
-            data-en="Connect an agent to your simulation while keeping your own main loop."
-          >
-            Intégrez un agent à votre simulation en conservant votre boucle
-            principale.
-          </p>
-          <span data-en="Explore the C++ integration →"
-            >Découvrir l’intégration C++ →</span
-          >
-        </a>
-      </div>
-      <section aria-label="Packages">
-        <div class="filters" hidden>
-          <label
-            ><span data-en="Product">Produit</span
-            ><select id="product">
-              <option value="" data-en="All products">Tous les produits</option>
-              <option value="runtime">Runtime</option>
-              <option value="sdk">SDK C++</option>
-            </select></label
-          >
-          <label
-            ><span data-en="Platform">Système</span
-            ><select id="os">
-              <option value="" data-en="All systems">Tous les systèmes</option>
-              <option value="windows">Windows</option>
-              <option value="linux">Linux</option>
-            </select></label
-          >
-          <label
-            >Architecture<select id="arch">
-              <option value="" data-en="All architectures">Toutes</option>
-              <option value="x64">x64</option>
-              <option value="x86">x86 (32 bits)</option>
-            </select></label
-          >
-        </div>
-        <p class="hint" id="detected" hidden></p>
-        <div id="results" role="status">
+    <main data-state="loading">
+      <div class="top">
+        <h1 data-en="Download PPOStudio">Télécharger PPOStudio</h1>
+        <p id="lead" role="status">
           <noscript
-            >Activez JavaScript pour accéder au catalogue. Enable JavaScript to
-            view the catalog.</noscript
+            >Activez JavaScript, ou prenez une archive sur
+            <a
+              href="https://github.com/benoitfragit/ppostudio-production/releases"
+              >GitHub</a
+            >. Enable JavaScript, or get an archive from GitHub.</noscript
           >
+        </p>
+        <div
+          class="os"
+          id="system"
+          role="group"
+          aria-label="Windows / Linux"
+          hidden
+        ></div>
+      </div>
+
+      <div class="cards">
+        <section class="card main" aria-labelledby="app-title">
+          <div class="pitch">
+            <span class="badge" data-en="To get started">Pour débuter</span>
+            <h2 id="app-title" data-en="The application">L’application</h2>
+            <p data-en="Train and watch your AIs. Nothing to build.">
+              Entraînez et regardez vos IA. Rien à compiler.
+            </p>
+            <div class="get" data-product="runtime"></div>
+          </div>
+          <img src="media/demo.png" width="1280" height="674" alt="" />
+        </section>
+        <section class="card" aria-labelledby="sdk-title">
+          <div class="pitch">
+            <span class="badge quiet" data-en="For developers"
+              >Pour développeurs</span
+            >
+            <h2 id="sdk-title" data-en="The C++ SDK">Le SDK C++</h2>
+            <p data-en="To write your own game in C++.">
+              Pour écrire votre propre jeu en C++.
+            </p>
+            <ul>
+              <li data-en="The whole application">Toute l’application</li>
+              <li data-en="C++ headers and libraries">
+                En-têtes et bibliothèques C++
+              </li>
+              <li data-en="All the C++ examples">Tous les exemples C++</li>
+            </ul>
+            <div class="get" data-product="sdk"></div>
+            <p class="needs" id="needs"></p>
+          </div>
+        </section>
+      </div>
+      <p class="licence">
+        <span
+          data-en="Free for noncommercial use. Commercial use needs an agreement."
+          >Gratuit pour un usage non commercial. Usage commercial sur
+          accord.</span
+        >
+        <a href="LICENSE.txt" data-en="Licence">Licence</a>
+      </p>
+
+      <section class="waiting" aria-labelledby="waiting-title">
+        <div>
+          <h2 id="waiting-title" data-en="Take a look while you wait">
+            En attendant, jetez un œil
+          </h2>
+          <div class="row">
+            <a
+              class="button"
+              href="index.html#gallery"
+              data-local
+              data-en="Watch the demos"
+              >Voir les démos</a
+            >
+            <a
+              class="outline"
+              href="learn.html#lesson/pong"
+              data-local
+              data-en="Browse the first tutorial"
+              >Parcourir le premier tutoriel</a
+            >
+          </div>
         </div>
       </section>
-      <section class="verify" id="verify">
-        <h2 data-en="Check a SHA-256 checksum">
-          Vérifier une empreinte SHA-256
-        </h2>
-        <p
-          data-en="Paste the checksum from a trusted source, then select the original archive before extracting it. Your browser performs the comparison on this device."
+
+      <section class="filled" id="start" aria-labelledby="start-title">
+        <div class="title">
+          <h2 id="start-title" data-en="Start in 3 steps">
+            Démarrer en 3 étapes
+          </h2>
+          <div
+            class="os"
+            id="guide"
+            role="group"
+            aria-label="Windows / Linux"
+          ></div>
+        </div>
+        <ol class="steps"></ol>
+        <div id="terminal"></div>
+        <a
+          class="next"
+          href="learn.html#lesson/pong"
+          data-local
+          data-en="Next: your first agent, step by step →"
+          >Ensuite : votre premier agent, pas à pas →</a
         >
-          Collez l’empreinte obtenue auprès d’une source de confiance, puis
-          sélectionnez l’archive avant de la décompresser. Votre navigateur
-          effectue la comparaison sur cet appareil.
+      </section>
+
+      <section class="filled" id="all" aria-labelledby="all-title">
+        <h2 id="all-title" data-en="All versions">Toutes les versions</h2>
+        <div class="matrix"></div>
+        <p class="hint">
+          <span
+            data-en="<b>Release</b>: for everybody. <b>Debug</b>: slower, to debug a C++ game. On Windows, it needs Visual Studio."
+            ><b>Release</b> : pour tout le monde. <b>Debug</b> : plus lent, pour
+            déboguer un jeu C++. Sous Windows, il demande Visual Studio.</span
+          >
         </p>
-        <p
-          class="hint"
-          data-en="This check tests file integrity. It cannot identify the publisher or detect malware."
-        >
-          Le contrôle porte sur l’intégrité du fichier. Il ne vérifie ni
-          l’identité de l’éditeur ni l’absence de logiciels malveillants.
-        </p>
+      </section>
+
+      <details class="filled" id="verify">
+        <summary data-en="Check a downloaded file (SHA-256)">
+          Vérifier un fichier téléchargé (SHA-256)
+        </summary>
         <form>
           <label
-            ><span data-en="Expected SHA-256">SHA-256 attendu</span>
+            ><span data-en="The archive, before you extract it"
+              >L’archive, avant de l’extraire</span
+            >
+            <input id="file" type="file" required
+          /></label>
+          <label
+            ><span data-en="Expected checksum">Empreinte attendue</span>
             <input
               id="expected"
               required
               pattern="[a-fA-F0-9]{64}"
               autocomplete="off"
               spellcheck="false"
-              placeholder="64 caractères hexadécimaux"
-              data-placeholder="64 hexadecimal characters"
+              placeholder="Remplie d’après le nom du fichier"
+              data-placeholder="Filled in from the file name"
           /></label>
-          <label
-            ><span data-en="Local file · up to 256 MiB"
-              >Fichier local · 256 Mio maximum</span
-            >
-            <input id="file" type="file" required
-          /></label>
-          <button data-en="Compare">Comparer</button>
+          <button class="button" data-en="Compare">Comparer</button>
           <output id="result" aria-live="polite"></output>
         </form>
-      </section>
+        <p
+          class="hint"
+          data-en="The comparison runs on your device. It tests that the file is intact, not who made it."
+        >
+          La comparaison se fait sur votre appareil. Elle vérifie que le fichier
+          est intact, pas qui l’a produit.
+        </p>
+      </details>
     </main>
   </body>
 </html>

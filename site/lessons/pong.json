@@ -4,8 +4,8 @@
     "Pong · Train a paddle in Studio"
   ],
   "summary": [
-    "L’archive Pong du site contient uniquement les configurations. Pour compiler et exporter un agent en C99, créez un nouveau projet dans Studio en suivant ce guide. Prévoyez PPOStudio 1.3.0 avec ses outils dans le PATH, CMake 3.21 ou plus récent et un compilateur C++17.",
-    "The Pong archive on this site contains configuration files only. To build the game and export a C99 agent, follow this guide to create a new project in Studio. You’ll need PPOStudio 1.3.0 with its tools on PATH, CMake 3.21 or later and a C++17 compiler."
+    "L’archive Pong du site contient uniquement les configurations. Pour compiler et exporter un agent en C99, créez un nouveau projet dans Studio en suivant ce guide. Pour le compiler, il faut le SDK, CMake 3.21 ou plus récent et un compilateur C++17.",
+    "The Pong archive on this site contains configuration files only. To build the game and export a C99 agent, follow this guide to create a new project in Studio. Building it takes the SDK, CMake 3.21 or later and a C++17 compiler."
   ],
   "steps": [
     {
@@ -17,7 +17,8 @@
         "La démo utilise ses propres réglages et fonctionne sans compilation.",
         "The demo has its own settings and needs no build."
       ],
-      "code": "ppokit-studio",
+      "code": "\"$HOME/ppostudio/bin/ppokit-studio\"",
+      "windows": "& \"$HOME\\ppostudio\\bin\\ppokit-studio.exe\"",
       "image": "demo.png",
       "check": [
         "Une partie se termine au premier échec ou après cinq renvois.",
@@ -25,8 +26,8 @@
       ],
       "instructions": [
         [
-          "Lancez Studio et cliquez sur « Watch an AI learn Pong ».",
-          "Start Studio and click “Watch an AI learn Pong”."
+          "Lancez Studio (double-clic sur bin\\ppokit-studio.exe sous Windows) et cliquez sur « Watch an AI learn Pong ».",
+          "Start Studio (double-click bin\\ppokit-studio.exe on Windows) and click “Watch an AI learn Pong”."
         ],
         [
           "Observez la raquette à droite et les points par partie sur la courbe à gauche.",
@@ -58,8 +59,8 @@
           "Open “New project”, select “Pong” and name it mypong."
         ],
         [
-          "Choisissez un dossier accessible en écriture et cliquez sur « Create ».",
-          "Choose a writable folder and click “Create”."
+          "Choisissez un dossier accessible en écriture, hors de ppostudio, et cliquez sur « Create ».",
+          "Choose a writable folder outside ppostudio and click “Create”."
         ]
       ]
     },
@@ -69,8 +70,8 @@
         "Build the game"
       ],
       "body": [
-        "Ces commandes supposent une installation dans $HOME/ppostudio.",
-        "These commands assume an installation in $HOME/ppostudio."
+        "Il faut le SDK C++, qui contient aussi l’application. Fermez Studio, supprimez l’ancien dossier ppostudio et mettez le SDK à sa place. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
+        "This takes the C++ SDK, which also holds the application. Close Studio, delete the old ppostudio folder and put the SDK in its place. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release",
@@ -206,7 +207,8 @@
         "L’export utilise BEST par défaut si une évaluation a réussi pendant l’entraînement.",
         "Export uses BEST by default if an evaluation passed during training."
       ],
-      "code": "ppokit-run export --project . --output pong_policy.h",
+      "code": "\"$HOME/ppostudio/bin/ppokit-run\" export --project . --output pong_policy.h",
+      "windows": "& \"$HOME\\ppostudio\\bin\\ppokit-run.exe\" export --project . --output pong_policy.h",
       "check": [
         "Vérifiez la présence de pong_policy.h, du test pong_policy_test.c et du rapport mémoire pong_policy_report.md.",
         "Look for pong_policy.h, its test pong_policy_test.c and the memory report pong_policy_report.md."
