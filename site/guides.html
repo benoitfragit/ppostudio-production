@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" class="guide-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Train and evaluate an agent, explore MAPPO, integrate PPOStudio into C++ and export to C99."
+    />
+    <title>Guides · PPOStudio</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="guides.css" />
+    <script src="guides.js" defer></script>
+  </head>
+  <body>
+    <header class="guide-top">
+      <a class="guide-brand" href="./index.html" aria-label="PPOStudio"
+        ><img src="mark.svg" width="32" height="32" alt="" />PPO<span
+          >Studio</span
+        ></a
+      >
+      <a class="language-switch" href="?lang=fr" lang="fr" hreflang="fr"
+        >Français</a
+      >
+    </header>
+    <main class="guide-main">
+      <div class="guide-intro">
+        <small>PPOStudio 1.3.0 &nbsp; / &nbsp; Guides</small>
+        <h1>
+          <span lang="en">Your first agent</span
+          ><span lang="fr">Votre premier agent</span>
+        </h1>
+        <p lang="en">
+          Start with a paddle, then try two cooperating robots. The steps assume
+          you already have PPOStudio installed.
+        </p>
+        <p lang="fr">
+          Commencez avec une raquette, puis observez deux robots qui coopèrent.
+          Ces guides supposent que PPOStudio est déjà installé.
+        </p>
+      </div>
+      <div class="guide-grid">
+        <nav class="guide-nav" aria-label="Guides">
+          <a href="#pong"><b>01</b>Pong</a>
+          <a href="#team"><b>02</b>Starteam</a>
+          <a href="#loop"
+            ><b>03</b><span lang="en">C++ loop</span
+            ><span lang="fr">Boucle C++</span></a
+          >
+          <a href="#export"><b>04</b>Export C99</a>
+        </nav>
+        <div class="chapters">
+          <section id="pong">
+            <small>01 &nbsp; / &nbsp; PPO</small>
+            <h2 lang="en">Train a Pong player</h2>
+            <h2 lang="fr">Entraîner une raquette</h2>
+            <p lang="en">
+              Open <code>ppokit-studio</code> and choose
+              <strong>Watch an AI learn Pong</strong>. Watch the paddle on the
+              right. A return of 5 on the left means five successful hits in one
+              game.
+            </p>
+            <p lang="fr">
+              Dans <code>ppokit-studio</code>, cliquez sur
+              <strong>Watch an AI learn Pong</strong>. Observez la raquette à
+              droite. Sur la courbe de gauche, un score de 5 correspond à cinq
+              renvois dans une partie.
+            </p>
+            <h3 lang="en">Build a separate project from the terminal</h3>
+            <h3 lang="fr">Créer un projet distinct dans le terminal</h3>
+            <p lang="en">
+              Use CMake 3.21+, a C++17 compiler and the PPOStudio tools on your
+              PATH. Run these commands in a new directory. Replace
+              <code>$HOME/ppostudio</code> with your installation folder.
+            </p>
+            <p lang="fr">
+              Il faut CMake 3.21 ou plus récent, un compilateur C++17 et les
+              outils PPOStudio dans le PATH. Dans un dossier vide, lancez ces
+              commandes en remplaçant <code>$HOME/ppostudio</code> par votre
+              dossier d’installation.
+            </p>
+            <pre><code>ppokit-new mypong --template pong
+cd mypong
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
+cmake --build build --config Release</code></pre>
+            <p lang="en">
+              Train for up to 800 updates, then check performance on 64 fresh
+              games. Look for <code>success.rate</code> in the final evaluation.
+              A value of 1 means every game was won.
+            </p>
+            <p lang="fr">
+              Entraînez la raquette sur 800 mises à jour au maximum, puis
+              évaluez-la sur 64 parties inédites. Dans le bilan final,
+              <code>success.rate</code> vaut 1 si elle a gagné toutes les
+              parties.
+            </p>
+            <pre><code>ppokit-run train --project . --updates 800 --until-passed mypong_validation --history-every 10
+ppokit-run eval --project . --suite mypong_confirmation</code></pre>
+          </section>
+          <section id="team">
+            <small>02 &nbsp; / &nbsp; MAPPO</small>
+            <h2 lang="en">Check how two robots cooperate</h2>
+            <h2 lang="fr">Observer la coopération entre deux robots</h2>
+            <p lang="en">
+              In the Starteam example, one robot holds the door open by standing
+              on a button while the other reaches a star. They use the same
+              policy with different observations. The shared reward gives both
+              robots credit for the star.
+            </p>
+            <p lang="fr">
+              Dans l’exemple Starteam, un robot maintient la porte ouverte en
+              restant sur un bouton pendant que l’autre rejoint une étoile. Ils
+              utilisent la même politique avec des observations différentes. La
+              récompense partagée valorise les deux rôles.
+            </p>
+            <p lang="en">
+              Open a built Starteam project in Studio. Inspect the five stages
+              under <strong>Environment → Curriculum</strong>, then click
+              <strong>Train</strong>. A drop in return can coincide with a
+              harder stage. Check the trained team from the Starteam folder and
+              read <code>caught.rate</code>, the fraction of games where it
+              reached the star.
+            </p>
+            <p lang="fr">
+              Ouvrez un projet Starteam compilé dans Studio. Examinez les cinq
+              étapes dans <strong>Environment → Curriculum</strong>, puis
+              cliquez sur <strong>Train</strong>. Une baisse du score peut
+              coïncider avec une difficulté accrue. Depuis le dossier Starteam,
+              évaluez l’équipe entraînée et lisez <code>caught.rate</code>, la
+              proportion de parties où elle a atteint l’étoile.
+            </p>
+            <pre><code>ppokit-run eval --project . --suite starteam_confirmation</code></pre>
+          </section>
+          <section id="loop">
+            <small>03 &nbsp; / &nbsp; C++17</small>
+            <h2 lang="en">Keep your simulation loop</h2>
+            <h2 lang="fr">Conserver votre boucle de simulation</h2>
+            <p lang="en">
+              For a simulator that owns its main loop, link the target to
+              <code>PPOKit::Host</code> as in the Catch example. Create one
+              <code>ppokit::host::Agent</code> before the loop. Check the sizes
+              and order of inputs and outputs against <code>task.json</code>.
+            </p>
+            <p lang="fr">
+              Si le simulateur pilote la boucle, liez la cible à
+              <code>PPOKit::Host</code> comme dans l’exemple Catch. Créez un
+              <code>ppokit::host::Agent</code> avant la boucle. Vérifiez la
+              taille et l’ordre des entrées et sorties dans
+              <code>task.json</code>.
+            </p>
+            <pre><code>find_package(PPOStudio CONFIG REQUIRED)
+target_link_libraries(my_program PRIVATE PPOKit::Host)</code></pre>
+            <p lang="en">
+              After creating the CMake target <code>my_program</code>, use the
+              two lines above. At each step, call <code>Act</code>, advance the
+              simulation, then call <code>Learn</code> with the reward, step
+              status and new observation <strong>before resetting</strong>. Use
+              <code>Terminated</code> for a true ending and
+              <code>Truncated</code> for a time limit.
+            </p>
+            <p lang="fr">
+              Placez ces deux lignes après la création de la cible CMake
+              <code>my_program</code>. À chaque pas, appelez <code>Act</code>,
+              avancez la simulation puis appelez <code>Learn</code> avec la
+              récompense, l’état de fin et la nouvelle observation
+              <strong>avant la réinitialisation</strong>. Utilisez
+              <code>Terminated</code> pour une fin réelle et
+              <code>Truncated</code> pour une limite de temps.
+            </p>
+          </section>
+          <section id="export">
+            <small>04 &nbsp; / &nbsp; C99</small>
+            <h2 lang="en">Run the agent without PPOStudio</h2>
+            <h2 lang="fr">Exécuter l’agent sans PPOStudio</h2>
+            <p lang="en">
+              Return to the trained <code>mypong</code> project. Export uses the
+              best saved policy when available and otherwise picks the latest
+              one.
+            </p>
+            <p lang="fr">
+              Revenez dans le projet <code>mypong</code> entraîné. L’export
+              utilise la meilleure politique sauvegardée si elle existe, sinon
+              la plus récente.
+            </p>
+            <pre><code>ppokit-run export --project . --output pong_policy.h</code></pre>
+            <p lang="en">
+              Run <code>pong_policy_test.c</code> on the target machine and
+              check memory requirements in <code>pong_policy_report.md</code>.
+              Your application only needs <code>pong_policy.h</code>. Define
+              <code>POLICY_IMPLEMENTATION</code> before including it in exactly
+              one source file.
+            </p>
+            <p lang="fr">
+              Exécutez le test <code>pong_policy_test.c</code> sur la cible et
+              consultez la mémoire requise dans
+              <code>pong_policy_report.md</code>. L’application utilise
+              uniquement <code>pong_policy.h</code>. Définissez
+              <code>POLICY_IMPLEMENTATION</code> avant d’inclure cet en-tête
+              dans un seul fichier source.
+            </p>
+          </section>
+          <a href="./index.html">← PPOStudio</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PPOStudio — PPO & MAPPO</title>
+    <meta
+      name="description"
+      content="Entraînez des agents dans vos jeux et simulations, inspectez leurs décisions et exportez leur politique en C99."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="./"
+          ><img src="mark.svg" alt="" width="34" height="34" />PPO<span
+            >Studio</span
+          ></a
+        >
+        <div class="links">
+          <a href="#studio">Studio</a
+          ><a href="#gallery" data-en="Demos">Démos</a
+          ><a href="guides.html">Guides</a><a href="#versions">Versions</a>
+        </div>
+        <a id="locale" href="?lang=en" aria-label="English">EN</a
+        ><a class="button small" href="downloads.html"
+          ><span data-en="Downloads">Téléchargements</span> <b>↓</b></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div class="art"><canvas aria-hidden="true"></canvas></div>
+          <div class="intro">
+            <div class="tag">
+              <i></i
+              ><span data-en="Reinforcement learning"
+                >Apprentissage par renforcement</span
+              >
+            </div>
+            <h1 data-en="Train agents.<br><em>See them learn.</em>">
+              Entraînez vos IA.<br /><em>Observez-les.</em>
+            </h1>
+            <p
+              data-en="Build a network, train one agent or a team in your simulation, then export the trained policy to C99."
+            >
+              Dessinez un réseau, entraînez un agent ou une équipe dans votre
+              simulation, puis exportez la politique apprise en C99.
+            </p>
+            <div class="actions">
+              <a href="downloads.html" class="button"
+                ><span>Studio & SDK</span> ↓</a
+              ><a class="outline" href="#gallery"
+                ><span data-en="Watch demos">Voir les démos</span> ▷</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="studio">
+        <div class="tabrow">
+          <div class="tag">PPOStudio</div>
+          <div class="tabs"></div>
+        </div>
+        <button class="shot" aria-label="Zoom">
+          <img src="media/demo.png" alt="PPOStudio" /><span>⤢</span>
+        </button>
+        <p class="caption"></p>
+      </section>
+      <section class="wrap block" id="gallery">
+        <div class="tag">PPO / MAPPO</div>
+        <h2 data-en="Before and after training">Avant et après entraînement</h2>
+        <p data-en="Choose a simulation to compare the agent’s behaviour.">
+          Choisissez une simulation pour comparer le comportement des agents.
+        </p>
+        <div class="gallery"></div>
+      </section>
+      <section class="block split wrap">
+        <div>
+          <div class="tag">C++17 · Python · C99</div>
+          <h2 data-en="Keep your simulation loop">
+            Gardez votre boucle de simulation
+          </h2>
+          <p
+            data-en="Call Act before the simulation step and Learn after it. Explore the guide for the full C++ integration."
+          >
+            Appelez Act avant le pas de simulation et Learn après. Le guide
+            détaille l’intégration C++ du Hosted Trainer.
+          </p>
+          <a class="outline" href="guides.html#loop" data-en="Read the guide →"
+            >Consulter le guide →</a
+          >
+        </div>
+        <pre><small>C++17  /  Hosted Trainer</small>
+<code><em>agent.Act</em>(game.Look().data(), &amp;key);
+game.Step(static_cast&lt;int&gt;(key));
+using End = ppokit::host::StepEnd;
+<em>agent.Learn</em>(game.Rewards().data(),
+    game.Over() ? End::Terminated
+                : End::Running,
+    game.Look().data());</code></pre>
+      </section>
+      <section class="wrap block" id="versions">
+        <div class="tag">Changelog</div>
+        <h2 data-en="Version history">Historique des versions</h2>
+        <div class="history"></div>
+        <button class="outline" id="older" data-en="Earlier versions ↓">
+          Versions précédentes ↓
+        </button>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        © 2026 benoitfragit
+        <a href="LICENSE.txt" data-en="Noncommercial licence"
+          >Licence non commerciale</a
+        ><a href="https://github.com/benoitfragit/ppostudio-production/issues"
+          >Support ↗</a
+        >
+      </div>
+    </footer>
+    <dialog>
+      <button aria-label="Close">×</button><img alt="" />
+      <p></p>
+    </dialog>
+  </body>
+</html>

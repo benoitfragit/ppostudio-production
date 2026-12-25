@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Téléchargements · PPOStudio</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="downloads.css" />
+    <script defer src="downloads.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./index.html" id="home"
+        ><img src="mark.svg" width="34" height="34" alt="" />PPO<span
+          >Studio</span
+        ></a
+      ><a href="?lang=en" id="lang" lang="en" aria-label="English">EN</a>
+    </header>
+    <main>
+      <h1 data-en="Downloads">Téléchargements</h1>
+      <p
+        data-en="Use the Runtime to run an agent or the C++ SDK to integrate one into your simulation."
+      >
+        Choisissez le Runtime pour exécuter un agent ou le SDK C++ pour
+        l’intégrer à votre simulation.
+      </p>
+      <section aria-label="Packages">
+        <div class="filters">
+          <label
+            ><span data-en="Product">Produit</span
+            ><select id="product">
+              <option value="" data-en="All products">Tous les produits</option>
+              <option value="runtime">Runtime</option>
+              <option value="sdk">SDK C++</option>
+            </select></label
+          >
+          <label
+            ><span data-en="Platform">Système</span
+            ><select id="os">
+              <option value="" data-en="All systems">Tous les systèmes</option>
+              <option value="windows">Windows</option>
+              <option value="linux">Linux</option>
+            </select></label
+          >
+          <label
+            >Architecture<select id="arch">
+              <option value="" data-en="All architectures">Toutes</option>
+              <option value="x64">x64</option>
+              <option value="x86">x86 (32 bits)</option>
+            </select></label
+          >
+        </div>
+        <p class="hint" id="detected"></p>
+        <div id="results" role="status">
+          <noscript
+            >Activez JavaScript pour accéder au catalogue. Enable JavaScript to
+            view the catalog.</noscript
+          >
+        </div>
+      </section>
+      <section class="verify" id="verify">
+        <h2 data-en="Check a file">Vérifier un fichier</h2>
+        <p
+          data-en="Compare a file with a trusted SHA-256 digest. The file stays on this device. A match does not rule out malware."
+        >
+          Comparez un fichier à une empreinte SHA-256 de confiance. Le fichier
+          reste sur votre appareil. Une correspondance ne garantit pas l’absence
+          de virus.
+        </p>
+        <form>
+          <label
+            ><span data-en="Expected SHA-256">SHA-256 attendu</span>
+            <input
+              id="expected"
+              required
+              pattern="[a-fA-F0-9]{64}"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="64 caractères hexadécimaux"
+              data-placeholder="64 hexadecimal characters"
+          /></label>
+          <label
+            ><span data-en="Local file · up to 256 MiB"
+              >Fichier local · 256 Mio maximum</span
+            >
+            <input id="file" type="file" required
+          /></label>
+          <button data-en="Compare">Comparer</button>
+          <output id="result" aria-live="polite"></output>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
