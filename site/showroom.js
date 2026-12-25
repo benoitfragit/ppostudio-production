@@ -27,8 +27,8 @@ const showroom = (t, at) => ({
                 "The runway changes place and direction in every game.",
               ),
               t(
-                "95 parties gagnées sur 100, sur des départs jamais vus.",
-                "95 games won out of 100, on starts it had never seen.",
+                "Il réussit aussi sur des départs qu’il n’a jamais vus.",
+                "It also succeeds on starts it had never seen.",
               ),
             ],
             film: "flight-landing",
@@ -155,10 +155,6 @@ const showroom = (t, at) => ({
               "The Blues learned by themselves to leave their circuit and face the Reds, whose rules are written by hand.",
             ),
             list: [
-              t(
-                "86 parties gagnées sur 100, jamais vues à l’entraînement.",
-                "86 games won out of 100, never seen in training.",
-              ),
               t(
                 "Une vraie partie, redessinée en 3D et accélérée. Les avions sont agrandis pour rester visibles.",
                 "A real game, drawn again in 3D and sped up. The aircraft are enlarged so that you can see them.",
