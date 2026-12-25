@@ -59,11 +59,11 @@ print(total, 'steps,', len(entries), 'bilingual reference entries')
 
 # The upstream repository is private, and version 2 has other headers: the site must not send anyone there.
 for path in Path('site').rglob('*'):
-    if path.suffix not in {'.html', '.js', '.json', '.txt'} or path.name == 'LICENSE.txt':
+    if path.suffix not in {'.html', '.js', '.json', '.txt', '.md'} or path.name == 'LICENSE.txt':
         continue
     text = path.read_text()
     for old in ('github.com/benoitfragit/PpoStudio', 'git clone', 'PPOStudio 1.3'):
         assert old not in text, f'{path}: {old}'
-    if path.name != 'reference.json':  # it explains the move from 1.x
+    if path.name not in ('reference.json', 'compatibility.md', 'troubleshooting.md'):  # they explain the move from 1.x
         assert 'runtime/collector.hpp' not in text and 'runtime/rollout.hpp' not in text, path
 print('No link to the private repository, no 1.x header')

@@ -51,3 +51,13 @@ Each lesson has bilingual instructions and an expected result. The tutorial
 list resumes at the first unchecked step. Completion and command platform
 preferences use browser storage. When writes fail, completion lasts only
 while the learning page stays open.
+
+## Complete guides
+
+site/manual/ holds the complete guides in English: tutorials, problem solving and reference. It is their only source.
+manual.html shows them with the parser in site/vendor/, and manual.js lists them. The guides can name another
+page (`../guides/x.md`), a title (`#title`), an example of the site (`../../examples/starbot`) or a page of the site
+(`../../downloads.html`). The browser tests refuse a link, a picture or a page that leads nowhere.
+
+The build repository types the code of `tutorials/from-scratch.md`, `from-scratch-team.md` and `python-games.md` in its CI:
+keep their code blocks complete and in order.

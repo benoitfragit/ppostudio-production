@@ -557,6 +557,17 @@ async function lesson(parent, id, number) {
     }
   };
 }
+function manual(parent) {
+  link(
+    node(parent, "div", "", "actions"),
+    t(
+      "Tout lire : les guides complets →",
+      "Read it all: the complete guides →",
+    ),
+    "manual.html?lang=" + lang,
+    "outline",
+  );
+}
 async function example(parent, id, file) {
   const content = await json("examples/" + id);
   const [initial, step] = file.split("?step=");
@@ -708,8 +719,10 @@ async function render() {
       await lesson(root, id, rest[0]);
     else if (route === "example" && Object.hasOwn(projects, id))
       await example(root, id, rest.join("/"));
-    else if (section === "reference") await reference(root, id);
-    else if (section === "examples") {
+    else if (section === "reference") {
+      await reference(root, id);
+      manual(root);
+    } else if (section === "examples") {
       heading(
         root,
         t("Exemples à explorer", "Explore the examples"),
@@ -731,6 +744,7 @@ async function render() {
         t("Tutoriels", "Tutorials"),
       );
       courses(root);
+      manual(root);
     }
   } catch (error) {
     node(

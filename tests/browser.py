@@ -1,8 +1,11 @@
 """Run from the checkout root, including the project subdirectory in URLs."""
 import hashlib
 import http.server
+import json
 import os
+import pathlib
 import threading
+from urllib.parse import parse_qsl, unquote, urlparse
 from playwright.sync_api import sync_playwright
 import stub
 
@@ -24,7 +27,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak'):
+            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak', 'manual'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -137,6 +140,38 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.locator('summary').first.click()
             assert page.locator('details[open]').count() == 1
             assert page.evaluate('document.documentElement.scrollWidth') <= width
+    # The complete guides: every page opens, and every link and picture leads somewhere.
+    listed, titles, targets = set(), {}, set()
+    for width in (1380, 360):
+        page.set_viewport_size(dict(width=width, height=890))
+        page.goto(f'{root}manual.html?lang=en')
+        names = page.eval_on_selector_all('.shelf a', 'all => all.map(a => new URL(a.href).searchParams.get("page"))')
+        listed = {f'site/manual/{name}.md' for name in names}
+        for name in names:
+            page.goto(f'{root}manual.html?lang=en&page={name}')
+            page.wait_for_selector('article h1')
+            assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
+            titles[name] = set(page.eval_on_selector_all('article [id]', 'all => all.map(e => e.id)'))
+            targets |= {(name, h) for h in page.eval_on_selector_all(
+                'article a', 'all => all.map(a => a.getAttribute("href"))')}
+            for picture in page.eval_on_selector_all('article img', 'all => all.map(i => i.getAttribute("src"))'):
+                assert os.path.isfile('site/' + picture), (name, picture)
+    assert listed == {p.as_posix() for p in pathlib.Path('site/manual').rglob('*.md')}
+    for name, href in targets:
+        url = urlparse(href)
+        if url.scheme:
+            continue
+        query = dict(parse_qsl(url.query))
+        if url.path in ('', 'manual.html'):
+            goal = query.get('page', name)
+            assert goal in titles, (name, href)
+            assert not url.fragment or unquote(url.fragment) in titles[goal], (name, href)
+        elif url.path == 'learn.html':
+            _, kit, *path = url.fragment.split('/', 2)
+            files = json.loads(pathlib.Path(f'site/examples/{kit}.json').read_text())
+            assert not path or path[0] in files, (name, href)
+        else:
+            assert os.path.isfile('site/' + url.path), (name, href)
     page.goto(f'{root}learn.html?lang=fr#lesson/pong')
     page.evaluate("() => { Storage.prototype.setItem = () => { throw Error('denied') } }")
     page.locator('.pager .cta').click()
@@ -241,4 +276,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Eight pages, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Nine pages, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
