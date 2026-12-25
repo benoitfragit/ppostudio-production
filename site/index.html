@@ -3,10 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PPOStudio · Entraînez une IA à jouer à votre jeu</title>
+    <title data-english="PPOStudio · Train an AI for your game (PPO, MAPPO)"
+      >PPOStudio · Entraînez l’IA de votre jeu (PPO, MAPPO)</title
+    >
     <meta
       name="description"
-      content="Apprenez à une IA à jouer à votre jeu et regardez-la progresser. Application gratuite pour un usage non commercial, Windows et Linux."
+      content="Une IA apprend à jouer à votre jeu, en Python ou en C++, et vous la regardez progresser. Apprentissage par renforcement sur Windows et Linux, gratuit pour un usage non commercial."
+      data-english="An AI learns to play your game, in Python or C++, and you watch it improve. Reinforcement learning on Windows and Linux, free for noncommercial use."
     />
     <meta
       property="og:title"
@@ -21,8 +24,41 @@
       content="https://benoitfragit.github.io/ppostudio-production/media/share.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "PPOStudio",
+          "url": "https://benoitfragit.github.io/ppostudio-production/",
+          "description": "Train an AI to play your game with reinforcement learning (PPO and MAPPO), in C++ or Python.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows, Linux",
+          "image": "https://benoitfragit.github.io/ppostudio-production/media/share.png",
+          "downloadUrl": "https://benoitfragit.github.io/ppostudio-production/downloads.html",
+          "license": "https://benoitfragit.github.io/ppostudio-production/LICENSE.txt",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR",
+            "description": "Free for noncommercial use. Companies need a commercial licence."
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          "name": "PPOStudio: a robot before and after its training",
+          "description": "The same two-legged robot falls at once before its training, and runs after a few minutes of reinforcement learning in PPOStudio.",
+          "thumbnailUrl": "https://benoitfragit.github.io/ppostudio-production/replays/before-after.jpg",
+          "contentUrl": "https://benoitfragit.github.io/ppostudio-production/replays/before-after.mp4",
+          "uploadDate": "2026-12-25T18:00:00+01:00",
+          "duration": "PT8S"
+        }
+      ]
+    </script>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="seo.js"></script>
     <script src="catalog.js" defer></script>
     <script src="app.js" defer></script>
     <link rel="stylesheet" href="navigation.css" />
@@ -35,7 +71,7 @@
         <div class="wrap">
           <div class="art"><canvas aria-hidden="true"></canvas></div>
           <div class="intro">
-            <div class="tag"><i></i>Windows &nbsp;·&nbsp; Linux</div>
+            <div class="tag"><i></i>PPO &nbsp;·&nbsp; MAPPO &nbsp;·&nbsp; Windows &nbsp;·&nbsp; Linux</div>
             <h1 data-en="Train your AI.<br><em>Watch it learn.</em>">
               Entraînez votre IA.<br /><em>Regardez-la apprendre.</em>
             </h1>
@@ -145,7 +181,7 @@
         <div class="actions">
           <a
             class="button"
-            href="example.html#pong/build"
+            href="example.html?game=pong#build"
             data-en="Draw your first network →"
             >Dessinez votre premier réseau →</a
           ><a
@@ -199,11 +235,16 @@ game.Step(static_cast&lt;int&gt;(key));
         </h2>
         <div class="plans">
           <div>
-            <small data-en="Personal">Personnel</small>
+            <small data-en="Noncommercial">Non commercial</small>
             <strong data-en="Free">Gratuit</strong>
             <ul>
-              <li data-en="Personal projects, study, research and teaching">
-                Projets personnels, études, recherche et enseignement
+              <li data-en="Personal projects and study, with no commercial aim">
+                Projets personnels et études, sans but commercial
+              </li>
+              <li
+                data-en="Schools, public research, charities and public services"
+              >
+                Écoles, recherche publique, associations et services publics
               </li>
               <li data-en="The whole application and the C++ SDK">
                 Toute l’application et le SDK C++
@@ -223,8 +264,8 @@ game.Step(static_cast&lt;int&gt;(key));
               <li data-en="Sell a game or a product that contains your agent">
                 Vendez un jeu ou un produit qui contient votre agent
               </li>
-              <li data-en="Use PPOStudio in your company">
-                Utilisez PPOStudio dans votre entreprise
+              <li data-en="Use PPOStudio in your company, even in-house">
+                Utilisez PPOStudio dans votre entreprise, même en interne
               </li>
               <li data-en="Written terms that fit your project">
                 Des conditions écrites, adaptées à votre projet
@@ -250,6 +291,14 @@ game.Step(static_cast&lt;int&gt;(key));
             </p>
           </div>
         </div>
+        <p
+          class="company"
+          data-en="<b>In a company, the licence comes first.</b> There is no free trial: testing PPOStudio at work already needs a commercial licence. Write to us before you install it."
+        >
+          <b>En entreprise, la licence vient d’abord.</b> Il n’y a pas d’essai
+          gratuit : tester PPOStudio au travail demande déjà une licence
+          commerciale. Écrivez-nous avant de l’installer.
+        </p>
       </section>
       <section class="wrap block" id="versions">
         <h2>Versions</h2>

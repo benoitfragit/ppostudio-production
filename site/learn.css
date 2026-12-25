@@ -415,7 +415,7 @@ a.card[hidden],
 .skip[hidden] {
   display: none;
 }
-.cards.courses:has(.card:nth-child(4):last-child) {
+.cards.courses {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-top: 30px;
@@ -773,7 +773,7 @@ details {
   scroll-margin-top: 85px;
 }
 @media (max-width: 850px) {
-  .cards.courses:has(.card:nth-child(4):last-child) {
+  .cards.courses {
     grid-template-columns: 1fr;
   }
   .courses .card.featured {
@@ -901,4 +901,10 @@ h2 {
 }
 .start .actions {
   margin: 0;
+}
+@media (min-width: 1051px) {
+  .cards.courses:has(> .card:nth-child(5):last-child),
+  .wall:has(> a:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

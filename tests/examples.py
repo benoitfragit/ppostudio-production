@@ -1,6 +1,7 @@
 """Validate the public exercise data and build the matching student downloads."""
 import ast
 import json
+import re
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -73,7 +74,7 @@ guide = (root.parent / 'manual/tutorials/car-racing.md').read_text(encoding='utf
 kit = json.loads((root / 'apex.json').read_text(encoding='utf-8'))
 blocks = re.findall(r'```(python|json|c)\n(.*?)\n```', guide, re.S)
 python = [text for kind, text in blocks if kind == 'python']
-assert '\n\n'.join(python[:-1]).split() == kit['game.py'].split() and python[-1].split() == kit['drive_with_c.py'].split()
+assert '\n\n'.join(python[:-1]).split() == kit['game.py'].split('\n', 2)[2].split() and python[-1].split() == kit['drive_with_c.py'].split()
 assert [text for kind, text in blocks if kind == 'c'][0].split() == kit['pilot.c'].split()
 order = ('task.json', 'network.json', 'project.json', 'training.json', 'eval/apex_validation.json', 'eval/apex_confirmation.json')
 assert [json.loads(text) for kind, text in blocks if kind == 'json'] == [json.loads(kit[name]) for name in order]

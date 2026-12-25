@@ -10,7 +10,6 @@ async function start() {
   const t = (fr, english) => (en ? english : fr);
   document.documentElement.lang = lang;
   if (en) {
-    document.title = "Download PPOStudio";
     document
       .querySelectorAll("[data-en]")
       .forEach((n) => (n.innerHTML = n.dataset.en));

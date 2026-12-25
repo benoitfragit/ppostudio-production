@@ -918,3 +918,85 @@ h2 {
   user-select: all;
   overflow-wrap: anywhere;
 }
+.plans + .company {
+  max-width: 780px;
+  margin-top: 24px;
+  padding-left: 18px;
+  border-left: 3px solid var(--mint);
+  font-size: 16px;
+}
+.company b {
+  color: #f5f8ff;
+}
+/* The labels of the film that shows the same game before and after the training. */
+.deck {
+  position: relative;
+}
+.sides {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+.sides[hidden] {
+  display: none;
+}
+.sides span {
+  justify-self: start;
+  margin-left: 12px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: #a8322d;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+.sides span + span {
+  background: var(--mint);
+  color: #06231c;
+}
+/* On a phone, the film comes right after the title. */
+@media (max-width: 850px) {
+  .hero .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .intro {
+    display: contents;
+  }
+  .intro > * {
+    position: relative;
+    order: 2;
+  }
+  .intro > .tag,
+  .intro > h1 {
+    order: 0;
+  }
+  #featured {
+    order: 1;
+  }
+  .intro > p {
+    margin: 22px 0 0;
+  }
+}
+@media (max-width: 540px) {
+  .hero .wrap {
+    padding-top: 26px;
+  }
+  .intro > h1 {
+    margin: 14px 0 20px;
+  }
+  .sides {
+    top: 50px;
+  }
+  .sides span {
+    margin-left: 8px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}

@@ -24,7 +24,7 @@ simple Python. New to PPOStudio? [Flappy Bird](python-games.md) is shorter and e
 | [9](#9-take-the-driver-away-as-c) | `pilot.c`, `drive_with_c.py` | make it race without PPOStudio |
 
 The finished files are in [examples/apex](../../examples/apex). Its page shows [the film and the network drawn in
-Studio](https://benoitfragit.github.io/ppostudio-production/example.html#apex).
+Studio](https://benoitfragit.github.io/ppostudio-production/example.html?game=apex).
 
 ## 1. Install the game
 
@@ -299,7 +299,7 @@ between seven positions:
 }
 ```
 
-Would you rather draw it? The [page of the example](https://benoitfragit.github.io/ppostudio-production/example.html#apex/build)
+Would you rather draw it? The [page of the example](https://benoitfragit.github.io/ppostudio-production/example.html?game=apex#build)
 shows this network built with the mouse in Studio.
 
 ## 6. Set the training and two exams

@@ -15,6 +15,11 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def head(page):
+    """The address given to search engines, and how many languages it names."""
+    return page.locator('link[rel=canonical]').get_attribute('href'), page.locator('link[hreflang]').count()
+
+
 errors = []
 with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -31,6 +36,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
+                assert head(page) == (f'{root}{"" if name == "index" else name + ".html"}?lang={lang}', 3), page.url
+                assert (page.title() == page.locator('title').get_attribute('data-english')) == (lang == 'en'), page.url
                 if name in ('start', 'studio', 'flight', 'cloudbreak'):
                     films = page.locator('.film video')
                     assert films.count() == page.locator('.scene').count() >= 2
@@ -54,9 +61,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/{name}.{kind}'), name
-                    for card in page.locator('.wall a').evaluate_all('a => a.map(e => e.hash)'):
-                        page.goto(f'{root}example.html?lang={lang}{card}')
+                    for card in page.locator('.wall a').evaluate_all('a => a.map(e => e.search)'):
+                        page.goto(f'{root}example.html{card}')
                         page.locator('main[data-state=ready] .step').first.wait_for()
+                        assert head(page) == (f'{root}example.html{card}', 3), card
                         assert page.locator('.step').count() >= 3, card
                         assert page.locator('.steps button').count() >= 6, card
                         drawn = page.locator('.bench video').evaluate('v => v.getAttribute("poster").slice(0, -4)')
@@ -66,7 +74,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert page.evaluate('document.documentElement.scrollWidth') <= width, card
                 if name == 'index':
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
+                    assert page.locator('#featured .sides').is_visible()
                     page.locator('#featured .next').click()
+                    assert not page.locator('#featured .sides').is_visible()
                     assert page.inner_text('#featured strong') in ('Flappy en équipe', 'Flappy team')
                     page.locator('#featured .prev').click()
                     assert page.inner_text('#featured strong') == 'Walker'
@@ -107,6 +117,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             for old, new in (('', 'start.html?lang=' + lang), ('#loop', f'api.html?lang={lang}#agent'), ('#export', f'api.html?lang={lang}#export')):
                 page.goto(f'{root}guides.html?lang={lang}{old}')
                 page.wait_for_url(root + new)
+            page.goto(f'{root}example.html?lang={lang}#pong/build')
+            page.locator('main[data-state=ready] #build').wait_for()
+            assert head(page)[0] == f'{root}example.html?lang={lang}&game=pong'
+            page.locator('.nav-lang').click()
+            page.wait_for_function('l => document.documentElement.lang === l', arg='en' if lang == 'fr' else 'fr')
+
             def navigate(section):
                 if width <= 1050:
                     page.locator('.burger').click()
@@ -116,7 +132,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 4
+            assert page.locator('.card').count() == 5
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')
             for os_name in ('Windows', 'Linux'):
@@ -177,6 +193,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.goto(f'{root}manual.html?lang=en&page={name}')
             page.wait_for_selector('article h1')
             assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
+            assert head(page) == (f'{root}manual.html?lang=en&page={name}', 0), page.url
             titles[name] = set(page.eval_on_selector_all('article [id]', 'all => all.map(e => e.id)'))
             targets |= {(name, h) for h in page.eval_on_selector_all(
                 'article a', 'all => all.map(a => a.getAttribute("href"))')}

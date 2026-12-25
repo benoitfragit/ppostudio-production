@@ -549,7 +549,7 @@ async function example(parent, id, file) {
   file = initial;
   const [name, tech, desc] = projects[id];
   const row = node(parent, "div", "", "crumb");
-  link(row, "← " + names.examples, "example.html?lang=" + lang + "#" + id);
+  link(row, "← " + names.examples, "example.html?lang=" + lang + "&game=" + id);
   node(row, "span", "/");
   node(row, "strong", name);
   kit(row, id);

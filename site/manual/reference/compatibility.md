@@ -47,7 +47,7 @@ otherwise the files that 2.0 no longer has stay there, rl_tools among them.
 | `GraphLearner` or `HostedTrainer` to train inside a program | `host::Agent` in `ppokit/host/agent.hpp`, or `network::Learner` and `network::TeamLearner` |
 | a network library built with `ppokit_add_network_library` | `ppokit_graph_network`, the same for every project |
 | `core/gae.hpp`, `graph/`, `heads/` or another header of the engine | no replacement: `ppokit_graph_network` does this work |
-| `PPOKit::BackendRltools`, `RLtools::Core` | bring rl_tools yourself; `ppokit_generate_networks` still writes its types |
+| `PPOKit::BackendRltools`, `RLtools::Core` | bring rl_tools yourself; `ppokit_generate_networks` still writes its types, [from a `ppokit.graph/1` file only](cmake-package.md#networks-for-rl_tools) |
 | `find_package(PPOStudio 1.0)` | `find_package(PPOStudio 2.0)`, or no number |
 | a missing name such as `std::sqrt` | include its own header, here `<cmath>`: the engine brought it before |
 
