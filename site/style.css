@@ -303,14 +303,6 @@ dialog {
   aspect-ratio: 16/9;
   object-fit: cover;
 }
-.showroom b {
-  float: right;
-  margin: 20px 24px 0 12px;
-  color: var(--mint);
-  font-size: 44px;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
 .showroom strong,
 .showroom span,
 .showroom u {
