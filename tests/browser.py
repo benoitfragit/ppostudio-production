@@ -24,10 +24,20 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'guides'):
+            for name in ('index', 'downloads', 'guides', 'start', 'studio'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
+                if name in ('start', 'studio'):
+                    films = page.locator('.film video')
+                    assert films.count() == page.locator('.scene').count() >= 8
+                    films.first.scroll_into_view_if_needed()
+                    page.wait_for_function('document.querySelector(".film video").currentTime > 0')
+                    page.locator('.keys button').first.click()
+                    assert films.first.evaluate('v => v.paused')
+                    for poster in films.evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
+                        for kind in ('jpg', 'webm', 'mp4'):
+                            assert os.path.isfile(f'site/tour/{poster}.{kind}'), poster
                 if name == 'guides':
                     assert page.locator('.copy-toolbar button').count() >= 3
                     assert page.locator('.dl').get_attribute('href').endswith('?lang=' + lang)
@@ -231,4 +241,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Four pages, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Six pages, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')

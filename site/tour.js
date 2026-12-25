@@ -1,0 +1,417 @@
+"use strict";
+const lang = (
+  new URLSearchParams(location.search).get("lang") || navigator.language
+).startsWith("fr")
+  ? "fr"
+  : "en";
+document.documentElement.lang = lang;
+const t = (fr, en) => (lang === "fr" ? fr : en);
+const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
+const pages = {
+  start: {
+    title: t("Partir de zéro", "Start from zero"),
+    intro: t(
+      "Voyez d’abord une IA apprendre, sans écrire de code. Puis suivez la création d’un jeu et de son IA, depuis un dossier vide.",
+      "First watch an AI learn, without writing any code. Then follow a game and its AI being made from an empty folder.",
+    ),
+    parts: [
+      {
+        name: t("Sans code", "No code"),
+        title: t("Votre première IA", "Your first AI"),
+        scenes: [
+          {
+            id: "open",
+            title: t("Téléchargez, ouvrez", "Download, open"),
+            text: t(
+              "Il n’y a pas d’installateur : décompressez l’archive et lancez Studio.",
+              "There is no installer: extract the archive and start Studio.",
+            ),
+            list: [
+              t("Windows : bin\\ppokit-studio.exe", "Windows: bin\\ppokit-studio.exe"),
+              t("Linux : bin/ppokit-studio", "Linux: bin/ppokit-studio"),
+              t(
+                "Cliquez sur « Watch an AI learn Pong ».",
+                "Click “Watch an AI learn Pong”.",
+              ),
+            ],
+            film: "studio-demo",
+            link: [t("Télécharger", "Download"), at("downloads")],
+          },
+          {
+            id: "pong",
+            title: t("Regardez la différence", "See the difference"),
+            text: t(
+              "À gauche, la raquette ne sait rien. À droite, la même après l’entraînement.",
+              "On the left, the paddle knows nothing. On the right, the same one after training.",
+            ),
+            film: "scratch-pong",
+          },
+        ],
+      },
+      {
+        name: t("Depuis un dossier vide", "From an empty folder"),
+        title: t("Votre propre jeu", "Your own game"),
+        intro: t(
+          "Un robot doit rejoindre une étoile en passant par une porte. Il ne connaît pas les règles : il les découvre en jouant.",
+          "A robot must reach a star through a door. It does not know the rules: it finds them by playing.",
+        ),
+        scenes: [
+          {
+            id: "code",
+            title: t("Écrivez le jeu", "Write the game"),
+            text: t(
+              "Une centaine de lignes de C++, morceau par morceau.",
+              "About a hundred lines of C++, piece by piece.",
+            ),
+            list: [
+              t("Ce que le robot voit", "What the robot sees"),
+              t("Ce qu’il peut faire", "What it can do"),
+              t("Ce qui rapporte des points", "What earns points"),
+            ],
+            film: "scratch-code",
+          },
+          {
+            id: "network",
+            title: t("Dessinez son cerveau", "Draw its brain"),
+            text: t(
+              "Posez les blocs et reliez-les à la souris. Studio signale ce qui manque.",
+              "Place the blocks and wire them with the mouse. Studio points out what is missing.",
+            ),
+            film: "studio-network",
+          },
+          {
+            id: "train",
+            title: t("Appuyez sur Train", "Press Train"),
+            text: t(
+              "La courbe monte pendant que le robot joue. Ici, tout l’entraînement dure une dizaine de secondes.",
+              "The curve rises while the robot plays. Here the whole training takes about ten seconds.",
+            ),
+            film: "studio-train",
+          },
+          {
+            id: "result",
+            title: t("Admirez le résultat", "Enjoy the result"),
+            text: t(
+              "Avant, il fonce dans le mur. Après, il trouve la porte et attrape l’étoile.",
+              "Before, it hits the wall. After, it finds the door and catches the star.",
+            ),
+            film: "scratch-result",
+          },
+        ],
+      },
+      {
+        name: t("Et après ?", "What next?"),
+        title: t("Allez plus loin", "Go further"),
+        scenes: [
+          {
+            id: "team",
+            title: t("Faites coopérer deux robots", "Make two robots cooperate"),
+            text: t(
+              "L’un tient la porte ouverte, l’autre attrape l’étoile.",
+              "One holds the door open, the other catches the star.",
+            ),
+            film: "scratch-team",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), at("learn", "#lesson/starteam")],
+          },
+          {
+            id: "python",
+            title: t("Branchez un jeu Python", "Connect a Python game"),
+            text: t(
+              "Flappy Bird, tel quel, entraîné depuis le même Studio.",
+              "Flappy Bird, as it is, trained from the same Studio.",
+            ),
+            film: "scratch-flappy",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), at("learn", "#lesson/flappy")],
+          },
+        ],
+      },
+    ],
+    next: {
+      title: t("À vous de jouer", "Your turn"),
+      text: t(
+        "Chaque étape du robot, avec le code complet et les commandes pour Windows et Linux.",
+        "Every step of the robot, with the full code and the commands for Windows and Linux.",
+      ),
+      links: [
+        [t("Créer le robot, pas à pas", "Build the robot, step by step"), at("learn", "#lesson/starbot")],
+        [t("Découvrir l’éditeur", "Discover the editor"), at("studio")],
+      ],
+    },
+  },
+  studio: {
+    title: t("L’éditeur en images", "The editor in motion"),
+    intro: t(
+      "Tout se fait dans une seule fenêtre. Chaque animation est filmée dans le vrai Studio, dont l’interface est en anglais.",
+      "Everything happens in one window. Each animation is filmed in the real Studio.",
+    ),
+    parts: [
+      {
+        name: t("Préparer", "Prepare"),
+        title: t("Décrivez le problème", "Describe the problem"),
+        scenes: [
+          {
+            id: "new",
+            title: t("Créer un projet", "Create a project"),
+            text: t(
+              "Choisissez un modèle, donnez un nom, cliquez sur « Create ».",
+              "Pick a template, give it a name, click “Create”.",
+            ),
+            film: "studio-new",
+          },
+          {
+            id: "task",
+            title: t("Régler les récompenses", "Set the rewards"),
+            text: t(
+              "« Environment » résume ce que l’IA voit, ce qu’elle commande et ce qui lui rapporte des points.",
+              "“Environment” sums up what the AI sees, what it controls and what earns it points.",
+            ),
+            list: [
+              t(
+                "Changez un poids : il s’applique au prochain entraînement.",
+                "Change a weight: it applies to the next training.",
+              ),
+            ],
+            film: "studio-task",
+          },
+          {
+            id: "network",
+            title: t("Dessiner le réseau", "Draw the network"),
+            text: t(
+              "« + Add block » ouvre les blocs. Tirez un fil d’une sortie vers une entrée.",
+              "“+ Add block” opens the blocks. Pull a wire from an output to an input.",
+            ),
+            list: [
+              t(
+                "« Ready to train » : le dessin est complet.",
+                "“Ready to train”: the drawing is complete.",
+              ),
+            ],
+            film: "studio-network",
+          },
+          {
+            id: "curriculum",
+            title: t("Augmenter la difficulté", "Raise the difficulty"),
+            text: t(
+              "« Curriculum » commence par une grande porte, puis la rétrécit dès que l’IA réussit.",
+              "“Curriculum” starts with a wide door and narrows it as soon as the AI succeeds.",
+            ),
+            film: "studio-curriculum",
+          },
+        ],
+      },
+      {
+        name: t("Entraîner", "Train"),
+        title: t("Regardez-la apprendre", "Watch it learn"),
+        scenes: [
+          {
+            id: "settings",
+            title: t("Régler l’entraînement", "Tune the training"),
+            text: t(
+              "Cinq réglages suffisent pour commencer. Le « ? » explique chacun d’eux.",
+              "Five settings are enough to start. The “?” explains each of them.",
+            ),
+            film: "studio-settings",
+          },
+          {
+            id: "train",
+            title: t("Lancer et suivre", "Start and follow"),
+            text: t(
+              "« Train » démarre tout. La courbe, le diagnostic et le jeu avancent ensemble.",
+              "“Train” starts everything. The curve, the diagnosis and the game move together.",
+            ),
+            list: [
+              t(
+                "« Pause » et « Stop » sont en haut à droite.",
+                "“Pause” and “Stop” are at the top right.",
+              ),
+            ],
+            film: "studio-train",
+          },
+        ],
+      },
+      {
+        name: t("Comprendre", "Understand"),
+        title: t("Vérifiez ce qu’elle sait faire", "Check what it can do"),
+        scenes: [
+          {
+            id: "evaluation",
+            title: t("Lui faire passer un examen", "Give it an exam"),
+            text: t(
+              "« Evaluate » la fait jouer une série de parties, ici 64, et compare son score à votre objectif.",
+              "“Evaluate” makes it play a series of games, 64 here, and compares its score with your goal.",
+            ),
+            film: "studio-evaluation",
+          },
+          {
+            id: "play",
+            title: t("La voir jouer", "Watch it play"),
+            text: t(
+              "« Play » lance le meilleur modèle dans une fenêtre à part.",
+              "“Play” runs the best model in its own window.",
+            ),
+            film: "studio-play",
+          },
+          {
+            id: "timemachine",
+            title: t("Remonter le temps", "Go back in time"),
+            text: t(
+              "Dans « Training », ouvrez « Time machine » et cliquez sur « Build timeline ».",
+              "In “Training”, open “Time machine” and click “Build timeline”.",
+            ),
+            list: [
+              t(
+                "Faites glisser le curseur, puis cliquez sur « Play ».",
+                "Drag the slider, then click “Play”.",
+              ),
+            ],
+            film: "studio-timemachine",
+          },
+          {
+            id: "xray",
+            title: t("Lire dans ses pensées", "Read its mind"),
+            text: t(
+              "Pendant une rediffusion, la touche X montre ce qu’elle voit et ce qu’elle hésite à faire.",
+              "During a replay, the X key shows what it sees and what it hesitates to do.",
+            ),
+            film: "studio-xray",
+          },
+        ],
+      },
+    ],
+    next: {
+      title: t("Essayez-le", "Try it"),
+      text: t(
+        "La démo Pong apprend sous vos yeux, sans rien régler.",
+        "The Pong demo learns before your eyes, with nothing to set.",
+      ),
+      links: [
+        [t("Télécharger PPOStudio", "Download PPOStudio"), at("downloads")],
+        [t("Partir de zéro", "Start from zero"), at("start")],
+      ],
+    },
+  },
+};
+const sizes = {
+  "scratch-code": [1100, 560],
+  "scratch-flappy": [900, 564],
+  "scratch-pong": [900, 486],
+  "scratch-result": [832, 444],
+  "scratch-team": [884, 464],
+  "studio-curriculum": [1120, 630],
+  "studio-demo": [1120, 630],
+  "studio-evaluation": [1120, 630],
+  "studio-network": [900, 592],
+  "studio-new": [1120, 630],
+  "studio-play": [1400, 572],
+  "studio-settings": [1120, 630],
+  "studio-task": [1120, 630],
+  "studio-timemachine": [1400, 572],
+  "studio-train": [1120, 630],
+  "studio-xray": [1120, 660],
+};
+const page = pages[document.body.dataset.tour];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function node(parent, tag, text = "", cls = "") {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+function link(parent, [label, href], cls) {
+  const a = node(parent, "a", label, cls);
+  a.href = href;
+  return a;
+}
+// A film plays while it is on the screen, unless the reader stopped it.
+const stopped = new WeakSet();
+const watcher = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (!isIntersecting) target.pause();
+      else if (!stopped.has(target)) target.play().catch(() => {});
+  },
+  { threshold: 0.35 },
+);
+function film(parent, name, title) {
+  const box = node(parent, "div", "", "film");
+  const video = node(box, "video");
+  [video.width, video.height] = sizes[name];
+  video.muted = video.loop = video.playsInline = true;
+  video.preload = "none";
+  video.poster = "tour/" + name + ".jpg";
+  video.setAttribute("aria-label", title);
+  for (const type of ["webm", "mp4"]) {
+    const source = node(video, "source");
+    source.src = "tour/" + name + "." + type;
+    source.type = "video/" + type;
+  }
+  const keys = node(box, "div", "", "keys");
+  const toggle = node(keys, "button");
+  const draw = () => {
+    toggle.textContent = video.paused ? "▶" : "❚❚";
+    toggle.setAttribute(
+      "aria-label",
+      (video.paused ? t("Lire", "Play") : t("Mettre en pause", "Pause")) +
+        " · " +
+        title,
+    );
+  };
+  toggle.onclick = () => {
+    if (video.paused) {
+      stopped.delete(video);
+      video.play().catch(() => {});
+    } else {
+      stopped.add(video);
+      video.pause();
+    }
+  };
+  video.onplay = video.onpause = draw;
+  draw();
+  const large = node(keys, "button", "⤢");
+  large.setAttribute(
+    "aria-label",
+    t("Plein écran", "Full screen") + " · " + title,
+  );
+  large.onclick = () => {
+    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+    else video.webkitEnterFullscreen?.();
+  };
+  if (calm) stopped.add(video);
+  watcher.observe(video);
+}
+const main = document.querySelector("main");
+main.replaceChildren();
+document.title = page.title + " · PPOStudio";
+node(main, "h1", page.title);
+node(main, "p", page.intro, "intro");
+const hop = node(main, "nav", "", "hop");
+hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
+let number = 0;
+for (const part of page.parts) {
+  const section = node(main, "section", "", "part");
+  node(section, "small", part.name);
+  node(section, "h2", part.title);
+  if (part.intro) node(section, "p", part.intro, "intro");
+  for (const scene of part.scenes) {
+    const row = node(section, "div", "", "scene");
+    row.id = scene.id;
+    const words = node(row, "div");
+    node(words, "b", String(++number));
+    node(words, "h3", scene.title);
+    node(words, "p", scene.text);
+    if (scene.list) {
+      const list = node(words, "ul");
+      for (const item of scene.list) node(list, "li", item);
+    }
+    if (scene.link) link(node(words, "div", "", "actions"), scene.link, "outline");
+    film(row, scene.film, scene.title);
+    link(hop, [scene.title, "#" + scene.id]);
+  }
+}
+const next = node(main, "section", "", "next");
+node(next, "h2", page.next.title);
+node(next, "p", page.next.text);
+const actions = node(next, "div", "", "actions");
+page.next.links.forEach((l, i) => link(actions, l, i ? "outline" : "cta"));
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

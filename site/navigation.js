@@ -32,6 +32,8 @@
     t("Navigation principale", "Main navigation"),
   );
   const routes = [
+    ["start", "", t("Débuter", "Start")],
+    ["studio", "", t("L’éditeur", "The editor")],
     ["index", "#gallery", t("Démos", "Demos")],
     ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
     ["learn", "#examples", t("Exemples", "Examples")],
@@ -87,7 +89,7 @@
           ? ""
           : route;
     links.forEach((a, i) => {
-      if (routes[i][0] === page && routes[i][1] === current)
+      if (routes[i][0] === page && (!routes[i][1] || routes[i][1] === current))
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
