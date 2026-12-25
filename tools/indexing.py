@@ -24,7 +24,7 @@ def pages():
         return {lang: f'{BASE}{name}?lang={lang}{part}' for lang in ('fr', 'en')}
 
     yield 'index.html', both('')
-    for name in ('start', 'studio', 'example', 'learn', 'manual', 'api', 'flight', 'cloudbreak', 'downloads'):
+    for name in ('start', 'studio', 'models', 'example', 'learn', 'manual', 'api', 'flight', 'cloudbreak', 'downloads'):
         yield name + '.html', both(name + '.html')
     for folder in ('examples', 'advanced'):
         for kit in sorted((SITE / folder).glob('*.json')):

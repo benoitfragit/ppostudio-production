@@ -167,6 +167,44 @@
           >
         </div>
       </section>
+      <section class="block split drawn wrap" id="editor">
+        <div>
+          <h2 data-en="Draw its brain with the mouse">
+            Dessinez son cerveau à la souris
+          </h2>
+          <p
+            data-en="Add blocks, wire them, start the training. The editor tells you what is missing, and no line of code is needed."
+          >
+            Ajoutez des blocs, reliez-les, lancez l’entraînement. L’éditeur vous
+            dit ce qui manque, sans une ligne de code.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              href="example.html?game=pong#build"
+              data-en="Draw your first network →"
+              >Dessinez votre premier réseau →</a
+            ><a
+              class="outline"
+              href="studio.html"
+              data-en="The editor in motion"
+              >L’éditeur en images</a
+            >
+          </div>
+        </div>
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          width="1050"
+          height="590"
+          poster="replays/net-starteam.jpg"
+        >
+          <source src="replays/net-starteam.webm" type="video/webm" />
+          <source src="replays/net-starteam.mp4" type="video/mp4" />
+        </video>
+      </section>
       <section class="wrap block" id="studio">
         <div class="tabrow">
           <h2 data-en="See everything it learns">
@@ -178,19 +216,6 @@
           <img src="media/demo.png" alt="PPOStudio" /><span>⤢</span>
         </button>
         <p class="caption"></p>
-        <div class="actions">
-          <a
-            class="button"
-            href="example.html?game=pong#build"
-            data-en="Draw your first network →"
-            >Dessinez votre premier réseau →</a
-          ><a
-            class="outline"
-            href="studio.html"
-            data-en="The editor in motion →"
-            >L’éditeur en images →</a
-          >
-        </div>
       </section>
       <section class="wrap block" id="gallery">
         <h2 data-en="Nine AIs in action">Neuf IA en action</h2>
@@ -199,8 +224,16 @@
         </p>
         <div class="gallery"></div>
         <div class="actions">
-          <a class="button" href="example.html" data-en="Explore the examples →"
-            >Explorer les exemples →</a
+          <a
+            class="button"
+            href="models.html"
+            data-en="Watch them learn, curve and film →"
+            >Les voir apprendre, courbe et vidéo →</a
+          ><a
+            class="outline"
+            href="example.html"
+            data-en="Explore the examples"
+            >Explorer les exemples</a
           ><a
             class="outline"
             href="learn.html#tutorials"
@@ -209,17 +242,31 @@
           >
         </div>
       </section>
-      <section class="block split wrap">
+      <section class="block split wrap" id="hosted">
         <div>
-          <h2 data-en="Two calls in your game">Deux appels dans votre jeu</h2>
-          <p data-en="Act chooses, Learn learns. Your game keeps its own loop.">
-            Act choisit, Learn apprend. Votre jeu garde sa propre boucle.
-          </p>
-          <a class="outline" href="api.html" data-en="See the whole SDK →"
-            >Voir tout le SDK →</a
+          <div class="tag"><i></i>Hosted Trainer &nbsp;·&nbsp; C++17</div>
+          <h2 data-en="It learns inside your game">
+            Elle apprend dans votre jeu
+          </h2>
+          <p
+            data-en="Your program keeps its loop, its engine and its pace. Act chooses, Learn learns. Studio connects to it to follow the training live."
           >
+            Votre programme garde sa boucle, son moteur et son rythme. Act
+            choisit, Learn apprend. Studio s’y branche pour suivre
+            l’entraînement en direct.
+          </p>
+          <div class="actions">
+            <a
+              class="button"
+              href="example.html?game=catch"
+              data-en="A complete example →"
+              >Un exemple complet →</a
+            ><a class="outline" href="api.html" data-en="The whole SDK"
+              >Tout le SDK</a
+            >
+          </div>
         </div>
-        <pre><small>C++17</small>
+        <pre><small>main.cpp</small>
 <code>using End = ppokit::host::StepEnd;
 
 <em>agent.Act</em>(game.Look().data(), &amp;key);

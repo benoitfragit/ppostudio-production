@@ -400,6 +400,14 @@ dialog p {
 .split > * {
   min-width: 0;
 }
+.drawn video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 16px 54px #020711aa;
+}
 .outline {
   margin-top: 24px;
 }
@@ -468,6 +476,9 @@ small {
   }
   .split {
     display: block;
+  }
+  .drawn video {
+    margin-top: 28px;
   }
 
   .tabs {

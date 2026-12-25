@@ -259,7 +259,8 @@ function player(target) {
     video.src = "replays/" + file + type;
     video.setAttribute("aria-label", name + " · " + caption);
     get("strong").textContent = name;
-    get(".deckhead span").textContent = "0" + (index + 1) + " / 06";
+    get(".deckhead span").textContent =
+      "0" + (index + 1) + " / " + String(demos.length).padStart(2, "0");
     get(".legend").textContent = caption;
     wanted = autoplay;
     refresh();
@@ -337,7 +338,9 @@ const films = new IntersectionObserver(
   },
   { threshold: 0.4 },
 );
-for (const film of document.querySelectorAll(".showroom video, .gallery video"))
+for (const film of document.querySelectorAll(
+  ".showroom video, .gallery video, .drawn video",
+))
   films.observe(film);
 const versions = [
   [
