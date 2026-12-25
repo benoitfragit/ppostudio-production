@@ -7,6 +7,7 @@ Your game is a CMake project of its own. It finds PPOStudio with `find_package`,
 
 - [With an installed PPOStudio](#with-an-installed-ppostudio)
 - [What the package provides](#what-the-package-provides)
+- [Networks for rl_tools](#networks-for-rl_tools)
 
 ## With an installed PPOStudio
 
@@ -55,6 +56,26 @@ of `ppokit_task_semantic_hash()` in your build directory through
 
 The package accepts a request for the same major version: `find_package(PPOStudio 2.0)`
 finds every 2.x and refuses 1.x. Without a number, it accepts any version.
+
+## Networks for rl_tools
+
+Most projects never need `ppokit_generate_networks`, nor the command behind it, `ppokit-codegen networks`. They serve
+one case: a C++ program that brings rl_tools, another C++ learning library, and wants the types of its networks. The types are
+those of rl_tools at commit [`63a7520`](https://github.com/rl-tools/rl-tools/tree/63a7520b2d0d967920ff14c7336ce4f7d682c21c):
+newer versions renamed them. The command reads an older format, `ppokit.graph/1`, which describes simple networks for
+continuous or yes/no actions:
+
+```json
+{
+  "schema": "ppokit.graph/1",
+  "actor":  { "model": "mlp", "hidden": { "layers": 2, "width": 64 }, "activation": "tanh" },
+  "critic": { "model": "mlp", "hidden": { "layers": 2, "width": 64 }, "activation": "tanh" }
+}
+```
+
+The `network.json` of a project, drawn in Studio or written by `ppokit-new`, uses `ppokit.graph/2`. The command
+refuses it, and nothing is missing: `ppokit-run` reads that file directly, without a generated header.
+To use a trained network in your own C code, see [Ship your agent](../guides/ship-your-agent.md).
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
