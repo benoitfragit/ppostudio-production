@@ -155,3 +155,10 @@
 .part[id] {
   scroll-margin-top: 60px;
 }
+@media (max-width: 600px) {
+  .panel video:not(:fullscreen) {
+    aspect-ratio: 9/8;
+    object-fit: cover;
+    object-position: left;
+  }
+}

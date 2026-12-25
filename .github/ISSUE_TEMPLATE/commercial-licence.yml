@@ -1,0 +1,27 @@
+name: Commercial licence / Licence commerciale
+description: Ask to use PPOStudio in a product or a company / Utiliser PPOStudio dans un produit ou une entreprise
+title: "[Licence] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This request is public. Leave out anything confidential.
+        Cette demande est publique. N'y mettez rien de confidentiel.
+  - type: input
+    id: who
+    attributes:
+      label: You or your company / Vous ou votre entreprise
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: What will you do with PPOStudio? / Que ferez-vous avec PPOStudio ?
+      placeholder: A game sold on PC, a tool used by a team... / Un jeu vendu sur PC, un outil pour une équipe...
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Team size / Taille de l'équipe
+      options: ["1", "2-10", "11-50", "50+"]

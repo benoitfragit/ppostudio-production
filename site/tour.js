@@ -364,6 +364,9 @@ const watcher = new IntersectionObserver(
 );
 function film(parent, name, title) {
   const box = node(parent, "div", "", "film");
+  // On a phone, a film with a side panel shows its scene; full screen shows it all.
+  if (/^(flight|cloudbreak-(1v1|3v3|patrol|pilot))/.test(name))
+    box.classList.add("panel");
   const video = node(box, "video");
   [video.width, video.height] = sizes[name];
   video.muted = video.loop = video.playsInline = true;

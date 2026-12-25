@@ -322,14 +322,6 @@ main[data-state="empty"] .needs {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.art img {
-  object-position: 100% 100%;
-}
 .steps h3,
 .steps p {
   padding: 0 20px;
