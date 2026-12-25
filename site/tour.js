@@ -31,7 +31,10 @@ const pages = {
               "There is no installer: extract the archive and start Studio.",
             ),
             list: [
-              t("Windows : bin\\ppokit-studio.exe", "Windows: bin\\ppokit-studio.exe"),
+              t(
+                "Windows : bin\\ppokit-studio.exe",
+                "Windows: bin\\ppokit-studio.exe",
+              ),
               t("Linux : bin/ppokit-studio", "Linux: bin/ppokit-studio"),
               t(
                 "Cliquez sur « Watch an AI learn Pong ».",
@@ -109,13 +112,19 @@ const pages = {
         scenes: [
           {
             id: "team",
-            title: t("Faites coopérer deux robots", "Make two robots cooperate"),
+            title: t(
+              "Faites coopérer deux robots",
+              "Make two robots cooperate",
+            ),
             text: t(
               "L’un tient la porte ouverte, l’autre attrape l’étoile.",
               "One holds the door open, the other catches the star.",
             ),
             film: "scratch-team",
-            link: [t("Suivre le tutoriel", "Follow the tutorial"), at("learn", "#lesson/starteam")],
+            link: [
+              t("Suivre le tutoriel", "Follow the tutorial"),
+              at("learn", "#lesson/starteam"),
+            ],
           },
           {
             id: "python",
@@ -125,7 +134,10 @@ const pages = {
               "Flappy Bird, as it is, trained from the same Studio.",
             ),
             film: "scratch-flappy",
-            link: [t("Suivre le tutoriel", "Follow the tutorial"), at("learn", "#lesson/flappy")],
+            link: [
+              t("Suivre le tutoriel", "Follow the tutorial"),
+              at("learn", "#lesson/flappy"),
+            ],
           },
         ],
       },
@@ -137,8 +149,12 @@ const pages = {
         "Every step of the robot, with the full code and the commands for Windows and Linux.",
       ),
       links: [
-        [t("Créer le robot, pas à pas", "Build the robot, step by step"), at("learn", "#lesson/starbot")],
+        [
+          t("Créer le robot, pas à pas", "Build the robot, step by step"),
+          at("learn", "#lesson/starbot"),
+        ],
         [t("Découvrir l’éditeur", "Discover the editor"), at("studio")],
+        [t("Démos avancées", "Advanced demos"), at("index", "#advanced")],
       ],
     },
   },
@@ -296,6 +312,14 @@ const pages = {
   },
 };
 const sizes = {
+  "flight-landing": [1120, 630],
+  "flight-deck": [1120, 630],
+  "cloudbreak-3v3": [1120, 630],
+  "cloudbreak-patrol": [1120, 630],
+  "cloudbreak-1v1": [1120, 630],
+  "cloudbreak-pilot": [1120, 630],
+  "cloudbreak-network": [1120, 594],
+  "cloudbreak-play": [1000, 612],
   "scratch-code": [1100, 560],
   "scratch-flappy": [900, 564],
   "scratch-pong": [900, 486],
@@ -313,6 +337,7 @@ const sizes = {
   "studio-train": [1120, 630],
   "studio-xray": [1120, 660],
 };
+if (typeof showroom === "function") Object.assign(pages, showroom(t, at));
 const page = pages[document.body.dataset.tour];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function node(parent, tag, text = "", cls = "") {
@@ -387,6 +412,7 @@ function film(parent, name, title) {
 const main = document.querySelector("main");
 main.replaceChildren();
 document.title = page.title + " · PPOStudio";
+if (page.eyebrow) node(main, "small", page.eyebrow);
 node(main, "h1", page.title);
 node(main, "p", page.intro, "intro");
 const hop = node(main, "nav", "", "hop");
@@ -394,10 +420,30 @@ hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
 let number = 0;
 for (const part of page.parts) {
   const section = node(main, "section", "", "part");
+  if (part.id) {
+    section.id = part.id;
+    link(hop, [part.name, "#" + part.id]);
+  }
   node(section, "small", part.name);
   node(section, "h2", part.title);
   if (part.intro) node(section, "p", part.intro, "intro");
-  for (const scene of part.scenes) {
+  if (part.notes) {
+    const grid = node(section, "div", "", "notes");
+    for (const [title, text] of part.notes) {
+      const note = node(grid, "div");
+      node(note, "h3", title);
+      node(note, "p", text);
+    }
+  }
+  if (part.steps) {
+    const list = node(section, "ol", "", "recipe");
+    for (const [title, text] of part.steps) {
+      const step = node(list, "li");
+      node(step, "h3", title);
+      node(step, "p", text);
+    }
+  }
+  for (const scene of part.scenes || []) {
     const row = node(section, "div", "", "scene");
     row.id = scene.id;
     const words = node(row, "div");
@@ -408,9 +454,10 @@ for (const part of page.parts) {
       const list = node(words, "ul");
       for (const item of scene.list) node(list, "li", item);
     }
-    if (scene.link) link(node(words, "div", "", "actions"), scene.link, "outline");
+    if (scene.link)
+      link(node(words, "div", "", "actions"), scene.link, "outline");
     film(row, scene.film, scene.title);
-    link(hop, [scene.title, "#" + scene.id]);
+    if (!part.id) link(hop, [scene.title, "#" + scene.id]);
   }
 }
 const next = node(main, "section", "", "next");
@@ -418,4 +465,5 @@ node(next, "h2", page.next.title);
 node(next, "p", page.next.text);
 const actions = node(next, "div", "", "actions");
 page.next.links.forEach((l, i) => link(actions, l, i ? "outline" : "cta"));
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if (location.hash)
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -109,3 +109,49 @@
   letter-spacing: -0.02em;
   margin: 14px 0 10px;
 }
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+.notes > div,
+.recipe li {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 20px 22px;
+}
+.notes h3,
+.recipe h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.recipe {
+  counter-reset: step;
+  display: grid;
+  gap: 12px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.recipe li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 70px;
+}
+.recipe li::before {
+  content: counter(step);
+  position: absolute;
+  left: 22px;
+  top: 20px;
+  color: var(--mint);
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.part[id] {
+  scroll-margin-top: 60px;
+}
