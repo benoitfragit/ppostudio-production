@@ -918,3 +918,10 @@ h2 {
   color: var(--mint);
   text-decoration: underline;
 }
+#address {
+  display: block;
+  margin: 4px 0;
+  color: #f5f8ff;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
