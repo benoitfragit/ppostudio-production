@@ -101,7 +101,7 @@ async function start() {
     }
     const compiler = {
       windows: t(
-        "Visual Studio 2022 (« Développement Desktop en C++ »)",
+        "Visual Studio 2022 (« Développement Desktop en C++ »)",
         "Visual Studio 2022 (“Desktop development with C++”)",
       ),
       linux: "GCC (sudo apt install cmake g++)",
@@ -185,8 +185,8 @@ async function start() {
       "p",
       windows
         ? t(
-            "Pour suivre les tutoriels, renommez le dossier extrait « ppostudio » et placez-le dans votre dossier personnel (C:\\Users\\votre-nom).",
-            "To follow the tutorials, rename the extracted folder “ppostudio” and move it to your home folder (C:\\Users\\your-name).",
+            "Pour suivre les tutoriels, renommez « ppostudio » le dossier qui contient « bin », et placez-le dans votre dossier personnel (C:\\Users\\votre-nom).",
+            "To follow the tutorials, rename the folder that holds “bin” to “ppostudio” and move it to your home folder (C:\\Users\\your-name).",
           )
         : t(
             "Les tutoriels utilisent ce dossier ppostudio.",
@@ -239,7 +239,7 @@ async function start() {
       target,
       "p",
       t(
-        "Nouvelle version, ou passage au SDK ? Supprimez d’abord l’ancien dossier ppostudio. Fichier introuvable ? Allez dans le dossier du téléchargement.",
+        "Nouvelle version, ou passage au SDK ? Supprimez d’abord l’ancien dossier ppostudio. Fichier introuvable ? Allez dans le dossier du téléchargement.",
         "New version, or moving to the SDK? Delete the old ppostudio folder first. File not found? Go to the folder of your download.",
       ),
       "hint",

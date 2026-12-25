@@ -59,8 +59,8 @@
           "Open “New project”, select “Pong” and name it mypong."
         ],
         [
-          "Choisissez un dossier accessible en écriture et cliquez sur « Create ».",
-          "Choose a writable folder and click “Create”."
+          "Choisissez un dossier accessible en écriture, hors de ppostudio, et cliquez sur « Create ».",
+          "Choose a writable folder outside ppostudio and click “Create”."
         ]
       ]
     },
@@ -70,8 +70,8 @@
         "Build the game"
       ],
       "body": [
-        "Il faut le SDK C++, qui contient aussi l’application : supprimez l’ancien dossier ppostudio et extrayez le SDK à sa place. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
-        "This takes the C++ SDK, which also holds the application: delete the old ppostudio folder and extract the SDK in its place. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
+        "Il faut le SDK C++, qui contient aussi l’application. Fermez Studio, supprimez l’ancien dossier ppostudio et mettez le SDK à sa place. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
+        "This takes the C++ SDK, which also holds the application. Close Studio, delete the old ppostudio folder and put the SDK in its place. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release",
