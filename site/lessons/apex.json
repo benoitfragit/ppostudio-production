@@ -197,8 +197,8 @@
     {
       "title": ["Emporter le pilote en C", "Take the driver away as C"],
       "body": [
-        "L’IA devient un fichier C99 sans PPOStudio. Ici, une petite bibliothèque la branche sur le même jeu. Sous Windows, compilez pilot.c en pilot.dll.",
-        "The AI becomes one C99 file without PPOStudio. Here, a small library plugs it into the same game. On Windows, build pilot.c as pilot.dll."
+        "L’IA devient un fichier C99 sans PPOStudio. Ici, une petite bibliothèque la branche sur le même jeu. Sous Windows, compilez pilot.c en pilot.dll. Le code suit les règles MISRA C:2012, contrôlées avec cppcheck, hors trois écarts expliqués dans le guide complet.",
+        "The AI becomes one C99 file without PPOStudio. Here, a small library plugs it into the same game. On Windows, build pilot.c as pilot.dll. The code follows the MISRA C:2012 rules, checked with cppcheck, except for three deviations explained in the complete guide."
       ],
       "file": "pilot.c",
       "code": "ppokit-run export --project . --output agent.h\ngcc -std=c99 -O2 -shared -fPIC pilot.c -o pilot.so -lm\n.venv/bin/python drive_with_c.py 4",

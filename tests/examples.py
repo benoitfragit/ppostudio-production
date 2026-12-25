@@ -86,3 +86,10 @@ assert [text for kind, text in blocks if kind == 'c'][0].split() == kit['pilot.c
 order = ('task.json', 'network.json', 'project.json', 'training.json', 'eval/apex_validation.json', 'eval/apex_confirmation.json')
 assert [json.loads(text) for kind, text in blocks if kind == 'json'] == [json.loads(kit[name]) for name in order]
 print('The racing guide holds the files of its kit')
+
+# The size and the check of the C99 file are given for every model, and agree with the page of the trained models.
+sizes = {name: int(size) for name, size in re.findall(r'^  (\w+): (\d+),$', (root.parent / 'export.js').read_text(encoding='utf-8'), re.M)}
+assert set(sizes) == set(curves)
+for name, data in curves.items():
+    assert data.get('bytes', sizes[name]) == sizes[name], name
+print('The C99 file of the', len(sizes), 'models has its size')

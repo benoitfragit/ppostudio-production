@@ -330,6 +330,7 @@ async function page(id) {
           : "";
     codeBlock(run, build + it.run, "Terminal", french);
   }
+  exportedCode(root, id);
   const result = node(root, "section", "", "topic");
   node(result, "h2", t("Le résultat mesuré", "The measured result"));
   node(result, "div", "✓ " + it.proof, "proof");

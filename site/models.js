@@ -248,6 +248,13 @@ async function independent() {
     ),
     "proof",
   );
+  misraNote(
+    words,
+    t(
+      "Le fichier C des 13 modèles de ce site est contrôlé selon MISRA C:2012 avec cppcheck : aucun autre écart que les trois assumés.",
+      "The C file of the 13 models of this site is checked against MISRA C:2012 with cppcheck: no deviation other than the three accepted ones.",
+    ),
+  );
   const links = node(words, "div", "", "hop");
   link(links, "agent.h", "play/agent.h");
   link(links, "game.js", "play/game.js");
