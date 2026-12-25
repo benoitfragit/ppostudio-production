@@ -1,0 +1,145 @@
+.codebox {
+  margin: 18px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a0f17;
+}
+.codebox > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 4px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font:
+    13px ui-monospace,
+    monospace;
+  color: #9fb3c8;
+}
+.codebox button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--mint);
+  font-size: 13px;
+}
+.codebox pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  background: none;
+  border: 0;
+  font:
+    14px/1.6 ui-monospace,
+    monospace;
+  color: #dbe6f1;
+  tab-size: 4;
+}
+.codebox .c {
+  color: #7f93a8;
+}
+.codebox .s {
+  color: #ffce7a;
+}
+.codebox .k {
+  color: #7cc4ff;
+}
+.codebox .n {
+  color: #c9a6ff;
+}
+.pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+  margin-top: 30px;
+}
+.pick a {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--panel);
+  color: #aebfd0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pick a:hover {
+  border-color: var(--mint);
+}
+.pick small {
+  display: block;
+  color: var(--mint);
+  font:
+    12px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.pick strong {
+  display: block;
+  margin: 8px 0 6px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.topic {
+  margin-top: 84px;
+  scroll-margin-top: 70px;
+}
+.topic > p,
+.topic > ul {
+  max-width: 760px;
+}
+.topic h3 {
+  margin: 34px 0 0;
+  font-size: 19px;
+}
+.calls {
+  margin: 14px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.calls > div {
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 6px 24px;
+  padding: 14px 18px;
+  background: var(--panel);
+}
+.calls > div + div {
+  border-top: 1px solid var(--line);
+}
+.calls code {
+  color: var(--mint);
+  font:
+    14px/1.5 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.calls span {
+  color: #c6d4e2;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.proof {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--mint);
+  background: #0f2524;
+  border-radius: 0 10px 10px 0;
+  color: #cfeee4;
+  font-size: 15px;
+}
+@media (max-width: 700px) {
+  .topic {
+    margin-top: 64px;
+  }
+  .calls > div {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .codebox pre {
+    font-size: 12.5px;
+    padding: 14px;
+  }
+}
