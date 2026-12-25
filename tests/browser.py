@@ -27,7 +27,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak', 'manual', 'api'):
+            for name in ('index', 'downloads', 'guides', 'start', 'studio', 'flight', 'cloudbreak', 'manual', 'api', 'example'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -48,6 +48,18 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert all(len(text) > 30 for text in page.locator('.codebox pre').all_inner_texts())
                     for target in page.locator('.pick a').evaluate_all('a => a.map(e => e.hash)'):
                         assert page.locator(target).count() == 1, target
+                if name == 'example':
+                    page.locator('main[data-state=ready]').wait_for()
+                    assert page.locator('.wall a').count() == 12
+                    for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
+                        for kind in ('jpg', 'webm', 'mp4'):
+                            assert os.path.isfile(f'site/{name}.{kind}'), name
+                    for card in page.locator('.wall a').evaluate_all('a => a.map(e => e.hash)'):
+                        page.goto(f'{root}example.html?lang={lang}{card}')
+                        page.locator('main[data-state=ready] .step').first.wait_for()
+                        assert page.locator('.step').count() >= 3, card
+                        assert all(len(text) > 10 for text in page.locator('.codebox pre').all_inner_texts()), card
+                        assert page.evaluate('document.documentElement.scrollWidth') <= width, card
                 if name == 'guides':
                     assert page.locator('.copy-toolbar button').count() >= 3
                     assert page.locator('.dl').get_attribute('href').endswith('?lang=' + lang)
@@ -140,9 +152,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('a[download]').click()
                 assert downloaded.value.suggested_filename == 'starbot.zip'
                 assert downloaded.value.failure() is None
-            navigate('examples')
-            page.wait_for_selector('.card')
-            assert page.locator('.card').count() == 9
+            page.goto(f'{root}learn.html?lang={lang}#examples')
+            page.wait_for_url(f'**/example.html?lang={lang}')
+            page.goto(f'{root}learn.html?lang={lang}#tutorials')
+            page.wait_for_selector('.cards a')
             navigate('reference')
             page.locator('input[type=search]').evaluate("el=>{el.value='ppokit-run';el.dispatchEvent(new Event('input'))}")
             assert 0 < page.locator('details').count() < 23
@@ -285,4 +298,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Nine pages, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Eleven pages, the twelve examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')

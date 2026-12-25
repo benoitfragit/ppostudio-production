@@ -87,9 +87,12 @@ $(".shot").onclick = () => {
 };
 const demos = [
   [
-    "robot",
+    "walker",
     "Walker",
-    t("Un robot apprend à marcher sans tomber", "A robot learns to walk"),
+    t(
+      "Un robot a appris tout seul à courir",
+      "A robot that taught itself to run",
+    ),
   ],
   [
     "flappy",
@@ -256,10 +259,10 @@ demos.forEach(([file, title, desc], i) => {
   caption.textContent = desc;
   b.append(preview, label, caption);
   b.onclick = () => {
-    const kit = { robot: "walker", flappy: "flappyteam" }[file] || file;
+    const kit = { flappy: "flappyteam" }[file] || file;
     const source = $("#replay .project");
     source.href =
-      "learn.html?lang=" + document.documentElement.lang + "#example/" + kit;
+      "example.html?lang=" + document.documentElement.lang + "#" + kit;
     source.textContent =
       t("Explorer le projet ", "Explore project ") + title + " →";
     modal.showModal();

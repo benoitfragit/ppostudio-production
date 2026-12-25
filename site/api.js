@@ -164,7 +164,7 @@ const topics = [
     links: [
       [
         t("L’exemple Catch expliqué", "The Catch example explained"),
-        at("learn", "#example/catch"),
+        at("example", "#catch"),
       ],
     ],
   },
@@ -279,7 +279,7 @@ const topics = [
     links: [
       [
         t("L’exemple Cart expliqué", "The Cart example explained"),
-        at("learn", "#example/cart"),
+        at("example", "#cart"),
       ],
     ],
   },
@@ -329,7 +329,7 @@ const topics = [
     links: [
       [
         t("L’exemple Starteam expliqué", "The Starteam example explained"),
-        at("learn", "#example/starteam"),
+        at("example", "#starteam"),
       ],
     ],
   },
@@ -379,7 +379,7 @@ const topics = [
     links: [
       [
         t("L’exemple Flappy expliqué", "The Flappy example explained"),
-        at("learn", "#example/flappy"),
+        at("example", "#flappy"),
       ],
       [
         t("Le tutoriel Python complet", "The full Python tutorial"),

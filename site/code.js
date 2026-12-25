@@ -87,9 +87,9 @@ function codeBlock(parent, text, name, french) {
   return box;
 }
 const kits = {};
-async function kitFiles(id) {
+async function kitFiles(id, folder = "examples/") {
   if (!kits[id]) {
-    const answer = await fetch("examples/" + id + ".json");
+    const answer = await fetch(folder + id + ".json");
     if (!answer.ok) throw Error(id);
     kits[id] = await answer.json();
   }

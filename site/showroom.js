@@ -129,7 +129,7 @@ const showroom = (t, at) => ({
         "Lander is the short version of this idea: a ship that slows down before it touches the ground.",
       ),
       links: [
-        [t("Ouvrir Lander", "Open Lander"), at("learn", "#example/lander")],
+        [t("Ouvrir Lander", "Open Lander"), at("example", "#lander")],
         [t("Voir Cloudbreak", "See Cloudbreak"), at("cloudbreak")],
       ],
     },
