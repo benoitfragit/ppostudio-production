@@ -41,6 +41,9 @@ for name in ['starbot', 'starteam', 'pong', 'flappy']:
     for step in lesson['steps']:
         for field in ('title','body','check'):
             localized(step[field])
+        assert 1 <= len(step['instructions']) <= 4
+        for instruction in step['instructions']:
+            localized(instruction)
         if 'file' in step:
             assert step['file'] in project
         if 'image' in step:

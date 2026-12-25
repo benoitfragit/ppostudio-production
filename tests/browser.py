@@ -68,22 +68,47 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.locator('form button').click()
                         page.wait_for_function('hex=>document.querySelector("#result").textContent.includes(hex)', arg=digest)
                         assert bool(page.locator('#result.error').count()) == (expected != digest)
+            def navigate(section):
+                if width <= 1050:
+                    page.locator('.burger').click()
+                page.locator(f'#menu a[href="#{section}"]').click()
+                assert not page.locator('.topbar.open').count()
+
+            page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
             assert page.locator('.card').count() == 4
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')
+            for os_name in ('Windows', 'Linux'):
+                choice = page.locator('.platform button', has_text=os_name)
+                choice.click()
+                assert choice.get_attribute('aria-pressed') == 'true'
             page.locator('article label input').check()
             page.locator('article .actions .cta').click()
             page.wait_for_selector('article .figure img')
             assert page.locator('aside progress').get_attribute('value') == '1'
+            assert page.locator('article h1').bounding_box()['y'] < 310
+            navigate('tutorials')
+            page.locator('.featured[href="#lesson/starbot/2"]').click()
+            page.wait_for_selector('article .figure img')
+            if width <= 1050:
+                page.locator('article .picker').select_option(index=2)
+                page.wait_for_url('**/starbot/3')
+                page.locator('article .picker').select_option(index=1)
+                page.wait_for_url('**/starbot/2')
             page.locator('article .source').click()
             page.wait_for_selector('article pre')
+            wrap = page.locator('article .bar button').first
+            before = wrap.inner_text()
+            wrap.click()
+            assert before != wrap.inner_text()
             assert 'ppokit.task' in page.inner_text('article pre')
             page.locator('article a').first.click()
             page.wait_for_selector('article .figure img')
             assert page.url.endswith('/starbot/2')
-            page.locator('main > .actions .outline').click()
+            page.locator('.setup summary').click()
+            page.locator('.setup .actions .outline').click()
             page.wait_for_selector('article pre')
             assert page.url.endswith('README.md?step=2')
             assert page.locator('article a').first.get_attribute('href') == '#lesson/starbot/2'
@@ -92,15 +117,24 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('a[download]').click()
                 assert downloaded.value.suggested_filename == 'starbot.zip'
                 assert downloaded.value.failure() is None
-            page.locator('#menu a[href="#examples"]').click()
+            navigate('examples')
             page.wait_for_selector('.card')
             assert page.locator('.card').count() == 9
-            page.locator('#menu a[href="#reference"]').click()
+            navigate('reference')
             page.locator('input[type=search]').evaluate("el=>{el.value='ppokit-run';el.dispatchEvent(new Event('input'))}")
             assert 0 < page.locator('details').count() < 23
             page.locator('summary').first.click()
             assert page.locator('details[open]').count() == 1
             assert page.evaluate('document.documentElement.scrollWidth') <= width
+    page.goto(f'{root}learn.html?lang=fr#lesson/pong')
+    page.evaluate("() => { Storage.prototype.setItem = () => { throw Error('denied') } }")
+    page.locator('.pager .cta').click()
+    page.wait_for_url('**/pong/2')
+    page.wait_for_selector('article .note:has-text("Progression temporaire")')
+    assert page.locator('aside progress').get_attribute('value') == '1'
+    page.locator('.skip').click()
+    page.wait_for_url('**/pong/3')
+    assert page.locator('aside progress').get_attribute('value') == '1'
     browser.close()
     server.shutdown()
 assert not errors, errors

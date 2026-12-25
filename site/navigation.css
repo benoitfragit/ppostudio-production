@@ -1,0 +1,176 @@
+html {
+  scroll-padding-top: 82px;
+}
+body:has(.topbar[data-page="downloads"]) {
+  width: auto;
+}
+.topbar[data-page="downloads"] + main {
+  width: min(92%, 980px);
+  margin: auto;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  background: #080e17f5;
+  border-bottom: 1px solid #24313d;
+  backdrop-filter: blur(16px);
+  font:
+    14px/1.35 Arial,
+    sans-serif;
+}
+.topbar .nav-inner {
+  width: min(1180px, 92%);
+  height: 70px;
+  margin: auto;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.topbar .nav-brand {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+  color: white;
+  margin-right: auto;
+}
+.nav-brand img {
+  margin-right: 8px;
+}
+.topbar .nav-brand span,
+.topbar #menu a[aria-current],
+.topbar #menu a:hover,
+.topbar .nav-lang:hover {
+  color: #6af2cd;
+}
+.topbar #menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.7vw, 27px);
+  margin: auto;
+}
+.topbar #menu a,
+.topbar .nav-lang {
+  font:
+    500 14px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0;
+  padding: 12px 0;
+  margin: 0;
+  color: #c5d2df;
+  text-decoration: none;
+  border: none;
+}
+.topbar .nav-lang {
+  font-size: 13px;
+  padding: 12px 4px;
+}
+.topbar .dl {
+  background: #6af2cd;
+  border: none;
+  padding: 11px 15px;
+  display: inline-block;
+  font:
+    700 14px/1.25 Arial,
+    sans-serif;
+  letter-spacing: 0;
+  color: #08241f;
+  border-radius: 9px;
+  white-space: nowrap;
+  margin: 0;
+}
+.topbar .dl:hover {
+  background: #b3ffea;
+  color: #08241f;
+}
+.topbar .burger {
+  display: none;
+}
+@media (max-width: 1050px) {
+  .topbar .nav-inner {
+    gap: 12px;
+    height: 60px;
+  }
+  .topbar .burger {
+    display: grid;
+    place-items: center;
+    order: 4;
+    flex: none;
+    width: 40px;
+    height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #e1ebff;
+    cursor: pointer;
+    padding: 0;
+  }
+  .topbar.open .burger {
+    background: #1b3341;
+    color: #6af2cd;
+  }
+  .topbar #menu {
+    display: none;
+  }
+  .topbar.open #menu {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    right: 3%;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 10px;
+    width: min(320px, 94%);
+    border-radius: 0 0 16px 16px;
+    background: #101c29;
+    border: 1px solid #2a4054;
+    box-shadow: 0 20px 50px #010811cc;
+    max-height: calc(100dvh - 62px);
+    overflow: auto;
+  }
+  .topbar #menu a {
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  .topbar #menu a[aria-current] {
+    background: #153633;
+  }
+}
+@media (max-width: 510px) {
+  .topbar .nav-inner {
+    gap: 5px;
+    width: 94%;
+  }
+  .topbar .nav-brand {
+    font-size: 17px;
+  }
+  .nav-brand img {
+    width: 24px;
+    margin-right: 5px;
+  }
+  .topbar .dl {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .topbar .nav-lang {
+    font-size: 12px;
+  }
+}
+@media (max-width: 358px) {
+  .topbar .dl {
+    font-size: 11px;
+    padding: 9px 6px;
+  }
+  .topbar .nav-inner {
+    gap: 3px;
+  }
+  .topbar .burger {
+    width: 33px;
+  }
+  .topbar .nav-brand {
+    font-size: 16px;
+  }
+}

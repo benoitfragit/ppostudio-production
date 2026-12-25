@@ -10,8 +10,6 @@ if (en) {
   document
     .querySelectorAll("[data-en]")
     .forEach((el) => (el.innerHTML = el.dataset.en));
-  Object.assign($("#locale"), { href: "?lang=fr", textContent: "FR" });
-  $("#locale").setAttribute("aria-label", "Français");
 }
 for (const a of document.querySelectorAll('a[href*=".html"],.brand')) {
   const url = new URL(a.href);
@@ -71,11 +69,6 @@ for (const [file, title, desc] of views) {
   };
 }
 $(".tabs button").click();
-function linkLocale() {
-  $("#locale").href = t("?lang=en", "?lang=fr") + location.hash;
-}
-linkLocale();
-addEventListener("hashchange", linkLocale);
 const zoom = $("#zoom");
 for (const modal of document.querySelectorAll("dialog")) {
   const close = modal.querySelector("button");

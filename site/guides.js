@@ -2,14 +2,7 @@ const params = new URLSearchParams(location.search);
 const lang = params.get("lang") || navigator.language;
 const fr = /^fr\b/i.test(lang);
 document.documentElement.lang = fr ? "fr" : "en";
-const next = fr ? "en" : "fr";
-const toggle = document.querySelector(".language-switch");
-toggle.textContent = next.toUpperCase();
-toggle.setAttribute("aria-label", fr ? "English" : "Français");
-toggle.lang = next;
-toggle.hreflang = next;
 function updateLink() {
-  toggle.href = "?lang=" + next + location.hash;
   for (const link of document.querySelectorAll(".guide-nav a")) {
     if (location.hash === link.hash)
       link.setAttribute("aria-current", "location");
