@@ -526,6 +526,15 @@ for (const part of page.parts) {
     film(row, scene.film, scene.title);
     if (!part.id) link(hop, [scene.title, "#" + scene.id]);
   }
+  for (const [id, title, text] of part.networks || []) {
+    node(section, "h3", title, "sub");
+    node(section, "p", text, "intro");
+    networkFilm(section, id);
+  }
+  for (const [id, title] of part.curves || []) {
+    node(section, "h3", title, "sub");
+    trainingCurve(section, id);
+  }
 }
 const next = node(main, "section", "", "next");
 node(next, "h2", page.next.title);

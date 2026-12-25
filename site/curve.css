@@ -1,0 +1,103 @@
+.curve {
+  position: relative;
+}
+.curve svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.curve text {
+  fill: #9fb3c8;
+  font-size: 12px;
+}
+.curve line {
+  stroke: #1d2a39;
+}
+.curve .line {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.curve .area {
+  fill: var(--mint);
+  opacity: 0.08;
+}
+.curve .cross,
+.curve .spot,
+.curve output {
+  visibility: hidden;
+}
+.curve .cross {
+  stroke: #56708a;
+}
+.curve .spot {
+  fill: #fff;
+}
+.curve.read .cross,
+.curve.read .spot,
+.curve.read output {
+  visibility: visible;
+}
+.curve .mark {
+  fill: #0f1926;
+  stroke: var(--mint);
+  stroke-width: 2;
+}
+.curve .mark.on {
+  fill: var(--mint);
+  stroke: #0f1926;
+}
+.curve .live {
+  cursor: pointer;
+}
+.curve output {
+  position: absolute;
+  top: 24px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #1c2b3b;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.training {
+  max-width: 860px;
+  margin: 24px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+}
+.training ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  color: #9fb3c8;
+}
+.training strong {
+  color: #fff;
+}
+.training p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+article .training {
+  margin-bottom: 30px;
+}
+article .training li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+article .training li::before {
+  content: none;
+}
+article h2:has(+ .training) {
+  margin-top: 36px;
+}
