@@ -1,18 +1,12 @@
 {
-  "title": [
-    "Starteam · Apprendre à coopérer",
-    "Starteam · Learn to cooperate"
-  ],
+  "title": ["Starteam · Apprendre à coopérer", "Starteam · Learn to cooperate"],
   "summary": [
     "Entraînez deux robots avec MAPPO. Un robot maintient la porte ouverte pendant que l’autre rejoint l’étoile. L’équipe apprend à répartir les rôles.",
     "Train two robots with MAPPO. One holds the door open while the other reaches the star. The team learns how to divide the work."
   ],
   "steps": [
     {
-      "title": [
-        "Repérer le projet",
-        "Locate the project"
-      ],
+      "title": ["Repérer le projet", "Locate the project"],
       "body": [
         "Les commandes cherchent le SDK dans $HOME/ppostudio.",
         "The commands look for the SDK in $HOME/ppostudio."
@@ -66,10 +60,7 @@
       ]
     },
     {
-      "title": [
-        "Vérifier qui gagne le point",
-        "Check who gets the point"
-      ],
+      "title": ["Vérifier qui gagne le point", "Check who gets the point"],
       "body": [
         "Quand un robot atteint l’étoile, les deux gagnent un point.",
         "When one robot reaches the star, both earn a point."
@@ -91,10 +82,7 @@
       ]
     },
     {
-      "title": [
-        "Compiler le jeu",
-        "Build the game"
-      ],
+      "title": ["Compiler le jeu", "Build the game"],
       "body": [
         "CMake génère le contrat de données depuis task.json et copie les bibliothèques près de project.json.",
         "CMake generates the data contract from task.json and copies the libraries next to project.json."
@@ -107,10 +95,7 @@
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nGet-ChildItem *.dll",
       "file": "CMakeLists.txt",
       "instructions": [
-        [
-          "Utilisez un compilateur C++17.",
-          "Use a C++17 compiler."
-        ],
+        ["Utilisez un compilateur C++17.", "Use a C++17 compiler."],
         [
           "Si CMake ne trouve pas PPOStudio, réglez CMAKE_PREFIX_PATH sur le dossier du SDK, celui qui contient bin.",
           "If CMake cannot find PPOStudio, point CMAKE_PREFIX_PATH to the SDK folder, the parent of bin."
@@ -123,34 +108,37 @@
     },
     {
       "title": [
-        "Repérer ce que voit le critique",
-        "Inspect the critic’s inputs"
+        "Construire le réseau dans Studio",
+        "Build the network in Studio"
       ],
       "body": [
-        "Les deux robots partagent un acteur, mais chacun décide avec ses dix valeurs.",
-        "Both robots share one actor, but each acts on its own ten values."
+        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
+        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
       ],
+      "network": true,
       "check": [
-        "En cas d’erreur team_critic.features, vérifiez que le bloc de concaténation de l’acteur se nomme features.",
-        "For a team_critic.features error, check that the actor’s concatenation block is named features."
+        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
+        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
       ],
       "file": "network.json",
       "instructions": [
         [
-          "Dans ppokit-studio, ouvrez Starteam puis Network.",
-          "Open Starteam in ppokit-studio and select Network."
+          "Ouvrez Starteam dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
+          "Open Starteam in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
         ],
         [
-          "Suivez own et mean vers together. Le critique utilise aussi la moyenne de l’équipe pendant l’entraînement.",
-          "Trace own and mean to together. The critic also uses the team average during training."
-        ]
+          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
+          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
+        ],
+        [
+          "Gardez le nom features pour le Concat de l’acteur : team_critic, dans network.json, s’en sert pour montrer toute l’équipe au critique.",
+          "Keep the name features for the Concat of the actor: team_critic, in network.json, uses it to show the whole team to the critic."
+        ],
+        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
       ]
     },
     {
-      "title": [
-        "Vérifier les cinq étapes",
-        "Check all five stages"
-      ],
+      "title": ["Vérifier les cinq étapes", "Check all five stages"],
       "body": [
         "Dans Environment → Curriculum, le bouton rétrécit pour imposer la coopération.",
         "In Environment → Curriculum, the button shrinks to make cooperation necessary."
@@ -173,10 +161,7 @@
       ]
     },
     {
-      "title": [
-        "Lancer l’entraînement",
-        "Start training"
-      ],
+      "title": ["Lancer l’entraînement", "Start training"],
       "body": [
         "Les deux robots jouent 4 096 pas ensemble par mise à jour. L’acteur partagé reçoit 8 192 exemples pour quatre passes prévues.",
         "Each update uses 4,096 joint steps. That gives the shared actor 8,192 examples for four scheduled passes."
@@ -200,13 +185,11 @@
           "Suivez les étapes dans Training → Progress ou le terminal. Le score peut baisser quand la difficulté augmente.",
           "Track stages in Training → Progress or the terminal. Scores may dip as difficulty increases."
         ]
-      ]
+      ],
+      "curve": true
     },
     {
-      "title": [
-        "Mesurer la réussite collective",
-        "Measure team success"
-      ],
+      "title": ["Mesurer la réussite collective", "Measure team success"],
       "body": [
         "La validation se déroule toutes les dix mises à jour.",
         "Validation runs every ten updates."
@@ -263,10 +246,7 @@
         "Observer la répartition des rôles",
         "Watch the robots divide the work"
       ],
-      "body": [
-        "Cliquez sur Play dans Studio.",
-        "Click Play in Studio."
-      ],
+      "body": ["Cliquez sur Play dans Studio.", "Click Play in Studio."],
       "check": [
         "La porte doit rester ouverte pendant la traversée. Si le lecteur reste vide, vérifiez components et observers dans network.json.",
         "The door should stay open during the crossing. If the player stays blank, check components and observers in network.json."

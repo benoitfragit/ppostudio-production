@@ -4,29 +4,6 @@ const french = lang === "fr";
 const root = document.querySelector("main");
 const order = Object.keys(examples);
 const game = (id) => at("example", "&game=" + id);
-function moving(parent, name, label) {
-  const video = node(parent, "video");
-  [video.width, video.height] = [960, 540];
-  video.muted = video.loop = video.playsInline = true;
-  video.preload = "none";
-  video.poster = name + ".jpg";
-  video.setAttribute("aria-label", label);
-  for (const type of ["webm", "mp4"]) {
-    const source = node(video, "source");
-    source.src = name + "." + type;
-    source.type = "video/" + type;
-  }
-  return video;
-}
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const onScreen = new IntersectionObserver(
-  (entries) => {
-    for (const { target, isIntersecting } of entries)
-      if (!isIntersecting) target.pause();
-      else if (!calm) target.play().catch(() => {});
-  },
-  { threshold: 0.3 },
-);
 function wall() {
   describe();
   node(
@@ -147,6 +124,8 @@ function drawing(id, it) {
         ),
     "intro",
   );
+  networkFilm(part, id);
+  node(part, "h3", t("Trois gestes suffisent", "Three moves are enough"));
   const hands = node(part, "ul", "", "hands");
   for (const [does, how] of [
     [
@@ -175,89 +154,6 @@ function drawing(id, it) {
     node(item, "b", does);
     node(item, "span", how);
   }
-  const bench = node(part, "div", "", "bench");
-  const box = node(bench, "div", "", "film");
-  const video = moving(
-    node(box, "div", "", "view"),
-    "replays/net-" + id,
-    t("Le réseau dessiné dans Studio", "The network drawn in Studio"),
-  );
-  [video.width, video.height] = [1050, 590];
-  onScreen.observe(video);
-  const keys = node(box, "div", "", "keys");
-  const toggle = node(keys, "button");
-  const draw = () => {
-    toggle.textContent = video.paused ? "▶" : "❚❚";
-    toggle.setAttribute(
-      "aria-label",
-      video.paused ? t("Lire", "Play") : t("Mettre en pause", "Pause"),
-    );
-  };
-  toggle.onclick = () =>
-    video.paused ? video.play().catch(() => {}) : video.pause();
-  video.onplay = video.onpause = draw;
-  draw();
-  const large = node(keys, "button", "⤢");
-  large.setAttribute("aria-label", t("Plein écran", "Full screen"));
-  large.onclick = () => {
-    if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
-    else video.webkitEnterFullscreen?.();
-  };
-  const steps = node(bench, "div", "", "steps");
-  const rows = [];
-  function row(list, time, fill) {
-    const button = node(node(list, "li"), "button");
-    button.type = "button";
-    fill(button);
-    button.onclick = () => {
-      const go = () => (video.currentTime = time + 0.1);
-      if (video.readyState) go();
-      else video.addEventListener("loadedmetadata", go, { once: true });
-      video.play().catch(() => {});
-    };
-    rows.push([time, button]);
-  }
-  if (net)
-    for (const [key, title, text] of [
-      ["actor", "Actor", t("Il joue.", "It plays.")],
-      [
-        "critic",
-        "Critic",
-        t(
-          "Il juge les parties pendant l’entraînement. Ouvrez son onglet et recommencez.",
-          "It judges the games during training. Open its tab and do it again.",
-        ),
-      ],
-    ]) {
-      node(steps, "h3", title);
-      node(steps, "p", text);
-      const list = node(steps, "ol");
-      for (const [time, block, name, settings, wires] of net[key])
-        row(list, time, (button) => {
-          node(button, "strong", block);
-          node(button, "span", t("nommé ", "named ")).append(
-            Object.assign(document.createElement("code"), {
-              textContent: name,
-            }),
-          );
-          for (const one of settings) node(button, "em", one);
-          for (const one of wires) node(button, "i", one);
-        });
-    }
-  else {
-    const list = node(steps, "ol");
-    for (const [time, title, text] of it.stages)
-      row(list, time, (button) => {
-        node(button, "strong", title);
-        node(button, "span", text);
-      });
-  }
-  video.addEventListener("timeupdate", () => {
-    const now = rows.findLast(([time]) => time <= video.currentTime + 0.05);
-    for (const one of rows)
-      if (one === now) one[1].setAttribute("aria-current", "step");
-      else one[1].removeAttribute("aria-current");
-  });
   if (net) {
     const used = new Set([...net.actor, ...net.critic].map((one) => one[1]));
     node(part, "h3", t("À quoi sert chaque bloc", "What each block is for"));
@@ -335,6 +231,7 @@ async function page(id) {
   const video = moving(box, it.film, it.name);
   video.controls = true;
   onScreen.observe(video);
+  drawing(id, it);
   const trio = node(root, "div", "", "trio");
   for (const [title, text] of [
     [t("Elle voit", "It sees"), it.sees],
@@ -364,7 +261,25 @@ async function page(id) {
     );
     node(cell, "span", text);
   });
-  if (networks[id] || it.stages) drawing(id, it);
+
+  const learns = node(root, "section", "", "topic");
+  learns.id = "curve";
+  node(learns, "h2", t("Regardez-la apprendre", "Watch it learn"));
+  node(
+    learns,
+    "p",
+    it.advanced
+      ? t(
+          "Les exercices réussis au fil de l’entraînement, du plus facile au plus dur.",
+          "The exercises passed during the training, from the easiest to the hardest.",
+        )
+      : t(
+          "Son score au fil de l’entraînement, du premier essai à l’IA du film.",
+          "Its score during the training, from the first try to the AI of the film.",
+        ),
+    "intro",
+  );
+  trainingCurve(learns, id);
   const code = node(root, "section", "", "topic");
   node(code, "h2", t("Le code, étape par étape", "The code, step by step"));
   if (it.advanced)
