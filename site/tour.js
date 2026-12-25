@@ -48,8 +48,8 @@ const pages = {
             id: "pong",
             title: t("Regardez la différence", "See the difference"),
             text: t(
-              "À gauche, la raquette ne sait rien. À droite, la même après l’entraînement.",
-              "On the left, the paddle knows nothing. On the right, the same one after training.",
+              "D’abord, la raquette ne sait rien et rate la balle. Ensuite, la même après 150 mises à jour : elle les renvoie toutes.",
+              "First, the paddle knows nothing and misses the ball. Then the same one after 150 updates: it returns them all.",
             ),
             film: "scratch-pong",
           },
@@ -312,8 +312,8 @@ const pages = {
   },
 };
 const sizes = {
-  "flight-landing": [1120, 630],
-  "flight-deck": [1120, 630],
+  "flight-landing": [960, 540],
+  "flight-deck": [960, 540],
   "cloudbreak-3v3": [1120, 630],
   "cloudbreak-patrol": [1120, 630],
   "cloudbreak-1v1": [1120, 630],
@@ -322,9 +322,9 @@ const sizes = {
   "cloudbreak-play": [1000, 612],
   "scratch-code": [1100, 560],
   "scratch-flappy": [900, 564],
-  "scratch-pong": [900, 486],
-  "scratch-result": [832, 444],
-  "scratch-team": [884, 464],
+  "scratch-pong": [800, 450],
+  "scratch-result": [800, 450],
+  "scratch-team": [800, 450],
   "studio-curriculum": [1120, 630],
   "studio-demo": [1120, 630],
   "studio-evaluation": [1120, 630],
@@ -365,7 +365,7 @@ const watcher = new IntersectionObserver(
 function film(parent, name, title) {
   const box = node(parent, "div", "", "film");
   // On a phone, a film with a side panel shows its scene; full screen shows it all.
-  if (/^(flight|cloudbreak-(1v1|3v3|patrol|pilot))/.test(name))
+  if (/^cloudbreak-(1v1|3v3|patrol|pilot)/.test(name))
     box.classList.add("panel");
   const video = node(box, "video");
   [video.width, video.height] = sizes[name];

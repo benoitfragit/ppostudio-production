@@ -252,7 +252,7 @@ function fileCards(parent) {
   for (const [id, [name, tech, desc]] of Object.entries(projects)) {
     const a = link(grid, "", "#example/" + id, "card");
     const cover = { walker: "robot", flappyteam: "flappy" }[id] || id;
-    if (!["catch", "cart", "flappyteam"].includes(id)) {
+    if (!["catch", "cart"].includes(id)) {
       const img = node(a, "img");
       img.src = "replays/" + cover + ".jpg";
       img.alt = "";
@@ -260,11 +260,7 @@ function fileCards(parent) {
       node(
         a,
         "div",
-        id === "cart"
-          ? "←  ▣  →"
-          : id === "catch"
-            ? "Act( )  →  Learn( )"
-            : "π(a | o)  ×  2",
+        id === "cart" ? "←  ▣  →" : "Act( )  →  Learn( )",
         "symbol",
       );
     const content = node(a, "div", "", "details");
