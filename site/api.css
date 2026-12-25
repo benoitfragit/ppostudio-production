@@ -372,3 +372,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.topic p.misra {
+  margin-top: 12px;
+  color: #9fb3c8;
+  font-size: 15px;
+}
+.misra a {
+  color: var(--mint);
+}

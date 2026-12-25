@@ -208,8 +208,8 @@
     {
       "title": ["Exporter l’agent en C99", "Export the agent to C99"],
       "body": [
-        "L’export utilise BEST par défaut si une évaluation a réussi pendant l’entraînement.",
-        "Export uses BEST by default if an evaluation passed during training."
+        "L’export utilise BEST par défaut si une évaluation a réussi pendant l’entraînement. Le code suit les règles MISRA C:2012, contrôlées avec cppcheck, hors trois écarts expliqués dans le guide complet.",
+        "Export uses BEST by default if an evaluation passed during training. The code follows the MISRA C:2012 rules, checked with cppcheck, except for three deviations explained in the complete guide."
       ],
       "code": "\"$HOME/ppostudio/bin/ppokit-run\" export --project . --output pong_policy.h",
       "windows": "& \"$HOME\\ppostudio\\bin\\ppokit-run.exe\" export --project . --output pong_policy.h",

@@ -467,6 +467,10 @@ const topics = [
       "Compilé et lancé avec GCC : le chariot s’arrête sur la marque en 25 pas. L’IA de cet exemple tient dans 4 744 octets.",
       "Compiled and run with GCC: the cart stops on the mark in 25 steps. The AI of this example fits in 4,744 bytes.",
     ),
+    misra: t(
+      "Code contrôlé selon MISRA C:2012 avec cppcheck, sur l’export des 13 modèles de ce site : aucun autre écart que les trois assumés.",
+      "Code checked against MISRA C:2012 with cppcheck, on the export of the 13 models of this site: no deviation other than the three accepted ones.",
+    ),
     links: [
       [
         t("Tout sur l’export", "All about the export"),
@@ -576,6 +580,7 @@ async function draw() {
       calls(section, topic.more[i + 1]);
     }
     if (topic.proof) node(section, "div", "✓ " + topic.proof, "proof");
+    if (topic.misra) misraNote(section, topic.misra);
     if (topic.links) {
       const actions = node(section, "div", "", "actions");
       for (const [label, href] of topic.links)

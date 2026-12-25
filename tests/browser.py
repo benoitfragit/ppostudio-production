@@ -90,6 +90,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert head(page) == (f'{root}example.html{card}', 3), card
                         assert page.locator('.step').count() >= 3, card
                         assert page.locator('.steps button').count() >= 6, card
+                        assert 'MISRA C:2012' in page.locator('#c99 .proof').inner_text(), card
                         drawn = page.locator('.bench video').evaluate('v => v.getAttribute("poster").slice(0, -4)')
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/{drawn}.{kind}'), drawn
