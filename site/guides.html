@@ -10,7 +10,21 @@
     <title>Guides · PPOStudio</title>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="guides.css" />
-    <script src="guides.js" defer></script>
+    <script>
+      // The page stays for readers without JavaScript; the others go to the newer pages.
+      const to = {
+        "#team": ["example", "#starteam"],
+        "#loop": ["api", "#agent"],
+        "#export": ["api", "#export"],
+      }[location.hash] || ["start", ""];
+      const lang = new URLSearchParams(location.search).get("lang");
+      location.replace(
+        to[0] +
+          ".html" +
+          (lang ? "?lang=" + encodeURIComponent(lang) : "") +
+          to[1],
+      );
+    </script>
     <link rel="stylesheet" href="navigation.css" />
     <script src="navigation.js" defer></script>
   </head>
@@ -80,10 +94,11 @@
               </summary>
 
               <p lang="en">
-                You need the <a href="./downloads.html">PPOStudio SDK</a>
-                extracted in <code>$HOME/ppostudio</code>, its
-                <code>bin</code> folder on your PATH, CMake 3.21+ and a C++17
-                compiler. Run these commands in a new directory.
+                You need the
+                <a href="./downloads.html">PPOStudio SDK</a> extracted in
+                <code>$HOME/ppostudio</code>, its <code>bin</code> folder on
+                your PATH, CMake 3.21+ and a C++17 compiler. Run these commands
+                in a new directory.
               </p>
               <p lang="fr">
                 Il faut le <a href="./downloads.html">SDK PPOStudio</a> extrait
