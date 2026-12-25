@@ -1,0 +1,54 @@
+"""Run from the checkout root, including the project subdirectory in URLs."""
+import hashlib
+import http.server
+import os
+import threading
+from playwright.sync_api import sync_playwright
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+errors = []
+with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() as pw:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    browser = pw.chromium.launch(executable_path=os.getenv('BROWSER_BIN'))
+    page = browser.new_page()
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+    root = f'http://127.0.0.1:{server.server_port}/site/'
+    digest = hashlib.sha256(b'abc').hexdigest()
+    for width in (1380, 390, 320):
+        page.set_viewport_size(dict(width=width, height=890))
+        for lang in ('fr', 'en'):
+            for name in ('index', 'downloads', 'guides'):
+                page.goto(f'{root}{name}.html?lang={lang}')
+                assert page.locator('html').get_attribute('lang') == lang
+                assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
+                if name == 'index':
+                    for tab in page.locator('.tabs button').all():
+                        tab.click()
+                        page.locator('.shot img').evaluate('img => img.decode()')
+                    page.locator('.shot').click()
+                    page.keyboard.press('Escape')
+                    page.locator('#older').click()
+                    assert page.locator('.history div').count() >= 10
+                    assert page.locator('.gallery button').count() == 6
+                    for img in page.locator('.gallery img').all():
+                        img.evaluate('img => {img.loading="eager"; return img.decode()}')
+                if name == 'downloads':
+                    page.wait_for_selector('#results > :not(noscript)')
+                    assert 'indisponible' not in page.inner_text('#results')
+                    assert 'unavailable' not in page.inner_text('#results')
+                    page.set_input_files('#file', dict(name='a', mimeType='text/plain', buffer=b'abc'))
+                    for expected in (digest, '0' * 64):
+                        page.locator('#expected').evaluate('(el,v)=>el.value=v', expected)
+                        page.locator('form button').click()
+                        page.wait_for_function('hex=>document.querySelector("#result").textContent.includes(hex)', arg=digest)
+                        assert bool(page.locator('#result.error').count()) == (expected != digest)
+    browser.close()
+    server.shutdown()
+assert not errors, errors
+print('Three pages, two locales, three widths, gallery, history and file checks passed.')

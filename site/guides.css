@@ -1,0 +1,149 @@
+:root {
+  color-scheme: dark;
+  --mint: #6af2cd;
+  --line: #253448;
+  background: #080e17;
+  color: #f2f6ff;
+  font:
+    16px/1.65 Arial,
+    sans-serif;
+  scroll-padding-top: 20px;
+}
+* {
+  box-sizing: border-box;
+}
+html[lang="en"] main [lang="fr"],
+html[lang="fr"] main [lang="en"] {
+  display: none;
+}
+body {
+  margin: 0 auto;
+  width: min(90%, 1050px);
+  padding-bottom: 4rem;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible,
+small,
+.guide-brand span,
+.guide-nav b {
+  color: var(--mint);
+}
+.guide-top,
+.guide-brand,
+.guide-nav a {
+  display: flex;
+  align-items: center;
+}
+.guide-top {
+  height: 80px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.guide-brand {
+  font-size: 21px;
+  font-weight: 720;
+  letter-spacing: -0.8px;
+}
+.guide-brand img {
+  margin-right: 9px;
+}
+.language-switch {
+  font-size: 0.875rem;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.guide-intro {
+  padding: clamp(32px, 5vw, 68px) 0;
+}
+small {
+  font: 600 0.77rem/1.5 monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  margin: 0.7rem 0;
+}
+h1 {
+  font-size: clamp(2.4rem, 6.6vw, 4.7rem);
+}
+h2 {
+  font-size: clamp(1.7rem, 3.8vw, 2.4rem);
+}
+h3 {
+  font-size: 1.25rem;
+  margin-top: 1.8rem;
+}
+p {
+  color: #b4c3d6;
+  overflow-wrap: anywhere;
+  max-width: 43rem;
+}
+strong {
+  color: #eff5ff;
+}
+.guide-intro p {
+  font-size: 1.12rem;
+  max-width: 38rem;
+  margin-bottom: 0;
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  gap: 5%;
+}
+.guide-nav {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  padding: 9px 0;
+}
+.guide-nav a {
+  padding: 10px 0;
+  gap: 12px;
+}
+.guide-nav b {
+  font: 13px monospace;
+}
+section {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+}
+code {
+  font: 0.92em/1.6 monospace;
+  color: #c6e1ff;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #101c2b;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.1rem;
+}
+pre code {
+  color: var(--mint);
+}
+@media (max-width: 740px) {
+  .guide-grid {
+    display: block;
+  }
+  .guide-nav {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 24px;
+    font-size: 0.92rem;
+  }
+  .guide-nav a {
+    gap: 6px;
+  }
+}
