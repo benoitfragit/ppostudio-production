@@ -65,13 +65,6 @@ async function start() {
       .querySelectorAll("[data-en]")
       .forEach((n) => (n.textContent = n.dataset.en));
     byId("expected").placeholder = byId("expected").dataset.placeholder;
-
-    Object.assign(byId("lang"), {
-      textContent: "FR",
-      href: "?lang=fr",
-      lang: "fr",
-    });
-    byId("lang").setAttribute("aria-label", "Français");
   }
   for (const link of document.querySelectorAll("a[data-local]")) {
     const url = new URL(link.href);

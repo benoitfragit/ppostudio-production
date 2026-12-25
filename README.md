@@ -9,7 +9,7 @@ Only publish verified release assets. Never add private headers, engine source a
 Run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8080/.
 No build or JavaScript packages are needed for the website.
 
-Run `node tests/downloads.test.cjs`. For the browser tests install Playwright with
+Run `node tests/downloads.test.cjs` and `python tests/examples.py`. For the browser tests install Playwright with
 `python -m pip install playwright==1.56.0`, then `python -m playwright install chromium`
 and `python tests/browser.py`. Alternatively set BROWSER_BIN to the Chrome executable.
 
@@ -39,3 +39,9 @@ example files with licensing information, never the engine or SDK. Pong is a
 configuration set only. The site and CI do not read the upstream repository.
 Keep any additions to the example data under review as public source material.
 Figures are from the corresponding public tutorials for the same version.
+
+The shared navigation links to `learn.html#tutorials`, `#examples` and `#reference`.
+Each lesson has bilingual instructions and an expected result. The tutorial
+list resumes at the first unchecked step. Completion and command platform
+preferences use browser storage. When writes fail, completion lasts only
+while the learning page stays open.

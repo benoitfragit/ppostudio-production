@@ -31,17 +31,6 @@ const names = {
   examples: t("Exemples", "Examples"),
   reference: t("Référence", "Reference"),
 };
-for (const [id, title] of Object.entries(names))
-  link($("#menu"), title, "#" + id);
-link(
-  $("#menu"),
-  t("Guides rapides", "Quick guides"),
-  "guides.html?lang=" + lang,
-);
-$("#locale").textContent = t("EN", "FR");
-$("#download").textContent = t("Téléchargements", "Downloads") + " ↓";
-for (const a of document.querySelectorAll(".brand,#download"))
-  a.href += "?lang=" + lang;
 const tutorials = ["pong", "starbot", "starteam", "flappy"];
 const projects = {
   pong: [
@@ -138,7 +127,13 @@ function heading(parent, title, sub, eyebrow) {
   node(parent, "h1", title);
   if (sub) node(parent, "p", sub, "intro");
 }
+const temporary = new Map();
+const temporaryWarning = t(
+  "Progression temporaire. Elle sera perdue si vous quittez ou rechargez cette page.",
+  "Temporary progress. Leaving or reloading this page will clear it.",
+);
 function progress(id) {
+  if (temporary.has(id)) return temporary.get(id);
   try {
     const data = JSON.parse(localStorage.getItem("learn-1.3-" + id));
     return Array.isArray(data) ? data.filter(Number.isInteger) : [];
@@ -157,16 +152,97 @@ function kit(parent, id) {
   );
   a.download = id + ".zip";
 }
-function cards(parent, lessons) {
-  const grid = node(parent, "div", "", "cards");
-  for (const [id, [name, tech, desc]] of Object.entries(projects)) {
-    if (lessons && !tutorials.includes(id)) continue;
-    const a = link(
-      grid,
-      "",
-      lessons ? "#lesson/" + id : "#example/" + id,
-      "card",
+function resume(id) {
+  const data = files["lessons/" + id];
+  const done = new Set(progress(id));
+  const first = data.steps.findIndex((_, i) => !done.has(i + 1));
+  const step = first < 0 ? 1 : first + 1;
+  return { done, step, complete: first < 0 };
+}
+function courses(parent) {
+  const recipes = {
+    pong: [
+      t("Entraîner ma première IA", "Train my first agent"),
+      t(
+        "Regardez une raquette apprendre à renvoyer la balle. La première étape se fait directement dans Studio, sans écrire de code.",
+        "Watch a paddle learn to return the ball. Start right in Studio without writing code.",
+      ),
+    ],
+    starbot: [
+      t("Guider un robot", "Guide a robot"),
+      t(
+        "Apprenez à Starbot à franchir une porte de plus en plus étroite.",
+        "Teach Starbot to pass through an increasingly narrow door.",
+      ),
+    ],
+    starteam: [
+      t("Faire coopérer deux robots", "Teach two robots to cooperate"),
+      t(
+        "Un robot ouvre la porte, l’autre attrape l’étoile. Découvrez comment ils se partagent les rôles.",
+        "One holds the door, the other reaches the star. Explore how roles emerge.",
+      ),
+    ],
+    flappy: [
+      t("Connecter un jeu Python", "Connect a Python game"),
+      t(
+        "Branchez un jeu Gymnasium et entraînez un oiseau à éviter les tuyaux.",
+        "Connect a Gymnasium game and teach a bird to avoid the pipes.",
+      ),
+    ],
+  };
+  let last;
+  try {
+    last = localStorage.getItem("last-course");
+  } catch {}
+  const current =
+    tutorials.find(
+      (id) => id === last && resume(id).done.size && !resume(id).complete,
+    ) ||
+    tutorials.find((id) => resume(id).done.size && !resume(id).complete) ||
+    "pong";
+  if (temporary.size) node(parent, "p", temporaryWarning, "note");
+  const grid = node(parent, "div", "", "cards courses");
+  for (const id of [current, ...tutorials.filter((i) => i !== current)]) {
+    const [name, tech] = projects[id];
+    const { done, step, complete } = resume(id);
+    const featured = id === current;
+    const url = "#lesson/" + id + (step > 1 ? "/" + step : "");
+    const a = link(grid, "", url, "card " + (featured ? "featured" : ""));
+    const desc = node(a, "div", "", "details");
+    const total = files["lessons/" + id].steps.length;
+    node(
+      desc,
+      "small",
+      name + "  ·  " + tech + "  ·  " + total + t(" étapes", " steps"),
     );
+    node(desc, "h2", recipes[id][0]);
+    node(desc, "p", recipes[id][1]);
+    if (done.size) {
+      const meter = node(desc, "progress");
+      meter.max = total;
+      meter.value = done.size;
+      meter.setAttribute("aria-label", name);
+    }
+    const action = complete
+      ? t("Revoir le cours", "Review tutorial")
+      : done.size
+        ? t("Reprendre à l’étape ", "Resume at step ") + step
+        : t("Commencer", "Start");
+    node(desc, "b", action + "  →", featured ? "cta" : "");
+    if (featured) {
+      const art = node(a, "div", "", "feature-art");
+      const img = node(art, "img");
+      img.src = "replays/" + id + ".jpg";
+      img.alt = "";
+    }
+  }
+}
+function fileCards(parent) {
+  const filters = node(parent, "div", "", "actions");
+  const grid = node(parent, "div", "", "cards");
+  const cards = [];
+  for (const [id, [name, tech, desc]] of Object.entries(projects)) {
+    const a = link(grid, "", "#example/" + id, "card");
     const cover = { walker: "robot", flappyteam: "flappy" }[id] || id;
     if (!["catch", "cart", "flappyteam"].includes(id)) {
       const img = node(a, "img");
@@ -186,38 +262,42 @@ function cards(parent, lessons) {
     const content = node(a, "div", "", "details");
     node(content, "small", tech);
     node(content, "h2", name + " →");
-    node(
-      content,
-      "p",
-      lessons && id === "pong"
-        ? t(
-            "Lancez la démo, créez un projet, puis testez votre agent et exportez-le en C99.",
-            "Start the demo, create a project, test the agent and export it to C99.",
-          )
-        : desc,
+    node(content, "p", desc);
+    cards.push([a, tech]);
+  }
+  for (const key of ["", "C++", "Python", "MAPPO", "Studio"]) {
+    const control = button(
+      filters,
+      key || t("Tout", "All"),
+      () => {
+        for (const [a, tech] of cards) a.hidden = !tech.includes(key);
+        for (const b of filters.children)
+          b.setAttribute("aria-pressed", String(b === control));
+      },
+      "outline",
     );
-    if (lessons) {
-      const steps = files["lessons/" + id].steps;
-      const count = progress(id).length;
-      node(
-        content,
-        "b",
-        count
-          ? count +
-              " / " +
-              steps.length +
-              t(" étapes validées", " steps completed")
-          : steps.length + t(" étapes →", " steps →"),
-      );
-    }
+    control.setAttribute("aria-pressed", String(!key));
   }
 }
-function snippet(parent, code, title) {
+function snippet(parent, code, title, source = false) {
   const block = node(parent, "div", "", "sample");
   const bar = node(block, "div", "", "bar");
-  node(bar, "span", title || t("Exemple", "Example"));
+  node(bar, "span", title || t("Commande", "Command"));
   const pre = node(block, "pre");
   node(pre, "code", code);
+  if (source) {
+    pre.classList.toggle("nowrap", !matchMedia("(max-width:760px)").matches);
+    const wrap = button(bar, "", () => {
+      pre.classList.toggle("nowrap");
+      update();
+    });
+    function update() {
+      wrap.textContent = pre.classList.contains("nowrap")
+        ? t("Retour à la ligne", "Wrap lines")
+        : t("Lignes entières", "Unwrap lines");
+    }
+    update();
+  }
   const btn = button(bar, t("Copier", "Copy"), async () => {
     try {
       await navigator.clipboard.writeText(code);
@@ -228,23 +308,64 @@ function snippet(parent, code, title) {
     }
   });
   btn.setAttribute("aria-live", "polite");
+  return block;
+}
+function commands(parent, step) {
+  if (!step.windows) {
+    if (step.code) snippet(parent, step.code);
+    return;
+  }
+  let os = navigator.userAgent.includes("Windows") ? "Windows" : "Linux";
+  try {
+    os = localStorage.getItem("preferred-os") || os;
+  } catch {}
+  const tabs = node(parent, "div", "", "platform");
+  const target = node(parent, "div");
+  const choose = (key) => {
+    target.replaceChildren();
+    for (const button of tabs.children)
+      button.setAttribute("aria-pressed", String(button.textContent === key));
+    snippet(
+      target,
+      key === "Linux" ? step.code : step.windows,
+      key === "Linux" ? "Terminal" : "PowerShell",
+    );
+  };
+  for (const key of ["Linux", "Windows"])
+    button(tabs, key, () => {
+      choose(key);
+      try {
+        localStorage.setItem("preferred-os", key);
+      } catch {}
+    });
+  choose(os);
+}
+function picker(parent, items, index, label) {
+  const select = node(parent, "select", "", "picker");
+  select.setAttribute("aria-label", label);
+  for (const [text, href] of items) node(select, "option", text).value = href;
+  select.selectedIndex = index;
+  select.onchange = () => (location.hash = select.value);
+  return select;
 }
 async function lesson(parent, id, number) {
   const data = await json("lessons/" + id);
   const steps = data.steps,
     n = Math.max(1, Math.min(steps.length, Number.parseInt(number, 10) || 1));
-  const step = steps[n - 1];
-  const url = (i) => "#lesson/" + id + "/" + i;
+  const step = steps[n - 1],
+    url = (i) => "#lesson/" + id + "/" + i;
   const done = new Set(progress(id));
   const [name, tech] = projects[id];
-  link(parent, "← " + names.tutorials, "#tutorials");
-  heading(
-    parent,
-    local(data.title),
-    local(data.summary),
-    name + "  /  " + tech,
-  );
-  const actions = node(parent, "div", "", "actions");
+  const title = local(step.title);
+  document.title = title + " · " + name + " · PPOStudio";
+  const row = node(parent, "div", "", "crumb");
+  link(row, "← " + names.tutorials, "#tutorials");
+  node(row, "span", "/");
+  node(row, "strong", name);
+  const setup = node(parent, "details", "", "setup");
+  node(setup, "summary", t("Préparer le projet", "Before you start"));
+  node(setup, "p", local(data.summary));
+  const actions = node(setup, "div", "", "actions");
   link(
     actions,
     t("Explorer les fichiers", "Browse files"),
@@ -252,19 +373,72 @@ async function lesson(parent, id, number) {
     "outline",
   );
   kit(actions, id);
-  const split = node(parent, "div", "", "split");
+  const split = node(parent, "div", "", "split reader");
   const aside = node(split, "aside");
-  const status = node(aside, "small");
+  node(aside, "strong", name + " · " + tech);
+  const status = node(aside, "span", "", "muted");
   const meter = node(aside, "progress");
   meter.max = steps.length;
+  meter.setAttribute("aria-label", name);
   const items = steps.map((s, i) =>
     link(aside, "", url(i + 1), n === i + 1 ? "active" : ""),
   );
   items[n - 1].setAttribute("aria-current", "step");
   const page = node(split, "article");
-  node(page, "small", t("Étape ", "Step ") + n + " / " + steps.length);
-  node(page, "h2", local(step.title));
-  node(page, "p", local(step.body));
+  const jump = picker(
+    page,
+    steps.map((s, i) => [
+      i + 1 + " / " + steps.length + "   " + local(s.title),
+      url(i + 1),
+    ]),
+    n - 1,
+    t("Toutes les étapes", "All steps"),
+  );
+  const line = node(page, "div", "", "stepIndex");
+  node(line, "small", t("Étape ", "Step ") + n + " / " + steps.length);
+  const dots = node(line, "div", "", "dots");
+  const pins = steps.map((s, i) => link(dots, "", url(i + 1)));
+  pins.forEach((pin, i) => {
+    pin.setAttribute("aria-label", local(steps[i].title));
+    pin.title = local(steps[i].title);
+  });
+  node(page, "h1", title);
+  if (n === 1) {
+    const hint = node(page, "div", "", "start");
+    if (id === "pong") {
+      node(
+        hint,
+        "p",
+        t(
+          "Pour commencer, il suffit d’avoir Studio installé. À partir de l’étape 3, prévoyez CMake 3.21 ou plus récent et un compilateur C++17.",
+          "Start with Studio installed. From step 3 you’ll need CMake 3.21 or newer and a C++17 compiler.",
+        ),
+      );
+    } else {
+      node(
+        hint,
+        "p",
+        t(
+          "Avec PPOStudio 1.3.0 installé, téléchargez l’exemple et décompressez le ZIP avant de commencer.",
+          "With PPOStudio 1.3.0 installed, download the example and extract the ZIP first.",
+        ),
+      );
+      kit(hint, id);
+    }
+  }
+  node(page, "p", local(step.body), "bodytext");
+  if (step.instructions?.length) {
+    const list = node(page, "ol");
+    for (const text of step.instructions) node(list, "li", local(text));
+  }
+  commands(page, step);
+  if (step.file)
+    link(
+      page,
+      t("Ouvrir ", "Open ") + step.file + " →",
+      "#example/" + id + "/" + step.file + "?step=" + n,
+      "source",
+    );
   if (step.image) {
     const show = button(
       page,
@@ -278,41 +452,69 @@ async function lesson(parent, id, number) {
     );
     const img = node(show, "img");
     img.src = "figures/" + step.image;
-    img.alt = local(step.title);
+    img.alt = title;
+    node(show, "span", t("Agrandir", "Enlarge"));
   }
-  if (step.file)
-    link(
-      page,
-      t("Ouvrir ", "Open ") + step.file + " →",
-      "#example/" + id + "/" + step.file + "?step=" + n,
-      "source",
-    );
-  if (step.code)
-    snippet(
-      page,
-      step.code,
-      step.windows ? "Linux" : t("À utiliser", "Example"),
-    );
-  if (step.windows) snippet(page, step.windows, "PowerShell");
   const verify = node(page, "div", "", "check");
-  node(verify, "small", t("À vérifier", "Checkpoint"));
+  node(verify, "small", t("Résultat attendu", "What to look for"));
   node(verify, "p", local(step.check));
-  const save = node(page, "label");
+  const buttons = node(page, "div", "", "actions pager");
+  if (n > 1) link(buttons, t("← Retour", "← Back"), url(n - 1), "outline");
+  const save = node(buttons, "label");
   const box = node(save, "input");
   box.type = "checkbox";
   box.checked = done.has(n);
-  save.append(t("Étape réussie", "Step completed"));
-  const note = node(page, "p", "", "note");
+  save.append(t("Validée", "Done"));
+  const note = node(
+    page,
+    "p",
+    temporary.has(id) ? temporaryWarning : "",
+    "note",
+  );
+  note.setAttribute("role", "status");
+  const forward = link(
+    buttons,
+    "",
+    n < steps.length ? url(n + 1) : "#tutorials",
+    "cta",
+  );
+  const skip = link(
+    page,
+    n < steps.length
+      ? t("Passer sans valider", "Skip this step")
+      : t("Quitter sans valider", "Leave without completing"),
+    forward.hash,
+    "skip",
+  );
   function refresh() {
+    forward.textContent =
+      n === steps.length
+        ? t("Terminer", "Finish")
+        : box.checked
+          ? t("Suivant →", "Next →")
+          : t("Valider et continuer →", "Complete and continue →");
+    skip.hidden = box.checked;
     status.textContent =
-      done.size + " / " + steps.length + t(" validées", " completed");
+      done.size +
+      " / " +
+      steps.length +
+      t(" étapes validées", " steps completed");
     meter.value = done.size;
-    items.forEach(
-      (a, i) =>
-        (a.textContent =
-          (done.has(i + 1) ? "✓ " : String(i + 1).padStart(2, "0") + "  ") +
-          local(steps[i].title)),
-    );
+    items.forEach((a, i) => {
+      a.replaceChildren();
+      node(a, "span", done.has(i + 1) ? "✓" : String(i + 1));
+      a.append(local(steps[i].title));
+      a.classList.toggle("done", done.has(i + 1));
+      pins[i].className =
+        i === n - 1 ? "current" : done.has(i + 1) ? "done" : "";
+      jump.options[i].textContent =
+        (done.has(i + 1) ? "✓ " : "") +
+        (i + 1) +
+        " / " +
+        steps.length +
+        "   " +
+        local(steps[i].title);
+    });
   }
   refresh();
   box.onchange = () => {
@@ -321,75 +523,81 @@ async function lesson(parent, id, number) {
     refresh();
     try {
       localStorage.setItem("learn-1.3-" + id, JSON.stringify([...done]));
+      localStorage.setItem("last-course", id);
+      temporary.delete(id);
       note.textContent = t(
         "Progression enregistrée sur cet appareil.",
         "Progress saved on this device.",
       );
     } catch {
-      note.textContent = t(
-        "Enregistrement local indisponible.",
-        "Local storage unavailable.",
-      );
+      temporary.set(id, [...done]);
+      note.textContent = temporaryWarning;
     }
   };
-  const buttons = node(page, "div", "", "actions");
-  if (n > 1)
-    link(buttons, t("← Précédent", "← Previous"), url(n - 1), "outline");
-  if (n < steps.length)
-    link(buttons, t("Suivant →", "Next →"), url(n + 1), "cta");
-  else
-    link(
-      buttons,
-      t("Autres tutoriels →", "More tutorials →"),
-      "#tutorials",
-      "cta",
-    );
+  forward.onclick = () => {
+    if (!box.checked) {
+      box.checked = true;
+      box.onchange();
+    }
+  };
 }
 async function example(parent, id, file) {
   const content = await json("examples/" + id);
   const [initial, step] = file.split("?step=");
-  const back = step && /^\d+$/.test(step) ? "?step=" + step : "";
+  const back =
+    step && /^\d+$/.test(step) && tutorials.includes(id) ? "?step=" + step : "";
   file = initial;
   const [name, tech, desc] = projects[id];
-  link(parent, "← " + names.examples, "#examples");
-  heading(parent, name, desc, tech + "  /  1.3.0");
-  const actions = node(parent, "div", "", "actions");
-  kit(actions, id);
-  if (tutorials.includes(id))
-    link(
-      actions,
-      back
-        ? t("← Revenir à l’étape ", "← Back to step ") + step
-        : t("Tutoriel pas à pas →", "Step-by-step tutorial →"),
-      "#lesson/" + id + (back ? "/" + step : ""),
-      "outline",
-    );
-  node(
-    parent,
-    "p",
-    t(
-      "Les fichiers sont lisibles ici sans installation. Pour les exécuter, utilisez PPOStudio 1.3.0 et les dépendances décrites dans le README. Les binaires ne sont pas inclus.",
-      "Browse without installing anything. Running the examples requires PPOStudio 1.3.0 and the dependencies in the README. No binaries included.",
-    ),
-    "note",
-  );
-  const split = node(parent, "div", "", "split");
+  const row = node(parent, "div", "", "crumb");
+  link(row, "← " + names.examples, "#examples");
+  node(row, "span", "/");
+  node(row, "strong", name);
+  kit(row, id);
+  document.title = name + " · " + tech + " · PPOStudio";
+  const split = node(parent, "div", "", "split explorer");
   const nav = node(split, "aside");
-  node(nav, "small", t("Fichiers", "Files"));
+  node(nav, "strong", t("Fichiers du projet", "Project files"));
   if (!Object.hasOwn(content, file)) file = "README.md";
-  for (const f of Object.keys(content).sort((a, b) =>
-    a === "README.md" ? -1 : b === "README.md" ? 1 : a.localeCompare(b),
-  )) {
-    link(nav, f, "#example/" + id + "/" + f + back, file === f ? "active" : "");
-  }
+  const entries = Object.keys(content)
+    .sort((a, b) =>
+      a === "README.md" ? -1 : b === "README.md" ? 1 : a.localeCompare(b),
+    )
+    .map((f) => [f, "#example/" + id + "/" + f + back]);
+  for (const [f, url] of entries) link(nav, f, url, file === f ? "active" : "");
   const view = node(split, "article");
   if (back)
     link(
       view,
-      t("← Retour au tutoriel", "← Return to tutorial"),
+      t("← Revenir à l’étape ", "← Back to step ") + step,
       "#lesson/" + id + "/" + step,
+      "back",
     );
-  snippet(view, content[file], file);
+  else if (tutorials.includes(id))
+    link(
+      view,
+      t("Ouvrir le tutoriel →", "Open tutorial →"),
+      "#lesson/" + id,
+      "back",
+    );
+  picker(
+    view,
+    entries,
+    entries.findIndex(([f]) => f === file),
+    t("Fichiers du projet", "Project files"),
+  );
+  node(view, "h1", name + " · " + tech);
+  node(view, "p", desc);
+  if (file === "README.md")
+    node(
+      view,
+      "p",
+      t(
+        "Lecture libre. Pour exécuter ce projet, installez PPOStudio 1.3.0 et les dépendances indiquées. Le ZIP ne contient aucun binaire.",
+        "Browse freely. Running the project requires PPOStudio 1.3.0 and the listed dependencies. No binaries are included.",
+      ),
+      "note",
+    );
+  snippet(view, content[file], file, true);
 }
 async function reference(parent, focus) {
   const entries = await json("lessons/reference");
@@ -478,9 +686,6 @@ async function render() {
         : Object.hasOwn(names, route)
           ? route
           : "tutorials";
-  $("#locale").href = "?lang=" + t("en", "fr") + location.hash;
-  for (const a of $("#menu").children)
-    a.classList.toggle("selected", a.hash === "#" + section);
   const root = document.createDocumentFragment();
   try {
     if (route === "lesson" && tutorials.includes(id))
@@ -497,18 +702,19 @@ async function render() {
           "Open a project to read its code and settings or download its files.",
         ),
       );
-      cards(root, false);
+      fileCards(root);
     } else {
       await Promise.all(tutorials.map((id) => json("lessons/" + id)));
       heading(
         root,
-        t("Apprendre pas à pas", "Learn step by step"),
+        t("Que voulez-vous apprendre ?", "What would you like to learn?"),
         t(
-          "Commencez par Pong sans écrire de code, puis entraînez un robot, une équipe ou un agent Python. Chaque étape indique quoi vérifier.",
-          "Start with Pong without writing code, then train a robot, a team or a Python agent. Each step includes a checkpoint.",
+          "Choisissez un projet. Vous pourrez reprendre à la première étape non validée sur cet appareil.",
+          "Choose a project. You can pick up at the first unfinished step on this device.",
         ),
+        t("Tutoriels · PPOStudio 1.3.0", "Tutorials · PPOStudio 1.3.0"),
       );
-      cards(root, true);
+      courses(root);
     }
   } catch (error) {
     node(
@@ -531,8 +737,6 @@ async function render() {
       selected.getBoundingClientRect().top -
       selected.parentElement.getBoundingClientRect().top -
       56;
-  if (rest.length && matchMedia("(max-width:700px)").matches)
-    $("article")?.scrollIntoView();
   $("#selected")?.scrollIntoView();
 }
 $("dialog button").onclick = () => $("dialog").close();

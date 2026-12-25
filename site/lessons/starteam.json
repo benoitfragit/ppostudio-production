@@ -14,16 +14,30 @@
         "Locate the project"
       ],
       "body": [
-        "Dans un terminal, ouvrez le dossier starteam extrait. Ces commandes supposent que PPOStudio 1.3.0 est installé dans $HOME/ppostudio. Adaptez ce chemin ici et à la compilation. Gardez le même terminal pour tout le guide.",
-        "Open a terminal in the extracted starteam directory. The commands assume PPOStudio 1.3.0 is installed in $HOME/ppostudio. Adjust this path here and at build time. Keep this terminal open throughout the guide."
+        "Les commandes supposent que PPOStudio 1.3.0 est installé dans $HOME/ppostudio.",
+        "The commands assume PPOStudio 1.3.0 is installed in $HOME/ppostudio."
       ],
       "check": [
-        "Le dossier contient project.json et task.json. CMake affiche une version 3.21 ou plus récente et ppokit-run liste ses commandes. Si la commande reste introuvable, vérifiez le dossier bin de votre installation.",
-        "Look for project.json and task.json, CMake 3.21 or later and the ppokit-run command list. If the shell cannot find ppokit-run, check the bin directory of your installation."
+        "CMake affiche une version 3.21 ou plus récente et ppokit-run liste ses commandes.",
+        "CMake reports version 3.21 or later and ppokit-run lists its commands."
       ],
       "code": "ls\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\ncmake --version\nppokit-run --help",
       "windows": "Get-ChildItem\n$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\ncmake --version\nppokit-run --help",
-      "file": "project.json"
+      "file": "project.json",
+      "instructions": [
+        [
+          "Ouvrez un terminal dans le dossier starteam extrait. Gardez-le ouvert pour la suite.",
+          "Open a terminal in the extracted starteam directory. Keep it open for the rest of the guide."
+        ],
+        [
+          "Vérifiez que project.json et task.json sont présents.",
+          "Look for project.json and task.json."
+        ],
+        [
+          "Adaptez le chemin ici et à la compilation. Si ppokit-run reste introuvable, vérifiez le dossier bin.",
+          "Adjust the path here and at build time. If ppokit-run is missing, check the bin folder."
+        ]
+      ]
     },
     {
       "title": [
@@ -31,15 +45,25 @@
         "See the room through each robot’s eyes"
       ],
       "body": [
-        "Dans task.json, repérez les deux agents. Chacun reçoit sa position, le déplacement relatif vers son partenaire, puis six indications sur la salle. Le champ door_open indique si un robot maintient le bouton enfoncé.",
-        "Find the two agents in task.json. Each sees its own position, the offset to its teammate and six values describing the room. The door_open field signals whether a robot is holding the button down."
+        "Dans task.json, chaque robot reçoit dix valeurs.",
+        "In task.json, each robot gets ten values."
       ],
       "check": [
-        "Chaque robot reçoit dix valeurs. Parmi les cinq actions, la dernière permet de rester immobile, ce qui aide à maintenir la porte ouverte.",
-        "Each robot receives ten values. The fifth action lets it stand still, which helps keep the door open."
+        "La cinquième action permet de rester immobile pour maintenir la porte ouverte.",
+        "The fifth action lets the robot stand still and keep the door open."
       ],
       "image": "team-room.png",
-      "file": "task.json"
+      "file": "task.json",
+      "instructions": [
+        [
+          "Repérez les deux agents. Pour chacun, identifiez sa position et l’écart vers son partenaire.",
+          "Find both agents. For each, locate its position and the offset to its teammate."
+        ],
+        [
+          "Parmi les six valeurs de la salle, repérez door_open. Un robot sur le bouton ouvre la porte.",
+          "Find door_open among the six room values. A robot standing on the button opens the door."
+        ]
+      ]
     },
     {
       "title": [
@@ -47,14 +71,24 @@
         "Check who gets the point"
       ],
       "body": [
-        "Dans Step, suivez caught_ jusqu’à mine[0]. Dès qu’un robot atteint l’étoile, les deux reçoivent le point. Un choc coûte un point à chacun. Chaque pas coûte 0,005 point par robot.",
-        "In Step, trace caught_ to mine[0]. As soon as one robot reaches the star, both get the point. A crash costs both a point. Every step costs each robot 0.005 points."
+        "Quand un robot atteint l’étoile, les deux gagnent un point.",
+        "When one robot reaches the star, both earn a point."
       ],
       "check": [
-        "Si un robot ne vient jamais aider, vérifiez que mine[0] utilise bien le résultat collectif et que seen[2] et seen[3] calculent la position du partenaire moins la position propre.",
-        "If a robot never helps, check that mine[0] uses the team result and that seen[2] and seen[3] subtract the observing robot’s coordinates from its teammate’s."
+        "Si un robot ne vient jamais aider, vérifiez mine[0] et le sens des écarts dans seen[2] et seen[3] (partenaire moins soi).",
+        "If one robot never helps, check mine[0] and the signs of seen[2] and seen[3] (teammate minus self)."
       ],
-      "file": "environment.cpp"
+      "file": "environment.cpp",
+      "instructions": [
+        [
+          "Dans Step, suivez le résultat collectif caught_ jusqu’à mine[0].",
+          "In Step, trace the shared result caught_ to mine[0]."
+        ],
+        [
+          "Comptez pour chacun une perte de 1 point par choc et de 0,005 par pas.",
+          "For each robot, subtract one point for a crash and 0.005 per step."
+        ]
+      ]
     },
     {
       "title": [
@@ -62,16 +96,30 @@
         "Build the game"
       ],
       "body": [
-        "Utilisez un compilateur C++17. CMake génère le contrat de données depuis task.json, puis copie les bibliothèques à côté de project.json. Si CMake ne trouve pas PPOStudio, faites pointer CMAKE_PREFIX_PATH vers la racine de l’installation, un niveau au-dessus de bin.",
-        "Use a C++17 compiler. CMake generates the data contract from task.json, then copies the libraries next to project.json. If CMake cannot find PPOStudio, set CMAKE_PREFIX_PATH to the installation root, one level above bin."
+        "CMake génère le contrat de données depuis task.json et copie les bibliothèques près de project.json.",
+        "CMake generates the data contract from task.json and copies the libraries next to project.json."
       ],
       "check": [
-        "Vérifiez la présence de starteam_environment, starteam_visualiser et ppokit_graph_network avec le suffixe .so sous Linux ou .dll sous Windows. Après une modification de task.json, fermez Studio et le lecteur, puis relancez la compilation.",
-        "Look for starteam_environment, starteam_visualiser and ppokit_graph_network with the .so extension on Linux or .dll on Windows. After editing task.json, close Studio and the player, then rebuild."
+        "Cherchez starteam_environment, starteam_visualiser et ppokit_graph_network avec le suffixe .so sous Linux ou .dll sous Windows.",
+        "Look for starteam_environment, starteam_visualiser and ppokit_graph_network with the .so extension on Linux or .dll on Windows."
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nls *.so",
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nGet-ChildItem *.dll",
-      "file": "CMakeLists.txt"
+      "file": "CMakeLists.txt",
+      "instructions": [
+        [
+          "Utilisez un compilateur C++17.",
+          "Use a C++17 compiler."
+        ],
+        [
+          "Si CMake ne trouve pas PPOStudio, réglez CMAKE_PREFIX_PATH sur le dossier qui contient bin.",
+          "If CMake cannot find PPOStudio, point CMAKE_PREFIX_PATH to the parent of bin."
+        ],
+        [
+          "Après toute modification de task.json, fermez Studio et le lecteur, puis recompilez.",
+          "After editing task.json, close Studio and the player, then rebuild."
+        ]
+      ]
     },
     {
       "title": [
@@ -79,14 +127,24 @@
         "Inspect the critic’s inputs"
       ],
       "body": [
-        "Dans ppokit-studio, ouvrez Starteam puis Network. Les deux robots utilisent le même acteur. Chacun prend sa décision avec ses dix valeurs. Pendant l’entraînement, le critique reçoit aussi une moyenne des observations de l’équipe.",
-        "Open Starteam in ppokit-studio, then select Network. Both robots use the same actor. Each chooses its action from its own ten values. During training, the critic also receives the team average of those features."
+        "Les deux robots partagent un acteur, mais chacun décide avec ses dix valeurs.",
+        "Both robots share one actor, but each acts on its own ten values."
       ],
       "check": [
-        "Suivez own et mean jusqu’à together. Si Studio signale une erreur team_critic.features, vérifiez que le bloc de concaténation de l’acteur se nomme features.",
-        "Follow own and mean to together. If Studio reports a team_critic.features error, check that the actor’s concatenation block is named features."
+        "En cas d’erreur team_critic.features, vérifiez que le bloc de concaténation de l’acteur se nomme features.",
+        "For a team_critic.features error, check that the actor’s concatenation block is named features."
       ],
-      "file": "network.json"
+      "file": "network.json",
+      "instructions": [
+        [
+          "Dans ppokit-studio, ouvrez Starteam puis Network.",
+          "Open Starteam in ppokit-studio and select Network."
+        ],
+        [
+          "Suivez own et mean vers together. Le critique utilise aussi la moyenne de l’équipe pendant l’entraînement.",
+          "Trace own and mean to together. The critic also uses the team average during training."
+        ]
+      ]
     },
     {
       "title": [
@@ -94,15 +152,25 @@
         "Check all five stages"
       ],
       "body": [
-        "Ouvrez Environment → Curriculum. Le bouton couvre d’abord toute la zone utile. Les robots apprennent à traverser la porte. Le bouton rétrécit ensuite pour imposer la coopération. À la dernière étape, sa taille vaut 0,15 pour une porte de largeur 0,4.",
-        "Open Environment → Curriculum. The button initially covers the play area so the robots can learn to cross the doorway. It then shrinks to make cooperation necessary. The final stage uses a button size of 0.15 and door width of 0.4."
+        "Dans Environment → Curriculum, le bouton rétrécit pour imposer la coopération.",
+        "In Environment → Curriculum, the button shrinks to make cooperation necessary."
       ],
       "check": [
-        "Repérez open, narrow, large-button, medium-button et small-button. Si la liste est vide, vérifiez la référence externalCurriculum vers curriculum.json dans project.json.",
-        "Find open, narrow, large-button, medium-button and small-button. If the list is empty, check that externalCurriculum points to curriculum.json in project.json."
+        "Les cinq étapes doivent apparaître. Sinon, vérifiez que externalCurriculum pointe vers curriculum.json dans project.json.",
+        "All five stages should appear. Otherwise, check that externalCurriculum points to curriculum.json in project.json."
       ],
       "image": "team-stages.png",
-      "file": "curriculum.json"
+      "file": "curriculum.json",
+      "instructions": [
+        [
+          "Repérez open et narrow. Le bouton couvre la zone utile pour apprendre à traverser.",
+          "Find open and narrow. The button covers the play area as the robots learn to cross."
+        ],
+        [
+          "Comparez large-button, medium-button et small-button. La dernière taille vaut 0,15 pour une porte de largeur 0,4.",
+          "Compare large-button, medium-button and small-button. The final button size is 0.15 and the door width is 0.4."
+        ]
+      ]
     },
     {
       "title": [
@@ -110,15 +178,29 @@
         "Start training"
       ],
       "body": [
-        "Gardez les réglages fournis. À chaque mise à jour, les deux robots jouent 4 096 pas ensemble. L’acteur partagé dispose donc de 8 192 exemples pour les quatre passes prévues. Cliquez sur Train ou lancez la commande ci-dessous, sans cumuler les deux. Utilisez --fresh uniquement dans une copie neuve du projet pour préserver tout entraînement précédent.",
-        "Keep the supplied settings. Both robots play 4,096 steps together per update. That gives the shared actor 8,192 examples for the four scheduled passes. Use Train or the command below, never both at once. Use --fresh only in a new project copy to protect previous training."
+        "Les deux robots jouent 4 096 pas ensemble par mise à jour. L’acteur partagé reçoit 8 192 exemples pour quatre passes prévues.",
+        "Each update uses 4,096 joint steps. That gives the shared actor 8,192 examples for four scheduled passes."
       ],
       "check": [
-        "Suivez les changements d’étape dans Training → Progress ou dans le terminal. Une baisse du score au passage à une difficulté supérieure est possible. L’entraînement s’arrête à la réussite de la dernière étape ou au plafond de 1 500 mises à jour.",
-        "Watch stage changes in Training → Progress or the terminal. The score can drop as the task gets harder. Training stops when the final stage passes or after 1,500 updates."
+        "L’entraînement s’arrête à la réussite de la dernière étape ou après 1 500 mises à jour.",
+        "Training stops when the final stage passes or after 1,500 updates."
       ],
       "code": "ppokit-run train --project . --updates 1500 --fresh --history-every 10",
-      "file": "training.json"
+      "file": "training.json",
+      "instructions": [
+        [
+          "Gardez les réglages fournis. Réservez --fresh à une copie neuve pour préserver les entraînements précédents.",
+          "Keep the supplied settings. Use --fresh only in a new copy to protect previous training."
+        ],
+        [
+          "Cliquez sur Train ou utilisez la commande ci-dessous. Choisissez une seule méthode.",
+          "Click Train or use the command below. Choose only one method."
+        ],
+        [
+          "Suivez les étapes dans Training → Progress ou le terminal. Le score peut baisser quand la difficulté augmente.",
+          "Track stages in Training → Progress or the terminal. Scores may dip as difficulty increases."
+        ]
+      ]
     },
     {
       "title": [
@@ -126,15 +208,25 @@
         "Measure team success"
       ],
       "body": [
-        "Une validation a lieu toutes les dix mises à jour. Pour franchir small-button, l’équipe doit atteindre 95 % de réussite sur 64 parties. Lancez une évaluation indépendante de la progression du curriculum sur la salle standard.",
-        "Validation runs every ten updates. To pass small-button, the team must win 95% of 64 games. Run a separate evaluation in the default room, regardless of curriculum progress."
+        "La validation se déroule toutes les dix mises à jour.",
+        "Validation runs every ten updates."
       ],
       "check": [
         "Il faut au moins 61 victoires sur 64. Si la récompense reste proche de −0,5 sans aucune étoile, vérifiez que les premières étapes ont bien été utilisées.",
         "Look for at least 61 wins out of 64. If return stays near −0.5 with no stars, check that training used the early stages."
       ],
       "code": "ppokit-run eval --project . --suite starteam_validation",
-      "file": "eval/starteam_validation.json"
+      "file": "eval/starteam_validation.json",
+      "instructions": [
+        [
+          "Vérifiez le seuil de small-button, soit 95 % sur 64 parties.",
+          "Check the small-button threshold of 95% across 64 games."
+        ],
+        [
+          "Lancez aussi le test sur la salle standard, indépendamment de la progression des étapes.",
+          "Also test on the default room, regardless of curriculum progress."
+        ]
+      ]
     },
     {
       "title": [
@@ -142,15 +234,29 @@
         "Confirm on 256 unseen games"
       ],
       "body": [
-        "La validation intervient dans le choix du modèle. La confirmation utilise 32 autres graines à partir de 7001, avec huit parties par graine. Exécutez-la après l’entraînement. Si vous utilisez ce résultat pour régler le modèle, réservez d’autres graines pour le bilan final.",
-        "Validation helps select the model. Confirmation sets aside 32 other seeds starting at 7001 and plays eight games per seed. Run it after training. If you tune the model using this result, reserve new seeds for your final test."
+        "La validation aide à choisir le modèle. Sa réussite sur 64 parties ne garantit pas la confirmation.",
+        "Validation helps select a model. Passing its 64 games does not guarantee a confirmation pass."
       ],
       "check": [
-        "Lisez caught.rate, la proportion de parties gagnées. Il faut au moins 231 réussites sur 256 pour atteindre 90 %. Une validation réussie sur 64 parties ne garantit donc pas la confirmation.",
-        "Read caught.rate, the fraction of games won. Reaching 90% takes at least 231 wins out of 256. Passing validation on 64 games does not guarantee a confirmation pass."
+        "Il faut au moins 231 réussites sur 256 pour atteindre 90 %.",
+        "Reaching 90% takes at least 231 wins in 256 games."
       ],
       "code": "ppokit-run eval --project . --suite starteam_confirmation",
-      "file": "eval/starteam_confirmation.json"
+      "file": "eval/starteam_confirmation.json",
+      "instructions": [
+        [
+          "Après l’entraînement, lancez la confirmation sur 32 autres graines à partir de 7001, à huit parties par graine.",
+          "After training, run confirmation on 32 different seeds starting at 7001, with eight games per seed."
+        ],
+        [
+          "Lisez caught.rate, la proportion de parties gagnées.",
+          "Read caught.rate, the fraction of games won."
+        ],
+        [
+          "Si ce résultat sert à régler le modèle, réservez d’autres graines pour le bilan final.",
+          "If you tune the model using this result, reserve new seeds for your final test."
+        ]
+      ]
     },
     {
       "title": [
@@ -158,14 +264,24 @@
         "Watch the robots divide the work"
       ],
       "body": [
-        "Dans Studio, cliquez sur Play. Sur plusieurs parties, notez quel robot tient le bouton et lequel traverse la porte. Comparez les rôles à leurs positions de départ.",
-        "Click Play in Studio. Over several games, note which robot holds the button and which one crosses. Compare their roles with their starting positions."
+        "Cliquez sur Play dans Studio.",
+        "Click Play in Studio."
       ],
       "check": [
-        "Le passage doit rester ouvert au moment de la traversée. Les rôles peuvent varier. Si le lecteur reste vide, vérifiez la présence de components et observers dans network.json.",
-        "The door should be open as the robot crosses. Roles can vary. If the player stays blank, check that network.json includes components and observers."
+        "La porte doit rester ouverte pendant la traversée. Si le lecteur reste vide, vérifiez components et observers dans network.json.",
+        "The door should stay open during the crossing. If the player stays blank, check components and observers in network.json."
       ],
-      "file": "network.json"
+      "file": "network.json",
+      "instructions": [
+        [
+          "Sur plusieurs parties, notez qui tient le bouton et qui traverse la porte.",
+          "Over several games, note who holds the button and who crosses."
+        ],
+        [
+          "Comparez les rôles aux positions de départ. Ils peuvent changer entre les parties.",
+          "Compare roles with starting positions. They can change between games."
+        ]
+      ]
     }
   ]
 }

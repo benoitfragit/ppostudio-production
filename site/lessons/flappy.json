@@ -1,88 +1,227 @@
 {
-  "title": ["Flappy · Apprendre à franchir les tuyaux", "Flappy · Learn to clear the pipes"],
+  "title": [
+    "Flappy · Apprendre à franchir les tuyaux",
+    "Flappy · Learn to clear the pipes"
+  ],
   "summary": [
     "Utilisez l’exemple flappy déjà extrait pour entraîner un oiseau avec PPO, puis testez-le sur 64 parties inédites. Prévoyez Python 3.10 ou plus récent et PPOStudio 1.3.0 avec son dossier bin dans le PATH.",
     "Train one bird with PPO in the extracted flappy example, then test it on 64 unseen games. You’ll need Python 3.10 or later and PPOStudio 1.3.0 with its bin directory on PATH."
   ],
   "steps": [
     {
-      "title": ["Repérer le projet", "Locate the project"],
+      "title": [
+        "Repérer le projet",
+        "Locate the project"
+      ],
       "body": [
-        "Extrayez flappy.zip et ouvrez un terminal dans le dossier flappy, au niveau de project.json. Gardez ce dossier de travail pour toutes les commandes. Dans project.json, cherchez la section libraries.",
-        "Extract flappy.zip and open a terminal in the flappy directory next to project.json. Run every command from here. Find the libraries section of project.json."
+        "Gardez le même dossier de travail pour toutes les commandes.",
+        "Use the same working directory for every command."
       ],
       "file": "project.json",
-      "check": ["Le champ environment désigne game.py et network désigne ppokit_graph_network.", "The environment field points to game.py and network points to ppokit_graph_network."]
+      "check": [
+        "Le champ environment désigne game.py et network désigne ppokit_graph_network.",
+        "The environment field points to game.py and network points to ppokit_graph_network."
+      ],
+      "instructions": [
+        [
+          "Extrayez flappy.zip et ouvrez un terminal dans flappy, à côté de project.json.",
+          "Extract flappy.zip and open a terminal in flappy alongside project.json."
+        ],
+        [
+          "Dans project.json, repérez libraries.",
+          "Find libraries in project.json."
+        ]
+      ]
     },
     {
-      "title": ["Installer le jeu dans un environnement isolé", "Install the game in an isolated environment"],
+      "title": [
+        "Installer le jeu dans un environnement isolé",
+        "Install the game in an isolated environment"
+      ],
       "body": [
-        "Créez un environnement virtuel dans le projet et installez la version du jeu utilisée par l’exemple. PPOStudio détecte automatiquement .venv à côté de project.json. Vous pouvez laisser le terminal tel quel, sans activation.",
-        "Create a virtual environment in the project and install the game version used by this example. PPOStudio discovers .venv next to project.json automatically. There is no need to activate it."
+        "PPOStudio détecte .venv à côté de project.json sans activation.",
+        "PPOStudio finds .venv next to project.json without activation."
       ],
       "code": "python3 -m venv .venv\n.venv/bin/python -m pip install flappy-bird-gymnasium==0.4.0",
       "windows": "python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install flappy-bird-gymnasium==0.4.0",
-      "check": ["L’installation de flappy-bird-gymnasium 0.4.0 se termine sans erreur. Si la création de .venv échoue sous Ubuntu ou Debian, vérifiez que le paquet python3-venv est installé.", "Installation of flappy-bird-gymnasium 0.4.0 finishes without errors. If creating .venv fails on Ubuntu or Debian, check that python3-venv is installed."]
+      "check": [
+        "L’installation de flappy-bird-gymnasium 0.4.0 se termine sans erreur.",
+        "Installation of flappy-bird-gymnasium 0.4.0 finishes without errors."
+      ],
+      "instructions": [
+        [
+          "Créez l’environnement virtuel dans le projet.",
+          "Create the virtual environment inside the project."
+        ],
+        [
+          "Sous Ubuntu ou Debian, vérifiez que python3-venv est installé en cas d’échec.",
+          "If creation fails on Ubuntu or Debian, check that python3-venv is installed."
+        ],
+        [
+          "Installez la version du jeu indiquée dans la commande.",
+          "Install the game version specified in the command."
+        ]
+      ]
     },
     {
-      "title": ["Interroger le jeu", "Query the game"],
+      "title": [
+        "Interroger le jeu",
+        "Query the game"
+      ],
       "body": [
-        "La fonction make() construit le jeu Gymnasium. Affichez les dimensions de ses entrées et sorties. Si vous obtenez 180 valeurs, vérifiez que game.py définit bien use_lidar=False.",
-        "The make() function creates the Gymnasium game. Print its observation and action spaces. If you see 180 values, check that game.py sets use_lidar=False."
+        "La fonction make() construit le jeu Gymnasium.",
+        "The make() function creates the Gymnasium game."
       ],
       "file": "game.py",
       "code": ".venv/bin/python -c \"import game; g=game.make(); print(g.observation_space.shape, g.action_space); g.close()\"",
       "windows": ".\\.venv\\Scripts\\python.exe -c \"import game; g=game.make(); print(g.observation_space.shape, g.action_space); g.close()\"",
-      "check": ["La sortie contient (12,) et Discrete(2). Chaque partie s’arrête au plus tard au vingtième tuyau.", "The output includes (12,) and Discrete(2). A game lasts at most 20 pipes."]
+      "check": [
+        "La sortie contient (12,) et Discrete(2). Chaque partie s’arrête au plus tard au vingtième tuyau.",
+        "The output includes (12,) and Discrete(2). A game lasts at most 20 pipes."
+      ],
+      "instructions": [
+        [
+          "Affichez les dimensions des entrées et sorties.",
+          "Print the observation and action spaces."
+        ],
+        [
+          "Si vous obtenez 180 valeurs, vérifiez use_lidar=False dans game.py.",
+          "If you see 180 values, check use_lidar=False in game.py."
+        ]
+      ]
     },
     {
-      "title": ["Retrouver les 12 observations", "Identify the 12 observations"],
+      "title": [
+        "Retrouver les 12 observations",
+        "Identify the 12 observations"
+      ],
       "body": [
-        "Dans task.json, comptez trois coordonnées par paire de tuyaux, puis la hauteur, la vitesse et l’angle de l’oiseau. Les deux groupes utilisent la normalisation running. L’action wing vaut 0 pour se laisser tomber et 1 pour battre des ailes.",
-        "In task.json, count three coordinates per pipe pair, then the bird’s height, speed and angle. Both groups use running normalization. Action wing is 0 to coast and 1 to flap."
+        "Les deux groupes de task.json utilisent la normalisation running.",
+        "Both groups in task.json use running normalization."
       ],
       "file": "task.json",
       "image": "flappy-numbers.png",
-      "check": ["Repérez la métrique score, qui compte les tuyaux franchis, et la récompense Flight, qui cumule les points du jeu.", "Find score, which counts pipes cleared, and Flight, the game’s reward channel."]
+      "check": [
+        "Repérez la métrique score, qui compte les tuyaux franchis, et la récompense Flight, qui cumule les points du jeu.",
+        "Find score, which counts pipes cleared, and Flight, the game’s reward channel."
+      ],
+      "instructions": [
+        [
+          "Comptez trois coordonnées par paire de tuyaux, puis la hauteur, la vitesse et l’angle de l’oiseau.",
+          "Count three coordinates per pipe pair, then the bird’s height, speed and angle."
+        ],
+        [
+          "Repérez les actions wing, soit 0 pour se laisser tomber et 1 pour battre des ailes.",
+          "Find the wing actions, 0 to coast and 1 to flap."
+        ]
+      ]
     },
     {
-      "title": ["Suivre une décision dans le réseau", "Trace a decision through the network"],
+      "title": [
+        "Suivre une décision dans le réseau",
+        "Trace a decision through the network"
+      ],
       "body": [
-        "Dans network.json, suivez les entrées pipes et bird jusqu’au bloc features, qui les réunit. L’acteur passe par deux couches de 64 neurones avant de choisir un mouvement. Le critique reçoit les mêmes observations et estime le retour futur.",
-        "In network.json, follow pipes and bird to features, where the inputs are joined. The actor uses two layers of 64 neurons before choosing a move. The critic sees the same observations and estimates future return."
+        "L’acteur et le critique reçoivent les mêmes observations.",
+        "The actor and critic receive the same observations."
       ],
       "file": "network.json",
       "image": "flappy-network.png",
-      "check": ["Le dernier bloc de l’acteur s’appelle wing et celui du critique s’appelle value.", "The actor ends at wing and the critic ends at value."]
+      "check": [
+        "Le dernier bloc de l’acteur s’appelle wing et celui du critique s’appelle value.",
+        "The actor ends at wing and the critic ends at value."
+      ],
+      "instructions": [
+        [
+          "Dans network.json, suivez pipes et bird vers le bloc features qui les réunit.",
+          "In network.json, trace pipes and bird to features, where they join."
+        ],
+        [
+          "Repérez les deux couches de 64 neurones avant le choix du mouvement.",
+          "Find the two layers of 64 neurons before action selection."
+        ],
+        [
+          "Suivez le critique jusqu’à l’estimation du retour futur.",
+          "Follow the critic to the estimate of future return."
+        ]
+      ]
     },
     {
-      "title": ["Entraîner jusqu’à la validation", "Train until validation passes"],
+      "title": [
+        "Entraîner jusqu’à la validation",
+        "Train until validation passes"
+      ],
       "body": [
-        "Lancez la commande avec une limite de 300 mises à jour. Toutes les dix mises à jour, PPOStudio conserve une copie et teste l’agent sur les mêmes 16 parties. L’option --until-passed arrête l’entraînement dès que la moyenne atteint 18 tuyaux.",
-        "Run up to 300 updates. Every ten updates, PPOStudio saves a snapshot and tests the agent on the same 16 games. The --until-passed option stops training once the average reaches 18 pipes."
+        "La commande limite l’entraînement à 300 mises à jour.",
+        "Training runs for at most 300 updates."
       ],
       "file": "eval/flappy_validation.json",
       "code": "ppokit-run train --project . --updates 300 --history-every 10 --until-passed flappy_validation",
-      "check": ["Lisez score.mean sur les lignes flappy_validation. Si la limite est atteinte sans mention « passed », le seuil reste à atteindre.", "Read score.mean on the flappy_validation lines. If training hits the limit without a pass, the target remains unmet."]
+      "check": [
+        "Lisez score.mean sur les lignes flappy_validation. Si la limite est atteinte sans mention « passed », le seuil reste à atteindre.",
+        "Read score.mean on the flappy_validation lines. If training hits the limit without a pass, the target remains unmet."
+      ],
+      "instructions": [
+        [
+          "Toutes les dix mises à jour, repérez la copie et le test sur les mêmes 16 parties.",
+          "Look for a snapshot and a test on the same 16 games every ten updates."
+        ],
+        [
+          "Vérifiez si --until-passed interrompt le calcul dès que la moyenne atteint 18 tuyaux.",
+          "Check whether --until-passed stops training once the average reaches 18 pipes."
+        ]
+      ]
     },
     {
-      "title": ["Tester sur de nouvelles parties", "Test on fresh games"],
+      "title": [
+        "Tester sur de nouvelles parties",
+        "Test on fresh games"
+      ],
       "body": [
-        "Lancez flappy_confirmation. Cette série utilise 64 graines à partir de 7001, distinctes des 16 graines de validation. L’oiseau choisit systématiquement son action préférée.",
-        "Run flappy_confirmation. This suite uses 64 seeds starting at 7001, separate from the 16 validation seeds. The bird always takes its preferred action."
+        "L’oiseau choisit systématiquement son action préférée.",
+        "The bird always chooses its preferred action."
       ],
       "file": "eval/flappy_confirmation.json",
       "code": "ppokit-run eval --project . --suite flappy_confirmation",
-      "check": ["Comparez score.mean au seuil de confirmation de 15 tuyaux par partie. Valider la première série ne garantit pas de réussir celle-ci.", "Compare score.mean with the confirmation threshold of 15 pipes per game. Passing validation does not guarantee a pass here."]
+      "check": [
+        "Comparez score.mean au seuil de confirmation de 15 tuyaux par partie. Valider la première série ne garantit pas de réussir celle-ci.",
+        "Compare score.mean with the confirmation threshold of 15 pipes per game. Passing validation does not guarantee a pass here."
+      ],
+      "instructions": [
+        [
+          "Lancez flappy_confirmation.",
+          "Run flappy_confirmation."
+        ],
+        [
+          "Vérifiez ses 64 graines à partir de 7001, distinctes des 16 graines de validation.",
+          "Check the 64 seeds starting at 7001, separate from the 16 validation seeds."
+        ]
+      ]
     },
     {
-      "title": ["Observer l’oiseau en vol", "Watch the bird fly"],
+      "title": [
+        "Observer l’oiseau en vol",
+        "Watch the bird fly"
+      ],
       "body": [
-        "Sur une machine avec écran, lancez la partie et laissez l’agent jouer. Fermez la fenêtre pour arrêter. Pour comparer avec une copie antérieure, ajoutez --policy checkpoints/history/00000020/policy.ppokit si ce fichier existe.",
-        "On a computer with a display, start the game and let the agent play. Close the window to stop. To compare against an earlier snapshot, append --policy checkpoints/history/00000020/policy.ppokit if that file exists."
+        "Cette étape nécessite un écran.",
+        "You need a display for this step."
       ],
       "code": "ppokit-run play --project .",
-      "check": ["Dans le terminal, terminated correspond à un accident et truncated à la limite des 20 tuyaux.", "In the terminal, terminated indicates a crash and truncated indicates the 20-pipe limit."]
+      "check": [
+        "Dans le terminal, terminated correspond à un accident et truncated à la limite des 20 tuyaux.",
+        "In the terminal, terminated indicates a crash and truncated indicates the 20-pipe limit."
+      ],
+      "instructions": [
+        [
+          "Lancez la partie et laissez l’agent jouer. Fermez la fenêtre pour arrêter.",
+          "Start the game and let the agent play. Close the window to stop."
+        ],
+        [
+          "Pour revoir une copie antérieure, ajoutez --policy checkpoints/history/00000020/policy.ppokit si ce fichier existe.",
+          "To compare with an earlier snapshot, append --policy checkpoints/history/00000020/policy.ppokit if that file exists."
+        ]
+      ]
     }
   ]
 }
