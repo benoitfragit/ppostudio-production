@@ -1,0 +1,353 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "ppostudio-sdk-2.2.0-linux-x64-release",
+  "documentNamespace": "https://benoitfragit.github.io/ppostudio-production/sbom/ppostudio-sdk-2.2.0-linux-x64-release-4490af8c-f6a1-5ac4-8266-c9cd50215ea7",
+  "creationInfo": {
+    "created": "2026-12-26T13:03:58Z",
+    "creators": [
+      "Person: benoitfragit",
+      "Tool: ppostudio-sbom-2.2.0"
+    ]
+  },
+  "packages": [
+    {
+      "name": "PPOStudio",
+      "SPDXID": "SPDXRef-PPOStudio",
+      "versionInfo": "2.2.0",
+      "supplier": "Person: benoitfragit",
+      "downloadLocation": "https://benoitfragit.github.io/ppostudio-production/downloads.html",
+      "packageFileName": "ppostudio-sdk-2.2.0-linux-x64-release",
+      "filesAnalyzed": false,
+      "licenseConcluded": "PolyForm-Noncommercial-1.0.0",
+      "licenseDeclared": "PolyForm-Noncommercial-1.0.0",
+      "copyrightText": "Copyright 2026 benoitfragit",
+      "primaryPackagePurpose": "APPLICATION"
+    },
+    {
+      "name": "nlohmann/json",
+      "SPDXID": "SPDXRef-json",
+      "versionInfo": "3.12.0",
+      "supplier": "Person: Niels Lohmann",
+      "downloadLocation": "git+https://github.com/nlohmann/json.git@v3.12.0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2013-2025 Niels Lohmann"
+    },
+    {
+      "name": "Dear ImGui",
+      "SPDXID": "SPDXRef-imgui",
+      "versionInfo": "1.92.1-docking",
+      "supplier": "Person: Omar Cornut",
+      "downloadLocation": "git+https://github.com/ocornut/imgui.git@v1.92.1-docking",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2014-2025 Omar Cornut"
+    },
+    {
+      "name": "ImPlot",
+      "SPDXID": "SPDXRef-implot",
+      "versionInfo": "0.17",
+      "supplier": "Person: Evan Pezent",
+      "downloadLocation": "git+https://github.com/epezent/implot.git@v0.17",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2020 Evan Pezent"
+    },
+    {
+      "name": "imnodes",
+      "SPDXID": "SPDXRef-imnodes",
+      "versionInfo": "2d0c280b07b2f62b120034811cc6e41251673961",
+      "supplier": "Person: Johann Muszynski",
+      "downloadLocation": "git+https://github.com/Nelarius/imnodes.git@2d0c280b07b2f62b120034811cc6e41251673961",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2019 Johann Muszynski"
+    },
+    {
+      "name": "raylib",
+      "SPDXID": "SPDXRef-raylib",
+      "versionInfo": "5.5",
+      "supplier": "Person: Ramon Santamaria",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "copyrightText": "Copyright (c) 2013-2024 Ramon Santamaria (@raysan5)"
+    },
+    {
+      "name": "rlImGui",
+      "SPDXID": "SPDXRef-rlimgui",
+      "versionInfo": "4d8a61842903978bc42adf3347cd34f4e6524efc",
+      "supplier": "Person: Jeffery Myers",
+      "downloadLocation": "git+https://github.com/raylib-extras/rlImGui.git@4d8a61842903978bc42adf3347cd34f4e6524efc",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "copyrightText": "Copyright (c) 2020-2021 Jeffery Myers"
+    },
+    {
+      "name": "GLFW",
+      "SPDXID": "SPDXRef-raylib-GLFW",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Organization: GLFW",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "copyrightText": "Copyright (c) 2002-2006 Marcus Geelnard, 2006-2019 Camilla Löwy",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "glad",
+      "SPDXID": "SPDXRef-raylib-glad",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: David Herberth",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT AND Apache-2.0",
+      "licenseDeclared": "MIT AND Apache-2.0",
+      "copyrightText": "David Herberth; The Khronos Group Inc.",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "stb",
+      "SPDXID": "SPDXRef-raylib-stb",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Sean Barrett",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2017 Sean Barrett",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "stb",
+      "SPDXID": "SPDXRef-imgui-stb",
+      "versionInfo": "copy in Dear ImGui v1.92.1-docking",
+      "supplier": "Person: Sean Barrett",
+      "downloadLocation": "git+https://github.com/ocornut/imgui.git@v1.92.1-docking",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2017 Sean Barrett",
+      "comment": "Files of its copy bundled in Dear ImGui, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "msf_gif",
+      "SPDXID": "SPDXRef-raylib-msf-gif",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Miles Fogle",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Miles Fogle",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "sinfl and sdefl",
+      "SPDXID": "SPDXRef-raylib-sinfl-and-sdefl",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Micha Mettke",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Micha Mettke",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "qoi",
+      "SPDXID": "SPDXRef-raylib-qoi",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Dominic Szablewski",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Dominic Szablewski",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "rprand and rl_gputex",
+      "SPDXID": "SPDXRef-raylib-rprand-and-rl-gputex",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Ramon Santamaria",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "copyrightText": "Ramon Santamaria",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "cgltf",
+      "SPDXID": "SPDXRef-raylib-cgltf",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Johannes Kuhlmann",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Johannes Kuhlmann; Serge A. Zaitsev",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "tinyobj_loader_c",
+      "SPDXID": "SPDXRef-raylib-tinyobj-loader-c",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Syoyo Fujita",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Syoyo Fujita and many contributors",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "par_shapes",
+      "SPDXID": "SPDXRef-raylib-par-shapes",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Philip Rideout",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Philip Rideout",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "vox_loader",
+      "SPDXID": "SPDXRef-raylib-vox-loader",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: Johann Nadalutti",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Johann Nadalutti",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "name": "m3d",
+      "SPDXID": "SPDXRef-raylib-m3d",
+      "versionInfo": "copy in raylib 5.5",
+      "supplier": "Person: bzt",
+      "downloadLocation": "git+https://github.com/raysan5/raylib.git@5.5",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "bzt (bztsrc@gitlab)",
+      "comment": "Files of its copy bundled in raylib, which carry their notices. See THIRD_PARTY_NOTICES.md."
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-PPOStudio"
+    },
+    {
+      "spdxElementId": "SPDXRef-PPOStudio",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-json"
+    },
+    {
+      "spdxElementId": "SPDXRef-PPOStudio",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-imgui"
+    },
+    {
+      "spdxElementId": "SPDXRef-PPOStudio",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-implot"
+    },
+    {
+      "spdxElementId": "SPDXRef-PPOStudio",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-imnodes"
+    },
+    {
+      "spdxElementId": "SPDXRef-PPOStudio",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib"
+    },
+    {
+      "spdxElementId": "SPDXRef-PPOStudio",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-rlimgui"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-GLFW"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-glad"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-stb"
+    },
+    {
+      "spdxElementId": "SPDXRef-imgui",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-imgui-stb"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-msf-gif"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-sinfl-and-sdefl"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-qoi"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-rprand-and-rl-gputex"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-cgltf"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-tinyobj-loader-c"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-par-shapes"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-vox-loader"
+    },
+    {
+      "spdxElementId": "SPDXRef-raylib",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-raylib-m3d"
+    }
+  ]
+}

@@ -62,6 +62,7 @@
     <script defer src="seo.js"></script>
     <script src="catalog.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="benchmarks.js" defer></script>
     <link rel="stylesheet" href="navigation.css" />
     <script src="navigation.js" defer></script>
   </head>
@@ -276,6 +277,59 @@
             href="learn.html#tutorials"
             data-en="Step-by-step tutorials"
             >Tutoriels pas à pas</a
+          >
+        </div>
+      </section>
+      <section class="wrap block" id="benchmarks">
+        <h2 data-en="Measured against the references of the field">
+          Mesuré face aux références du domaine
+        </h2>
+        <p
+          data-en="The same public games as CleanRL, Stable-Baselines3 and EPyMARL, and the scores they published. Played again for each new version, and shown whether we win or lose."
+        >
+          Les mêmes jeux publics que CleanRL, Stable-Baselines3 et EPyMARL, et
+          les scores qu’ils ont publiés. Tout est rejoué à chaque nouvelle
+          version, et affiché que l’on gagne ou que l’on perde.
+        </p>
+        <div class="scores"></div>
+        <p class="measured"></p>
+        <div class="norms">
+          <a href="manual.html?page=guides/ship-your-agent"
+            ><strong>MISRA C:2012</strong
+            ><span
+              data-en="The exported C is checked with cppcheck. Three deviations, all explained."
+              >Le C exporté est contrôlé avec cppcheck. Trois écarts, tous
+              expliqués.</span
+            ></a
+          ><a href="manual.html?page=reference/benchmarks#spdx-what-the-packages-contain"
+            ><strong>SPDX 2.3</strong
+            ><span
+              data-en="The list of everything the packages contain, with the licences."
+              >La liste de tout ce que contiennent les paquets, avec les
+              licences.</span
+            ></a
+          ><a
+            href="manual.html?page=reference/benchmarks#isoiec-25059-where-we-stand"
+            ><strong>ISO/IEC 25059</strong
+            ><span
+              data-en="Our own review, point by point, gaps included. Not a certification."
+              >Notre propre bilan, point par point, manques compris. Pas une
+              certification.</span
+            ></a
+          >
+        </div>
+        <div class="actions">
+          <a
+            class="button"
+            href="manual.html?page=reference/benchmarks"
+            data-en="How it is measured →"
+            >Comment c’est mesuré →</a
+          ><a
+            class="outline proof-run"
+            href="benchmarks.json"
+            hidden
+            data-en="The raw run, public"
+            >L’exécution brute, publique</a
           >
         </div>
       </section>
