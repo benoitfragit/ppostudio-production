@@ -43,14 +43,14 @@ python benchmarks/run.py --sdk sdk --out results.json
 ## What is not identical
 
 Being above a reference does not prove that PPOStudio is better than that library in general. The settings and the size of
-the networks are those of the reference, with these differences:
+the networks are those that CleanRL and the SB3 Zoo publish, with these differences:
 
 - The learning rate stays constant. CleanRL lowers it to zero during the training.
 - On the MuJoCo games, PPOStudio normalizes the values with `value_normalization: "running"`. CleanRL scales and clips the
   rewards.
 - The published scores are some years old. Today's Gymnasium and MuJoCo are newer, and LunarLander went from version 2
   to 3.
-- On Simple Spread, the discount is 0.9 instead of 0.99, chosen on another seed. With 0.99, the values change so much during
+- On Simple Spread, the settings are ours, chosen on other seeds. The discount is 0.9 instead of the usual 0.99: with 0.99, the values change so much during
   the training that the running normalization follows too slowly, and the agents learn far less. The
   reference trains twenty times longer and keeps the best moment of its training; we take the last.
 
