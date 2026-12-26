@@ -326,6 +326,49 @@ dialog {
   font-weight: bold;
   text-decoration: none;
 }
+.field {
+  margin-top: 56px;
+  scroll-margin-top: 90px;
+}
+.field h3 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+.field h3::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 4px;
+  margin-right: 14px;
+  border-radius: 2px;
+  background: var(--mint);
+  vertical-align: middle;
+}
+.field > p {
+  margin: 8px 0 0;
+}
+.field .showroom,
+.field .gallery {
+  margin-top: 22px;
+}
+@media (min-width: 761px) {
+  .showroom.wide a {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    padding: 0;
+  }
+  .showroom.wide video {
+    grid-row: 1 / -1;
+  }
+  .showroom.wide strong {
+    align-self: end;
+  }
+  .showroom.wide :is(strong, span, u) {
+    grid-column: 2;
+  }
+}
 .plans {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));

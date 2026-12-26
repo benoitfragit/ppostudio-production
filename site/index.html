@@ -172,42 +172,110 @@
           </dl>
         </div>
       </section>
-      <section class="wrap block" id="advanced">
-        <h2 data-en="Your AI can learn to fly">
-          Votre IA peut apprendre à voler
-        </h2>
-        <div class="showroom">
-          <a href="flight.html"
-            ><video
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster="tour/show-flight.jpg"
+      <section class="wrap block" id="gallery">
+        <h2 data-en="Twelve AIs, four fields">Douze IA, quatre domaines</h2>
+        <p
+          data-en="Everything here is simulated: each AI learned by trying, again and again, without risk."
+        >
+          Tout est simulé : chaque IA a appris en essayant, encore et encore,
+          sans risque.
+        </p>
+        <div class="field" id="industry">
+          <h3 data-en="In industry">Dans l’industrie</h3>
+          <p data-en="Watch, recognise, decide in time.">
+            Observer, reconnaître, décider à temps.
+          </p>
+          <div class="showroom wide">
+            <a href="manual.html?page=tutorials/sort-parts"
+              ><video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="replays/conveyor.jpg"
+              >
+                <source src="replays/conveyor.webm" type="video/webm" />
+                <source src="replays/conveyor.mp4" type="video/mp4" /></video
+              ><strong data-en="It sorts parts from a video"
+                >Elle trie des pièces sur une vidéo</strong
+              ><span
+                data-en="A camera films a conveyor. The AI recognises screws, nuts, washers and gears, and sets the defects aside."
+                >Une caméra filme un convoyeur. L’IA reconnaît vis, écrous,
+                rondelles et engrenages, et écarte les défauts.</span
+              ><u data-en="Follow the tutorial →">Suivre le tutoriel →</u></a
             >
-              <source src="tour/show-flight.webm" type="video/webm" />
-              <source src="tour/show-flight.mp4" type="video/mp4" /></video
-            ><strong data-en="It lands the aircraft">Elle pose l’avion</strong
-            ><span
-              data-en="Alone at the controls, on approaches it had never seen."
-              >Seule aux commandes, sur des approches jamais vues.</span
-            ><u data-en="See how it learned →"
-              >Voir comment elle a appris →</u
-            ></a
-          ><a href="cloudbreak.html"
-            ><video
-              muted
-              loop
-              playsinline
-              preload="none"
-              poster="tour/show-cloudbreak.jpg"
+          </div>
+        </div>
+        <div class="field" id="advanced">
+          <h3 data-en="In aeronautics">Dans l’aéronautique</h3>
+          <p data-en="Fly an aircraft, then fly as a team.">
+            Piloter un avion, puis voler en équipe.
+          </p>
+          <div class="showroom">
+            <a href="flight.html"
+              ><video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="tour/show-flight.jpg"
+              >
+                <source src="tour/show-flight.webm" type="video/webm" />
+                <source src="tour/show-flight.mp4" type="video/mp4" /></video
+              ><strong data-en="It lands the aircraft">Elle pose l’avion</strong
+              ><span
+                data-en="Alone at the controls, on approaches it had never seen."
+                >Seule aux commandes, sur des approches jamais vues.</span
+              ><u data-en="See how it learned →"
+                >Voir comment elle a appris →</u
+              ></a
+            ><a href="cloudbreak.html"
+              ><video
+                muted
+                loop
+                playsinline
+                preload="none"
+                poster="tour/show-cloudbreak.jpg"
+              >
+                <source src="tour/show-cloudbreak.webm" type="video/webm" />
+                <source src="tour/show-cloudbreak.mp4" type="video/mp4" /></video
+              ><strong data-en="It plays as a team">Elle joue en équipe</strong
+              ><span data-en="Three against three, in a 3D game."
+                >Trois contre trois, dans un jeu en 3D.</span
+              ><u data-en="Discover Cloudbreak →">Découvrir Cloudbreak →</u></a
             >
-              <source src="tour/show-cloudbreak.webm" type="video/webm" />
-              <source src="tour/show-cloudbreak.mp4" type="video/mp4" /></video
-            ><strong data-en="It plays as a team">Elle joue en équipe</strong
-            ><span data-en="Three against three, in a 3D game."
-              >Trois contre trois, dans un jeu en 3D.</span
-            ><u data-en="Discover Cloudbreak →">Découvrir Cloudbreak →</u></a
+          </div>
+        </div>
+        <div class="field" id="robotics">
+          <h3 data-en="In robotics">Dans la robotique</h3>
+          <p data-en="Walk, find a way, help each other.">
+            Marcher, trouver son chemin, s’entraider.
+          </p>
+          <div class="gallery" data-field="robotics"></div>
+        </div>
+        <div class="field" id="games">
+          <h3 data-en="In video games">Dans les jeux vidéo</h3>
+          <p data-en="Opponents, partners and drivers that learned to play.">
+            Des joueurs, des équipiers et des pilotes qui ont appris à jouer.
+          </p>
+          <div class="gallery" data-field="games"></div>
+        </div>
+        <div class="actions">
+          <a
+            class="button"
+            href="models.html"
+            data-en="Watch them learn, curve and film →"
+            >Les voir apprendre, courbe et vidéo →</a
+          ><a
+            class="outline"
+            href="example.html"
+            data-en="Explore the examples"
+            >Explorer les exemples</a
+          ><a
+            class="outline"
+            href="learn.html#tutorials"
+            data-en="Step-by-step tutorials"
+            >Tutoriels pas à pas</a
           >
         </div>
       </section>
@@ -260,31 +328,6 @@
           <img src="media/demo.png" alt="PPOStudio" /><span>⤢</span>
         </button>
         <p class="caption"></p>
-      </section>
-      <section class="wrap block" id="gallery">
-        <h2 data-en="Nine AIs in action">Neuf IA en action</h2>
-        <p data-en="Real games played by trained AIs, drawn again in 3D.">
-          De vraies parties, jouées par des IA entraînées et redessinées en 3D.
-        </p>
-        <div class="gallery"></div>
-        <div class="actions">
-          <a
-            class="button"
-            href="models.html"
-            data-en="Watch them learn, curve and film →"
-            >Les voir apprendre, courbe et vidéo →</a
-          ><a
-            class="outline"
-            href="example.html"
-            data-en="Explore the examples"
-            >Explorer les exemples</a
-          ><a
-            class="outline"
-            href="learn.html#tutorials"
-            data-en="Step-by-step tutorials"
-            >Tutoriels pas à pas</a
-          >
-        </div>
       </section>
       <section class="block split wrap" id="hosted">
         <div>

@@ -162,7 +162,7 @@ team, or an LSTM, stay with PPO.
 ppokit-run train --project . --updates 60 --history-every 5
 ```
 
-It takes about ten minutes on a processor with four cores, without a graphics card.
+It takes five to ten minutes on a processor with four cores, without a graphics card.
 
 At first the gate moves at random, and one part in five falls in the right bin. Every 5 updates, an exam is played on 100 games that
 the training never sees:
