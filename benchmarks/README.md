@@ -19,8 +19,8 @@ python benchmarks/run.py --sdk sdk --games CartPole-v1 Acrobot-v1 --seeds 4     
 | `get_sdk.py` | downloads the SDK of the catalog and checks its digest |
 | `merge.py` | makes `site/benchmarks.json`, which the website shows |
 
-[benchmarks.yml](../.github/workflows/benchmarks.yml) plays everything when a new version enters the catalog, and the two shortest
-games on a pull request that changes this folder. The CI of the build repository uses `run.py` too, before a version is released.
+[benchmarks.yml](../.github/workflows/benchmarks.yml) plays everything when a new version enters the catalog, and on a
+pull request that changes this folder. The CI of the build repository uses `run.py` too, before a version is released.
 
 Rules:
 
