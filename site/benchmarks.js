@@ -56,8 +56,8 @@
     head.children[2].textContent =
       verdicts[row.verdict] ||
       t(
-        `Réussi ${row.reached} fois sur ${row.seeds}`,
-        `Solved ${row.reached} times out of ${row.seeds}`,
+        `Réussi ${row.reached} fois sur\u00a0${row.seeds}`,
+        `Solved ${row.reached} times out of\u00a0${row.seeds}`,
       );
     for (const [who, value, margin, dots, cls] of [
       ["PPOStudio", row.mean, row.interval, scores, "ours"],
