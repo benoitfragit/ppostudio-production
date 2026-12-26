@@ -8,6 +8,7 @@ Each seed trains an independent agent, from nothing. README.md explains the prot
 
 import argparse
 import concurrent.futures
+import functools
 import hashlib
 import importlib.metadata
 import json
@@ -21,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -71,10 +73,22 @@ def team_network():
     return graph
 
 
+@functools.cache
+def download(address):
+    """One file, kept for the other seeds. GitHub sometimes answers 503 when several jobs ask at once: ask again."""
+    for wait in (5, 20, 60, 0):
+        try:
+            with urllib.request.urlopen(address, timeout=60) as answer:
+                return answer.read()
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or not wait:
+                raise
+            time.sleep(wait)
+
+
 def fetch_spread(folder):
     for name, digest in SPREAD_FILES.items():
-        with urllib.request.urlopen(SPREAD + name, timeout=60) as answer:
-            content = answer.read()
+        content = download(SPREAD + name)
         if hashlib.sha256(content).hexdigest() != digest:
             raise RuntimeError(f"{SPREAD}{name} is not the file this benchmark was written for")
         path = folder / "mpe" / name

@@ -109,6 +109,12 @@
   border-radius: 12px;
   background: var(--panel);
 }
+.timings + p {
+  margin-top: 18px;
+}
+#timings h3 {
+  margin: 44px 0 8px;
+}
 .timings table {
   width: 100%;
   border-collapse: collapse;

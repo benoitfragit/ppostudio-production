@@ -48,6 +48,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert min(mark[:2]) > -4 and mark[2] > 0, mark
                     assert page.locator('.score').first.locator('strong').first.inner_text().strip()
                 if name == 'models':
+                    # Every example is timed, and so is the slow simulation.
+                    page.locator('main[data-state=ready]').wait_for()
+                    assert [page.locator('.timings').nth(i).locator('tbody tr').count() for i in (0, 1)] == [12, 3]
+                    assert 'NaN' not in page.inner_text('#timings') and 'undefined' not in page.inner_text('#timings')
                     page.goto(f'{root}models.html?lang={lang}#export')
                     page.wait_for_function('document.querySelector("#export") && Math.abs(document.querySelector("#export").getBoundingClientRect().top) < 200')
                 if name in ('flight', 'cloudbreak'):
@@ -73,7 +77,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert page.locator(target).count() == 1, target
                 if name == 'models':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.games button').count() == page.locator('.timings tbody tr').count() == 11
+                    assert page.locator('.games button').count() == 11
                     for game in page.locator('.games button').all():
                         game.click()
                         moments = page.locator('.moments button')

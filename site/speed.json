@@ -1,0 +1,195 @@
+{
+ "schema": "ppostudio.speed/1",
+ "version": "2.2.0",
+ "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52009128009",
+ "processor": "",
+ "cores": 4,
+ "examples": {
+  "walker": {
+   "updates": 200,
+   "steps": 819200,
+   "seconds": 139.18,
+   "runs": [
+    139.18,
+    138.79,
+    139.88
+   ],
+   "bytes": 23895,
+   "ns": 8737,
+   "ns99": 10847
+  },
+  "catch": {
+   "updates": 100,
+   "steps": 51200,
+   "seconds": 0.83,
+   "runs": [
+    0.82,
+    0.84,
+    0.83
+   ],
+   "bytes": 18188,
+   "ns": 2603,
+   "ns99": 3626
+  },
+  "cart": {
+   "updates": 100,
+   "steps": 102400,
+   "seconds": 1.46,
+   "runs": [
+    1.46,
+    1.46,
+    1.46
+   ],
+   "bytes": 4744,
+   "ns": 1636,
+   "ns99": 1903
+  },
+  "lander": {
+   "updates": 100,
+   "steps": 102400,
+   "seconds": 1.43,
+   "runs": [
+    1.44,
+    1.43,
+    1.43
+   ],
+   "bytes": 5004,
+   "ns": 1904,
+   "ns99": 2304
+  },
+  "pong": {
+   "updates": 150,
+   "steps": 76800,
+   "seconds": 1.43,
+   "runs": [
+    1.43,
+    1.43,
+    1.43
+   ],
+   "bytes": 5392,
+   "ns": 2303,
+   "ns99": 2694
+  },
+  "starbot": {
+   "updates": 270,
+   "steps": 552960,
+   "seconds": 10.07,
+   "runs": [
+    10.06,
+    10.07,
+    10.19
+   ],
+   "bytes": 5524,
+   "ns": 2436,
+   "ns99": 2844
+  },
+  "starteam": {
+   "updates": 270,
+   "steps": 2211840,
+   "seconds": 66.79,
+   "runs": [
+    66.82,
+    66.55,
+    66.79
+   ],
+   "bytes": 6296,
+   "ns": 2747,
+   "ns99": 3095
+  },
+  "flappy": {
+   "updates": 60,
+   "steps": 245760,
+   "seconds": 12.73,
+   "runs": [
+    12.53,
+    12.73,
+    13.33
+   ],
+   "bytes": 20840,
+   "ns": 3908,
+   "ns99": 5128
+  },
+  "flappyteam": {
+   "updates": 140,
+   "steps": 1146880,
+   "seconds": 63.51,
+   "runs": [
+    63.66,
+    62.45,
+    63.51
+   ],
+   "bytes": 21410,
+   "ns": 3995,
+   "ns99": 4908
+  },
+  "apex": {
+   "updates": 60,
+   "steps": 245760,
+   "seconds": 145.9,
+   "runs": [
+    146.13,
+    145.71,
+    145.9
+   ],
+   "bytes": 12512,
+   "ns": 4609,
+   "ns99": 5398
+  },
+  "storm": {
+   "updates": 40,
+   "steps": 655360,
+   "seconds": 23.72,
+   "runs": [
+    23.71,
+    23.74,
+    23.72
+   ],
+   "bytes": 29968,
+   "ns": 8388,
+   "ns99": 11277
+  },
+  "conveyor": {
+   "updates": 60,
+   "steps": 245760,
+   "seconds": 401.29,
+   "runs": [
+    401.29
+   ],
+   "bytes": 550808,
+   "ns": 503404,
+   "ns99": 540515
+  }
+ },
+ "slow": [
+  {
+   "milliseconds": 1,
+   "environments": 1,
+   "per_second": 863.1
+  },
+  {
+   "milliseconds": 1,
+   "environments": 4,
+   "per_second": 2185.8
+  },
+  {
+   "milliseconds": 5,
+   "environments": 1,
+   "per_second": 198.6
+  },
+  {
+   "milliseconds": 5,
+   "environments": 4,
+   "per_second": 460.4
+  },
+  {
+   "milliseconds": 20,
+   "environments": 1,
+   "per_second": 49.8
+  },
+  {
+   "milliseconds": 20,
+   "environments": 4,
+   "per_second": 115.2
+  }
+ ]
+}

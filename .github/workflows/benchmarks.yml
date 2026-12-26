@@ -64,10 +64,13 @@ jobs:
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python benchmarks/merge.py results site/benchmarks.json --run "$RUN"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/benchmarks.json
           git diff --cached --quiet && exit 0
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Publish the benchmark of PPOStudio $(python -c "import json; print(json.load(open('site/benchmarks.json'))['version'])")"
+          git commit -m "Publish the benchmark of PPOStudio $(python -c "import json; print(json.load(open('site/benchmarks.json'))['version'])")"
+          # The speed may have been published in the meantime (speed.yml).
+          git pull --rebase
           git push
           # A push made with this token starts no workflow: the website is deployed by hand.
           gh workflow run pages.yml
