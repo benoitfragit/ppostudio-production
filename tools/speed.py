@@ -221,7 +221,10 @@ def main():
                                         "runs": [round(seconds, 2) for seconds, _ in runs], **decision(folder, run)}
             print(name, result["examples"][name], flush=True)
         result["slow"] = slow(sdk, work, run)
-    options.out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    text = json.dumps(result, indent=1) + "\n"
+    options.out.write_text(text, encoding="utf-8")
+    # In the log too: the file of a pull request is kept a few weeks only.
+    print(text)
 
 
 if __name__ == "__main__":

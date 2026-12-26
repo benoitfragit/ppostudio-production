@@ -269,12 +269,13 @@ function timings(speed) {
       "A program that makes one step per frame stays at 60 steps per second: for the training, let it run without waiting for the display.",
     ),
   );
+  const cpu = speed.processor && ", " + speed.processor;
   const machine = node(
     part,
     "p",
     t(
-      `Mesuré par une machine partagée de GitHub, où les temps changent un peu d’une fois à l’autre, avec PPOStudio ${speed.version} sous Linux : ${speed.cores} cœurs, ${speed.processor}. Une décision : le fichier C exporté, sur un seul cœur. Les courbes, les vidéos et les durées du haut viennent d’entraînements plus anciens, sur une autre machine. `,
-      `Measured by a shared machine of GitHub, where times change a little from one run to the next, with PPOStudio ${speed.version} on Linux: ${speed.cores} cores, ${speed.processor}. One decision: the exported C file, on a single core. The curves, films and training times above come from older trainings, on another machine. `,
+      `Mesuré par une machine partagée de GitHub, où les temps changent un peu d’une fois à l’autre, avec PPOStudio ${speed.version} sous Linux : ${speed.cores} cœurs virtuels${cpu}. Une décision : le fichier C exporté, sur un seul cœur. Les courbes, les vidéos et les durées du haut viennent d’entraînements plus anciens, sur une autre machine. `,
+      `Measured by a shared machine of GitHub, where times change a little from one run to the next, with PPOStudio ${speed.version} on Linux: ${speed.cores} virtual cores${cpu}. One decision: the exported C file, on a single core. The curves, films and training times above come from older trainings, on another machine. `,
     ),
     "machine",
   );
