@@ -24,6 +24,7 @@ const sections = [
         t("Partir de zéro, en équipe", "From scratch, a team"),
       ],
       ["storm-lstm", t("Donner une mémoire : le LSTM", "Give a memory: LSTM")],
+      ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
       ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
       ["write-your-own-game", t("Écrire votre jeu", "Write your own game")],

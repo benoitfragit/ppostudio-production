@@ -270,6 +270,7 @@ function courses(parent) {
     if (featured) {
       art(a, "replays/" + id + ".jpg");
       fromScratch(grid);
+      sortParts(grid);
     }
   }
 }
@@ -306,6 +307,38 @@ function fromScratch(grid) {
   );
   node(desc, "b", t("Commencer", "Start") + "  →", "cta");
   art(a, "tour/scratch-code.jpg");
+}
+// The guide on images and DQN, in manual/ too.
+function sortParts(grid) {
+  const a = link(
+    grid,
+    "",
+    "manual.html?lang=" + lang + "&page=tutorials/sort-parts",
+    "card",
+  );
+  const desc = node(a, "div", "", "details");
+  node(
+    desc,
+    "small",
+    t(
+      "Convoyeur  ·  C++ · DQN  ·  guide en anglais",
+      "Conveyor  ·  C++ · DQN  ·  complete guide",
+    ),
+  );
+  node(
+    desc,
+    "h2",
+    t("Trier des pièces en vidéo", "Sort parts from a video"),
+  );
+  node(
+    desc,
+    "p",
+    t(
+      "Une caméra filme un convoyeur. L’IA reconnaît vis, écrous, rondelles, engrenages et défauts, et oriente le tri.",
+      "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defects, and steers the sorting gate.",
+    ),
+  );
+  node(desc, "b", t("Commencer", "Start") + "  →");
 }
 function snippet(parent, code, title, source = false) {
   const block = node(parent, "div", "", "sample");

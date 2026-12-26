@@ -53,8 +53,8 @@ The Studio shows the same split live in **Training → Progress → Speed**.
   allows parallel instances. `auto` (the default) times the first steps on one thread and
   takes more only when the steps cost enough to pay. A game in Python needs no thread: each
   environment is a process of its own, and they play their steps at the same time.
-- **Updates.** The PPOKit graph network shares the large dense passes of an update between
-  threads. Only passes of at least 2^18 multiplications use threads: the template
+- **Updates.** The PPOKit graph network shares the large passes of an update between
+  threads: dense layers, convolutions, attention and memories. Only passes of at least 2^18 multiplications use threads: the template
   networks (32 or 64 wide) never do and create no thread.
 
 **Threads never change results.** Every checkpoint, journal value and action is the same,
@@ -63,9 +63,21 @@ bit for bit, with 1 thread or 4. Each sum keeps its order and stays on one threa
 With `environments` > 1, the actor and the critic run once over all environments at each
 step instead of once per environment: same results, faster on wide networks.
 
-## Measured gains
+## The instructions of the processor
 
-From `ppokit-run bench` on a Release build (GCC 13, no `-march`), 2026-12-15. **Machine:
+Since version 2.2, every block and Adam use the vector instructions of the processor. The best ones it has, AVX-512, AVX2 or SSE2, are chosen when
+the program starts, and all give the same numbers, bit for bit. There is nothing to set. Measured on 4 cores, one update:
+
+| Project | 2.1 | 2.2 |
+|---|---|---|
+| images of 84 x 84 pixels, 3 convolutions, 1024 steps x 4 epochs | 80 s | 3.2 s (3.5 s with AVX2, 5.2 s with SSE2) |
+| storm, an LSTM of 32 | 0.55 s | 0.21 s |
+| starteam, small networks | 0.16 s | 0.15 s |
+
+## Threads: measured gains
+
+From `ppokit-run bench` on a Release build (GCC 13, no `-march`), 2026-12-15, before version 2.2: updates are faster now, but the table still shows
+what threads bring. **Machine:
 4 cores shared with another agent that was compiling during most runs.** Each figure is
 the median of 5 bench runs; differences below about 10 % on the small projects are noise.
 Your numbers will differ: measure on your machine.
@@ -91,8 +103,7 @@ What this says:
   give 4 times.
 - Collection does not change with `--threads` here: these environments are cheap and do
   not run in parallel instances.
-- Only dense layers and entity encoders (forward) use threads. Convolutions, GRU, LSTM and
-  attention run on one thread.
+- Pooling and the heads run on one thread.
 
 ## Checklist
 

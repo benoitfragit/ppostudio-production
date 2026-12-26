@@ -141,6 +141,27 @@ The actor, the critic, optional `team_critic`, `components`, `observers` and
 | `minimum_log_std`, `maximum_log_std` | -5, 2 | -10 to 2, -10 to 5 | bounds of the log standard deviation |
 | `seed` | 1 | 0 to 4294967295 | seed of the run |
 
+`algorithm` chooses how the agent learns: `ppo` (the default for one agent), `mappo` (the default for a team), or `dqn` since version 2.2. DQN
+teaches **one agent** that makes **one choice in a list** (one `categorical` action), with a network without `gru` or `lstm` and without
+running normalisation of the observations. [Sort parts from a video](../tutorials/sort-parts.md#5-dqn-learn-from-the-past) shows it at work. Its settings are in a `dqn`
+section, and those of `ppo` are then ignored:
+
+| Key | Default | Range | Meaning |
+|---|---|---|---|
+| `gamma` | 0.99 | 0 to 1 | discount of future rewards |
+| `rollout_steps` | 1024 | 1 to 1048576 | steps added to the replay memory before each update |
+| `environments` | 1 | 1 to 256 | environments stepped together; they share the steps equally |
+| `replay_steps` | 50000 | 1 to 16777216 | steps kept to learn from. Not written in checkpoints: a resumed training fills it again |
+| `minibatch` | 64 | 1 to 65536 | steps drawn at random for each gradient step |
+| `gradient_steps` | 256 | 1 to 1048576 | gradient steps per update |
+| `learning_rate` | 1e-3 | 1e-7 to 0.1 | Adam step |
+| `target_every` | 500 | 1 to 1e7 | gradient steps between two copies of the network that gives the targets |
+| `double_targets` | `on` | `off`, `on` | Double DQN: less optimistic values |
+| `max_gradient_norm` | 10 | 0 to 100 | bound of the global gradient norm; 0 turns it off |
+| `initial_exploration`, `final_exploration` | 1, 0.05 | 0 to 1 | share of random actions, at the start and at the end |
+| `exploration_updates` | 20 | 1 to 1e7 | updates to go from one to the other |
+| `seed` | 1 | 0 to 4294967295 | seed of the run |
+
 `optimizer`: `adam` is `reference` (default) or `rltools`, with an optional `epsilon`
 (default 1e-8, or 1e-7 for `rltools`). `probes.every`: measure the network blocks of a **team**
 every N updates (the Studio's Probes tab); off without the section. A single agent trained by
