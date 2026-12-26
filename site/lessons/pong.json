@@ -64,8 +64,8 @@
     {
       "title": ["Compiler le jeu", "Build the game"],
       "body": [
-        "Il faut le SDK C++, qui contient aussi l’application. Fermez Studio, supprimez l’ancien dossier ppostudio et mettez le SDK à sa place. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
-        "This takes the C++ SDK, which also holds the application. Close Studio, delete the old ppostudio folder and put the SDK in its place. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
+        "Il faut le SDK C++, qui contient aussi l’application. Fermez Studio, renommez l’ancien dossier ppostudio en « ppostudio-ancien » et mettez le SDK à sa place. Ne supprimez pas l’ancien dossier : sous Windows, il peut contenir vos projets. Déplacez-les d’abord. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
+        "This takes the C++ SDK, which also holds the application. Close Studio, rename the old ppostudio folder to “ppostudio-old” and put the SDK in its place. Do not delete the old folder: on Windows it may hold your projects. Move them out first. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
       "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release",
