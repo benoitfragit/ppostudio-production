@@ -230,7 +230,7 @@ in step 7.
         world[2] = static_cast<float>(steps_) / StepsPerWall;
         world[3] = light ? 1.0F : 0.0F;
         world[4] = crashed_ ? -1.0F : Arrived() ? 1.0F : 0.0F;
-        std::copy(gaps_.begin(), gaps_.end(), world + 5);
+        for (int i = 0; i < Walls; ++i) world[5 + i] = static_cast<float>(gaps_[i]);
     }
 
     std::mt19937 random_;
@@ -717,6 +717,9 @@ evaluation 'storm_validation' at update 40: 256 episodes, not passed  [arrived.r
 at the end: this is common with a memory. It does not matter, BEST keeps the pilot of update 35. Your numbers may differ
 a little.
 
+**No `new BEST` in your terminal?** The same training gives other numbers on another computer: on our Windows machine, the
+40 updates stop at 0.949, just under the 0.95 asked for. Run the same command again: it goes on for 40 more updates.
+
 Now the final exam:
 
 ```sh
@@ -1082,7 +1085,7 @@ train with `--fresh`. How many steps must now be remembered? Is 32 still enough?
 |---|---|
 | `arrived.rate` stays at 0 | the network has no LSTM (step 6), or `sequence_length` is too short (step 7) |
 | it learns, then falls for a few updates | common with a memory. BEST keeps the good pilot; `--best` uses it |
-| it stays under 0.95 after 40 updates | run the same command again: it goes on for 40 more |
+| `no BEST policy yet` | no exam reached 0.95 (step 8): run the same command again: it goes on for 40 more |
 | `trained for another network` | the network changed since the last training: add `--fresh` |
 | **Play** shows nothing | `components` and `observers` are missing at the end of `network.json` |
 | `read_memory.py` does not find `pilot.so` | run it in the folder of the project, after the `gcc` command |
