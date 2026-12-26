@@ -230,14 +230,20 @@ function timings(speed) {
       (it) =>
         it.milliseconds === milliseconds && it.environments === environments,
     ).per_second;
-  const gain = decimal(slow(20, many) / slow(20, 1), 1);
+  const loads = [...new Set(speed.slow.map((it) => it.milliseconds))];
+  const gain = decimal(
+    Math.floor(
+      10 * Math.min(...loads.map((added) => slow(added, many) / slow(added, 1))),
+    ) / 10,
+    1,
+  );
   node(part, "h3", t("Et avec ma simulation ?", "And with my simulation?"));
   node(
     part,
     "p",
     t(
-      `Si votre simulation est lente, c’est elle qui fixe la durée : le nombre de pas ÷ les pas par seconde. Pour le montrer, nous avons ajouté du calcul à chaque pas de Cart. Sur cette machine, ${many} simulations côte à côte vont ${gain} fois plus vite qu’une seule.`,
-      `If your simulation is slow, it sets the duration: the number of steps ÷ the steps per second. To show it, we added computation to each step of Cart. On this machine, ${many} simulations side by side go ${gain} times faster than one.`,
+      `Si votre simulation est lente, c’est elle qui fixe la durée : le nombre de pas ÷ les pas par seconde. Pour le montrer, nous avons ajouté du calcul à chaque pas de Cart. Sur cette machine, ${many} simulations côte à côte vont au moins ${gain} fois plus vite qu’une seule.`,
+      `If your simulation is slow, it sets the duration: the number of steps ÷ the steps per second. To show it, we added computation to each step of Cart. On this machine, ${many} simulations side by side go at least ${gain} times faster than one.`,
     ),
   );
   table(
@@ -251,7 +257,7 @@ function timings(speed) {
         `One million steps, with ${many} (calculated)`,
       ),
     ],
-    [...new Set(speed.slow.map((it) => it.milliseconds))].map((added) => [
+    loads.map((added) => [
       added + "\u00a0ms",
       ...[1, many].map(
         (count) =>

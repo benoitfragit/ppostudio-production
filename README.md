@@ -68,7 +68,7 @@ They show what a user of the SDK needs, never the inside of the engine.
 
 The times come from site/speed.json. `python tools/speed.py --sdk sdk --out speed.json` measures them: the training of each
 example, the decision of its exported C file, and a simulation made slower on purpose. The workflow speed.yml does it for each
-new version and publishes the file. Never write a time measured elsewhere in it: the page names the machine and links the run.
+new version and publishes the file. Never write a time measured elsewhere in it: the page describes the machine and links the run.
 
 site/models.html shows eleven examples trained from nothing with SDK 2.0.1 (storm: 2.0.2) on a 4-core Intel Xeon (Linux, no graphics card).
 site/models.json holds the measurements: `updates`, `seconds`, `steps`, `curve` (seconds, average score of a game in the
