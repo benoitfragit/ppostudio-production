@@ -742,7 +742,7 @@ Good to know:
 
 ---
 
-← [From scratch, part 2](from-scratch-team.md) · [All the documentation](../README.md) · [Racing car, in Python](car-racing.md) →
+← [Give an AI a memory](storm-lstm.md) · [All the documentation](../README.md) · [Racing car, in Python](car-racing.md) →
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

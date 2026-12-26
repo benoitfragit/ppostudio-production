@@ -127,6 +127,15 @@
     ]
   },
   {
+    "id": "memory",
+    "group": "files",
+    "title": ["gru et lstm · Donner une mémoire", "gru and lstm · Give a memory"],
+    "body": [
+      "Si l’agent doit se souvenir de ce qu’il ne voit plus, ajoutez un bloc gru ou lstm dans network.json. Dans training.json, sequence_length doit dépasser le nombre de pas à retenir. Si tout est visible, un mlp suffit et s’entraîne plus vite. Le tutoriel « L’orage » montre tout cela.",
+      "If the agent must remember what it no longer sees, add a gru or lstm block in network.json. In training.json, sequence_length must be longer than the number of steps to remember. If everything is visible, an mlp is enough and trains faster. The tutorial “The storm” shows all this."
+    ]
+  },
+  {
     "id": "training",
     "group": "files",
     "title": [

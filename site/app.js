@@ -102,6 +102,14 @@ const demos = [
     ),
   ],
   [
+    "storm",
+    t("L’orage", "The storm"),
+    t(
+      "Un éclair, puis le noir : il vole de mémoire",
+      "A flash, then darkness: it flies from memory",
+    ),
+  ],
+  [
     "apex",
     "Apex",
     t(
@@ -134,14 +142,6 @@ const demos = [
     "pong",
     "Pong",
     t("La raquette renvoie toutes les balles", "The paddle returns every ball"),
-  ],
-  [
-    "cart",
-    "Cart",
-    t(
-      "Le wagonnet s’arrête pile sur la marque",
-      "The cart stops right on the mark",
-    ),
   ],
   [
     "catch",

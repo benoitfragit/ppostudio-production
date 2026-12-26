@@ -334,8 +334,8 @@ silent clamp would train the policy on the wrong category.
 
 A `gru` remembers earlier steps of the episode: its output depends on its input and its
 state, and that output is the state of the next step. With complete observations a `dense`
-is cheaper and learns faster. The `memory` template is a task that cannot be solved
-without it.
+is cheaper: each update takes less time. The `memory` template is a task that cannot be solved
+without it. [Give an AI a memory](../tutorials/storm-lstm.md) trains an `lstm`, removes it, then reads what it remembers.
 
 ```json
 "seen":   { "type": "dense", "width": 16, "activation": "tanh" },

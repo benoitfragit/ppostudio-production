@@ -122,7 +122,7 @@ The actor, the critic, optional `team_critic`, `components`, `observers` and
 | `environments` | 1 | 1 to 256 | environments stepped together; the rollout is shared between them |
 | `minibatch` | 64 | 1 to 65536 | rows per gradient step |
 | `epochs` | 4 | 1 to 100 | passes over the rollout per update |
-| `sequence_length` | 16 | 1 to 4096 | steps a network with memory learns through |
+| `sequence_length` | 16 | 1 to 4096 | steps a network with memory learns through: more than what [must be remembered](../tutorials/storm-lstm.md#7-set-how-far-back-it-learns) |
 | `actor_learning_rate` | 3e-4 | 1e-7 to 0.1 | Adam step of the actor |
 | `critic_learning_rate` | 1e-3 | 1e-7 to 0.1 | Adam step of the critic |
 | `clip` | 0.2 | 0.01 to 1 | PPO clip range |
