@@ -60,6 +60,9 @@ a fallback. The home page opens on replays/before-after: the Walker example at u
 The featured replay pauses offscreen and starts paused for visitors
 who request reduced motion. The project does not train a model in the browser.
 
+The pictures of site/architecture/ come from `python tools/architecture.py`, in both languages: change the script, not the pictures.
+They show what a user of the SDK needs, never the inside of the engine.
+
 ## Trained models
 
 site/models.html shows eleven examples trained from nothing with SDK 2.0.1 (storm: 2.0.2) on a 4-core Intel Xeon (Linux, no graphics card).

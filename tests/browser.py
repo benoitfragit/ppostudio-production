@@ -54,7 +54,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                             assert os.path.isfile(f'site/tour/{poster}.{kind}'), poster
                 if name == 'api':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.topic').count() == 9
+                    assert page.locator('.topic').count() == 10
                     assert page.locator('.codebox').count() >= 13
                     assert all(len(text) > 30 for text in page.locator('.codebox pre').all_inner_texts())
                     for target in page.locator('.pick a').evaluate_all('a => a.map(e => e.hash)'):

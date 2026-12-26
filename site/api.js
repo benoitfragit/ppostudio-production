@@ -4,6 +4,39 @@
 const french = lang === "fr";
 const topics = [
   {
+    id: "architecture",
+    name: "Architecture",
+    title: t("Comment c’est construit", "How it is built"),
+    text: t(
+      "En bleu, ce que vous écrivez. En jaune, nos programmes. En violet, le moteur qui apprend. En vert, ce que produit un entraînement.",
+      "Blue is what you write. Yellow is our programs. Violet is the engine that learns. Green is what a training produces.",
+    ),
+    pictures: [
+      [
+        "whole",
+        562,
+        t(
+          "Studio modifie votre projet et lance ppokit-run. ppokit-run échange observations et actions avec votre jeu et avec le moteur, puis écrit les sauvegardes et exporte l’agent en C.",
+          "Studio edits your project and starts ppokit-run. ppokit-run exchanges observations and actions with your game and with the engine, then writes the saves and exports the agent in C.",
+        ),
+      ],
+      [
+        "loop",
+        556,
+        t(
+          "Préparer, puis en boucle : jouer, apprendre, écrire, examiner. Le meilleur agent qui réussit l’examen devient BEST.",
+          "Prepare, then again and again: play, learn, write, exam. The best agent that passes the exam becomes BEST.",
+        ),
+      ],
+    ],
+    links: [
+      [
+        t("Toute l’architecture (en anglais)", "The whole architecture"),
+        at("manual").replace("?", "?page=reference/architecture&"),
+      ],
+    ],
+  },
+  {
     id: "install",
     name: t("Installer", "Install"),
     title: t("Installer le SDK", "Install the SDK"),
@@ -559,6 +592,15 @@ async function draw() {
     section.id = topic.id;
     node(section, "h2", topic.title);
     node(section, "p", topic.text, "intro");
+    if (topic.pictures) {
+      const pair = node(section, "div", "", "pictures");
+      for (const [name, height, label] of topic.pictures) {
+        const img = node(pair, "img");
+        [img.width, img.height] = [480, height];
+        img.alt = label;
+        img.src = `architecture/${name}-${lang}.svg`;
+      }
+    }
     for (const [id, file, from, to, end] of topic.code || []) {
       const whole = (await kitFiles(id))[file];
       const text =

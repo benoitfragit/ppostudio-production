@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="556" viewBox="0 0 480 556" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Un entraînement, étape par étape</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fa4b8"/></marker></defs>
+<rect x="10" y="10" width="380" height="74" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
+<text x="200.0" y="34" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">1. Préparer</text>
+<text x="200.0" y="54" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">lire le projet, charger le jeu,</text>
+<text x="200.0" y="73" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">construire le réseau</text>
+<rect x="10" y="124" width="380" height="74" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
+<text x="200.0" y="148" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">2. Jouer</text>
+<text x="200.0" y="168" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">le réseau choisit, le jeu répond,</text>
+<text x="200.0" y="187" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">dans une ou plusieurs parties à la fois</text>
+<polyline points="200,84 200,122" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="10" y="238" width="380" height="74" rx="10" fill="#0f1926" stroke="#c9a6ff" stroke-width="2"/>
+<text x="200.0" y="262" font-size="16" fill="#c9a6ff" font-weight="bold" text-anchor="middle">3. Apprendre</text>
+<text x="200.0" y="282" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">PPO ou MAPPO corrige le réseau</text>
+<text x="200.0" y="301" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">avec ce qui vient d’être joué</text>
+<polyline points="200,198 200,236" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="10" y="352" width="380" height="74" rx="10" fill="#0f1926" stroke="#6af2cd" stroke-width="2"/>
+<text x="200.0" y="376" font-size="16" fill="#6af2cd" font-weight="bold" text-anchor="middle">4. Écrire</text>
+<text x="200.0" y="396" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">un point sur les courbes,</text>
+<text x="200.0" y="415" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">et parfois une sauvegarde : LATEST</text>
+<polyline points="200,312 200,350" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<rect x="10" y="466" width="380" height="74" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
+<text x="200.0" y="490" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">5. Examiner</text>
+<text x="200.0" y="510" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">de temps en temps, sur des parties fixes :</text>
+<text x="200.0" y="529" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">le meilleur agent reçu devient BEST</text>
+<polyline points="200,426 200,464" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<polyline points="390,503 420,503 420,161 392,161" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="450" y="326" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">encore</text>
+</svg>
