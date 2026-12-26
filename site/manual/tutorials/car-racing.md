@@ -23,7 +23,8 @@ simple Python. New to PPOStudio? [Flappy Bird](python-games.md) is shorter and e
 | [8](#8-test-it-on-unknown-circuits-and-watch) | | test it on 64 unknown circuits, and watch |
 | [9](#9-take-the-driver-away-as-c) | `pilot.c`, `drive_with_c.py` | make it race without PPOStudio |
 
-The finished files are in [examples/apex](../../examples/apex). Its page shows [the film and the network drawn in
+The finished files are in [examples/apex](../../examples/apex). After version 2.0.2, they are also in your PPOStudio folder,
+in `share/PPOStudio/examples/apex`. The page of the example shows [the film and the network drawn in
 Studio](https://benoitfragit.github.io/ppostudio-production/example.html?game=apex).
 
 ## 1. Install the game
