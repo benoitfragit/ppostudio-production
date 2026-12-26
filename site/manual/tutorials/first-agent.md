@@ -19,7 +19,7 @@ CMake and a C++ compiler. The pictures come from Linux; the window is the same o
 | [4](#4-watch-how-it-learned) | go back in time and see it learn |
 | [5](#5-change-the-game) | change what it is rewarded for |
 | [6](#6-let-the-editor-do-the-hard-part) | use the editor to improve it |
-| [7](#7-put-the-agent-in-your-game-in-plain-c) | run it in a C program, without PPOStudio |
+| [7](#7-put-the-agent-in-your-program-in-plain-c) | run it in a C program, without PPOStudio |
 
 Five words are enough to read this page:
 
@@ -220,7 +220,7 @@ In **Training → Progress**, open **Learning**. The assistant says what looks w
 
 ![The Learning tab: the assistant found no known problem, the policy changes at a safe pace](../images/first-agent/assistant.png)
 
-## 7. Put the agent in your game, in plain C
+## 7. Put the agent in your program, in plain C
 
 One command writes the whole agent in **one C file**. No library, no PPOStudio, no memory
 allocation. Your terminal is still in the `mypong` folder since step 2: go to the folder above, then
@@ -295,7 +295,7 @@ A C or C++ game, or any engine that can call C code, can use this header.
 | give the agent a memory (LSTM) | [Give an AI a memory](storm-lstm.md) |
 | train on a game written in Python (Gymnasium) | [Teach an AI to play Flappy Bird](python-games.md), then [Teach an AI to race](car-racing.md) |
 | write a whole project from an empty folder, line by line | [From scratch](from-scratch.md) |
-| make an agent for your own game | [Write your own game](write-your-own-game.md) |
+| make an agent for your own project | [Write your own project](write-your-own-game.md) |
 | put an agent in a C++ program that keeps its own loop | [Bring your own loop](your-own-loop.md) |
 | start from another example | [Templates](../reference/templates.md) |
 | know every page of the editor | [Studio](../reference/studio.md) |

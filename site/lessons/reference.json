@@ -270,8 +270,8 @@
       "collector.hpp or rollout.hpp not found"
     ],
     "body": [
-      "Votre jeu C++ date de PPOStudio 1.x. Dans task.hpp, remplacez ppokit/runtime/collector.hpp par la première ligne. Pour une équipe, remplacez ppokit/runtime/rollout.hpp par la seconde. Si CMakeLists.txt demande PPOStudio 1.0, demandez 2.0.",
-      "Your C++ game was written for PPOStudio 1.x. In task.hpp, replace ppokit/runtime/collector.hpp with the first line. For a team, replace ppokit/runtime/rollout.hpp with the second. If CMakeLists.txt asks for PPOStudio 1.0, ask for 2.0."
+      "Votre projet C++ date de PPOStudio 1.x. Dans task.hpp, remplacez ppokit/runtime/collector.hpp par la première ligne. Pour une équipe, remplacez ppokit/runtime/rollout.hpp par la seconde. Si CMakeLists.txt demande PPOStudio 1.0, demandez 2.0.",
+      "Your C++ project was written for PPOStudio 1.x. In task.hpp, replace ppokit/runtime/collector.hpp with the first line. For a team, replace ppokit/runtime/rollout.hpp with the second. If CMakeLists.txt asks for PPOStudio 1.0, ask for 2.0."
     ],
     "code": "#include \"ppokit/runtime/step_outcome.hpp\"\n#include \"ppokit/runtime/step_end.hpp\""
   },
@@ -279,12 +279,12 @@
     "id": "32-bits",
     "group": "troubleshooting",
     "title": [
-      "Le jeu refuse de se charger en 32 ou 64 bits",
-      "The game does not load in 32 or 64 bits"
+      "Le projet refuse de se charger en 32 ou 64 bits",
+      "The project does not load in 32 or 64 bits"
     ],
     "body": [
-      "Un jeu et PPOStudio doivent avoir la même taille. Un jeu 32 bits demande le SDK 32 bits. À la première ligne cmake, ajoutez -A Win32 sous Windows, ou -DCMAKE_CXX_FLAGS=\"-m32 -msse2 -mfpmath=sse\" sous Linux, avec le paquet g++-multilib. Sous Windows, utilisez aussi la même configuration, Release ou Debug. ppokit-new affiche les bonnes lignes.",
-      "A game and PPOStudio must have the same size. A 32-bit game needs the 32-bit SDK. On the first cmake line, add -A Win32 on Windows, or -DCMAKE_CXX_FLAGS=\"-m32 -msse2 -mfpmath=sse\" on Linux, with the g++-multilib package. On Windows, also use the same configuration, Release or Debug. ppokit-new prints the right lines."
+      "Votre projet et PPOStudio doivent être tous deux en 32 ou en 64 bits. Un projet 32 bits demande le SDK 32 bits. À la première ligne cmake, ajoutez -A Win32 sous Windows, ou -DCMAKE_CXX_FLAGS=\"-m32 -msse2 -mfpmath=sse\" sous Linux, avec le paquet g++-multilib. Sous Windows, utilisez aussi la même configuration, Release ou Debug. ppokit-new affiche les bonnes lignes.",
+      "Your project and PPOStudio must both be 32-bit or both 64-bit. A 32-bit project needs the 32-bit SDK. On the first cmake line, add -A Win32 on Windows, or -DCMAKE_CXX_FLAGS=\"-m32 -msse2 -mfpmath=sse\" on Linux, with the g++-multilib package. On Windows, also use the same configuration, Release or Debug. ppokit-new prints the right lines."
     ]
   },
   {

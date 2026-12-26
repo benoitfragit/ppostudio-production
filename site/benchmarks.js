@@ -73,8 +73,8 @@
     }
   }
   part.querySelector(".measured").textContent = t(
-    `PPOStudio ${data.version}, ${data.games[0].seeds} entraînements par jeu, moyenne de tous. Plus la barre est longue, mieux c’est ; elle part du score d’un joueur au hasard.`,
-    `PPOStudio ${data.version}, ${data.games[0].seeds} trainings per game, the mean of them all. The longer the bar the better; it starts at the score of random play.`,
+    `PPOStudio ${data.version}, ${data.games[0].seeds} entraînements par épreuve, moyenne de tous. Plus la barre est longue, mieux c’est ; elle part du score d’une IA qui agit au hasard.`,
+    `PPOStudio ${data.version}, ${data.games[0].seeds} trainings per task, the mean of them all. The longer the bar the better; it starts at the score of random actions.`,
   );
   if (data.run) {
     const proof = part.querySelector(".proof-run");

@@ -46,7 +46,7 @@ OpenGL 3.3 (some virtual machines). Install the driver of the graphics card, or 
 [`ppokit-run`](../reference/cli.md) needs no window.
 
 **`ppokit/runtime/collector.hpp: No such file or directory`** (or another `ppokit/` header)
-The project was written for PPOStudio 1.x, which also installed the headers of the learning engine. A game replaces this line by
+The project was written for PPOStudio 1.x, which also installed the headers of the learning engine. A project replaces this line by
 `#include "ppokit/runtime/step_outcome.hpp"`; [From 1.x to 2.0](../reference/compatibility.md#from-1x-to-20) lists the others.
 
 **`Could not find a configuration file for package "PPOStudio" that is compatible with requested version "0.7"`**
@@ -78,7 +78,7 @@ headers.
 
 **You changed `task.hpp`, built again, and nothing changed.** Projects that `ppokit-new` 0.7.0
 or older made from the `pong`, `team` or `memory` template copy their libraries beside
-`project.json` only when the visualiser is rebuilt too: after a change of the game alone, the old
+`project.json` only when the visualiser is rebuilt too: after a change of the environment alone, the old
 library stays. Build with `cmake --build build --clean-first`, or once and for all replace the
 `add_custom_command` at the end of the project's `CMakeLists.txt` with the `add_custom_target`
 that a new project has today.

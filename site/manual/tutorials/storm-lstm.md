@@ -620,7 +620,7 @@ Follow the wires of the actor:
 2. what the memory says is joined with `ship` and `wall`, what the pilot sees **now**;
 3. `think`, an ordinary layer, decides from both.
 
-Three choices here are useful in your own games:
+Three choices here are useful in your own projects:
 
 - **Give the memory only what is worth keeping.** The place of the ship is always visible: there is nothing to remember
   about it. We tried to give it everything: three trainings ended at 95.5 %, against 98 % or more like this.

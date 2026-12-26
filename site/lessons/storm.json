@@ -345,7 +345,7 @@
           "First give the AI what the game already knows, such as a speed: it is simpler than a memory."
         ],
         [
-          "Dans votre programme, gardez un policy_state par agent et appelez policy_reset au début de chaque partie.",
+          "Dans votre programme, gardez un policy_state par agent et appelez policy_reset au début de chaque épisode.",
           "In your program, keep one policy_state for each agent and call policy_reset at the start of each game."
         ]
       ]

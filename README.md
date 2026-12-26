@@ -2,8 +2,8 @@
 
 ### ▶ [Website, live demos and downloads: benoitfragit.github.io/ppostudio-production](https://benoitfragit.github.io/ppostudio-production/)
 
-**Train an AI to play your game, and watch it learn.** PPOStudio is a reinforcement learning application and C++ SDK
-(PPO for one agent, MAPPO for a team), for Windows and Linux. It works with games in Python and C++.
+**Train an AI in a game, a robot or a simulation, and watch it learn.** PPOStudio is a reinforcement learning application and C++ SDK
+(PPO for one agent, MAPPO for a team), for Windows and Linux. It works with programs in Python and C++.
 
 [![The same robot: it falls before its training, it runs after a few minutes](docs/before-after.gif)](https://benoitfragit.github.io/ppostudio-production/)
 
@@ -14,7 +14,7 @@ The same robot, before its training and after a few minutes on a PC. Nobody show
 - [Download for Windows or Linux](https://benoitfragit.github.io/ppostudio-production/downloads.html)
 - [Examples, from Pong to a 3D team game](https://benoitfragit.github.io/ppostudio-production/example.html)
 - [PPO and MAPPO tutorials](https://benoitfragit.github.io/ppostudio-production/learn.html)
-- [Measured on seven public games, against published scores](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
+- [Measured on seven public tasks, against published scores](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
 - [C++17 SDK, with no library to install](https://benoitfragit.github.io/ppostudio-production/api.html#autonomous)
 
 *Site et tutoriels aussi [en français](https://benoitfragit.github.io/ppostudio-production/?lang=fr).*

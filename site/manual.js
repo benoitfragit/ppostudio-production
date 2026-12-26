@@ -27,7 +27,7 @@ const sections = [
       ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
       ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
-      ["write-your-own-game", t("Écrire votre jeu", "Write your own game")],
+      ["write-your-own-game", t("Écrire votre projet", "Write your own project")],
       ["your-own-loop", t("Garder votre boucle", "Bring your own loop")],
       ["walking-robot", t("Le robot qui marche", "The robot that walks")],
       ["ppo-step-by-step", t("PPO pas à pas", "PPO step by step")],

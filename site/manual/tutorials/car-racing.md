@@ -525,7 +525,7 @@ constants of the driver take 12.5 KB. On Windows, build `pilot.c` as `pilot.dll`
 
 ---
 
-← [Flappy Bird, in Python](python-games.md) · [All the documentation](../README.md) · [Write your own game](write-your-own-game.md) →
+← [Flappy Bird, in Python](python-games.md) · [All the documentation](../README.md) · [Write your own project](write-your-own-game.md) →
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

@@ -8,7 +8,7 @@
 <text x="100.0" y="140" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Votre projet</text>
 <text x="100.0" y="160" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">des fichiers JSON</text>
 <rect x="290" y="116" width="180" height="55" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
-<text x="380.0" y="140" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Votre jeu</text>
+<text x="380.0" y="140" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Votre programme</text>
 <text x="380.0" y="160" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">C++ ou Python</text>
 <rect x="10" y="232" width="460" height="55" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
 <text x="240.0" y="256" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">ppokit-run</text>
@@ -18,7 +18,7 @@
 <text x="100.0" y="402" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">réseaux, PPO, MAPPO</text>
 <rect x="290" y="358" width="180" height="55" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
 <text x="380.0" y="382" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">ppokit-viewer</text>
-<text x="380.0" y="402" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">montre la partie</text>
+<text x="380.0" y="402" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">montre la simulation</text>
 <rect x="10" y="478" width="220" height="74" rx="10" fill="#0f1926" stroke="#6af2cd" stroke-width="2"/>
 <text x="120.0" y="502" font-size="16" fill="#6af2cd" font-weight="bold" text-anchor="middle">checkpoints/</text>
 <text x="120.0" y="522" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">courbes, sauvegardes,</text>
