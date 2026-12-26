@@ -78,7 +78,7 @@ const micro = (ns) =>
 const weight = (bytes) =>
   decimal(bytes / 1000, bytes < 10000 ? 1 : 0) + t("\u00a0Ko", "\u00a0kB");
 
-function gallery(data) {
+function gallery(data, speed) {
   node(
     root,
     "small",
@@ -149,8 +149,8 @@ function gallery(data) {
         t("Pas d’entraînement", "Training steps"),
         it.steps.toLocaleString(lang),
       ],
-      [t("Une décision", "One decision"), micro(it.ns)],
-      [t("IA exportée", "Exported AI"), weight(it.bytes)],
+      [t("Une décision", "One decision"), micro(speed[id].ns)],
+      [t("IA exportée", "Exported AI"), weight(speed[id].bytes)],
     ]) {
       const cell = node(list, "div");
       node(cell, "dt", label);
@@ -169,51 +169,116 @@ function gallery(data) {
   open(Object.hasOwn(games, asked) ? asked : "walker");
 }
 
-function timings(data) {
+// A table whose first column names the row.
+function table(parent, titles, lines) {
+  const box = node(parent, "div", "", "timings");
+  box.tabIndex = 0;
+  const grid = node(box, "table");
+  const head = node(node(grid, "thead"), "tr");
+  for (const title of titles) node(head, "th", title).scope = "col";
+  const body = node(grid, "tbody");
+  for (const [name, ...values] of lines) {
+    const row = node(body, "tr");
+    node(row, "th", name).scope = "row";
+    for (const value of values) node(row, "td", value.toLocaleString(lang));
+  }
+}
+// Two significant digits: another run on the same kind of machine changes the others.
+const round = (value) => Number(value.toPrecision(2));
+
+function timings(speed) {
+  // The time of a frame at 60 frames per second that one decision takes.
+  const share = Object.values(speed.examples).map(
+    ({ ns }) => (100 * ns) / (1e9 / 60),
+  );
+  const percent = (value) =>
+    round(value).toLocaleString(lang, { maximumSignificantDigits: 1 }) +
+    t("\u00a0%", "%");
   const part = section(
     "timings",
     t("Un processeur suffit", "A CPU is enough"),
     t(
-      "Pas de carte graphique. À 60 images par seconde, la plus grosse de ces IA occupe 0,03 % du temps d’une image.",
-      "No graphics card. At 60 frames per second, the largest of these AIs takes 0.03% of the time of a frame.",
+      `Pas de carte graphique. À 60 images par seconde, une décision prend de ${percent(Math.min(...share))} à ${percent(Math.max(...share))} du temps d’une image. La plus longue est celle de Convoyeur, une IA qui regarde des images.`,
+      `No graphics card. At 60 frames per second, one decision takes from ${percent(Math.min(...share))} to ${percent(Math.max(...share))} of the time of a frame. The longest is that of Conveyor, an AI that looks at pictures.`,
     ),
   );
-  const box = node(part, "div", "", "timings");
-  box.tabIndex = 0;
-  const table = node(box, "table");
-  const head = node(node(table, "thead"), "tr");
-  for (const name of [
-    t("Exemple", "Example"),
-    t("Entraînement", "Training"),
-    t("Une décision", "One decision"),
-    t("IA exportée", "Exported AI"),
-    t("Pas d’entraînement", "Training steps"),
-    t("Pas par seconde", "Steps per second"),
-  ])
-    node(head, "th", name).scope = "col";
-  const body = node(table, "tbody");
-  for (const id in games) {
-    const it = data[id];
-    const row = node(body, "tr");
-    node(row, "th", games[id][0]).scope = "row";
-    for (const value of [
-      duration(it.seconds),
-      micro(it.ns),
-      weight(it.bytes),
-      it.steps.toLocaleString(lang),
-      Math.round(it.steps / it.seconds / 100) * 100,
-    ])
-      node(row, "td", value.toLocaleString(lang));
-  }
+  table(
+    part,
+    [
+      t("Exemple", "Example"),
+      t("Entraînement", "Training"),
+      t("Une décision", "One decision"),
+      t("IA exportée", "Exported AI"),
+      t("Pas d’entraînement", "Training steps"),
+      t("Pas par seconde", "Steps per second"),
+    ],
+    [...Object.keys(games), "conveyor"].map((id) => {
+      const it = speed.examples[id];
+      return [
+        id === "conveyor" ? t("Convoyeur", "Conveyor") : games[id][0],
+        duration(it.seconds),
+        micro(it.ns),
+        weight(it.bytes),
+        it.steps,
+        round(it.steps / it.seconds),
+      ];
+    }),
+  );
+  const many = speed.slow.find((it) => it.environments > 1).environments;
+  const slow = (milliseconds, environments) =>
+    speed.slow.find(
+      (it) =>
+        it.milliseconds === milliseconds && it.environments === environments,
+    ).per_second;
+  const gain = decimal(slow(20, many) / slow(20, 1), 1);
+  node(part, "h3", t("Et avec ma simulation ?", "And with my simulation?"));
   node(
     part,
     "p",
     t(
-      "Mesuré avec PPOStudio 2.0.1 (2.0.2 pour L’orage) sous Linux, sur 4 cœurs d’un Intel Xeon de serveur. Une décision : le fichier C exporté, sur un seul cœur.",
-      "Measured with PPOStudio 2.0.1 (2.0.2 for The storm) on Linux, on 4 cores of an Intel Xeon server. One decision: the exported C file, on a single core.",
+      `Une simulation lourde décide presque seule de la durée : le nombre de pas divisé par les pas par seconde. Sur un processeur à ${many} cœurs, ${many} simulations côte à côte vont jusqu’à ${gain} fois plus vite. Ici, nous avons ajouté du calcul à chaque pas de Cart.`,
+      `A heavy simulation decides the duration almost alone: the number of steps divided by the steps per second. On a processor with ${many} cores, ${many} simulations side by side go up to ${gain} times faster. Here, we added computation to each step of Cart.`,
+    ),
+  );
+  table(
+    part,
+    [
+      t("Calcul ajouté par pas", "Computation added per step"),
+      t("1 simulation", "1 simulation"),
+      t(`${many} simulations`, `${many} simulations`),
+      t(
+        `Un million de pas, avec ${many}`,
+        `One million steps, with ${many}`,
+      ),
+    ],
+    [...new Set(speed.slow.map((it) => it.milliseconds))].map((added) => [
+      added + "\u00a0ms",
+      ...[1, many].map(
+        (count) =>
+          round(slow(added, count)).toLocaleString(lang) +
+          t("\u00a0pas/s", "\u00a0steps/s"),
+      ),
+      duration(round(1e6 / slow(added, many))),
+    ]),
+  );
+  node(
+    part,
+    "p",
+    t(
+      "Un programme qui fait un pas par image reste bloqué à 60 pas par seconde : pour l’entraînement, laissez-le avancer sans attendre l’affichage.",
+      "A program that makes one step per frame stays at 60 steps per second: for the training, let it run without waiting for the display.",
+    ),
+  );
+  const machine = node(
+    part,
+    "p",
+    t(
+      `Mesuré par une machine publique de GitHub, avec PPOStudio ${speed.version} sous Linux : ${speed.cores} cœurs, ${speed.processor}. Une décision : le fichier C exporté, sur un seul cœur. Les courbes et les vidéos du haut viennent d’entraînements plus anciens, un peu plus lents. `,
+      `Measured by a public machine of GitHub, with PPOStudio ${speed.version} on Linux: ${speed.cores} cores, ${speed.processor}. One decision: the exported C file, on a single core. The curves and films above come from older trainings, a little slower. `,
     ),
     "machine",
   );
+  link(machine, t("Voir la mesure", "See the measure"), speed.run);
 }
 
 async function independent() {
@@ -418,10 +483,14 @@ async function training() {
 }
 
 (async () => {
-  const data = await (await fetch("models.json", { cache: "no-cache" })).json();
+  const [data, speed] = await Promise.all(
+    ["models.json", "speed.json"].map(async (name) =>
+      (await fetch(name, { cache: "no-cache" })).json(),
+    ),
+  );
   root.replaceChildren();
-  gallery(data);
-  timings(data);
+  gallery(data, speed.examples);
+  timings(speed);
   await independent();
   await training();
   // The sections did not exist when the browser looked for the one of the address.

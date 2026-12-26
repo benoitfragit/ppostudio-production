@@ -66,10 +66,14 @@ They show what a user of the SDK needs, never the inside of the engine.
 
 ## Trained models
 
+The times come from site/speed.json. `python tools/speed.py --sdk sdk --out speed.json` measures them: the training of each
+example, the decision of its exported C file, and a simulation made slower on purpose. The workflow speed.yml does it for each
+new version and publishes the file. Never write a time measured elsewhere in it: the page names the machine and links the run.
+
 site/models.html shows eleven examples trained from nothing with SDK 2.0.1 (storm: 2.0.2) on a 4-core Intel Xeon (Linux, no graphics card).
 site/models.json holds the measurements: `updates`, `seconds`, `steps`, `curve` (seconds, average score of a game in the
-training, a little smoothed) and `marks` come from checkpoints/metrics.jsonl; `bytes` and `ns` (one decision, one core) from
-the exported C file. Films of the start (`-a`) and of the middle (`-b`) of a training are in site/moments/; the end is the
+training, a little smoothed) and `marks` come from checkpoints/metrics.jsonl. `bytes` and `ns` are those of that time: the page
+shows the ones of speed.json. Films of the start (`-a`) and of the middle (`-b`) of a training are in site/moments/; the end is the
 film of site/replays/. site/curve.js draws a curve on any page.
 
 The game of site/play/ does not use PPOStudio. agent.h is the exported Starbot agent, agent.wasm the same file compiled
