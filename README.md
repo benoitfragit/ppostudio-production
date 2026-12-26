@@ -3,7 +3,7 @@
 ### ▶ [Website, live demos and downloads: benoitfragit.github.io/ppostudio-production](https://benoitfragit.github.io/ppostudio-production/)
 
 **Train an AI in a game, a robot or a simulation, and watch it learn.** PPOStudio is a reinforcement learning application and C++ SDK
-(PPO for one agent, MAPPO for a team), for Windows and Linux. It works with programs in Python and C++.
+(PPO, MAPPO for a team, and DQN), for Windows and Linux. It works with programs in Python and C++.
 
 [![The same robot: it falls before its training, it runs after a few minutes](docs/before-after.gif)](https://benoitfragit.github.io/ppostudio-production/)
 
@@ -14,7 +14,7 @@ The same robot, before its training and after a few minutes on a PC. Nobody show
 - [Download for Windows or Linux](https://benoitfragit.github.io/ppostudio-production/downloads.html)
 - [Examples, from Pong to a 3D team game](https://benoitfragit.github.io/ppostudio-production/example.html)
 - [PPO and MAPPO tutorials](https://benoitfragit.github.io/ppostudio-production/learn.html)
-- [Measured on seven public tasks, against published scores](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
+- [Scores on seven public tasks, beside the published ones](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
 - [C++17 SDK, with no library to install](https://benoitfragit.github.io/ppostudio-production/api.html#autonomous)
 
 *Site et tutoriels aussi [en français](https://benoitfragit.github.io/ppostudio-production/?lang=fr).*
@@ -52,7 +52,7 @@ for the catalog contract. The list of versions of the home page is in site/app.j
 ## Content
 
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
-Guides and lessons cover PPOStudio 2.1. They only rely on the published downloads: the build repository is private.
+Guides and lessons cover PPOStudio 2.2. They only rely on the published downloads: the build repository is private.
 See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.

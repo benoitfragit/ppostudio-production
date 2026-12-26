@@ -63,8 +63,8 @@ const topics = [
         [
           "C++ · Agent",
           t(
-            "Votre programme garde sa boucle et appelle Act, puis Learn. Il faut le SDK. Une IA, une simulation à la fois. Pas d’examen, ni de niveaux de difficulté, ni de rediffusion.",
-            "Your program keeps its loop and calls Act, then Learn. You need the SDK. One AI, one simulation at a time. No exam, no levels of difficulty, no replay.",
+            "Votre programme garde sa boucle et appelle Act, puis Learn. Il faut le SDK. Une IA, une simulation à la fois : si la vôtre est lente, préférez Environment. Pas d’examen, ni de niveaux de difficulté, ni de rediffusion.",
+            "Your program keeps its loop and calls Act, then Learn. You need the SDK. One AI, one simulation at a time: if yours is slow, prefer Environment. No exam, no levels of difficulty, no replay.",
           ),
         ],
         [
@@ -89,6 +89,16 @@ const topics = [
           ),
         ],
       ]),
+      say(
+        t(
+          "PPOStudio n’impose pas d’horloge : un pas dure le temps que vous décidez. Gardez la même durée dans l’entraînement et dans le produit. Pour décider toutes les 4 images, appelez l’IA toutes les 4 images.",
+          "PPOStudio sets no clock: a step lasts as long as you decide. Keep the same duration in the training and in the product. To decide every 4 frames, call the AI every 4 frames.",
+        ),
+      ),
+      links(
+        [t("Systèmes et compilateurs", "Systems and compilers"), "#autonomous"],
+        [t("Où l’IA exportée fonctionne", "Where the exported AI works"), "#where"],
+      ),
       head(t("Comment c’est construit", "How it is built")),
       say(
         t(
@@ -717,8 +727,8 @@ const topics = [
         [
           "static constexpr bool ParallelInstances = true",
           t(
-            "Autorise plusieurs exemplaires sur plusieurs fils, si vos objets ne partagent rien qui change : ni variable globale, ni bibliothèque non protégée. Sans cette ligne, ils avancent l’un après l’autre.",
-            "Allows several copies on several threads, if your objects share nothing that changes: no global variable, no library that is not thread-safe. Without this line, they step one after the other.",
+            "Autorise plusieurs exemplaires sur plusieurs fils, si vos objets ne partagent rien qui change : ni variable globale, ni bibliothèque non protégée. Sans cette ligne, ils avancent l’un après l’autre. Leur nombre est « environments » dans training.json, de 1 à 256.",
+            "Allows several copies on several threads, if your objects share nothing that changes: no global variable, no library that is not thread-safe. Without this line, they step one after the other. Their number is “environments” in training.json, from 1 to 256.",
           ),
         ],
         [
@@ -1068,11 +1078,17 @@ const topics = [
           ),
         ],
       ]),
-      head(t("Où cela fonctionne", "Where it works")),
+      head(t("Où cela fonctionne", "Where it works"), "where"),
       say(
         t(
-          "Le fichier ne demande qu’un compilateur C99 et sa bibliothèque mathématique. Nous l’avons fait tourner sur PC et dans un navigateur. Nous ne l’avons pas essayé sur une carte embarquée ni sur une console : lancez-y agent_test.c, qui rejoue 16 décisions et compare. Évitez -ffast-math, qui peut supprimer les contrôles.",
-          "The file only needs a C99 compiler and its math library. We have run it on a PC and in a browser. We have not tried it on an embedded board nor on a console: run agent_test.c there, which replays 16 decisions and compares. Avoid -ffast-math, which can remove the checks.",
+          "Le fichier ne demande qu’un compilateur C99 et sa bibliothèque mathématique. Nous l’avons fait tourner sur PC et dans un navigateur. Nous ne l’avons pas essayé sur une carte embarquée ni sur une console : lancez-y agent_test.c, qui rejoue 16 décisions et compare. Il n’y a pas de module pour Unreal ou Unity. Évitez -ffast-math, qui peut supprimer les contrôles.",
+          "The file only needs a C99 compiler and its math library. We have run it on a PC and in a browser. We have not tried it on an embedded board nor on a console: run agent_test.c there, which replays 16 decisions and compares. There is no plugin for Unreal or Unity. Avoid -ffast-math, which can remove the checks.",
+        ),
+      ),
+      say(
+        t(
+          "Tous les blocs de réseau fournis s’exportent : couches denses, LSTM, GRU, convolutions pour les images, attention. Un bloc que vous écrivez vous-même ne s’exporte pas : la commande le refuse en le nommant.",
+          "Every network block provided can be exported: dense layers, LSTM, GRU, convolutions for images, attention. A block that you write yourself cannot: the command refuses it by name.",
         ),
       ),
       proof(

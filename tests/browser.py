@@ -42,8 +42,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('#benchmarks[data-state=ready]').wait_for()
                     games = json.loads(pathlib.Path('benchmarks/references.json').read_text(encoding='utf-8'))['games']
                     assert page.locator('.score').count() == len(games)
-                    for bar in page.locator('.score u').evaluate_all('all => all.map(e => e.offsetWidth / e.parentNode.offsetWidth)'):
-                        assert 0 < bar <= 1.01, bar
+                    assert page.locator('.score s').count() == 10 * len(games)
+                    # Every mark stays on its line, up to half its own width.
+                    for mark in page.locator('.score i > *').evaluate_all('all => all.map(e => { const m = e.getBoundingClientRect(), i = e.parentNode.getBoundingClientRect(); return [m.left - i.left, i.right - m.right, m.width] })'):
+                        assert min(mark[:2]) > -4 and mark[2] > 0, mark
                     assert page.locator('.score').first.locator('strong').first.inner_text().strip()
                 if name in ('flight', 'cloudbreak'):
                     page.locator('.training svg').first.wait_for()

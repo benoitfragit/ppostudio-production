@@ -16,6 +16,7 @@
    "measure": "training",
    "mean": 499.25,
    "deviation": 1.59,
+   "interval": 1.14,
    "exam": 500.0,
    "random": 22.23,
    "seconds": 56.9,
@@ -24,7 +25,8 @@
     "mean": 490.04,
     "deviation": 6.12,
     "seeds": 3,
-    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/",
+    "interval": 15.2
    },
    "runs": [
     {
@@ -99,6 +101,8 @@
     }
    ],
    "verdict": "same",
+   "difference": 9.21,
+   "margin": 15.36,
    "floor": null,
    "passed": true
   },
@@ -109,6 +113,7 @@
    "measure": "training",
    "mean": -82.15,
    "deviation": 2.83,
+   "interval": 2.02,
    "exam": -81.78,
    "random": -499.78,
    "seconds": 99.2,
@@ -117,7 +122,8 @@
     "mean": -86.36,
     "deviation": 1.32,
     "seeds": 3,
-    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/",
+    "interval": 3.28
    },
    "runs": [
     {
@@ -192,6 +198,8 @@
     }
    ],
    "verdict": "above",
+   "difference": 4.21,
+   "margin": 2.78,
    "floor": null,
    "passed": true
   },
@@ -202,6 +210,7 @@
    "measure": "exam",
    "mean": 250.64,
    "deviation": 28.01,
+   "interval": 20.03,
    "exam": 250.64,
    "random": -187.39,
    "seconds": 159.6,
@@ -287,6 +296,7 @@
    ],
    "verdict": "not compared",
    "floor": 200,
+   "reached": 9,
    "passed": true
   },
   {
@@ -296,6 +306,7 @@
    "measure": "training",
    "mean": 1905.96,
    "deviation": 678.75,
+   "interval": 485.51,
    "exam": 2095.56,
    "random": -285.84,
    "seconds": 324.0,
@@ -304,7 +315,8 @@
     "mean": 1442.64,
     "deviation": 46.03,
     "seeds": 3,
-    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/",
+    "interval": 114.35
    },
    "runs": [
     {
@@ -379,6 +391,8 @@
     }
    ],
    "verdict": "same",
+   "difference": 463.32,
+   "margin": 489.22,
    "floor": null,
    "passed": true
   },
@@ -389,6 +403,7 @@
    "measure": "training",
    "mean": 2200.39,
    "deviation": 377.09,
+   "interval": 269.74,
    "exam": 2650.31,
    "random": 19.25,
    "seconds": 323.6,
@@ -397,7 +412,8 @@
     "mean": 2382.86,
     "deviation": 271.74,
     "seeds": 3,
-    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/",
+    "interval": 675.09
    },
    "runs": [
     {
@@ -472,6 +488,8 @@
     }
    ],
    "verdict": "same",
+   "difference": -182.47,
+   "margin": 547.05,
    "floor": null,
    "passed": true
   },
@@ -482,6 +500,7 @@
    "measure": "training",
    "mean": 3164.87,
    "deviation": 678.82,
+   "interval": 485.56,
    "exam": 3625.45,
    "random": 2.58,
    "seconds": 482.4,
@@ -490,7 +509,8 @@
     "mean": 2287.95,
     "deviation": 571.78,
     "seeds": 3,
-    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+    "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/",
+    "interval": 1420.49
    },
    "runs": [
     {
@@ -565,6 +585,8 @@
     }
    ],
    "verdict": "same",
+   "difference": 876.92,
+   "margin": 1252.98,
    "floor": null,
    "passed": true
   },
@@ -572,9 +594,10 @@
    "game": "Simple Spread",
    "steps": 1000000,
    "seeds": 10,
-   "measure": "exam",
-   "mean": -123.54,
-   "deviation": 1.98,
+   "measure": "training",
+   "mean": -131.96,
+   "deviation": 2.97,
+   "interval": 2.13,
    "exam": -123.54,
    "random": -230.18,
    "seconds": 990.6,
@@ -584,7 +607,8 @@
     "deviation": 2.48,
     "seeds": 5,
     "url": "https://arxiv.org/abs/2006.07869",
-    "steps": 20000000
+    "steps": 20000000,
+    "interval": 3.08
    },
    "runs": [
     {
@@ -658,7 +682,9 @@
      "seconds": 599.7
     }
    ],
-   "verdict": "above",
+   "verdict": "same",
+   "difference": 1.58,
+   "margin": 3.29,
    "floor": null,
    "passed": true
   }

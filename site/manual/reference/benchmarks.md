@@ -25,10 +25,15 @@ We copy the published scores. We do not run the other libraries ourselves.
 1. Ten agents learn each task, from nothing, with ten different seeds. The steps and the settings are fixed before.
    Nothing is stopped early, and no seed is left out.
 2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: so do we for its tasks.
-   For LunarLander and Simple Spread, the trained agent plays 100 games it has never seen, without exploring.
+   The agents still explore a little in those games, and so do those of EPyMARL in their exams: Simple Spread uses the same
+   rule. For LunarLander, the trained agent plays 100 games it has never seen, without exploring, as the SB3 Zoo does.
 3. Welch's t-test at the 95 % level compares our ten scores with the published mean, deviation and number of trainings:
-   **above**, **on a par** or **below**. LunarLander has a reference made of one training, which
-   gives no such verdict: we say whether the agents reach 200, the score at which the task counts as solved.
+   **above**, **below**, or **no proven difference** when the gap is smaller than its margin. That last verdict does not
+   say that the two are equal: with three published trainings, only a large gap can be proven. LunarLander has a reference
+   made of one training, which gives no verdict: we count the agents that reach 200, the score at which the task is solved.
+
+On the chart, each dot is one training. The line is the mean, and the band is its 95 % interval (Student), from the deviation
+between the trainings.
 
 The benchmark runs on GitHub for each new version, with the packages that you download, and publishes its scores
 whatever they are. A score below its reference turns the run red.
@@ -48,8 +53,13 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
 - The learning rate stays constant. CleanRL lowers it to zero during the training.
 - On the MuJoCo tasks, PPOStudio normalizes the values with `value_normalization: "running"`. CleanRL scales and clips the
   rewards.
+- DQN is not in this benchmark yet.
 - The published scores are some years old. Today's Gymnasium and MuJoCo are newer, and LunarLander went from version 2
   to 3.
+- The published deviations come from three to five trainings, and may be computed with a formula that makes them a little
+  smaller. Corrected for it, no verdict changes.
+- Our Simple Spread score was first compared without exploration (-123.5, "above"). EPyMARL's MAPPO still draws its actions at
+  random during its exams, in its current code, so we now compare the score with exploration: no proven difference.
 - On Simple Spread, the settings are ours, chosen on other seeds. The discount is 0.9 instead of the usual 0.99: with 0.99, the values change so much during
   the training that the running normalization follows too slowly, and the agents learn far less. The
   reference trains twenty times longer and keeps the best moment of its training; we take the last.
