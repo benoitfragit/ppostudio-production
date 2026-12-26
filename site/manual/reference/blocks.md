@@ -99,7 +99,7 @@ weights, same Adam state, same checkpoints.
 | `set_attention` | `set[c, d]` | `set[c, d]` | `residual` (bool) | Entities must be judged relative to each other (nearest threat, who covers what). |
 | `concat_sets` | `in1 … inK: set[c_i, n]` | `set[sum of c, n]` | none | Treat two sets of the same feature width as one. |
 | `conv1d` | `vector[channels × length]` | `vector[filters × out length]` | `filters`, `kernel`; `channels`, `stride`, `padding`, `activation` | The same local pattern anywhere along a line: lidar ranges, a profile. |
-| `conv2d` | `vector[channels × height × width]` | `vector[filters × out height × out width]` | `height`, `width`, `filters`, `kernel`; `channels`, `stride`, `padding`, `activation` | A grid: lidar by elevation and azimuth, a local map. |
+| `conv2d` | `vector[channels × height × width]` | `vector[filters × out height × out width]` | `height`, `width`, `filters`, `kernel`; `channels`, `stride`, `padding`, `activation` | A grid: [an image or a video](../tutorials/sort-parts.md), lidar by elevation and azimuth, a local map. |
 | `pool2d` | `vector[channels × height × width]` | `vector[channels × out height × out width]` | `mode` (`max`, `mean`), `height`, `width`, `kernel`; `channels`, `stride` | Shrink the grids of a `conv2d`: keep *whether* a pattern is there, forget *where*. |
 | `gru` | `vector[n]` | `vector[width]` | `width` | The observation does not tell everything (something seen earlier must be remembered). |
 | `lstm` | `vector[n]` | `vector[width]` | `width` | Same as `gru` when something must be kept much longer, or a `gru` does not learn it. |
