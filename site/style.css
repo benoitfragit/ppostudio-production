@@ -464,6 +464,9 @@ small {
   line-height: 1.5;
   color: #c7d4e5;
 }
+.history a {
+  color: var(--mint);
+}
 .history b {
   font-family: monospace;
   color: var(--mint);

@@ -350,6 +350,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
         view = visit('index', agent, stub.catalog())
         if system in ('windows', 'linux'):
             view.wait_for_selector(f'#get[href="{link("runtime", system)}"]')
+            # A version that nobody described yet is in the list all the same.
+            assert view.locator('.history b').first.inner_text() == 'v' + stub.VERSION
             assert {'windows': 'Windows', 'linux': 'Linux'}[system] in view.inner_text('#get')
         else:
             view.wait_for_load_state('networkidle')

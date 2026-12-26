@@ -342,7 +342,18 @@ for (const film of document.querySelectorAll(
   ".showroom video, .gallery video, .drawn video",
 ))
   films.observe(film);
+// A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
+  [
+    "2.1.0",
+    "Mises à jour plus rapides, reprise d’un entraînement plus sûre, erreurs de configuration signalées. Deux nouveaux exemples : L’orage, une IA avec mémoire, et Apex, une course automobile.",
+    "Faster updates, safer resumed trainings, mistakes in the configuration are reported. Two new examples: The storm, an AI with a memory, and Apex, a racing car.",
+  ],
+  [
+    "2.0.2",
+    "Pour le SDK C++ : un message plus clair de ppokit-codegen.",
+    "For the C++ SDK: a clearer message from ppokit-codegen.",
+  ],
   [
     "2.0.1",
     "Téléchargement prêt à l’emploi pour Windows et Linux, en 64 et 32 bits.",
@@ -406,12 +417,28 @@ function historyRows(n) {
     const row = make(".history", "div", "");
     const num = document.createElement("b");
     num.textContent = "v" + v;
-    row.append(num, t(fr, english));
+    const text = document.createElement("span");
+    text.textContent = t(fr, english) + " ";
+    // The releases of this repository start with 2.0.1.
+    if (
+      versions.findIndex((one) => one[0] === "2.0.1") >=
+      versions.findIndex((one) => one[0] === v)
+    ) {
+      const notes = document.createElement("a");
+      notes.href =
+        "https://github.com/benoitfragit/ppostudio-production/releases/tag/v" +
+        v;
+      notes.textContent = t("Toutes les notes\u00a0↗", "Full notes\u00a0↗");
+      text.append(notes);
+    }
+    row.append(num, text);
   }
 }
-historyRows(3);
+let shown = 3;
+historyRows(shown);
 $("#older").onclick = () => {
-  historyRows(versions.length);
+  shown = Infinity;
+  historyRows(shown);
   $("#older").hidden = true;
   $("#older").style.display = "none";
 };
@@ -435,6 +462,11 @@ $("#older").onclick = () => {
         "Download available soon",
       );
       return;
+    }
+    const newest = packages[0].version;
+    if (!versions.some(([v]) => v === newest)) {
+      versions.unshift([newest, "Nouvelle version.", "New version."]);
+      historyRows(shown);
     }
     const app =
       Catalog.pick(packages, "runtime", os, arch) ||

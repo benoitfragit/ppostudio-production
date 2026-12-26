@@ -46,7 +46,7 @@ and `python tests/browser.py`. Alternatively set BROWSER_BIN to the Chrome execu
 
 Select GitHub Actions under Settings → Pages → Build and deployment. Pushes to main
 deploy only site/ after tests. PRs run checks without publishing. See RELEASES.md
-for the catalog contract. The website has no credentials or access to the build repository.
+for the catalog contract. The list of versions of the home page is in site/app.js: write a line for each release. The website has no credentials or access to the build repository.
 
 ## Content
 
