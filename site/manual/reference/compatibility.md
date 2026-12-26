@@ -33,6 +33,21 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.0 to 2.1
+
+Models, projects, journals, replays and built game libraries of 2.0 are read as before. A training started from zero gives the
+same bytes, except for a team with a memory (`gru`, `lstm`) whose agents leave and come back during an episode: such an agent now
+starts again with an empty memory in training, as it does in evaluation.
+
+| With 2.1 | What to do |
+|---|---|
+| a resumed training draws new episodes, so its numbers differ from those of the same resume with 2.0 | nothing |
+| a misspelt key or a missing suite in `curriculum.json` is refused | correct the key that the message names |
+| a key written twice in a project file is refused | keep one |
+| an option that the command does not read is refused | remove it from your script |
+| `sweep` exits with code 1 when no run was evaluated | read the `run.log` files |
+| a Python agent that joins its team during an episode is refused | give every agent at the reset |
+
 ## From 1.x to 2.0
 
 Version 2.0 stopped installing the headers of the learning engine. Models, project files, journals and built game libraries are

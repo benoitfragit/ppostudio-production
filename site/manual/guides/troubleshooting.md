@@ -100,6 +100,13 @@ train --restart-curriculum` keeps the trained agent and starts the curriculum ag
 the training had reached (`--curriculum-stage NAME` starts at another one). The Studio's Train
 does it after you change the curriculum, and says so.
 
+**`curriculum.json: stage 'near'.promotion.windw: unknown key (accepted: metric, source, suite, threshold, updates, window)`**
+A typo in the curriculum. Before 2.1 it was ignored, and the stage used the default value.
+
+**`PPOKit curriculum: stage 'near' waits for the evaluation suite 'nope', which ./eval does not have. Available: ...`**
+No evaluation could ever pass this stage. Write the `"suite"` name of a file of `eval/`. That suite also needs
+[`during_training`](../reference/project-files.md#evaljson-evaluation-suites): without it the training never plays it, and the stage never ends.
+
 **`The curriculum is completed: nothing is left to train`**
 Every stage of `curriculum.json` is passed, so `train` has nothing to continue (exit code 0).
 Change a stage (a stricter rule, a new stage at the end), or train with `--no-curriculum`. The
@@ -113,6 +120,9 @@ stop it there." `timeline` says: `a training run holds this project (...): it th
 history while it trains. Build the timeline once it has stopped`.
 
 ## Command line
+
+**`--updates applies only to train and bench`**
+The command does not read this option: remove it. Versions before 2.1 ignored some of them without a word.
 
 **`no evaluation suite 'nope' in mypong/eval`**
 `--suite` or `--until-passed` names a suite that does not exist. The name is the `"suite"`
@@ -192,6 +202,13 @@ A typo. Every file refuses unknown keys and names the faulty one.
 The file is not valid JSON (a comma too many, a missing quote); the message gives the line. In the
 Studio the page of that file shows the message instead of its form: fix the file and save it, the
 page reads it again by itself.
+
+**`curriculum.json: id: this key is written twice in the same object: keep only one`**
+JSON allows it, but one of the two values would be ignored. Keep the right one.
+
+**`The journal of the run could not be continued (metrics.jsonl: line 8: ...): it is kept in ./checkpoints/metrics.kept-1.jsonl and a new one starts.`**
+A line of the journal is damaged. The training goes on from its checkpoint. The curves start again at this update, and the former
+journal is still readable in the file named.
 
 **`network.json: actor.nodes.trunk.type: unknown block type 'mlpp' (types: input, dense, mlp, ...)`**
 A wrong block type; the message lists the valid ones ([Network blocks](../reference/blocks.md)).

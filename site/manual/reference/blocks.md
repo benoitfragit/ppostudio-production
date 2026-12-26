@@ -370,6 +370,7 @@ A `gru` has a quarter fewer weights than an `lstm` of the same width: try it fir
 (one per environment; in a team, one per agent):
 
 - it restarts from zero at the beginning of each episode, in training and in play;
+- in a team, it also restarts from zero for an agent that left the episode and comes back;
 - it is not saved: a checkpoint keeps the block's weights, and a resumed training opens
   new episodes;
 - the state of a `gru` is its output (`width` values); the state of an `lstm` is the

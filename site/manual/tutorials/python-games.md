@@ -733,6 +733,7 @@ Good to know:
 | `the game shows 180 numbers at each step, but "observation" of task.json describes 12` | `use_lidar=False` is missing in `game.py` |
 | `the game waits for one choice among 2` | `actions` does not describe the choices of the game |
 | `task.json has the metric "score", but the game does not give it` | the message lists the names that exist: use one of them |
+| `the agent "blue" joined the game during an episode, which is not supported` | in a team, give every agent at the reset: one that left cannot come back before the next episode |
 | `game.py, line 12: ...` | an error of the game itself. The line is that of your file, and the details are printed above |
 | `it reads raw observations, task.json now normalizes some` | you changed `normalize` after the training: train again with `--fresh` |
 | `it was trained for the task` | the folder `checkpoints` comes from another project: train with `--fresh` |

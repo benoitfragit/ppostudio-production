@@ -129,7 +129,7 @@ rows (one per agent and step). Each agent's rows form its own trajectory for GAE
 advantages are normalized over all rows; the clipped PPO update runs on minibatches of 256
 rows for 4 epochs, with one Adam for the shared actor and one for the critic. An agent
 that leaves the episode early (destroyed) keeps sharing the return and still trains the
-critic; a slot that was never present takes no part.
+critic; its actions are 0 and nobody reads its observation; a slot that was never present takes no part.
 
 `training.json` of the template: `rollout_steps` 1024, `minibatch` 256, `epochs` 4,
 `actor_learning_rate` 0.0003, `critic_learning_rate` 0.001, `target_kl` 0.02,

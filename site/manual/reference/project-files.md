@@ -4,7 +4,7 @@
 
 A project is one folder. Everything a trained agent needs lives in it, and every file
 starts with its schema. Unknown keys are errors, so a typo never changes a layout
-silently.
+silently. A key written twice in the same object is an error too.
 
 ```
 mypong/
@@ -166,7 +166,8 @@ a team. [Teach an AI to play Flappy Bird](../tutorials/python-games.md) is the t
 | `world` | not allowed: the game draws itself. `play` calls `make(render_mode="human")`. There is no replay |
 | a curriculum stage | its `payload` holds arguments of `make()`, such as `{"pipe_gap": 160}` |
 | the network library | nothing copies `ppokit_graph_network` into the project: the one installed beside `ppokit-run` is used |
-| speed | each environment is a Python process of its own; `environments` near the number of processors is a good start |
+| a team | every agent is there from the reset. One may leave before the others. One that joins during an episode, or comes back after the game removed it from `agents`, is refused with a message |
+| speed | each environment is a Python process of its own, and they play at the same time; `environments` near the number of processors is a good start |
 
 ## curriculum.json
 
@@ -182,6 +183,9 @@ a team. [Teach an AI to play Flappy Bird](../tutorials/python-games.md) is the t
   ]
 }
 ```
+
+A misspelt key, a value out of its range or a suite that `eval/` does not have is refused before the training starts,
+the stage named. For your own notes use `comment`, `note`, `description`, `author`, or any key that starts with `_`.
 
 The environment applies a stage's `payload`; PPOKit never reads it. A stage is promoted
 when a window of training episodes reaches the threshold (`"source": "episode"`), by an
@@ -275,10 +279,11 @@ which archives it).
 | `generation.json` | the published update: digests of both files, reward weights, environment state (`ppokit.generation/2`) | train |
 | `environment_state/<update>.json` | the environment and curriculum state saved with a checkpoint (`ppokit.environment_state/1`) | train |
 | `metrics.jsonl` | the run journal, one JSON line per event (`ppokit.run/1`) | train |
+| `metrics.kept-<n>.jsonl` | a former journal that a resume could not continue; delete it when you no longer need it | train |
 | `reward_weights.json` | the rewards whose weight was changed on the Task page and that no training took yet | the Studio, until the next Train |
 | `reward_estimate.json` | the longest episode typed on the Task page, for the estimate of each reward; `train --fresh` leaves it | the Studio |
 | `curriculum-status.json` | the curriculum's progress (`ppokit.curriculum-status/1`) | train with a curriculum |
-| `best/` | the BEST: `policy.ppokit`, `training.ppokit`, and the manifest `<suite>.json` (`ppokit.best/2`); `best/stages/<stage>/` keeps the BEST of each curriculum stage left behind | a passing campaign that ranks above it |
+| `best/` | the BEST: `policy.ppokit`, `training.ppokit`, and the manifest `<suite>.json` (`ppokit.best/2`); `best/stages/<stage>/` keeps the BEST of each curriculum stage left behind, and `best/stages/standard.training/` the one of the training without curriculum | a passing campaign that ranks above it |
 | `evaluation_<suite>.json` | the last evaluation report of a suite | eval |
 | `evaluation_<suite>.ppkr`, `.xray` | its replay and Decision X-ray | `eval --replay [--xray]` |
 | `history/<update>/policy.ppokit`, `context.json`; `history/index.json` | the learning history (`ppokit.history/1`) | `train --history-every` |
