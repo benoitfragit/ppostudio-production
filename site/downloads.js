@@ -240,8 +240,8 @@ async function start() {
       target,
       "p",
       t(
-        "Nouvelle version, ou passage au SDK ? Supprimez d’abord l’ancien dossier ppostudio. Fichier introuvable ? Allez dans le dossier du téléchargement.",
-        "New version, or moving to the SDK? Delete the old ppostudio folder first. File not found? Go to the folder of your download.",
+        "Nouvelle version, ou passage au SDK ? Renommez d’abord l’ancien dossier ppostudio en « ppostudio-ancien ». Sous Windows, il peut contenir vos projets : ne le supprimez pas avant de les avoir déplacés. Fichier introuvable ? Allez dans le dossier du téléchargement.",
+        "New version, or moving to the SDK? First rename the old ppostudio folder to “ppostudio-old”. On Windows it may hold your projects: do not delete it before you have moved them. File not found? Go to the folder of your download.",
       ),
       "hint",
     );
