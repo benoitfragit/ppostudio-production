@@ -17,7 +17,7 @@ int main(void)
         float push[POLICY_ACTION_SIZE];
 
         if (policy_act(&memory, observation, push) != POLICY_OK) {
-            return 1; /* push is neutral here: decide what is safe for your game */
+            return 1; /* push is neutral here: decide what is safe for your program */
         }
         speed += 0.005f * push[0];
         position += speed;
