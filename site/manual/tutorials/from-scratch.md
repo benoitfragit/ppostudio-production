@@ -1186,6 +1186,7 @@ means, saw a training fail, understood why, and fixed it with a curriculum.
 | put the agent in your own program: `ppokit-run export --project . --output robot.h` writes it as one C file | [Ship your agent](../guides/ship-your-agent.md) |
 | know what happens inside one update, with the formulas | [PPO step by step](ppo-step-by-step.md) |
 | train a team that plays together: two robots, a button and a locked door | [From scratch, part 2](from-scratch-team.md) |
+| give the agent a memory: it flies in the dark after one flash of light | [Give an AI a memory](storm-lstm.md) |
 | know every block, or every field of every file | [Network blocks](../reference/blocks.md), [Project files](../reference/project-files.md) |
 
 ## Something goes wrong

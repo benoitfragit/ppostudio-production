@@ -468,8 +468,8 @@ const topics = [
       "Compiled and run with GCC: the cart stops on the mark in 25 steps. The AI of this example fits in 4,744 bytes.",
     ),
     misra: t(
-      "Code contrôlé selon MISRA C:2012 avec cppcheck, sur l’export des 13 modèles de ce site : aucun autre écart que les trois assumés.",
-      "Code checked against MISRA C:2012 with cppcheck, on the export of the 13 models of this site: no deviation other than the three accepted ones.",
+      "Code contrôlé selon MISRA C:2012 avec cppcheck, sur l’export des 14 modèles de ce site : aucun autre écart que les trois assumés.",
+      "Code checked against MISRA C:2012 with cppcheck, on the export of the 14 models of this site: no deviation other than the three accepted ones.",
     ),
     links: [
       [

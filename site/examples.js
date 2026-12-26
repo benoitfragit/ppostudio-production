@@ -1,5 +1,5 @@
 "use strict";
-// The text of the example pages. Every result was measured with SDK 2.0.1 on games kept out of the training.
+// The text of the example pages. Every result was measured with SDK 2.0.1 (storm: 2.0.2) on games kept out of the training.
 // code: [title, text, file, from, to, end]; without from, the whole file.
 const examples = {
   walker: {
@@ -146,6 +146,102 @@ const examples = {
       t(
         "Ajoutez une deuxième porte dans Reset, et sa position dans « observation ».",
         "Add a second door in Reset, and its position in “observation”.",
+      ),
+    ],
+    lesson: true,
+  },
+  storm: {
+    name: t("L’orage", "The storm"),
+    tech: "C++ · PPO · LSTM",
+    film: "replays/storm",
+    lead: t(
+      "Un éclair montre les trois prochains passages pendant un dixième de seconde. Puis le vaisseau les franchit dans le noir, de mémoire.",
+      "A flash shows the next three gaps for a tenth of a second. Then the ship flies through them in the dark, from memory.",
+    ),
+    sees: t(
+      "7 nombres : sa place, sa vitesse, la distance du prochain mur, la lumière et trois passages. Les quatre derniers valent zéro dans le noir.",
+      "7 numbers: its place, its speed, the distance to the next wall, the light and three gaps. The last four are zero in the dark.",
+    ),
+    does: t(
+      "Un choix, dix fois par seconde : gauche, tout droit ou droite.",
+      "One choice, ten times a second: left, straight ahead or right.",
+    ),
+    earns: t(
+      "+1 par mur franchi, −1 s’il percute. Et un peu de points quand il se rapproche du passage.",
+      "+1 for each wall passed, −1 for a crash. And a few points when it gets closer to the gap.",
+    ),
+    net: [
+      "ship 2 · wall 1 · flash 4",
+      "LSTM 32 → 64 · tanh",
+      t("3 directions", "3 directions"),
+    ],
+    code: [
+      [
+        t(
+          "Un pas de lumière, dix-sept de nuit",
+          "One step of light, seventeen of night",
+        ),
+        t(
+          "Hors de l’éclair, l’IA reçoit des zéros. Rien de ce qu’elle voit ne dit où passer : il faut s’en souvenir.",
+          "Outside the flash, the AI gets zeros. Nothing it sees says where to go: it must remember.",
+        ),
+        "environment.cpp",
+        "bool const light",
+        "gaps_[wall + i]) : 0.0F;",
+        "\n        }",
+      ],
+      [
+        t("Le LSTM, une seule ligne", "The LSTM, a single line"),
+        t(
+          "La mémoire ne reçoit que ce qui mérite d’être retenu : l’éclair et la distance du mur. Ce qui se voit toujours la contourne.",
+          "The memory only gets what is worth keeping: the flash and the distance to the wall. What is always visible goes around it.",
+        ),
+        "network.json",
+        '"seen":   {',
+        '"now":    { "type": "concat" }',
+        "\n      …",
+      ],
+      [
+        t("Apprendre assez loin en arrière", "Learn far enough back"),
+        t(
+          "Un éclair doit servir pendant 18 pas. L’entraînement cherche les causes sur sequence_length pas : 32 suffisent, 8 non.",
+          "A flash must last for 18 steps. The training looks for causes over sequence_length steps: 32 are enough, 8 are not.",
+        ),
+        "training.json",
+        '"rollout_steps"',
+        '"sequence_length": 32',
+        "\n    …",
+      ],
+      [
+        t("Garder la mémoire, en C", "Keep the memory, in C"),
+        t(
+          "Une fois l’IA exportée, sa mémoire est dans « state ». Votre programme en garde un par vaisseau et le remet à zéro à chaque partie.",
+          "Once the AI is exported, its memory is in “state”. Your program keeps one for each ship and resets it at each game.",
+        ),
+        "pilot.c",
+        "EXPORT int steer",
+        "1: straight ahead */",
+        "\n}",
+      ],
+    ],
+    build: true,
+    run: "ppokit-run train --project . --updates 40 --history-every 2\nppokit-run eval --project . --suite storm_confirmation --best\nppokit-run export --project . --output agent.h",
+    proof: t(
+      "Avec le LSTM : 98 à 99 % de trajets complets sur 1 024 parties jamais vues, pour cinq entraînements. Sans lui, même avec un réseau plus gros : aucun.",
+      "With the LSTM: 98 to 99% of complete flights in 1,024 games never seen, over five trainings. Without it, even with a larger network: none.",
+    ),
+    ideas: [
+      t(
+        "Remplacez « lstm » par « gru » : plus léger, il réussit aussi bien ici.",
+        "Replace “lstm” with “gru”: lighter, it does as well here.",
+      ),
+      t(
+        "Mettez sequence_length à 8 et regardez l’IA oublier.",
+        "Set sequence_length to 8 and watch the AI forget.",
+      ),
+      t(
+        "Lancez read_memory.py, dans le ZIP : il efface, échange et lit la mémoire de votre pilote.",
+        "Run read_memory.py, in the ZIP: it erases, exchanges and reads the memory of your pilot.",
       ),
     ],
     lesson: true,

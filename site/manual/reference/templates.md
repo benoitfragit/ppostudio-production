@@ -130,7 +130,8 @@ actor and the critic each have a `gru` block of 16; training uses sequences of
 Measured: with the GRU replaced by a dense layer of the same width, it never passes in 500
 updates and the confirmation stays at 0.46 / 0.46 / 0.54, a coin toss. With an `lstm`
 instead of the `gru` it passes at 40 / 80 / 110 updates. A policy with memory exports to C
-(`ppokit-run export`), its state included.
+(`ppokit-run export`), its state included. [Give an AI a memory](../tutorials/storm-lstm.md) goes further: it opens this state
+and reads what the agent remembers.
 
 ## Curricula
 

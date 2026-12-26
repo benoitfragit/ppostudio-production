@@ -204,6 +204,28 @@ const networks = {
       [21.5, "Value", "value", [], ["trunk → in"]],
     ],
   },
+  storm: {
+    actor: [
+      [0.5, "Input", "ship", ["Group observation.ship"], []],
+      [2.2, "Input", "wall", ["Group observation.wall"], []],
+      [3.8, "Input", "flash", ["Group observation.flash"], []],
+      [5.4, "Concat", "seen", [], ["flash → in1", "wall → in2"]],
+      [7.2, "LSTM (memory)", "memory", ["Width 32"], ["seen → in"]],
+      [9.5, "Concat", "now", [], ["ship → in1", "wall → in2", "memory → in3"]],
+      [11.6, "MLP", "think", ["Layers 1", "Width 64"], ["now → in"]],
+      [13.8, "Categorical head", "steer", [], ["think → in"]],
+    ],
+    critic: [
+      [16.2, "Input", "ship", ["Group observation.ship"], []],
+      [17.6, "Input", "wall", ["Group observation.wall"], []],
+      [19.2, "Input", "flash", ["Group observation.flash"], []],
+      [20.9, "Concat", "seen", [], ["flash → in1", "wall → in2"]],
+      [22.7, "LSTM (memory)", "memory", ["Width 32"], ["seen → in"]],
+      [24.9, "Concat", "now", [], ["ship → in1", "wall → in2", "memory → in3"]],
+      [27.0, "MLP", "think", ["Layers 1", "Width 64"], ["now → in"]],
+      [29.2, "Value", "value", [], ["think → in"]],
+    ],
+  },
   pilot: {
     actor: [
       [0.4, "Input", "flight", ["Group observation.flight"], []],

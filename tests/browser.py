@@ -61,7 +61,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert page.locator(target).count() == 1, target
                 if name == 'models':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.games button').count() == page.locator('.timings tbody tr').count() == 10
+                    assert page.locator('.games button').count() == page.locator('.timings tbody tr').count() == 11
                     for game in page.locator('.games button').all():
                         game.click()
                         moments = page.locator('.moments button')
@@ -80,7 +80,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.wait_for_function('document.querySelector(".arcade .keys b").textContent === "1 / 1"')
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.wall a').count() == 13
+                    assert page.locator('.wall a').count() == 14
                     for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/{name}.{kind}'), name
@@ -96,6 +96,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                             assert os.path.isfile(f'site/{drawn}.{kind}'), drawn
                         assert all(len(text) > 10 for text in page.locator('.codebox pre').all_inner_texts()), card
                         assert page.evaluate('document.documentElement.scrollWidth') <= width, card
+                    # The storm is played by its pilot, then by the visitor.
+                    page.goto(f'{root}example.html?game=storm')
+                    page.locator('main[data-state=ready] .storm canvas').scroll_into_view_if_needed()
+                    page.wait_for_function('+document.querySelector(".storm-score").textContent.split(" ")[1] > 0')
+                    page.locator('.storm-tools button').first.click()
+                    page.locator('.storm-modes button').nth(2).click()
+                    assert page.locator('.storm-word').inner_text()
+                    page.keyboard.down('ArrowLeft')
+                    page.wait_for_function('document.querySelector(".storm-word.crashed")')
+                    page.keyboard.up('ArrowLeft')
                 if name == 'index':
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
                     assert page.locator('#featured .sides').is_visible()
@@ -156,7 +166,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 6
+            assert page.locator('.card').count() == 7
             assert page.locator('.card.scratch').get_attribute('href').endswith('page=tutorials/from-scratch')
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')
@@ -241,7 +251,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
         else:
             assert os.path.isfile('site/' + url.path), (name, href)
     # Each tutorial shows its network being built in Studio, then its learning curve.
-    for lesson in ('pong', 'starbot', 'starteam', 'flappy', 'apex'):
+    for lesson in ('pong', 'starbot', 'starteam', 'flappy', 'apex', 'storm'):
         with open(f'site/lessons/{lesson}.json', encoding='utf-8') as file:
             steps = json.load(file)['steps']
         for key, shown in (('network', '.bench video'), ('curve', '.training svg')):
@@ -352,4 +362,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Eleven pages, the thirteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Eleven pages, the fourteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')

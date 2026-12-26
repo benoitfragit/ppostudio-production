@@ -977,7 +977,7 @@ team:
 
 ---
 
-← [From scratch](from-scratch.md) · [All the documentation](../README.md) · [Flappy Bird, in Python](python-games.md) →
+← [From scratch](from-scratch.md) · [All the documentation](../README.md) · [Give an AI a memory](storm-lstm.md) →
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

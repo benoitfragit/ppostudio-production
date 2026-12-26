@@ -196,6 +196,13 @@ change it at any moment of a replay. If the action and its probabilities do not 
 ignores that input there: check that it is in a sensible unit and range in `task.json`
 ([how it works](../reference/studio.md#training-time-machine)).
 
+## Must the agent remember something?
+
+Ask yourself: with only the numbers the agent sees **now**, could you play? If what matters was shown earlier and is no
+longer visible, no reward and no setting will help. Add it to the observation, or give the network a memory: a `gru` or an
+`lstm` block. The memory is there and it still does not learn? `sequence_length`, in `training.json`, must be longer than
+the number of steps to remember. [Give an AI a memory](../tutorials/storm-lstm.md) shows both, with measurements.
+
 ## Still stuck?
 
 Make the task easier first with a [curriculum](../reference/project-files.md#curriculumjson), then check the

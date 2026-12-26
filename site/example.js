@@ -9,7 +9,7 @@ function wall() {
   node(
     root,
     "small",
-    t("13 JEUX, 13 IA ENTRAÎNÉES", "13 GAMES, 13 TRAINED AIS"),
+    t("14 JEUX, 14 IA ENTRAÎNÉES", "14 GAMES, 14 TRAINED AIS"),
   );
   node(root, "h1", t("Apprenez par l’exemple", "Learn by example"));
   node(
@@ -36,7 +36,7 @@ function wall() {
         "Des petits jeux complets, à copier puis à modifier.",
         "Small complete games, to copy and then change.",
       ),
-      ["lander", "starbot", "starteam", "walker"],
+      ["storm", "lander", "starbot", "starteam", "walker"],
     ],
     [
       t("Brancher un jeu Python", "Plug in a Python game"),
@@ -82,6 +82,10 @@ const roles = {
   MLP: t(
     "Le cerveau. Layers et Width règlent sa taille.",
     "The brain. Layers and Width set its size.",
+  ),
+  "LSTM (memory)": t(
+    "La mémoire. Il garde des nombres d’un pas à l’autre, et choisit quoi retenir et quoi oublier.",
+    "The memory. It keeps numbers from one step to the next, and chooses what to keep and what to forget.",
   ),
   "Categorical head": t(
     "La décision : un choix parmi plusieurs.",
@@ -207,10 +211,75 @@ function drawing(id, it) {
     part,
     "div",
     t(
-      "✓ Dessiné à la souris dans Studio 2.0.1, puis comparé : identique au réseau de l’exemple.",
-      "✓ Drawn with the mouse in Studio 2.0.1, then compared: identical to the network of the example.",
+      `✓ Dessiné à la souris dans Studio ${id === "storm" ? "2.0.2" : "2.0.1"}, puis comparé : identique au réseau de l’exemple.`,
+      `✓ Drawn with the mouse in Studio ${id === "storm" ? "2.0.2" : "2.0.1"}, then compared: identical to the network of the example.`,
     ),
     "proof",
+  );
+}
+// The storm can be played, and the memory of its pilot is shown working.
+function playStorm() {
+  const play = node(root, "section", "", "topic");
+  play.id = "play";
+  node(play, "h2", t("Battez-la dans le noir", "Beat it in the dark"));
+  node(
+    play,
+    "p",
+    t(
+      "Voici la vraie IA, dans votre navigateur. Effacez sa mémoire en plein vol, regardez celle qui n’a pas de LSTM, puis prenez les commandes.",
+      "This is the real AI, in your browser. Erase its memory in flight, watch the one that has no LSTM, then take the controls.",
+    ),
+    "intro",
+  );
+  stormDemo(play);
+  const proof = node(root, "section", "", "topic");
+  proof.id = "memory";
+  node(proof, "h2", t("Ce que fait le LSTM", "What the LSTM does"));
+  for (const [film, title, text, height] of [
+    [
+      "storm-pair",
+      t("Sans lui, puis avec lui", "Without it, then with it"),
+      t(
+        "Même jeu, même entraînement. À gauche, l’IA ne connaît que l’instant présent : une fois l’éclair passé, elle ne sait plus rien.",
+        "Same game, same training. On the left, the AI only knows the present: once the flash is over, it knows nothing.",
+      ),
+      300,
+    ],
+    [
+      "storm-memory",
+      t("On peut lire sa mémoire", "Its memory can be read"),
+      t(
+        "Les cadres verts sont calculés à partir des 64 nombres de sa mémoire, affichés en bas. Ils tombent sur les vrais passages.",
+        "The green frames are worked out from the 64 numbers of its memory, shown at the bottom. They fall on the real gaps.",
+      ),
+      612,
+    ],
+    [
+      "storm-transplant",
+      t("La mémoire d’un autre", "The memory of another"),
+      t(
+        "On remplace sa mémoire par celle d’un autre vaisseau, qui a vu d’autres passages. Elle vole droit vers eux, et percute le mur.",
+        "We replace its memory with the one of another ship, which saw other gaps. It flies straight to them, and hits the wall.",
+      ),
+      612,
+    ],
+  ]) {
+    node(proof, "h3", title);
+    node(proof, "p", text);
+    const video = moving(
+      node(proof, "div", "", "film stage"),
+      "replays/" + film,
+      title,
+    );
+    video.style.aspectRatio = "960 / " + height;
+    video.controls = true;
+    onScreen.observe(video);
+  }
+  link(
+    node(proof, "div", "", "actions"),
+    t("Refaire tout cela chez vous", "Do all this at home"),
+    at("learn", "#lesson/storm"),
+    "cta",
   );
 }
 async function page(id) {
@@ -231,6 +300,7 @@ async function page(id) {
   const video = moving(box, it.film, it.name);
   video.controls = true;
   onScreen.observe(video);
+  if (id === "storm") playStorm();
   drawing(id, it);
   const trio = node(root, "div", "", "trio");
   for (const [title, text] of [

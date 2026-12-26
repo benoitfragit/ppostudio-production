@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path('site/examples')
-projects = 'pong starbot starteam flappy catch walker cart lander flappyteam apex'.split()
+projects = 'pong starbot starteam flappy catch walker cart lander flappyteam apex storm'.split()
 assert {p.stem for p in root.glob('*.json')} == set(projects)
 for name in projects:
     project = json.loads((root / (name + '.json')).read_text())
@@ -28,13 +28,13 @@ for name in projects:
         assert not z.testzip()
         for path, content in project.items():
             assert z.read(name + '/' + path).decode() == content
-print('10 public example kits verified')
+print(len(projects), 'public example kits verified')
 
 def localized(value):
     assert isinstance(value, list) and len(value) == 2 and all(isinstance(s, str) and s.strip() for s in value)
 
 total = 0
-for name in ['starbot', 'starteam', 'pong', 'flappy', 'apex']:
+for name in ['starbot', 'starteam', 'pong', 'flappy', 'apex', 'storm']:
     lesson = json.loads(Path('site/lessons',name+'.json').read_text())
     localized(lesson['title'])
     localized(lesson['summary'])
@@ -49,6 +49,9 @@ for name in ['starbot', 'starteam', 'pong', 'flappy', 'apex']:
             assert step['file'] in project
         if 'image' in step:
             assert Path('site/figures',step['image']).is_file()
+        for film, _, words in step.get('films', []):
+            assert all(Path('site/replays', film + end).is_file() for end in ('.webm', '.mp4', '.jpg'))
+            localized(words)
         total += 1
 entries = json.loads(Path('site/lessons/reference.json').read_text())
 assert len({r['id'] for r in entries}) == len(entries)
@@ -56,7 +59,7 @@ for entry in entries:
     localized(entry['title'])
     localized(entry['body'])
     assert entry['group'] in ('cli','cpp','files','troubleshooting')
-lessons = {n: json.loads(Path('site/lessons', n + '.json').read_text())['steps'] for n in ('starbot', 'starteam', 'pong', 'flappy', 'apex')}
+lessons = {n: json.loads(Path('site/lessons', n + '.json').read_text())['steps'] for n in ('starbot', 'starteam', 'pong', 'flappy', 'apex', 'storm')}
 assert all(sum('curve' in step for step in steps) == sum('network' in step for step in steps) == 1 for steps in lessons.values())
 curves = json.loads(Path('site/models.json').read_text()) | json.loads(Path('site/curves-advanced.json').read_text())
 assert set(projects) | {'pilot', 'copilot', 'flight'} == set(curves)
@@ -86,6 +89,20 @@ assert [text for kind, text in blocks if kind == 'c'][0].split() == kit['pilot.c
 order = ('task.json', 'network.json', 'project.json', 'training.json', 'eval/apex_validation.json', 'eval/apex_confirmation.json')
 assert [json.loads(text) for kind, text in blocks if kind == 'json'] == [json.loads(kit[name]) for name in order]
 print('The racing guide holds the files of its kit')
+
+# So does the guide of the storm.
+guide = (root.parent / 'manual/tutorials/storm-lstm.md').read_text(encoding='utf-8')
+kit = json.loads((root / 'storm.json').read_text(encoding='utf-8'))
+blocks = re.findall(r'```(python|json|cpp|cmake|c)\n(.*?)\n```', guide, re.S)
+plain = lambda text: re.sub(r'\A(?:(?://|#) SPDX-[^\n]*\n)+', '', text).split()
+written = {kind: [text for one, text in blocks if one == kind] for kind, _ in blocks}
+assert ' '.join(written['cpp'][:4]).split() == plain(kit['environment.cpp'])
+for text, name in zip(written['cpp'][4:] + written['cmake'] + written['c'] + written['python'], ('visualiser.cpp', 'CMakeLists.txt', 'pilot.c', 'read_memory.py'), strict=True):
+    assert text.split() == plain(kit[name]), name
+order = ('task.json', 'project.json', 'network.json', 'training.json', 'eval/storm_validation.json', 'eval/storm_confirmation.json', 'without_lstm/network.json')
+assert [json.loads(text) for text in written['json'][:7]] == [json.loads(kit[name]) for name in order]
+assert len(written['json']) == 8 and '"sequence_length": 8,' in written['json'][7]
+print('The storm guide holds the files of its kit')
 
 # The size and the check of the C99 file are given for every model, and agree with the page of the trained models.
 sizes = {name: int(size) for name, size in re.findall(r'^  (\w+): (\d+),$', (root.parent / 'export.js').read_text(encoding='utf-8'), re.M)}

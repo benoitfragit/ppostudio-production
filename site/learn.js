@@ -31,7 +31,7 @@ const names = {
   examples: t("Exemples", "Examples"),
   reference: t("Référence", "Reference"),
 };
-const tutorials = ["pong", "starbot", "starteam", "flappy", "apex"];
+const tutorials = ["pong", "starbot", "storm", "starteam", "flappy", "apex"];
 const projects = {
   pong: [
     "Pong",
@@ -112,6 +112,14 @@ projects.apex = [
   t(
     "Piloter une voiture de course sur des circuits toujours nouveaux, puis emporter le pilote en C.",
     "Drive a racing car on circuits that are always new, then take the driver away as C.",
+  ),
+];
+projects.storm = [
+  t("L’orage", "The storm"),
+  "C++ · PPO · LSTM",
+  t(
+    "Un éclair montre le chemin, puis il fait noir : le vaisseau vole de mémoire, grâce à un LSTM.",
+    "A flash shows the way, then it is dark: the ship flies from memory, thanks to an LSTM.",
   ),
 ];
 const files = {};
@@ -198,6 +206,13 @@ function courses(parent) {
         "One holds the door, the other reaches the star. Explore how roles emerge.",
       ),
     ],
+    storm: [
+      t("Donner une mémoire à une IA", "Give an AI a memory"),
+      t(
+        "Entraînez un LSTM à voler dans le noir, puis effacez sa mémoire et lisez-la.",
+        "Train an LSTM to fly in the dark, then erase its memory and read it.",
+      ),
+    ],
     flappy: [
       t("Connecter un jeu Python", "Connect a Python game"),
       t(
@@ -280,11 +295,7 @@ function fromScratch(grid) {
       "From scratch  ·  C++ + Studio  ·  complete guide",
     ),
   );
-  node(
-    desc,
-    "h2",
-    t("Créer un jeu et son IA", "Make a game and its AI"),
-  );
+  node(desc, "h2", t("Créer un jeu et son IA", "Make a game and its AI"));
   node(
     desc,
     "p",
@@ -457,6 +468,14 @@ async function lesson(parent, id, number) {
     for (const text of step.instructions) node(list, "li", local(text));
   }
   if (step.network) networkFilm(page, id);
+  if (step.play) stormDemo(page);
+  for (const [film, height, words] of step.films || []) {
+    const box = node(page, "div", "", "film");
+    const video = moving(box, "replays/" + film, local(words));
+    [video.height, video.controls] = [height, true];
+    onScreen.observe(video);
+    node(page, "p", local(words));
+  }
   commands(page, step);
   if (step.file)
     link(
