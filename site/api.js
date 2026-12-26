@@ -37,6 +37,53 @@ const topics = [
     ],
   },
   {
+    id: "autonomous",
+    name: t("Dépendances", "Dependencies"),
+    title: t("Un SDK autonome, en C++17", "A self-contained SDK, in C++17"),
+    text: t(
+      "Aucune bibliothèque à installer : ni Python, ni PyTorch, ni CUDA. Tout est dans l’archive, et rien n’est téléchargé à la compilation.",
+      "No library to install: no Python, no PyTorch, no CUDA. Everything is in the archive, and nothing is downloaded when you compile.",
+    ),
+    rows: [
+      [
+        t("Pour compiler", "To compile"),
+        t(
+          "Un compilateur C++17 et CMake 3.21.",
+          "A C++17 compiler and CMake 3.21.",
+        ),
+      ],
+      [
+        t("Vos fichiers incluent", "Your files include"),
+        t(
+          "35 en-têtes publics, qui ne demandent que la bibliothèque standard.",
+          "35 public headers, which ask only for the standard library.",
+        ),
+      ],
+      [
+        t("Déjà dans l’archive", "Already in the archive"),
+        t(
+          "nlohmann/json, le seul code tiers lié à votre jeu. Si votre projet l’a déjà, la vôtre est utilisée.",
+          "nlohmann/json, the only third-party code linked to your game. If your project already has it, yours is used.",
+        ),
+      ],
+      [
+        t("À livrer avec le jeu", "To ship with the game"),
+        t(
+          "Un fichier : ppokit_graph_network (1,4 Mo sous Windows, 2,4 Mo sous Linux). Sous Windows, ajoutez les DLL de Visual C++, fournies dans l’archive Release.",
+          "One file: ppokit_graph_network (1.4 MB on Windows, 2.4 MB on Linux). On Windows, add the Visual C++ DLLs, provided in the Release archive.",
+        ),
+      ],
+      [
+        t("Avec l’IA exportée en C", "With the AI exported to C"),
+        t("Plus rien : un seul fichier .h.", "Nothing more: a single .h file."),
+      ],
+    ],
+    proof: t(
+      "Essayé avec le SDK 2.1.0 sous Linux, réseau coupé : l’exemple Catch se compile, puis apprend.",
+      "Tried with SDK 2.1.0 on Linux, network off: the Catch example compiles, then learns.",
+    ),
+  },
+  {
     id: "install",
     name: t("Installer", "Install"),
     title: t("Installer le SDK", "Install the SDK"),
@@ -565,7 +612,7 @@ const topics = [
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  node(main, "small", "PPOSTUDIO SDK 2.0 · C++17 · PYTHON · C99");
+  node(main, "small", "PPOSTUDIO SDK 2.1 · C++17 · PYTHON · C99");
   node(main, "h1", t("Le SDK en une page", "The SDK on one page"));
   node(
     main,
