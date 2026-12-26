@@ -51,7 +51,8 @@ The Studio shows the same split live in **Training → Progress → Speed**.
 - **Environments.** With `"environments": N` in `training.json`, a rollout is collected
   from N environments stepped together. Threads step them when the environment library
   allows parallel instances. `auto` (the default) times the first steps on one thread and
-  takes more only when the steps cost enough to pay.
+  takes more only when the steps cost enough to pay. A game in Python needs no thread: each
+  environment is a process of its own, and they play their steps at the same time.
 - **Updates.** The PPOKit graph network shares the large dense passes of an update between
   threads. Only passes of at least 2^18 multiplications use threads: the template
   networks (32 or 64 wide) never do and create no thread.

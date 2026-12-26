@@ -34,12 +34,13 @@ reached (`train`, also when the run was stopped before).
 Ctrl+C (or SIGTERM) during `train` prints `Stopping after this update (Ctrl+C again to
 kill)...` at once; the run then stops at the end of the update in progress, or at the next
 step of an evaluation campaign, with a save, and exits 0 (3 with `--until-passed`, whose
-suite did not pass). A second Ctrl+C kills it without a save. On Windows, closing the
+suite did not pass). A campaign cut by the stop is not lost: the next `train` plays it first. A second Ctrl+C kills it without a save. On Windows, closing the
 console window kills the run without a save: use Ctrl+C or Ctrl+Break. `bench` stops the same
 way and removes its temporary copy of the project.
 
 `ppokit-run --help` says what each command is for and lists every option. A wrong command
-line prints what is wrong and exits 2.
+line prints what is wrong and exits 2. An option that the command does not read is refused too:
+`ppokit-run: --updates applies only to train and bench`.
 
 Every output below comes from the `mypong` project of the [quickstart](../tutorials/quickstart.md)
 (Linux), trimmed where `...` shows.
@@ -137,6 +138,14 @@ A score of 0 can also mean the targets barely vary. A resumed run reports its st
 ```
 Resuming from tr/mypong/checkpoints/latest.ppokit at update 30.
 ```
+
+A resumed run draws new episodes: the environment seed is computed from the `seed` of `training.json` and from the update
+it resumes at. The same resume, done twice from the same checkpoint, gives the same numbers. A training of 60 updates and one
+of 30 resumed for 30 more do not give the same agent. Before 2.1, a resume played the first episodes of the training again.
+
+If the run was interrupted between a checkpoint and its evaluation, the resume plays that evaluation first and says
+`Playing the evaluation of update 30 that the former run did not finish.` If the journal cannot be continued (a damaged line,
+another task), it is kept beside the new one as `checkpoints/metrics.kept-1.jsonl`, and the line printed says why.
 
 An update the learner cannot make (a loss, gradient or value that became non-finite) ends
 the run with exit code 1:
@@ -703,14 +712,14 @@ Ranked by success.rate (higher is better; fewer failed seeds first; ties: higher
 ...
 ```
 
-Keys: `updates` (required), `seeds` (required, 0 to 4294967295), `suite` (required),
+Keys: `updates` (required), `seeds` (required, 0 to 4294967295, each one once), `suite` (required),
 `settings` (list of `{"name", "ppo": {...}}`), `weights` (list of `{"name", "rewards":
 {"Channel": weight}}`), `rank_by` (a metric the suite reports, built-in or of the task such
 as `success.rate`; default: the suite's own goal, its first `"best"` criterion, else its
 first gate, else `mean_return`; or `first_pass_update`, [how fast it learns](#does-it-learn-faster)), `threads` (per run, default 1),
 `output` (relative to the spec; default `<spec name>.sweep`; outside
 the project, or in its checkpoints folder),
-`reference` (compares the other configurations with one of them, below). An
+`reference` (compares the other configurations with one of them, below). An unknown key is refused. An
 existing output that holds runs is refused unless `--resume`, which runs only the unfinished
 runs (a start that was refused leaves nothing but the lock file, so the next start is not
 refused for it). Results: `summary.json`, `summary.txt`, one folder per run with
@@ -807,6 +816,8 @@ score count for nothing.
   training seeds and on a confirmation suite before keeping it.
 - The seed of a run is the `seed` of its `training.json`. An environment that draws its own
   seed adds noise to every pair.
+
+When no run could be evaluated, the sweep says so, names the folder of the `run.log` files to read and exits with code 1.
 
 With `--resume`, a finished run made with other `updates`, another `suite` or other values is
 refused, and so is a change from a score to [`first_pass_update`](#does-it-learn-faster). Results written before this option do not record them: the sweep then says so.
@@ -1060,6 +1071,7 @@ What the figures mean and how to act on them: [Performance](../guides/performanc
 | `ppokit-new` | `ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]`, `ppokit-new --list-templates`; see [Templates](templates.md) |
 | `ppokit-studio` | `ppokit-studio` (start screen), `ppokit-studio <project folder>`, `ppokit-studio --check <task.json> <network.json>` (validate a network, no window); see [Studio](studio.md) |
 | `ppokit-viewer` | see [eval](#eval) above |
+| `ppokit-artifact` | `ppokit-artifact inspect <checkpoint>` (what it was trained for), `ppokit-artifact check <checkpoint> <task.json> <network.json>` (loads the whole file: a copy cut short is refused) |
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
