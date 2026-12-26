@@ -9,7 +9,7 @@ document.documentElement.lang = lang;
 // French sets a space that never breaks inside its quotes and before : ; ! ?
 const t = (fr, en) =>
   lang === "fr"
-    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?])/g, "\u00a0$1")
+    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1")
     : en;
 const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
 function node(parent, tag, text = "", cls = "") {

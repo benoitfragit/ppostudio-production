@@ -35,7 +35,7 @@ You need Windows or Linux on a usual PC (x86-64), a C++ compiler, CMake, and PPO
 ## 1. Build the robot
 
 ```sh
-cp -r $HOME/ppostudio/share/PPOStudio/examples/walker my_walker
+cp -r "$HOME/ppostudio/share/PPOStudio/examples/walker" my_walker
 cd my_walker
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
 cmake --build build --config Release

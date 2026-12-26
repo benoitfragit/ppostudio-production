@@ -31,7 +31,7 @@
   };
   const verdicts = {
     above: t("Au-dessus", "Above"),
-    same: t("Au niveau", "On a par"),
+    same: t("À égalité", "On a par"),
     below: t("En dessous", "Below"),
   };
   // A reference made of one training gives no verdict: the game counts as solved from its official score.
@@ -73,8 +73,8 @@
     }
   }
   part.querySelector(".measured").textContent = t(
-    `PPOStudio ${data.version}, ${data.games[0].seeds} entraînements par épreuve, moyenne de tous. Plus la barre est longue, mieux c’est ; elle part du score d’une IA qui agit au hasard.`,
-    `PPOStudio ${data.version}, ${data.games[0].seeds} trainings per task, the mean of them all. The longer the bar the better; it starts at the score of random actions.`,
+    `PPOStudio ${data.version}, ${data.games[0].seeds} entraînements par épreuve, moyenne de tous. « À égalité » : l’écart est trop petit face à la dispersion des entraînements pour conclure. Plus la barre est longue, mieux c’est ; elle part du score d’une IA qui agit au hasard. Les scores publiés sont des moyennes de quelques entraînements, parfois un seul ; LunarLander a changé de version depuis.`,
+    `PPOStudio ${data.version}, ${data.games[0].seeds} trainings per task, the mean of them all. “On a par”: the gap is too small beside the spread of the trainings to conclude. The longer the bar the better; it starts at the score of random actions. The published scores are means of a few trainings, sometimes a single one; LunarLander has changed version since.`,
   );
   if (data.run) {
     const proof = part.querySelector(".proof-run");

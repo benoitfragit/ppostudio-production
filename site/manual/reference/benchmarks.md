@@ -26,7 +26,7 @@ We copy the published scores. We do not run the other libraries ourselves.
    Nothing is stopped early, and no seed is left out.
 2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: so do we for its tasks.
    For LunarLander and Simple Spread, the trained agent plays 100 games it has never seen, without exploring.
-3. A test of Welch at 95 % compares our ten scores with the published mean, deviation and number of trainings:
+3. Welch's t-test at the 95 % level compares our ten scores with the published mean, deviation and number of trainings:
    **above**, **on a par** or **below**. LunarLander has a reference made of one training, which
    gives no such verdict: we say whether the agents reach 200, the score at which the task counts as solved.
 

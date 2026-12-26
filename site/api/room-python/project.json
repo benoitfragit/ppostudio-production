@@ -1,0 +1,9 @@
+{
+  "schema": "ppokit.project/1",
+  "name": "room",
+  "program": {
+    "executable": "ppokit-run",
+    "train": ["train", "--project", "{project}", "--updates", "20"]
+  },
+  "libraries": { "environment": "game.py", "network": "ppokit_graph_network" }
+}

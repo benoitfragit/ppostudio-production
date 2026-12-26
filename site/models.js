@@ -17,7 +17,7 @@ const games = {
   ],
   flappyteam: [
     t("Flappy en équipe", "Flappy team"),
-    t("Voler à deux sans se toucher", "Fly together and never touch"),
+    t("Voler à deux", "Fly together"),
     "flappy",
   ],
   starteam: [
@@ -82,7 +82,7 @@ function gallery(data) {
   node(
     root,
     "small",
-    t("Onze IA, parties de zéro", "Eleven AIs, from scratch"),
+    t("IA entraînées, parties de zéro", "Trained AIs, from scratch"),
   );
   node(root, "h1", t("Regardez-les apprendre", "Watch them learn"));
   node(
@@ -145,7 +145,10 @@ function gallery(data) {
     const list = node(card, "dl");
     for (const [label, value] of [
       [t("Entraînement", "Training"), duration(it.seconds)],
-      [t("Pas d’entraînement", "Training steps"), it.steps.toLocaleString(lang)],
+      [
+        t("Pas d’entraînement", "Training steps"),
+        it.steps.toLocaleString(lang),
+      ],
       [t("Une décision", "One decision"), micro(it.ns)],
       [t("IA exportée", "Exported AI"), weight(it.bytes)],
     ]) {
@@ -346,7 +349,7 @@ async function training() {
     actions,
     t("L’essayer avec Catch", "Try it with Catch"),
     at("example", "&game=catch"),
-    "cta",
+    "outline",
   );
   link(
     actions,
@@ -379,8 +382,8 @@ async function training() {
   list = node(words, "ul", "", "ideas");
   for (const text of [
     t(
-      "Les réseaux de ces onze exemples y ont été dessinés, sans une ligne de code.",
-      "The networks of these eleven examples were drawn in it, without a line of code.",
+      "Les réseaux de ces exemples y ont été dessinés, sans une ligne de code.",
+      "The networks of these examples were drawn in it, without a line of code.",
     ),
     t(
       "Regardez l’IA agir pendant qu’elle apprend, dans la même fenêtre.",
@@ -397,7 +400,7 @@ async function training() {
     actions,
     t("Dessiner un réseau", "Draw a network"),
     at("example", "&game=starteam#build"),
-    "cta",
+    "outline",
   );
   link(
     actions,

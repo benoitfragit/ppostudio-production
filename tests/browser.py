@@ -130,8 +130,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('.history div').count() >= 10
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
-                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [1, 2, 3, 6]
-                    for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
+                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [2, 3, 1, 6]
+                    for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.dataset.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name
                     if lang == 'fr' and width == 1380:
@@ -209,7 +209,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.wait_for_selector('article .figure img')
             assert page.url.endswith('/starbot/2')
             page.locator('.setup summary').click()
-            page.locator('.setup .actions .outline').click()
+            page.locator('.setup .actions .outline').first.click()
             page.wait_for_selector('article pre')
             assert page.url.endswith('README.md?step=2')
             assert page.locator('article a').first.get_attribute('href') == '#lesson/starbot/2'
@@ -238,6 +238,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
         for name in names:
             page.goto(f'{root}manual.html?lang=en&page={name}')
             page.wait_for_selector('article h1')
+            page.wait_for_function('!document.querySelector("article img[src$=\'.gif\']")')
             assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
             assert head(page) == (f'{root}manual.html?lang=en&page={name}', 0), page.url
             titles[name] = set(page.eval_on_selector_all('article [id]', 'all => all.map(e => e.id)'))
@@ -245,6 +246,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 'article a', 'all => all.map(a => a.getAttribute("href"))')}
             for picture in page.eval_on_selector_all('article img', 'all => all.map(i => i.getAttribute("src"))'):
                 assert os.path.isfile('site/' + picture), (name, picture)
+            for film in page.eval_on_selector_all('article video[poster^="manual/"]', 'all => all.map(v => v.getAttribute("poster").slice(0, -4))'):
+                assert all(os.path.isfile(f'site/{film}.{kind}') for kind in ('gif', 'mp4', 'jpg')), (name, film)
     assert listed == {p.as_posix() for p in pathlib.Path('site/manual').rglob('*.md')}
     for name, href in targets:
         url = urlparse(href)
@@ -275,7 +278,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     page.wait_for_url('**/pong/2')
     page.wait_for_selector('article .note:has-text("Progression temporaire")')
     assert page.locator('aside progress').get_attribute('value') == '1'
-    page.locator('.skip').click()
+    page.locator('.later').click()
     page.wait_for_url('**/pong/3')
     assert page.locator('aside progress').get_attribute('value') == '1'
     # The menu: its groups open and close with the mouse and the keyboard, and every link leads somewhere.

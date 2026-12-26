@@ -1,19 +1,23 @@
-.shelf {
+.shelves {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 12px;
-  margin: 18px 0 44px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 36px 40px;
+  margin-top: 44px;
+}
+.shelves h2 {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 22px;
 }
 .shelf a {
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
+  display: block;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
   color: white;
-  font-weight: bold;
 }
 .shelf a:hover {
-  border-color: var(--mint);
+  color: var(--mint);
 }
 main.reading {
   display: grid;
@@ -109,15 +113,32 @@ main.reading {
   border-radius: 12px;
   overflow: hidden;
 }
+.reading .code {
+  display: flex;
+  flex-direction: column;
+}
 .reading .code button {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 3px 10px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
+  order: -1;
+  align-self: stretch;
+  min-height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
   background: var(--panel);
-  font-size: 13px;
+  font-size: 14px;
+  text-align: right;
+}
+.reading article video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  .reading aside a,
+  .reading aside summary {
+    min-height: 44px;
+    padding-top: 10px;
+  }
 }
 .reading .wide {
   margin: 0 0 18px;
@@ -146,5 +167,11 @@ main.reading {
     position: static;
     max-height: none;
     margin-bottom: 28px;
+  }
+}
+@media (max-width: 850px) {
+  .reading aside {
+    padding: 0;
+    background: none;
   }
 }

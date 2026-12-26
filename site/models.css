@@ -6,7 +6,7 @@
 }
 .games button,
 .moments button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line);
   border-radius: 99px;
@@ -20,9 +20,9 @@
 }
 .games [aria-pressed="true"] {
   border-color: var(--mint);
-  background: var(--mint);
-  color: #08241f;
-  font-weight: bold;
+  background: #143330;
+  color: var(--mint);
+  font-weight: 600;
 }
 .model {
   display: grid;
@@ -31,7 +31,6 @@
   border-radius: 12px;
   overflow: hidden;
   background: var(--panel);
-  box-shadow: 0 24px 60px #01081199;
 }
 .model video,
 .pair video {
@@ -51,7 +50,7 @@
 }
 .moments button {
   padding: 8px 6px;
-  border-radius: 11px;
+  border-radius: 12px;
   line-height: 1.35;
 }
 .moments b,
@@ -60,7 +59,7 @@
 }
 .moments span {
   color: #9fb3c8;
-  font-size: 13px;
+  font-size: 14px;
 }
 .moments [aria-pressed="true"] {
   border-color: var(--mint);
@@ -95,7 +94,7 @@
 }
 .model dt {
   color: #9fb3c8;
-  font-size: 13px;
+  font-size: 14px;
 }
 .model dd {
   margin: 0;
@@ -201,16 +200,6 @@
     grid-template-columns: 1fr 1fr;
     padding: 18px 16px;
   }
-  .games {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-right: -4.5vw;
-    padding: 3px 4.5vw 8px 3px;
-    scrollbar-width: none;
-  }
-  .games button {
-    flex: none;
-  }
   .timings th,
   .timings td {
     padding: 10px 13px;
@@ -218,4 +207,11 @@
   .arcade canvas {
     aspect-ratio: 5/4;
   }
+}
+/* The name of the example stays in sight while the table slides. */
+.timings tbody th,
+.timings thead th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--panel);
 }

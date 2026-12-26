@@ -12,16 +12,15 @@
   padding: 4px 6px 4px 16px;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
-  font:
-    13px var(--mono);
+  font: 13px var(--mono);
   color: #9fb3c8;
 }
 .codebox button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 9px;
   color: var(--mint);
-  font-size: 13px;
+  font-size: 14px;
 }
 .codebox pre {
   margin: 0;
@@ -29,8 +28,7 @@
   overflow-x: auto;
   background: none;
   border: 0;
-  font:
-    14px/1.6 var(--mono);
+  font: 14px/1.6 var(--mono);
   color: #dbe6f1;
   tab-size: 4;
 }
@@ -87,16 +85,30 @@
 .topic h3 {
   margin: 34px 0 0;
   font-size: 19px;
+  scroll-margin-top: 80px;
+}
+body[data-page="api"] .topic > p:not(.intro, .misra) {
+  margin-top: 16px;
+}
+/* Where an excerpt comes from. */
+body[data-page="api"] .topic > p.origin {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.origin a {
+  color: var(--mint);
+  text-decoration: underline;
 }
 .pictures {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 40px 32px;
   margin-top: 28px;
 }
+/* The pictures are drawn 360 wide: their text keeps its size. */
 .pictures img {
   width: 100%;
-  max-width: 520px;
+  max-width: 380px;
   height: auto;
 }
 .calls {
@@ -117,8 +129,7 @@
 }
 .calls code {
   color: var(--mint);
-  font:
-    14px/1.5 var(--mono);
+  font: 14px/1.5 var(--mono);
   overflow-wrap: anywhere;
 }
 .calls span {
@@ -128,11 +139,7 @@
 }
 .proof {
   margin-top: 16px;
-  padding: 12px 16px;
-  border-left: 3px solid var(--mint);
-  background: #0f2524;
-  border-radius: 0 10px 10px 0;
-  color: #cfeee4;
+  color: #a9bacb;
   font-size: 15px;
 }
 @media (max-width: 700px) {
@@ -150,7 +157,8 @@
 }
 .all {
   display: inline-block;
-  margin-bottom: 26px;
+  margin-bottom: 14px;
+  padding: 10px 0;
   color: #9fb3c8;
 }
 .stage {
@@ -215,7 +223,7 @@
 .brain small {
   display: block;
   color: #8fa4b8;
-  font-size: 13px;
+  font-size: 14px;
 }
 .brain span {
   color: #fff;
@@ -382,4 +390,22 @@
 }
 .misra a {
   color: var(--mint);
+}
+.platform {
+  display: flex;
+  gap: 5px;
+  margin-top: 22px;
+}
+.platform + div .codebox {
+  margin-top: 10px;
+}
+.hands,
+#curve .training {
+  max-width: 860px;
+}
+/* On a tablet the last film of a row does not stay alone. */
+@media (min-width: 601px) and (max-width: 900px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

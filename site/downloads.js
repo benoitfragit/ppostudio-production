@@ -7,7 +7,11 @@ async function start() {
     new URLSearchParams(location.search).get("lang") || navigator.language
   ).startsWith("fr");
   const lang = en ? "en" : "fr";
-  const t = (fr, english) => (en ? english : fr);
+  // French sets a space that never breaks inside its quotes and before : ; ! ?
+  const t = (fr, english) =>
+    en
+      ? english
+      : fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1");
   document.documentElement.lang = lang;
   if (en) {
     document
@@ -62,6 +66,8 @@ async function start() {
     a.onclick = () => {
       chosen = p;
       steps();
+      // The download goes on: show what to do with the file.
+      byId("start").scrollIntoView({ behavior: "smooth" });
     };
     return a;
   }

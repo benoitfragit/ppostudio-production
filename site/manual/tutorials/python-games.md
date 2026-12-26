@@ -31,7 +31,7 @@ lists the usual messages.
 ## 1. Get the game
 
 You need **PPOStudio**, installed as in [Install](../../downloads.html), and **Python 3.10
-or newer**. Open a terminal. In each new one, first type the line that lets it find PPOStudio: `export
+to 3.13**. Open a terminal. In each new one, first type the line that lets it find PPOStudio: `export
 PATH="$HOME/ppostudio/bin:$PATH"` on Linux, `$env:Path = "$HOME\ppostudio\bin;$env:Path"` on Windows. Then create a
 folder with its own Python:
 

@@ -36,8 +36,27 @@ A few words come back everywhere:
 
 ## 1. Copy an example and see it learn
 
-You need PPOStudio installed ([how](../../downloads.html)), CMake and
-a C++ compiler. `$HOME/ppostudio` below is the folder where you installed PPOStudio.
+**You need**, once:
+
+- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+  home folder;
+- **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
+
+Allow about 45 minutes; each training takes a few seconds.
+
+In **each new terminal**, first type the line that lets it find the programs of PPOStudio. On Linux:
+
+```sh
+export PATH="$HOME/ppostudio/bin:$PATH"
+```
+
+On Windows, open **Developer PowerShell for VS 2022** from the Start menu (it also finds `cmake`), then type:
+
+```powershell
+$env:Path = "$HOME\ppostudio\bin;$env:Path"
+```
+
+Check that it works: `ppokit-run --help` must print the list of its commands.
 
 **Choose the example closest to your project:**
 
@@ -64,7 +83,7 @@ judge it with **Evaluate**. If you want to watch your agent, start from `lander`
 
 - On Windows: copy the folder `share\PPOStudio\examples\lander` with the Explorer and rename it `mygame`. Open it
   in your code editor and use *Replace in files*, with *Match case* on: `lander` becomes `mygame`. Then open
-  PowerShell in this folder for the next commands.
+  **Developer PowerShell for VS 2022** in this folder for the next commands.
 
 A name has small letters, digits and `_`, and starts with a letter. Avoid the words of C++, such as `time` or `class`.
 `Lander` with a capital letter stays in a few places: that is fine.
@@ -76,7 +95,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostu
 cmake --build build --config Release
 ```
 
-The build puts the libraries beside `project.json`, where PPOStudio looks for them. Later, after each change, only the second line is needed.
+It ends with `Built target mygame_libraries` (or a line about this target on Windows), and your folder has new files: `mygame_environment`,
+`mygame_visualiser` and `ppokit_graph_network`, with `.so` or `.dll` at the end. PPOStudio looks for them there, beside `project.json`. Later, after each change, only the second line is needed.
 
 **Train it:**
 
@@ -316,7 +336,7 @@ the action and reads its state.
 | The curve is high but the evaluation never passes | `EpisodeMetrics` does not measure what you reward, or a limit does not suit your project |
 | Another message | [Troubleshooting](../guides/troubleshooting.md) |
 
-The same without Studio, in the folder of your project (`ppokit-run` is in the `bin` folder of PPOStudio):
+The same without Studio, in the folder of your project:
 
 ```sh
 ppokit-run train --project . --updates 100

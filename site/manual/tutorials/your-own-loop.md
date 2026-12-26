@@ -7,7 +7,13 @@ into a library. This page puts an agent inside it. **Your program stays in charg
 
 A larger example is a robot in a physics engine: [Teach a robot to walk, then to run](walking-robot.md).
 
-You need to read simple C++. You do not need to know machine learning.
+You need to read simple C++. You do not need to know machine learning. The example takes 10 minutes; reading the rest, about 20 more.
+
+**You need**, once:
+
+- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+  home folder;
+- **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
 
 | Your program | Use |
 |---|---|
@@ -18,17 +24,17 @@ You need to read simple C++. You do not need to know machine learning.
 ## 1. See it work
 
 [examples/catch](../../examples/catch) is a small game: a ball falls, a paddle must be under it. Ten balls win, one miss loses.
-Copy it, build it, run it. Here PPOStudio is installed in `$HOME/ppostudio` (see [Install](../../downloads.html)):
+Copy it, build it, run it. On Windows, type the same lines in **Developer PowerShell for VS 2022**, from the Start menu:
 
 ```sh
-cp -r $HOME/ppostudio/share/PPOStudio/examples/catch my_catch
+cp -r "$HOME/ppostudio/share/PPOStudio/examples/catch" my_catch
 cd my_catch
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
 cmake --build build --config Release
 ./catch .
 ```
 
-After a few seconds it prints:
+The dot after `./catch` is the folder of the project: here, this one. After a few seconds it prints:
 
 ```text
 100 games: 1000 balls caught out of 1000
@@ -144,7 +150,7 @@ What the agent does is a choice between keys here: `"head": "categorical"` in `t
 
 ## 4. Watch and steer it from the Studio
 
-Open the folder in `ppokit-studio`. While your program learns, the **Progress** tab draws its curves live, wherever you started it.
+Open the folder in Studio (`$HOME/ppostudio/bin/ppokit-studio`). While your program learns, the **Progress** tab draws its curves live, wherever you started it.
 
 To pause it, stop it or change a reward while it runs, connect it:
 
@@ -194,7 +200,7 @@ go on after its training.
 | `reward "Catch" is not finite` | a division by zero in your program | correct the value; the step was not recorded |
 | `no saved agent at ...` | `learn` is `false` and nothing was learned yet | learn once first |
 | `the task has no categorical action` | `network.json` does not end with the block of the action | `gaussian_head` for `"head": "gaussian"`, `categorical_head` for a choice |
-| the agent does not improve | often the order of the arrays, which no message can find | `ppokit-run rewards --project .` shows each reward: a rare one that is there at every step is in the wrong place. Then [My agent does not learn](../guides/why-not-learning.md); `ppokit-run report --project .` works on this folder |
+| the agent does not improve | often the order of the arrays, which no message can find | `ppokit-run rewards --project .` shows each reward: a rare one that is there at every step is in the wrong place. Then [My agent does not learn](../guides/why-not-learning.md); `ppokit-run report --project .` works on this folder. (`ppokit-run` is in the `bin` folder of PPOStudio) |
 | **Connect a terminal run** is not there | `project.json` has no `"controlProtocol": "udp/1"` | add it, then open the project again |
 
 The reference of the class is in `include/ppokit/host/agent.hpp`, in the SDK.

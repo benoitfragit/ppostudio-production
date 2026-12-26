@@ -2,19 +2,37 @@
 
 [Documentation](../README.md) › Guides
 
-Real messages, what causes them, and the fix. Messages of `ppokit-run` start with
+**It trains, but it does not learn?** There is no error message for that. Go to [My agent does not learn](why-not-learning.md): six steps, the
+quickest first.
+
+Something else? Find your line here, or search this page for a few words of your message.
+
+| You see | Do this |
+|---|---|
+| `ppokit-run: command not found`, or *not recognized as the name of a cmdlet* | this terminal does not know the folder of PPOStudio. Type `export PATH="$HOME/ppostudio/bin:$PATH"` on Linux, or `$env:Path = "$HOME\ppostudio\bin;$env:Path"` in PowerShell, again in each new terminal |
+| `cmake: command not found`, `CMAKE_CXX_COMPILER not set` or `No CMAKE_CXX_COMPILER could be found` | CMake or the C++ compiler is missing. Linux: `sudo apt install cmake g++`. Windows: install Visual Studio 2022 with "Desktop development with C++", then type the commands in **Developer PowerShell for VS 2022**. Delete the folder `build` before you try again |
+| `Could not find a package configuration file provided by "PPOStudio"` | the folder after `CMAKE_PREFIX_PATH` is wrong, or you installed the application and not the [C++ SDK](../../downloads.html). The right folder holds `bin`, `include` and `lib` |
+| **Train** is dimmed, or `is not built yet` | [build the project](#finding-the-project-and-its-libraries) |
+| `rebuild the libraries`, or `compiled task contract differs` | [build again](#libraries-that-do-not-match): `cmake --build build --config Release` |
+| `cannot be loaded` | the former agent does not fit the project any more: [train from scratch](#checkpoints-that-do-not-match) |
+| `unknown key`, `unknown PPO parameter` or `invalid JSON` | [a typing mistake in a file](#files) |
+| `not passed`, and exit code 3 | not an error: the agent did not reach the limit of the evaluation. Train more, or see [My agent does not learn](why-not-learning.md) |
+
+The rest of this page gives real messages, what causes them, and the fix. Messages of `ppokit-run` start with
 `ppokit-run:`; the same text appears in the Studio's Console, and the Studio's status line says
 the cause in plain words. Paths are shortened.
 
 ## Finding the project and its libraries
 
-**`<dir> is not a PPOKit project: it has no project.json`**
+**`<dir> is not a PPOStudio project: it has no project.json`**
+
 `--project` points to the wrong folder. Give the folder that holds `project.json`.
 
 **`the project 'mypong' is not built yet: its library mypong_environment is not beside project.json.`**
+
 The project has C++ sources and was never built, or the library was removed. The message ends
 with `Build it:` and three lines, with your own folders: copy them into a terminal
-(PowerShell on Windows).
+(Developer PowerShell on Windows).
 
 ```sh
 cd "/home/you/agents/mypong"
@@ -26,6 +44,7 @@ In the Studio, the Overview says **Not built yet** and links to the `README.md` 
 project, which has the same lines; Train, Evaluate and Play stay dimmed until the build is done.
 
 **The message says `Build it from the folder above` instead of the three lines**
+
 The project was made by an older `ppokit-new`: its `CMakeLists.txt` has no `project(` line and
 does not build alone. In the folder above, write this `CMakeLists.txt`, then run the two
 `cmake` lines there:
@@ -41,23 +60,28 @@ add_subdirectory(mypong)
 New projects accept that way too, for several projects in one build.
 
 **`ppokit-studio` or `ppokit-viewer` stops at once after `GLFW: Failed to initialize`**
+
 The computer shows no screen to the program (a remote terminal, a container) or its graphics driver has no
 OpenGL 3.3 (some virtual machines). Install the driver of the graphics card, or stay in the terminal:
 [`ppokit-run`](../reference/cli.md) needs no window.
 
 **`ppokit/runtime/collector.hpp: No such file or directory`** (or another `ppokit/` header)
+
 The project was written for PPOStudio 1.x, which also installed the headers of the learning engine. A project replaces this line by
 `#include "ppokit/runtime/step_outcome.hpp"`; [From 1.x to 2.0](../reference/compatibility.md#from-1x-to-20) lists the others.
 
 **`Could not find a configuration file for package "PPOStudio" that is compatible with requested version "0.7"`**
+
 The project names a version of PPOStudio that is not the one installed. In its `CMakeLists.txt`, remove
 the number: `find_package(PPOStudio CONFIG REQUIRED)`. Then build again.
 
 **`environment library 'mypong_environment' not found in the project folder nor among the libraries of the build`**
+
 The same, for a project without `CMakeLists.txt`: build its task library your own way and
 put it beside `project.json`.
 
 **`network.json: components[0]: mypong_visualiser: component library not found; looked for: ...`**
+
 The environment was built but not the visualiser of a template project (a build of one
 target, or a build that stopped). Build the whole project. In the Studio, the
 Network page shows `<name>_visualiser: component library not found` until then.
@@ -65,14 +89,17 @@ Network page shows `<name>_visualiser: component library not found` until then.
 ## Libraries that do not match
 
 **`the environment (mypong), the networks (mypong) and task.json do not have the same sizes or agents: rebuild the libraries`**
+
 `task.json` changed (a field added or removed) after the libraries were built. Rebuild.
 
 **`.../mypong_environment.so: compiled task contract differs from task.json`**
+
 Same cause, when the sizes still match but names or order changed (a field renamed).
 Rebuild.
 
 **`...: environment ABI 7, this program reads 8: rebuild it`** (network, view and
 component libraries say the same)
+
 The library was built against another PPOStudio version. Rebuild it against the installed
 headers.
 
@@ -86,6 +113,7 @@ that a new project has today.
 ## Checkpoints that do not match
 
 **`learner load: latest.ppokit: cannot be loaded: trained for another network: the same blocks with other widths, settings or wiring. Train a new model, or go back to the files it was trained with.`**
+
 `network.json` changed in a way that changes the weights (here an `mlp` width). Start over
 with `ppokit-run train --fresh` (the former run is archived), or restore the old
 `network.json`. `eval` and `play` say the same with `policy: policy.ppokit: ...`.
@@ -94,6 +122,7 @@ A checkpoint trained with another environment `"contract"` is refused for the sa
 [`ppokit-run transfer`](../reference/cli.md#transfer) makes it the starting point on purpose.
 
 **`PPOKit curriculum: saved state belongs to another curriculum plan`**
+
 `curriculum.json` changed after the checkpoint was saved (a threshold, a window, a stage): the
 progress of the curriculum no longer applies. The message ends with the way out: `ppokit-run
 train --restart-curriculum` keeps the trained agent and starts the curriculum again at the stage
@@ -101,19 +130,23 @@ the training had reached (`--curriculum-stage NAME` starts at another one). The 
 does it after you change the curriculum, and says so.
 
 **`curriculum.json: stage 'near'.promotion.windw: unknown key (accepted: metric, source, suite, threshold, updates, window)`**
+
 A typo in the curriculum. Before 2.1 it was ignored, and the stage used the default value.
 
 **`PPOKit curriculum: stage 'near' waits for the evaluation suite 'nope', which ./eval does not have. Available: ...`**
+
 No evaluation could ever pass this stage. Write the `"suite"` name of a file of `eval/`. That suite also needs
 [`during_training`](../reference/project-files.md#evaljson-evaluation-suites): without it the training never plays it, and the stage never ends.
 
 **`The curriculum is completed: nothing is left to train`**
+
 Every stage of `curriculum.json` is passed, so `train` has nothing to continue (exit code 0).
 Change a stage (a stricter rule, a new stage at the end), or train with `--no-curriculum`. The
 Studio starts nothing then and says "Curriculum completed: nothing left to train. Change a stage
 or switch off "Use a curriculum" to train further."
 
 **`cannot acquire training writer lock in .../checkpoints`**
+
 Another training runs on this project (from a terminal or the Studio). Wait for it or stop
 it. The Studio says "This project is busy in another window or a terminal: wait for it to end, or
 stop it there." `timeline` says: `a training run holds this project (...): it thins the learning
@@ -122,21 +155,26 @@ history while it trains. Build the timeline once it has stopped`.
 ## Command line
 
 **`--updates applies only to train and bench`**
+
 The command does not read this option: remove it. Versions before 2.1 ignored some of them without a word.
 
-**`no evaluation suite 'nope' in mypong/eval`**
+**`no evaluation suite 'nope' in ./eval. Available: mypong_confirmation, mypong_validation`**
+
 `--suite` or `--until-passed` names a suite that does not exist. The name is the `"suite"`
 key inside the file (`mypong_validation`), not the file name.
 
 **`suite 'mypong_confirmation' does not run during training: give it "during_training": {"every_updates": N}`**
+
 `--until-passed` needs a suite that runs during training. Use the validation suite, or add
 the key.
 
 **`.../checkpoints/history has no snapshot: train with --history-every N to keep the learning history`**
+
 `timeline` needs a history. Train again with `--history-every N`.
 
 **`Learning history: the snapshot of update N is kept, but the history could not be thinned and indexed: ...`**,
 **`The learning history could not be tidied at the resume (snapshots beyond update N may remain): ...`**
+
 A file of `checkpoints/history/` could not be removed or written (on Windows, another
 program, such as an antivirus scanner, held it). The training goes on: the history is a
 convenience. The next snapshot or resume tidies it again. Until then `history/index.json`
@@ -146,17 +184,20 @@ timeline built from them is not reported outdated. A run stopped while it replac
 snapshot is completed by the next snapshot or resume: the new snapshot takes its place.
 
 **`...: cannot atomically replace '.../latest.ppokit' (...); '.../latest.ppokit' is gone, its new content is kept in '.../latest.ppokit.tmp.<process>.<n>'`**
+
 Windows only, rare: the replacement removed the former file, then could not give the new one
 its name (an antivirus scanner held it for more than two seconds). Nothing is lost: the
 temporary named in the message is the complete new file. Rename it to the name the message
 gives (`latest.ppokit` here) once the scanner lets go, then resume.
 
 **`cannot rename .../timeline/<suite> to .../timeline/.replaced-<suite>`**
+
 On Windows, a program (the viewer playing one of its replays) holds a file of the former
 timeline. Close it and build the timeline again: the former one is still in place.
 
 **`no BEST policy yet in ./checkpoints/best`** (ends with `for suite 'mypong_confirmation'` when
 the BEST of one suite is asked)
+
 `--best` (or `export --model BEST`) before any BEST exists. A BEST appears when a suite
 that declares `"best"` passes. Use the latest policy (the default) instead. In the Studio,
 Evaluate and Play are dimmed then and say so: choose LATEST in Launch settings.
@@ -164,21 +205,25 @@ A suite that keeps no BEST of its own is evaluated with the one BEST of the proj
 (`Model BEST of 'mypong_validation'  ...`): this message means the project has none at all.
 
 **`suite 'smoke' keeps no BEST and several suites have one ('a', 'b')`**
+
 `--best` on a suite without a `"best"` section, in a project where several suites have a BEST:
 `ppokit-run` does not choose one for you. Evaluate one of them (`--suite a`), or name the file
 (`--policy checkpoints/best/policy.ppokit`). The Studio says "Several tests have a BEST agent
 ('a', 'b'): choose LATEST in Launch settings."
 
 **`no policy at ./checkpoints/policy.ppokit`**
+
 `eval` or `play` before any training: there is no agent yet. Train first. In the Studio, Evaluate
 and Play are dimmed until a training has saved an agent.
 
 **`--history-keep requires at least 2: the first and the newest snapshots are always kept`**,
 **`choose one of --fresh and --resume`**, **`--updates and --until-update both say when to stop: give one`**,
 **`--xray goes with --replay: the X-ray is recorded beside the replay`**
+
 The command line contradicts itself; the message says what to keep.
 
 **`--max-seconds requires a positive 64-bit integer: '0.5'`**
+
 `--max-seconds` takes whole seconds.
 
 **`X-ray policy SHA-256 mismatch`**
@@ -196,30 +241,37 @@ withholds the shifted probabilities when it cannot reproduce the baseline.
 ## Files
 
 **`training.json: ppo.epocs: unknown PPO parameter (did you mean 'epochs'?)`**
+
 A typo. Every file refuses unknown keys and names the faulty one.
 
 **`training.json: invalid JSON: [json.exception.parse_error.101] parse error at line 3, column 12: ...`**
+
 The file is not valid JSON (a comma too many, a missing quote); the message gives the line. In the
 Studio the page of that file shows the message instead of its form: fix the file and save it, the
 page reads it again by itself.
 
 **`curriculum.json: id: this key is written twice in the same object: keep only one`**
+
 JSON allows it, but one of the two values would be ignored. Keep the right one.
 
 **`The journal of the run could not be continued (metrics.jsonl: line 8: ...): it is kept in ./checkpoints/metrics.kept-1.jsonl and a new one starts.`**
+
 A line of the journal is damaged. The training goes on from its checkpoint. The curves start again at this update, and the former
 journal is still readable in the file named.
 
 **`network.json: actor.nodes.trunk.type: unknown block type 'mlpp' (types: input, dense, mlp, ...)`**
+
 A wrong block type; the message lists the valid ones ([Network blocks](../reference/blocks.md)).
 
 **`PPOKit embedding 'kind': feature 1 of its input holds 3.000000, expected the number of a category: ...`**
+
 The environment writes a value that is not a category number, or the group is normalized.
 Fix what the environment writes; do not normalize a group read by an `embedding`.
 
 ## Training
 
 **`Update 42 failed: ...` then `The learner undid it. The last good state, update 41, is saved as a save at that update would have saved it: train --resume restarts from that saved state ...`**
+
 A loss, gradient or value became non-finite. The update was undone and the project holds
 exactly what a save at update 41 holds (learner, policy, environment states, curriculum,
 reward weights; no journal line for update 42). Lower the learning rate, check the scale of
@@ -228,7 +280,7 @@ the rewards (`ppokit-run rewards`), consider `max_gradient_norm`; then resume:
 bit-identical to a run that never failed ([cli](../reference/cli.md#train)).
 
 **It trains but does not learn.** Follow [My agent does not learn](why-not-learning.md). In
-short: Read the verdicts of the report or of **Training → Progress** in the Studio, and the
+short: read the verdicts of the report or of **Training → Progress** in the Studio, and the
 reward analysis: [PPO step by step, section 6](../tutorials/ppo-step-by-step.md#6-when-it-does-not-learn).
 
 **I changed a reward weight in `task.json` and nothing changed.** The weights are compiled
@@ -292,12 +344,14 @@ Move it elsewhere in the project. Build trees and hidden folders that hold a fil
 `project.json` names are copied.
 
 **`export: the actor uses 1 block the C export does not support: ...`**
+
 A component library computes outside PPOKit and cannot be written in C; every other block
 is exported. See [Ship your agent](ship-your-agent.md#limits).
 
 ## Viewer
 
-**`ppokit-viewer: --view LIBRARY is required (the example's Visualiseur DLL)`**
+**`ppokit-viewer: --view LIBRARY is required: the view library of the project (its visualiser)`**
+
 Give the project's visualiser: `--view mypong_visualiser` (run from the project folder) or
 a path.
 

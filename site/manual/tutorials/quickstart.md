@@ -6,8 +6,29 @@ Five steps, from an empty folder to an agent that wins every test game. The trai
 
 ![Left: the untrained paddle stays in a corner and misses. Right: the trained one returns every ball](../images/first-agent/before-after.gif)
 
-You need PPOStudio [installed](../../downloads.html), CMake and a C++ compiler. You prefer buttons? [Your first agent, in
-pictures](first-agent.md) does the same in the Studio.
+You prefer buttons? [Your first agent, in pictures](first-agent.md) does the same in the Studio.
+
+**You need**, once:
+
+- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+  home folder;
+- **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
+
+Then allow about 10 minutes.
+
+In **each new terminal**, first type the line that lets it find the programs of PPOStudio. On Linux:
+
+```sh
+export PATH="$HOME/ppostudio/bin:$PATH"
+```
+
+On Windows, open **Developer PowerShell for VS 2022** from the Start menu (it also finds `cmake`), then type:
+
+```powershell
+$env:Path = "$HOME\ppostudio\bin;$env:Path"
+```
+
+Check that it works: `ppokit-run --help` must print the list of its commands.
 
 | Step | Command | You will |
 |---|---|---|
@@ -19,7 +40,8 @@ pictures](first-agent.md) does the same in the Studio.
 
 ## 1. Create your own Pong project and build its task
 
-A project is a folder. Its task is a small C++ library, built once, in that folder:
+A project is a folder. Its task is a small C++ library, built once, in that folder. Did you already make a `mypong` in
+the Studio? Use another name here, such as `mypong2`, in every line.
 
 ```sh
 mkdir "$HOME/agents"
@@ -31,7 +53,7 @@ cmake --build build --config Release
 ```
 
 `ppokit-new` prints the last three lines with your own folders, then the line of step 2: copy
-them. The build copies `mypong_environment`, `mypong_visualiser` and `ppokit_graph_network`
+them. The build ends with `Built target mypong_libraries` (or a line about this target on Windows). It copies `mypong_environment`, `mypong_visualiser` and `ppokit_graph_network`
 beside `project.json`. The commands are the same in PowerShell.
 
 ## 2. Train
@@ -55,9 +77,21 @@ Next:
                 ppokit-viewer --view mypong_visualiser --replay checkpoints/evaluation_mypong_validation.ppkr
 ```
 
-That took 2 seconds on the machine that wrote this page. `--until-passed` stops as soon
+That took 2 seconds on the machine that wrote this page. Your updates may be other ones: another processor rounds differently. What must be the
+same is the line `Suite 'mypong_validation' passed`.
+
+| In these lines | Meaning |
+|---|---|
+| `update` | one learning step: the agent plays 512 steps, then corrects itself |
+| `episodes` | the games that ended during this update |
+| `mean return` | the points of one game, on average: -1 for a ball missed at once, 5 for five balls returned, a perfect game |
+| `explained variance` | how well the training guesses the points to come: 1 is perfect, 0 is no better than always answering the average |
+| `evaluation` | every 10 updates, an exam of 32 games that are not used to learn. `success.rate 0.3125` means that 31 % were won |
+| `seed` | the number that sets the dice: the same seed gives the same games |
+
+`--until-passed` stops as soon
 as the validation suite passes. `new BEST`: the project keeps its best agent in
-`checkpoints/best/`. `--history-every 10` keeps a snapshot of the policy every
+`checkpoints/best/`. `--history-every 10` keeps a snapshot of the policy (the way the agent plays) every
 10 updates, for step 4. The lines after `Next:` are ready to copy: the first one is step 3.
 
 ## 3. Check it on seeds it never met
@@ -70,6 +104,8 @@ ppokit-run eval --project . --suite mypong_confirmation
 ...
 evaluation 'mypong_confirmation' at update 150: 64 episodes, passed  [success.rate 1 ok]
 ```
+
+It plays 64 other games. `passed` and `success.rate 1`: it won them all, so it did not only learn the games of the first exam.
 
 ## 4. Watch how it learned
 
@@ -127,8 +163,10 @@ ppokit-run report --project .
 ```
 
 It prints `./checkpoints/report.html`: one self-contained page with the verdict, the
-health checks, every curve and what each one means. Open it in a browser.
+health checks, every curve and what each one means. Open it in a browser: double-click the file, or type
+`xdg-open checkpoints/report.html` on Linux, `start checkpoints\report.html` on Windows.
 
+**A command fails?** [Troubleshooting](../guides/troubleshooting.md) has the messages, their cause and what to do.
 
 ## What next?
 

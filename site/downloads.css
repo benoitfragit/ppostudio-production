@@ -7,8 +7,7 @@
   background: #080e17;
   color: #f2f6ff;
   scroll-padding-top: 90px;
-  font:
-    16px/1.55 var(--sans);
+  font: 16px/1.55 var(--sans);
 }
 * {
   box-sizing: border-box;
@@ -34,10 +33,10 @@ h3 {
   letter-spacing: -0.025em;
 }
 h1 {
-  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-size: clamp(32px, 3.8vw, 48px);
 }
 h2 {
-  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-size: clamp(23px, 2.4vw, 32px);
 }
 h3 {
   font-size: 1.25rem;
@@ -48,7 +47,7 @@ p {
   color: var(--dim);
 }
 :focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
 small {
@@ -56,8 +55,7 @@ small {
   font-size: 0.88rem;
 }
 .top {
-  text-align: center;
-  padding: clamp(36px, 6vw, 68px) 0 clamp(24px, 3vw, 34px);
+  padding: 36px 0 clamp(24px, 3vw, 34px);
 }
 #lead {
   font-size: 1.12rem;
@@ -77,10 +75,11 @@ small {
 .os button {
   border: 0;
   border-radius: 8px;
+  min-height: 44px;
   padding: 10px 22px;
   background: none;
   color: var(--dim);
-  font: 700 0.95rem var(--sans);
+  font: 600 0.95rem var(--sans);
   cursor: pointer;
 }
 .os button:hover {
@@ -132,7 +131,7 @@ small {
   border-radius: 99px;
   background: var(--mint);
   color: #08241c;
-  font: 700 0.8rem/1.5 var(--sans);
+  font: 600 0.8rem/1.5 var(--sans);
 }
 .badge.quiet {
   background: #20324a;
@@ -175,8 +174,8 @@ small {
   min-height: 48px;
   padding: 10px 20px;
   border: 1px solid var(--mint);
-  border-radius: 11px;
-  font: 700 1rem/1.25 var(--sans);
+  border-radius: 8px;
+  font: 600 1rem/1.25 var(--sans);
   text-decoration: none;
   cursor: pointer;
 }
@@ -208,16 +207,15 @@ small {
 .soon {
   padding: 13px 22px;
   border: 1px dashed #4a6478;
-  border-radius: 11px;
+  border-radius: 8px;
   color: #cfdef0;
-  font-weight: 700;
+  font-weight: 600;
 }
 .needs {
   margin-top: 12px;
   font-size: 0.88rem;
 }
 .licence {
-  text-align: center;
   font-size: 0.92rem;
   margin: 22px 0 0;
 }
@@ -300,14 +298,14 @@ main[data-state="empty"] .needs {
   border-radius: 50%;
   background: var(--mint);
   color: #08241c;
-  font: 700 1rem var(--sans);
+  font: 600 1rem var(--sans);
 }
 .art {
   height: 150px;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: linear-gradient(130deg, #12303a, #141f35);
+  background: #102029;
   margin-bottom: 18px;
 }
 .art svg {
@@ -351,13 +349,13 @@ code {
   font-size: 0.88rem;
 }
 .bar button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid #335466;
   border-radius: 8px;
   background: #1b3341;
   color: #edfffc;
-  font: 700 0.88rem var(--sans);
+  font: 600 0.88rem var(--sans);
   cursor: pointer;
 }
 .bar button:hover {
@@ -380,7 +378,7 @@ pre {
 summary {
   cursor: pointer;
   color: var(--mint);
-  font-weight: 700;
+  font-weight: 600;
   padding: 10px 0;
 }
 .next {
@@ -388,7 +386,7 @@ summary {
   margin-top: 6px;
   padding: 8px 0;
   color: var(--mint);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 .next:hover {
@@ -413,7 +411,7 @@ table {
 }
 caption {
   text-align: left;
-  font: 700 1.15rem var(--sans);
+  font: 600 1.15rem var(--sans);
   padding: 0 4px 12px;
 }
 caption svg {
@@ -457,7 +455,7 @@ td a {
   background: #13233220;
   color: #dff9f2;
   font-size: 0.93rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -478,7 +476,7 @@ form {
   margin-top: 12px;
 }
 label {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.92rem;
   min-width: 0;
 }

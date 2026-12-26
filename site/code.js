@@ -86,6 +86,36 @@ function codeBlock(parent, text, name, french) {
   parent.append(box);
   return box;
 }
+// Commands for Linux and Windows. The choice is kept, and shared with the tutorials.
+function shells(parent, linux, windows, french) {
+  const tabs = document.createElement("div");
+  tabs.className = "platform";
+  const target = document.createElement("div");
+  parent.append(tabs, target);
+  const choose = (system) => {
+    target.replaceChildren();
+    for (const one of tabs.children)
+      one.setAttribute("aria-pressed", String(one.textContent === system));
+    if (system === "Windows") codeBlock(target, windows, "PowerShell", french);
+    else codeBlock(target, linux, "Terminal", french);
+  };
+  for (const system of ["Linux", "Windows"]) {
+    const one = document.createElement("button");
+    one.textContent = system;
+    one.onclick = () => {
+      choose(system);
+      try {
+        localStorage.setItem("preferred-os", system);
+      } catch {}
+    };
+    tabs.append(one);
+  }
+  let system = navigator.userAgent.includes("Windows") ? "Windows" : "Linux";
+  try {
+    system = localStorage.getItem("preferred-os") || system;
+  } catch {}
+  choose(system);
+}
 const kits = {};
 async function kitFiles(id, folder = "examples/") {
   if (!kits[id]) {

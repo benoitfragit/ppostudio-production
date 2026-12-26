@@ -1,110 +1,211 @@
 {
   "title": ["Starbot · Franchir une porte", "Starbot · Reach the star"],
   "summary": [
-    "Entraînez un robot avec PPO. Rétrécissez progressivement le passage et vérifiez si le robot sait toujours rejoindre l’étoile.",
-    "Train one robot with PPO. Gradually narrow a doorway and test whether the robot can still reach the star."
+    "Un robot doit passer une porte pour rejoindre une étoile. Vous l’entraînez avec PPO, une méthode d’apprentissage par essais, en rétrécissant la porte peu à peu. Il faut le SDK, CMake 3.21 ou plus récent et un compilateur C++17.",
+    "A robot must go through a door to reach a star. You train it with PPO, a method that learns by trying, while the door gets narrower. You need the SDK, CMake 3.21 or later and a C++17 compiler."
   ],
   "steps": [
     {
-      "title": ["Repérer le projet", "Locate the project"],
+      "title": ["Préparer le projet", "Get the project ready"],
       "body": [
-        "Les commandes cherchent le SDK dans $HOME/ppostudio.",
-        "The commands look for the SDK in $HOME/ppostudio."
+        "Tout se passe dans le dossier du projet. On vérifie d’abord que les fichiers et les outils sont en place.",
+        "Everything happens in the project folder. First, check that the files and the tools are in place."
       ],
-      "check": [
-        "CMake affiche une version 3.21 ou plus récente et ppokit-run liste ses commandes.",
-        "CMake reports version 3.21 or later and ppokit-run lists its commands."
-      ],
-      "code": "ls\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\ncmake --version\nppokit-run --help",
-      "windows": "Get-ChildItem\n$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\ncmake --version\nppokit-run --help",
-      "file": "project.json",
       "instructions": [
         [
-          "Ouvrez un terminal dans le dossier starbot extrait. Gardez-le ouvert pour la suite.",
-          "Open a terminal in the extracted starbot directory. Keep it open for the rest of the guide."
+          "Téléchargez le SDK (carte « Le SDK C++ » de la page de téléchargement) et l’exemple avec les boutons ci-dessus. Si vous avez suivi le tutoriel Pong, le SDK est déjà en place. Sinon, le SDK extrait doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Download the SDK (“The C++ SDK” card of the download page) and the example with the buttons above. If you followed the Pong tutorial, the SDK is already in place. Otherwise, the extracted SDK must be called ppostudio and be in your home folder."
         ],
         [
-          "Vérifiez que project.json et task.json sont présents.",
-          "Look for project.json and task.json."
+          "Dans votre dossier personnel, créez un dossier agents s’il n’existe pas. Extrayez starbot.zip et déplacez-y le dossier starbot, celui qui contient directement project.json. Windows crée parfois un dossier starbot dans un autre : prenez celui de l’intérieur.",
+          "In your home folder, create a folder called agents if there is none. Extract starbot.zip and move into it the starbot folder, the one that directly holds project.json. Windows may create one starbot folder inside another: take the inner one."
         ],
         [
-          "Adaptez le chemin ici et à la compilation. Si ppokit-run reste introuvable, vérifiez le dossier bin.",
-          "Adjust the path here and at build time. If ppokit-run is missing, check the bin folder."
+          "Ouvrez un terminal (sous Windows, « Developer PowerShell for VS 2022 ») et lancez les commandes ci-dessous. Gardez-le ouvert pour la suite.",
+          "Open a terminal (on Windows, “Developer PowerShell for VS 2022”) and run the commands below. Keep it open for the next steps."
         ]
+      ],
+      "code": "cd \"$HOME/agents/starbot\"\nls\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\ncmake --version\nppokit-run --help",
+      "windows": "cd \"$HOME\\agents\\starbot\"\nGet-ChildItem\n$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\ncmake --version\nppokit-run --help",
+      "file": "project.json",
+      "trouble": [
+        [
+          [
+            "« ppokit-run: command not found », ici ou plus tard",
+            "“ppokit-run: command not found”, here or later"
+          ],
+          [
+            "La ligne qui commence par export PATH ($env:Path sous Windows) ne vaut que pour le terminal où elle est tapée. Retapez-la dans chaque nouveau terminal. Si le message reste, vérifiez que ppostudio contient bin.",
+            "The line that starts with export PATH ($env:Path on Windows) only works in the terminal where you type it. Type it again in every new terminal. If the message stays, check that ppostudio holds bin."
+          ]
+        ],
+        [
+          [
+            "Le dossier agents/starbot est introuvable",
+            "The folder agents/starbot is not found"
+          ],
+          [
+            "Vous venez de la page de l’exemple ? Votre projet est dans starbot, directement dans votre dossier personnel. Déplacez ce dossier dans agents, ou tapez cd \"$HOME/starbot\".",
+            "Do you come from the example page? Your project is in starbot, directly in your home folder. Move that folder into agents, or type cd \"$HOME/starbot\"."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Installer CMake et un compilateur", "Install CMake and a compiler"],
+          "learn.html#lesson/pong/3"
+        ]
+      ],
+      "check": [
+        "La liste contient project.json et task.json. CMake affiche une version 3.21 ou plus récente et ppokit-run affiche ses commandes : train, eval, play…",
+        "The list has project.json and task.json. CMake shows version 3.21 or later and ppokit-run shows its commands: train, eval, play…"
       ]
     },
     {
       "title": ["Lire les cinq observations", "Read the five observations"],
       "body": [
-        "Le robot choisit un déplacement par pas.",
-        "The robot picks one move per step."
+        "Le fichier task.json décrit ce que le robot voit et ce qu’il peut faire. Le robot décide d’un déplacement à chaque pas.",
+        "The file task.json describes what the robot sees and what it can do. The robot decides one move at each step."
       ],
-      "check": [
-        "Les cinq entrées excluent la largeur de porte, définie dans le scénario.",
-        "Door width is a scenario setting, separate from the five inputs."
+      "instructions": [
+        [
+          "Ouvrez task.json et trouvez « observation ». robot donne deux nombres : sa position (robot_x, robot_y).",
+          "Open task.json and find “observation”. robot gives two numbers: its position (robot_x, robot_y)."
+        ],
+        [
+          "star donne l’écart vers l’étoile, en largeur et en hauteur. door donne l’écart en hauteur vers le milieu de la porte.",
+          "star gives the distance to the star, sideways and up or down. door gives the up or down distance to the middle of the door."
+        ],
+        [
+          "Dans « actions », « categories » vaut 4 : gauche, droite, bas, haut.",
+          "Under “actions”, “categories” is 4: left, right, down, up."
+        ]
+      ],
+      "words": [
+        [
+          ["observation", "observation"],
+          [
+            "Les nombres que l’agent reçoit à chaque pas. Il ne sait rien d’autre du jeu.",
+            "The numbers the agent receives at each step. It knows nothing else about the game."
+          ]
+        ],
+        [
+          ["action", "action"],
+          [
+            "Ce que l’agent décide à chaque pas.",
+            "What the agent decides at each step."
+          ]
+        ]
       ],
       "image": "room.png",
       "file": "task.json",
-      "instructions": [
-        [
-          "Dans task.json, repérez robot, star et door.",
-          "Find robot, star and door in task.json."
-        ],
-        [
-          "Comptez deux coordonnées pour le robot, deux écarts vers l’étoile et un écart vertical vers la porte.",
-          "Count two robot coordinates, two offsets to the star and a vertical offset to the door."
-        ],
-        [
-          "Vérifiez que move propose quatre directions.",
-          "Check that move offers four directions."
-        ]
+      "check": [
+        "Vous comptez 2 + 2 + 1 = 5 nombres. La largeur de la porte n’en fait pas partie : le robot ne la connaît pas, il doit donc viser le milieu.",
+        "You count 2 + 2 + 1 = 5 numbers. The width of the door is not among them: the robot does not know it, so it has to aim for the middle."
       ]
     },
     {
       "title": ["Calculer le score d’une partie", "Work out a game score"],
       "body": [
-        "La fonction Step calcule trois récompenses.",
-        "The Step function calculates three rewards."
+        "Les récompenses disent au robot ce qui est bien ou mal. La fonction Step, dans environment.cpp, en calcule trois à chaque pas.",
+        "The rewards tell the robot what is good or bad. The Step function, in environment.cpp, calculates three of them at each step."
       ],
-      "check": [
-        "Avec les poids fournis, une victoire en 40 pas rapporte 0,8 point avant actualisation. Une partie de 100 pas sans choc ni étoile rapporte −0,5.",
-        "At the supplied weights, winning in 40 steps earns 0.8 before discounting. Taking 100 steps with no crash and no star earns −0.5."
-      ],
-      "file": "environment.cpp",
       "instructions": [
         [
-          "Repérez le point gagné avec l’étoile et le point perdu en cas de choc.",
-          "Find the point earned for the star and the point lost in a crash."
+          "Dans environment.cpp, cherchez rewards[0] : +1 quand le robot attrape l’étoile.",
+          "In environment.cpp, look for rewards[0]: +1 when the robot catches the star."
         ],
         [
-          "Retirez 0,005 par pas. Le jeu interrompt une partie inachevée après 100 pas.",
-          "Subtract 0.005 per step. The game cuts off an unfinished episode after 100 steps."
+          "rewards[1] : −1 quand il touche le mur ou sort de la salle. La partie s’arrête.",
+          "rewards[1]: −1 when it touches the wall or leaves the room. The game ends."
+        ],
+        [
+          "rewards[2] : −0,005 à chaque pas, pour qu’il ne traîne pas. Sans étoile ni choc, la partie s’arrête après 100 pas.",
+          "rewards[2]: −0.005 at each step, so that it does not linger. With no star and no crash, the game stops after 100 steps."
         ]
+      ],
+      "words": [
+        [
+          ["récompense (reward)", "reward"],
+          [
+            "Les points donnés à l’agent après une action. Il apprend à en gagner le plus possible.",
+            "The points given to the agent after an action. It learns to win as many as possible."
+          ]
+        ],
+        [
+          ["épisode", "episode"],
+          [
+            "Une partie complète, du départ à la victoire, au choc ou à la limite de 100 pas.",
+            "One full game, from the start to the win, the crash or the limit of 100 steps."
+          ]
+        ]
+      ],
+      "file": "environment.cpp",
+      "check": [
+        "Vous savez refaire ces deux calculs. Victoire en 40 pas : 1 − 40 × 0,005 = 0,8. Cent pas sans étoile ni choc : −0,5.",
+        "You can do these two sums. A win in 40 steps: 1 − 40 × 0.005 = 0.8. A hundred steps with no star and no crash: −0.5."
       ]
     },
     {
       "title": ["Compiler le jeu", "Build the game"],
       "body": [
-        "CMake génère le contrat de données depuis task.json et copie les bibliothèques près de project.json.",
-        "CMake generates the data contract from task.json and copies the libraries next to project.json."
+        "Le jeu est écrit en C++ : il faut le compiler une fois avant de l’utiliser. Une version adaptée des noms de task.json est créée au passage, pour que le code et le fichier restent d’accord.",
+        "The game is written in C++: build it once before you use it. This also turns the names of task.json into C++, so that the code and the file agree."
       ],
-      "check": [
-        "Cherchez starbot_environment, starbot_visualiser et ppokit_graph_network avec le suffixe .so sous Linux ou .dll sous Windows.",
-        "Look for starbot_environment, starbot_visualiser and ppokit_graph_network with the .so extension on Linux or .dll on Windows."
-      ],
-      "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nls *.so",
-      "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nGet-ChildItem *.dll",
-      "file": "CMakeLists.txt",
       "instructions": [
-        ["Utilisez un compilateur C++17.", "Use a C++17 compiler."],
         [
-          "Si CMake ne trouve pas PPOStudio, réglez CMAKE_PREFIX_PATH sur le dossier du SDK, celui qui contient bin.",
-          "If CMake cannot find PPOStudio, point CMAKE_PREFIX_PATH to the SDK folder, the parent of bin."
+          "Lancez les commandes ci-dessous dans le terminal. La première prépare la compilation, la deuxième compile, la dernière montre le résultat.",
+          "Run the commands below in the terminal. The first prepares the build, the second builds, the last one shows the result."
         ],
         [
-          "Après toute modification de task.json, fermez Studio et le lecteur, puis recompilez.",
-          "After editing task.json, close Studio and the player, then rebuild."
+          "Plus tard, si vous changez environment.cpp ou les champs de task.json, fermez Studio et relancez la deuxième commande. Changer seulement le poids d’une récompense ne demande pas de recompiler.",
+          "Later, if you change environment.cpp or the fields of task.json, close Studio and run the second command again. Changing only the weight of a reward needs no new build."
         ]
+      ],
+      "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nls *.so",
+      "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release\nGet-ChildItem *.dll",
+      "file": "CMakeLists.txt",
+      "trouble": [
+        [
+          [
+            "« Could not find a package configuration file provided by \"PPOStudio\" »",
+            "“Could not find a package configuration file provided by \"PPOStudio\"”"
+          ],
+          [
+            "Le dossier ppostudio manque, n’est pas dans votre dossier personnel, ou contient l’application au lieu du SDK. Vérifiez qu’il contient include et lib à côté de bin, puis relancez les commandes.",
+            "The ppostudio folder is missing, is not in your home folder, or holds the application instead of the SDK. Check that it has include and lib beside bin, then run the commands again."
+          ]
+        ],
+        [
+          [
+            "« No CMAKE_CXX_COMPILER could be found »",
+            "“No CMAKE_CXX_COMPILER could be found”"
+          ],
+          [
+            "CMake ne trouve pas de compilateur. Sous Linux : sudo apt install g++. Sous Windows, ajoutez « Développement Desktop en C++ » dans Visual Studio Installer. Supprimez ensuite le dossier build et relancez les deux commandes cmake.",
+            "CMake finds no compiler. On Linux: sudo apt install g++. On Windows, add “Desktop development with C++” in Visual Studio Installer. Then delete the build folder and run the two cmake commands again."
+          ]
+        ],
+        [
+          [
+            "« does not appear to contain CMakeLists.txt »",
+            "“does not appear to contain CMakeLists.txt”"
+          ],
+          [
+            "Le terminal n’est pas dans le dossier du projet. Tapez cd \"$HOME/agents/starbot\", puis relancez les commandes.",
+            "The terminal is not in the project folder. Type cd \"$HOME/agents/starbot\", then run the commands again."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Installer CMake et un compilateur", "Install CMake and a compiler"],
+          "learn.html#lesson/pong/3"
+        ]
+      ],
+      "check": [
+        "La liste contient trois fichiers, en .so sous Linux ou .dll sous Windows : starbot_environment (le jeu), starbot_visualiser (son image) et ppokit_graph_network (le réseau).",
+        "The list has three files, ending in .so on Linux or .dll on Windows: starbot_environment (the game), starbot_visualiser (its picture) and ppokit_graph_network (the network)."
       ]
     },
     {
@@ -113,29 +214,84 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
-        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
+        "Le réseau transforme ce que l’agent observe en décision. Regardez le film, puis faites pareil. Touchez une étape pour aller à ce moment. Vous pouvez aussi garder le réseau fourni, qui est le même, et passer à la suite.",
+        "The network turns what the agent observes into a decision. Watch the film, then do the same. Pick a step to go to that moment. You can also keep the network provided, which is the same, and go on."
       ],
       "network": true,
       "check": [
-        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
-        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
+        "En bas de la page, Studio affiche « Ready to train. ».",
+        "At the bottom of the page, Studio shows “Ready to train.”."
       ],
       "file": "network.json",
       "instructions": [
         [
-          "Ouvrez Starbot dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
-          "Open Starbot in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
+          "Dans le terminal, tapez ppokit-studio . (avec l’espace et le point) : Studio s’ouvre sur le projet. Ouvrez la page « Network ». Dans l’onglet « Critic », entourez tous les blocs à la souris et appuyez sur Suppr. Faites pareil dans « Actor ».",
+          "In the terminal, type ppokit-studio . (with the space and the dot): Studio opens on the project. Open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
-          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
+          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : tapez son nom dans « Name », puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group ».",
+          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: type its name in “Name”, then press Enter. For an Input block, also choose “Group”."
         ],
         [
-          "Comparez : l’acteur choisit le déplacement avec move, le critique estime les récompenses futures avec value.",
-          "Compare: the actor selects a direction through move, the critic estimates future reward through value."
+          "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",
+          "Connect the blocks: pull a wire from the dot on the right of a block to the dot on the left of the next one."
         ],
-        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
+        [
+          "Enregistrez avec Ctrl+S. Une erreur ? Ctrl+Z annule la dernière action.",
+          "Save with Ctrl+S. A mistake? Ctrl+Z undoes the last action."
+        ]
+      ],
+      "trouble": [
+        [
+          [
+            "« missing a categorical_head node »",
+            "“missing a categorical_head node”"
+          ],
+          [
+            "Il manque le dernier bloc de l’acteur, « Categorical head », qui choisit l’action. Ajoutez-le et reliez-le à trunk. Ce message est normal tant que l’acteur est vide.",
+            "The last block of the actor is missing: “Categorical head”, which chooses the action. Add it and connect it to trunk. This message is normal while the actor is empty."
+          ]
+        ],
+        [
+          [
+            "« expected \"observation.<group>\" »",
+            "“expected \"observation.<group>\"”"
+          ],
+          [
+            "Un bloc Input ne sait pas quoi lire. Double-cliquez dessus et choisissez « Group ».",
+            "An Input block does not know what to read. Double-click it and choose “Group”."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Le rôle de chaque bloc (en anglais)", "What each block does"],
+          "manual.html?page=reference/blocks"
+        ]
+      ],
+      "code": "ppokit-studio .",
+      "words": [
+        [
+          ["réseau de neurones", "neural network"],
+          [
+            "Un calcul fait de blocs reliés, dont les nombres internes changent pendant l’entraînement.",
+            "A calculation made of connected blocks, whose inner numbers change during training."
+          ]
+        ],
+        [
+          ["acteur", "actor"],
+          [
+            "La partie du réseau qui choisit l’action.",
+            "The part of the network that chooses the action."
+          ]
+        ],
+        [
+          ["critique", "critic"],
+          [
+            "La partie qui estime les points à venir. Elle aide l’acteur à apprendre et ne sert plus ensuite.",
+            "The part that estimates the points to come. It helps the actor to learn and is not needed afterwards."
+          ]
+        ]
       ]
     },
     {
@@ -144,57 +300,114 @@
         "Follow the four curriculum stages"
       ],
       "body": [
-        "Ouvrez Environment → Curriculum pour voir la porte se rétrécir.",
-        "Open Environment → Curriculum to see the door narrow."
+        "Au début, le robot bouge au hasard. Avec une porte étroite, il ne trouverait presque jamais l’étoile et n’apprendrait rien. On commence donc par une porte très large.",
+        "At first the robot moves at random. With a narrow door it would almost never find the star and would learn nothing. So we start with a very wide door."
       ],
-      "check": [
-        "La dernière étape utilise starbot_validation. Son seuil de 95 % exige au moins 61 étoiles sur 64 parties.",
-        "The final stage uses starbot_validation. Its 95% threshold requires at least 61 stars in 64 games."
+      "instructions": [
+        [
+          "Dans Studio, ouvrez « Environment → Curriculum » et cliquez sur chaque étape.",
+          "In Studio, open “Environment → Curriculum” and click each stage."
+        ],
+        [
+          "Lisez « Door width » : 1.6 à 2 pour open, 0.8 à 1.6 pour medium, 0.3 à 0.8 pour small, et toujours 0.3 pour narrow. La salle mesure 2 de haut.",
+          "Read “Door width”: 1.6 to 2 for open, 0.8 to 1.6 for medium, 0.3 to 0.8 for small, and always 0.3 for narrow. The room is 2 high."
+        ],
+        [
+          "Lisez la règle des trois premières : passer à la suite quand 80 % des 100 dernières parties sont gagnées.",
+          "Read the rule of the first three: move on when 80% of the last 100 games are won."
+        ],
+        [
+          "narrow a une règle plus sévère : réussir l’examen starbot_validation, à 95 %.",
+          "narrow has a stricter rule: pass the starbot_validation exam, at 95%."
+        ]
+      ],
+      "words": [
+        [
+          ["curriculum", "curriculum"],
+          [
+            "Une suite d’étapes de plus en plus difficiles, comme les classes d’une école.",
+            "A series of harder and harder stages, like the grades of a school."
+          ]
+        ]
       ],
       "file": "curriculum.json",
       "image": "stages.png",
-      "instructions": [
-        [
-          "Comparez les largeurs de open (1,6 à 2), medium (0,8 à 1,6) et small (0,3 à 0,8).",
-          "Compare the widths in open (1.6 to 2), medium (0.8 to 1.6) and small (0.3 to 0.8)."
-        ],
-        [
-          "Repérez le seuil de progression de ces étapes, soit 80 % de victoires sur 100 parties glissantes.",
-          "Find the promotion threshold for these stages, an 80% win rate over a rolling window of 100 games."
-        ],
-        [
-          "Vérifiez que narrow fixe la largeur à 0,3.",
-          "Check that narrow fixes the width at 0.3."
-        ]
+      "check": [
+        "Vous voyez quatre étapes. L’examen final compte 64 parties : 95 % veut dire au moins 61 étoiles.",
+        "You see four stages. The final exam has 64 games: 95% means at least 61 stars."
       ]
     },
     {
       "title": ["Lancer l’entraînement", "Start training"],
       "body": [
-        "Chaque mise à jour utilise 2 048 pas et prévoit quatre passes sur les données.",
-        "Each update uses 2,048 steps and schedules four passes over the data."
+        "À chaque mise à jour, le robot joue 2 048 pas, puis relit ces données jusqu’à quatre fois pour corriger son réseau.",
+        "At each update, the robot plays 2,048 steps, then goes through this data up to four times to correct its network."
       ],
-      "check": [
-        "L’entraînement s’arrête à la réussite de la dernière étape ou après 1 500 mises à jour.",
-        "Training stops when the final stage passes or after 1,500 updates."
+      "instructions": [
+        [
+          "Cliquez sur « Train » dans Studio, ou fermez Studio et lancez la commande ci-dessous. Choisissez une seule méthode : les réglages sont les mêmes.",
+          "Click “Train” in Studio, or close Studio and run the command below. Choose only one method: the settings are the same."
+        ],
+        [
+          "Dans la commande, --updates 1500 fixe la durée maximale et --history-every 10 garde une copie de l’agent toutes les dix mises à jour. --fresh repart de zéro ; un entraînement précédent est rangé dans checkpoints/archive.",
+          "In the command, --updates 1500 sets the longest duration and --history-every 10 keeps a copy of the agent every ten updates. --fresh starts from zero; a former training is moved to checkpoints/archive."
+        ],
+        [
+          "Suivez « mean return », la moyenne des points par partie, dans le terminal ou dans « Training → Progress ». Elle baisse à chaque nouvelle étape du curriculum : le jeu vient de devenir plus difficile.",
+          "Follow “mean return”, the average points per game, in the terminal or in “Training → Progress”. It drops at each new curriculum stage: the game has just become harder."
+        ]
+      ],
+      "words": [
+        [
+          ["mise à jour (update)", "update"],
+          [
+            "Un cycle : l’agent joue un peu, puis corrige son réseau.",
+            "One cycle: the agent plays a little, then corrects its network."
+          ]
+        ],
+        [
+          ["PPO", "PPO"],
+          [
+            "La méthode d’entraînement : elle corrige l’agent par petits pas, pour ne pas abîmer ce qu’il sait déjà.",
+            "The training method: it corrects the agent in small steps, so as not to spoil what it already knows."
+          ]
+        ]
       ],
       "code": "ppokit-run train --project . --updates 1500 --fresh --history-every 10",
       "file": "training.json",
-      "instructions": [
+      "curve": true,
+      "trouble": [
         [
-          "Gardez les réglages fournis. Réservez --fresh à une copie neuve pour préserver les entraînements précédents.",
-          "Keep the supplied settings. Use --fresh only in a new copy to protect previous training."
+          [
+            "« The curriculum is completed: nothing is left to train »",
+            "“The curriculum is completed: nothing is left to train”"
+          ],
+          [
+            "L’agent a déjà passé toutes les étapes. Continuez le tutoriel, ou ajoutez --fresh pour tout recommencer.",
+            "The agent has already passed every stage. Go on with the tutorial, or add --fresh to start again."
+          ]
         ],
         [
-          "Cliquez sur Train ou utilisez la commande ci-dessous. Choisissez une seule méthode.",
-          "Click Train or use the command below. Choose only one method."
-        ],
-        [
-          "Suivez les étapes dans Training → Progress ou le terminal. Le score peut baisser quand la difficulté augmente.",
-          "Track stages in Training → Progress or the terminal. Scores may dip as difficulty increases."
+          [
+            "« is not built yet: its library … is not beside project.json »",
+            "“is not built yet: its library … is not beside project.json”"
+          ],
+          [
+            "Le jeu n’est pas compilé. Copiez les trois lignes affichées sous le message, puis relancez l’entraînement.",
+            "The game is not built. Copy the three lines shown below the message, then start the training again."
+          ]
         ]
       ],
-      "curve": true
+      "more": [
+        [
+          ["Mon agent n’apprend pas (en anglais)", "My agent does not learn"],
+          "manual.html?page=guides/why-not-learning"
+        ]
+      ],
+      "check": [
+        "L’entraînement s’arrête seul avec « The curriculum ended the training at update… ». Chez nous : mise à jour 270, une dizaine de secondes. Votre nombre peut différer. S’il va jusqu’à 1 500 sans réussir, relancez la commande sans --fresh : il continue.",
+        "Training stops by itself with “The curriculum ended the training at update…”. On our computer: update 270, about ten seconds. Your number may differ. If it reaches 1,500 without passing, run the command again without --fresh: it goes on."
+      ]
     },
     {
       "title": [
@@ -202,51 +415,82 @@
         "Confirm on 256 unseen games"
       ],
       "body": [
-        "La validation aide à choisir le modèle. Sa réussite sur 64 parties ne garantit pas la confirmation.",
-        "Validation helps select a model. Passing its 64 games does not guarantee a confirmation pass."
+        "La validation a servi à choisir le moment d’arrêter : l’agent a pu y réussir un peu par chance. La confirmation utilise des parties qui n’ont servi à rien d’autre.",
+        "The validation was used to choose when to stop: the agent may have passed it with a little luck. The confirmation uses games that served for nothing else."
       ],
-      "check": [
-        "Il faut au moins 231 réussites sur 256 pour atteindre 90 %.",
-        "Reaching 90% takes at least 231 wins in 256 games."
+      "instructions": [
+        [
+          "Si Studio occupe encore le terminal, fermez-le. Lancez ensuite la commande ci-dessous.",
+          "If Studio still holds the terminal, close it. Then run the command below."
+        ],
+        [
+          "Lisez la dernière ligne. caught.rate est la part de parties gagnées, de 0 à 1.",
+          "Read the last line. caught.rate is the share of games won, from 0 to 1."
+        ],
+        [
+          "Ne réglez pas l’agent d’après ce résultat. Si vous le faites, changez first dans le fichier de la suite pour un nouvel examen.",
+          "Do not tune the agent with this result. If you do, change first in the file of the suite for a new exam."
+        ]
+      ],
+      "words": [
+        [
+          ["graine (seed)", "seed"],
+          [
+            "Un nombre qui fixe le hasard : la même graine redonne la même partie. Ici, 32 graines à partir de 7001, huit parties chacune.",
+            "A number that sets the dice: the same seed gives the same game again. Here, 32 seeds from 7001, eight games each."
+          ]
+        ]
       ],
       "code": "ppokit-run eval --project . --suite starbot_confirmation",
       "file": "eval/starbot_confirmation.json",
-      "instructions": [
-        [
-          "Après l’entraînement, lancez la confirmation sur 32 autres graines à partir de 7001, à huit parties par graine.",
-          "After training, run confirmation on 32 different seeds starting at 7001, with eight games per seed."
-        ],
-        [
-          "Lisez caught.rate, la proportion de parties gagnées.",
-          "Read caught.rate, the fraction of games won."
-        ],
-        [
-          "Si ce résultat sert à régler le modèle, réservez d’autres graines pour le bilan final.",
-          "If you tune the model using this result, reserve new seeds for your final test."
-        ]
+      "check": [
+        "La ligne dit « 256 episodes, passed » et caught.rate vaut au moins 0.9, soit 231 parties gagnées sur 256. Chez nous : 0.99.",
+        "The line says “256 episodes, passed” and caught.rate is at least 0.9, that is 231 games won out of 256. On our computer: 0.99."
       ]
     },
     {
       "title": ["Isoler une difficulté", "Test one difficulty at a time"],
       "body": [
-        "Le robot heurte le mur ? Faites varier la largeur du passage.",
-        "Does the robot hit the wall? Try changing the doorway width."
+        "Un score global ne dit pas où l’agent se trompe. On change une seule chose, ici la largeur de la porte, et on compare.",
+        "A single score does not say where the agent fails. Change one thing only, here the width of the door, and compare."
       ],
-      "check": [
-        "Si le score chute sur la porte étroite, cliquez sur Play dans Studio pour observer l’alignement du robot avant le passage.",
-        "If the score drops at the narrow door, click Play in Studio to inspect how the robot aligns before crossing."
-      ],
-      "code": "ppokit-run eval --project . --suite starbot_validation --curriculum-stage medium\nppokit-run eval --project . --suite starbot_validation",
-      "file": "eval/starbot_validation.json",
       "instructions": [
         [
-          "Testez la même politique à l’étape medium, puis dans le scénario standard de largeur 0,3.",
-          "Test the same policy on medium, then in the default scenario with width 0.3."
+          "Lancez les deux premières commandes : la première teste le même agent avec les portes de l’étape medium, la seconde avec la porte normale, large de 0.3.",
+          "Run the first two commands: the first tests the same agent with the doors of the medium stage, the second with the normal door, 0.3 wide."
         ],
         [
           "Comparez les deux valeurs de caught.rate.",
           "Compare the two caught.rate values."
+        ],
+        [
+          "La troisième commande ouvre Studio. Cliquez sur « Play » et regardez comment le robot s’aligne avant de passer. Échap ferme le jeu.",
+          "The third command opens Studio. Click “Play” and watch how the robot lines up before it goes through. Esc closes the game."
         ]
+      ],
+      "code": "ppokit-run eval --project . --suite starbot_validation --curriculum-stage medium\nppokit-run eval --project . --suite starbot_validation\nppokit-studio .",
+      "file": "eval/starbot_validation.json",
+      "trouble": [
+        [
+          ["La fenêtre du jeu reste vide", "The game window stays empty"],
+          [
+            "Un autre projet joue sans doute en même temps : tous utilisent le même canal, le port 47000. Arrêtez l’autre partie ou l’autre entraînement, puis cliquez de nouveau sur « Play ».",
+            "Another project is probably playing at the same time: they all use the same channel, port 47000. Stop the other game or training, then click “Play” again."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "Tutoriel suivant : deux robots qui coopèrent",
+            "Next tutorial: two robots that cooperate"
+          ],
+          "learn.html#lesson/starteam/1"
+        ]
+      ],
+      "check": [
+        "Si les deux valeurs sont proches de 1, comme chez nous, la porte étroite n’est plus un problème. Si seule la seconde baisse, le robot s’aligne mal : c’est là qu’il faut travailler.",
+        "If both values are close to 1, as on our computer, the narrow door is no longer a problem. If only the second drops, the robot lines up badly: that is what needs work."
       ]
     }
   ]

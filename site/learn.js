@@ -5,7 +5,11 @@ const lang = (
 ).startsWith("fr")
   ? "fr"
   : "en";
-const t = (fr, en) => (lang === "fr" ? fr : en);
+// French sets a space that never breaks inside its quotes and before : ; ! ?
+const t = (fr, en) =>
+  lang === "fr"
+    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1")
+    : en;
 const local = (pair) => t(...pair);
 document.documentElement.lang = lang;
 const main = $("main");
@@ -37,8 +41,8 @@ const projects = {
     "Pong",
     "Studio · PPO",
     t(
-      "Renvoyer cinq fois la balle. Configuration seule, à utiliser avec le Pong fourni dans PPOStudio.",
-      "Return the ball five times. Configuration only, for use with the Pong that comes with PPOStudio.",
+      "Renvoyer cinq fois la balle. Configuration seule, à lire : Studio crée lui-même les fichiers du jeu.",
+      "Return the ball five times. Configuration only, to read: Studio creates the files of the game itself.",
     ),
   ],
   starbot: [
@@ -164,7 +168,7 @@ function kit(parent, id) {
       ? t("Configuration", "Configuration")
       : t("Exemple", "Example")) + " ZIP ↓",
     "examples/" + id + ".zip",
-    "cta",
+    "outline",
   );
   a.download = id + ".zip";
 }
@@ -188,8 +192,8 @@ function courses(parent) {
     pong: [
       t("Entraîner ma première IA", "Train my first agent"),
       t(
-        "Regardez une raquette apprendre à renvoyer la balle. La première étape se fait directement dans Studio, sans écrire de code.",
-        "Watch a paddle learn to return the ball. Start right in Studio without writing code.",
+        "Regardez une raquette apprendre à renvoyer la balle. Les premières étapes se font dans Studio, sans écrire de code. Ensuite, vous compilez le jeu en C++.",
+        "Watch a paddle learn to return the ball. The first steps take place in Studio, without writing code. Then you build the game in C++.",
       ),
     ],
     starbot: [
@@ -305,7 +309,7 @@ function fromScratch(grid) {
       "Start from an empty folder. Write the game in C++, draw the network in Studio, then train your agent.",
     ),
   );
-  node(desc, "b", t("Commencer", "Start") + "  →", "cta");
+  node(desc, "b", t("Commencer", "Start") + "  →", "outline");
   art(a, "tour/scratch-code.jpg");
 }
 // The guide on images and DQN, in manual/ too.
@@ -325,11 +329,7 @@ function sortParts(grid) {
       "Conveyor  ·  C++ · DQN  ·  complete guide",
     ),
   );
-  node(
-    desc,
-    "h2",
-    t("Trier des pièces en vidéo", "Sort parts from a video"),
-  );
+  node(desc, "h2", t("Trier des pièces en vidéo", "Sort parts from a video"));
   node(
     desc,
     "p",
@@ -500,6 +500,20 @@ async function lesson(parent, id, number) {
     const list = node(page, "ol");
     for (const text of step.instructions) node(list, "li", local(text));
   }
+  if (step.sdk)
+    link(
+      node(page, "div", "", "actions"),
+      t("Télécharger le SDK", "Download the SDK"),
+      "downloads.html?lang=" + lang,
+      "outline",
+    );
+  if (step.words) {
+    const words = node(page, "dl", "", "words");
+    for (const [word, meaning] of step.words) {
+      node(words, "dt", local(word));
+      node(words, "dd", local(meaning));
+    }
+  }
   if (step.network) networkFilm(page, id);
   if (step.play) stormDemo(page);
   for (const [film, height, words] of step.films || []) {
@@ -536,6 +550,22 @@ async function lesson(parent, id, number) {
   const verify = node(page, "div", "", "check");
   node(verify, "small", t("Résultat attendu", "What to look for"));
   node(verify, "p", local(step.check));
+  if (step.trouble) {
+    const help = node(page, "details", "", "trouble");
+    node(help, "summary", t("Ça ne marche pas ?", "Does it not work?"));
+    for (const [seen, todo] of step.trouble) {
+      node(help, "strong", local(seen));
+      node(help, "p", local(todo));
+    }
+  }
+  if (step.more) {
+    const more = node(page, "div", "", "actions");
+    for (const [label, href] of step.more) {
+      const url = new URL(href, location.href);
+      if (url.origin === location.origin) url.searchParams.set("lang", lang);
+      link(more, local(label) + " →", url.href, "outline");
+    }
+  }
   if (step.curve) {
     node(page, "h2", t("Sa courbe chez nous", "Its curve on our computer"));
     trainingCurve(page, id);
@@ -566,7 +596,7 @@ async function lesson(parent, id, number) {
       ? t("Passer sans valider", "Skip this step")
       : t("Quitter sans valider", "Leave without completing"),
     forward.hash,
-    "skip",
+    "later",
   );
   function refresh() {
     forward.textContent =
@@ -710,7 +740,19 @@ async function reference(parent, focus) {
   const filters = node(parent, "div", "", "actions");
   const list = node(parent, "div");
   let filter = "all";
+  // Accents, capitals and the kind of apostrophe do not matter.
+  const plain = (text) =>
+    text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/’/g, "'")
+      .toLowerCase();
   function draw() {
+    // The signs around a word of a pasted message do not count.
+    const wanted = plain(search.value)
+      .split(/[^\p{L}\p{N}_.+/-]+/u)
+      .map((word) => word.replace(/^[.\-/]+|[.\-/]+$/g, ""))
+      .filter(Boolean);
     list.replaceChildren();
     filters
       .querySelectorAll("button")
@@ -719,23 +761,29 @@ async function reference(parent, focus) {
       );
     for (const entry of entries) {
       if (filter !== "all" && entry.group !== filter) continue;
-      if (
-        ![local(entry.title), local(entry.body), entry.code]
-          .join(" ")
-          .toLowerCase()
-          .includes(search.value.trim().toLowerCase())
-      )
-        continue;
+      const text = plain(
+        [
+          local(entry.title),
+          local(entry.body),
+          entry.code,
+          entry.keywords,
+        ].join(" "),
+      );
+      if (!wanted.every((word) => text.includes(word))) continue;
       const panel = node(list, "details");
       const summary = node(panel, "summary", local(entry.title));
       node(summary, "small", chips[entry.group]);
       node(panel, "p", local(entry.body));
       if (entry.code) snippet(panel, entry.code, chips[entry.group]);
-      link(
-        panel,
-        t("Lien direct →", "Direct link →"),
-        "#reference/" + entry.id,
-      );
+      if (entry.more) {
+        const more = node(panel, "div", "", "actions");
+        for (const [label, href] of entry.more) {
+          const url = new URL(href, location.href);
+          if (url.origin === location.origin)
+            url.searchParams.set("lang", lang);
+          link(more, local(label) + " →", url.href);
+        }
+      }
       if (entry.id === focus) {
         panel.open = true;
         panel.id = "selected";
@@ -746,8 +794,8 @@ async function reference(parent, focus) {
         list,
         "p",
         t(
-          "Aucun résultat. Essayez un autre terme ou retirez le filtre.",
-          "No results. Try another term or clear the filter.",
+          "Aucun résultat. Essayez un ou deux mots du message, ou lisez « Messages d’erreur » dans les guides complets, en anglais.",
+          "No results. Try one or two words of the message, or read “Error messages” in the complete guides.",
         ),
       );
   }
@@ -828,6 +876,8 @@ async function render() {
       56;
   $("#selected")?.scrollIntoView();
 }
+$("dialog").setAttribute("aria-label", t("Image agrandie", "Enlarged picture"));
+$("dialog button").setAttribute("aria-label", t("Fermer", "Close"));
 $("dialog button").onclick = () => $("dialog").close();
 addEventListener("hashchange", render);
 render();
