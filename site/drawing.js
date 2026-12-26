@@ -135,8 +135,8 @@ function networkFilm(parent, id) {
         "critic",
         "Critic",
         t(
-          "Il juge les parties pendant l’entraînement. Ouvrez son onglet et recommencez.",
-          "It judges the games during training. Open its tab and do it again.",
+          "Il juge les essais pendant l’entraînement. Ouvrez son onglet et recommencez.",
+          "It judges the tries during training. Open its tab and do it again.",
         ),
       ],
     ]) {

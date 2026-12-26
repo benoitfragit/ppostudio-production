@@ -10,12 +10,12 @@ Include these in your own code.
 
 | To | Include |
 |---|---|
-| write a game that `ppokit-run` trains | `environment/sdk.hpp`, `environment/run_profile.h`, `runtime/step_end.hpp`, `runtime/step_outcome.hpp` |
+| write an environment that `ppokit-run` trains | `environment/sdk.hpp`, `environment/run_profile.h`, `runtime/step_end.hpp`, `runtime/step_outcome.hpp` |
 | train from your own loop | `host/agent.hpp` |
-| show the game in the viewer | `view/sdk.hpp`, `view/frames.hpp`, `view/replay.hpp`, `view/view_library.hpp`, `live/datagram.hpp` |
+| show the simulation in the viewer | `view/sdk.hpp`, `view/frames.hpp`, `view/replay.hpp`, `view/view_library.hpp`, `live/datagram.hpp` |
 | add a block or a network library | `component/sdk.hpp`, `component/library.hpp`, `component/native_module.hpp`, `network/team_sdk.hpp` |
 | play or train a model through the compiled engine, one agent or a team | `network/network_library.hpp` |
-| run a game library from your own program | `environment/environment_library.hpp`, `environment/python_game.hpp` |
+| run an environment library from your own program | `environment/environment_library.hpp`, `environment/python_game.hpp` |
 | read a project, its curriculum and its evaluations | `schema/project.hpp`, `schema/task_schema.hpp`, `schema/policy_reference.hpp`, `core/observation_normalization_spec.hpp`, `runtime/curriculum.hpp`, `runtime/promotion_window.hpp`, `eval/evaluation.hpp`, `eval/best_store.hpp` |
 | read and write models and other files safely | `artifacts/artifact.hpp`, `artifacts/atomic_file.hpp`, `artifacts/random_state.hpp`, `artifacts/sha256.hpp` |
 | call the C interfaces | `abi/step_end.h`, `abi/task_contract.h`, `component/abi.h`, `environment/environment_abi.h`, `network/network_abi.h`, `view/view_abi.h` |

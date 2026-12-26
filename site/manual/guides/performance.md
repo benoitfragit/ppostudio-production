@@ -40,7 +40,7 @@ Benchmark of 'squad' (.): 3 updates, 1 environment, nothing is written into the 
 | environment | your `Step` | profile your task; with an environment library that allows parallel instances, `--threads` |
 | record | storing transitions (a team learner updates inside its record step) | |
 | update | PPO epochs over the rollout | `--threads`, fewer `epochs`, a larger `minibatch` |
-| inference | one decision of the deterministic policy, what a game would pay | |
+| inference | one decision of the deterministic policy, what your program would pay | |
 
 The Studio shows the same split live in **Training → Progress → Speed**.
 
@@ -51,7 +51,7 @@ The Studio shows the same split live in **Training → Progress → Speed**.
 - **Environments.** With `"environments": N` in `training.json`, a rollout is collected
   from N environments stepped together. Threads step them when the environment library
   allows parallel instances. `auto` (the default) times the first steps on one thread and
-  takes more only when the steps cost enough to pay. A game in Python needs no thread: each
+  takes more only when the steps cost enough to pay. An environment in Python needs no thread: each
   environment is a process of its own, and they play their steps at the same time.
 - **Updates.** The PPOKit graph network shares the large passes of an update between
   threads: dense layers, convolutions, attention and memories. Only passes of at least 2^18 multiplications use threads: the template

@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Guides
 
-Once a policy is good enough, put it in your game without PPOStudio: `export` writes the
+Once a policy is good enough, put it in your program without PPOStudio: `export` writes the
 trained actor as **one C99 header**, in the style of the stb libraries. It needs only the
 standard headers of C, allocates nothing, and plays the deterministic action
 (the most likely one), as `ppokit-run play` does. It is written for small processors too:
@@ -19,7 +19,7 @@ Memory: 5392 bytes of constants, 4 per agent, 292 of arrays on the stack. Detail
 Check it on the machine that will run it: pong_policy_test.c.
 ```
 
-Three files are written. Your game needs the first one only:
+Three files are written. Your program needs the first one only:
 
 | File | What it is |
 |---|---|
@@ -61,7 +61,7 @@ void policy_reset(policy_state* state);                                  /* star
 int policy_act(policy_state* state, const float* observation, float* action);   /* once per step */
 ```
 
-## In a game loop
+## In your loop
 
 Feed the observation exactly as `task.hpp` computes it during training. For the Pong
 template, positions are in [-1, 1] and velocities in units of the default ball speed.
@@ -104,7 +104,7 @@ The ball is to the left and falling: the paddle goes left. With MSVC: `cl /O2 ga
 
 A complete game driven by the exported agent, about 110 lines of C:
 `pong_game.c`, explained in
-[Your first agent, step 7](../tutorials/first-agent.md#7-put-the-agent-in-your-game-in-plain-c).
+[Your first agent, step 7](../tutorials/first-agent.md#7-put-the-agent-in-your-program-in-plain-c).
 
 ## When the agent refuses
 
@@ -250,7 +250,7 @@ actor of the BluePatrol attention network (nine agents, sets of red and blue tra
   ppokit-run: export: the actor uses 1 block the C export does not support: 'probe' (component DLL). The C export writes: input (a vector group or a set), dense, mlp, concat, select, layer_norm, add, embedding, gru, lstm, conv1d, conv2d, pool2d, concat_sets, entity_encoder, masked_attention, masked_pool, set_attention, gaussian_head, bernoulli_head, categorical_head.
   ```
 
-- The critic is never exported: the game only needs the actor.
+- The critic is never exported: your program only needs the actor.
 - The action is always the deterministic one; there is no sampling.
 - The header holds the weights of one update. Export again after a new training.
 

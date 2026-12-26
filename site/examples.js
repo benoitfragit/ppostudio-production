@@ -567,8 +567,8 @@ const examples = {
       [
         t("Le contrat", "The contract"),
         t(
-          "Le fichier entier : 19 lignes pour décrire le jeu à l’IA.",
-          "The whole file: 19 lines to describe the game to the AI.",
+          "Le fichier entier : 19 lignes pour décrire le problème à l’IA.",
+          "The whole file: 19 lines to describe the problem to the AI.",
         ),
         "task.json",
       ],
@@ -982,8 +982,8 @@ const examples = {
     ),
     ideas: [
       t(
-        "Séparez la décision et le geste dans votre jeu : un entraîneur et des joueurs, un général et des unités.",
-        "Split the decision from the move in your game: a coach and players, a general and units.",
+        "Séparez la décision et le geste dans votre projet : un entraîneur et ses joueurs, un répartiteur et ses robots.",
+        "Split the decision from the move in your project: a coach and its players, a dispatcher and its robots.",
       ),
       t(
         "Commencez par Starteam, la même idée avec deux robots.",

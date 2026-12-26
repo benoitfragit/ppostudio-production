@@ -9,15 +9,15 @@ function wall() {
   node(
     root,
     "small",
-    t("14 JEUX, 14 IA ENTRAÎNÉES", "14 GAMES, 14 TRAINED AIS"),
+    t("14 PROJETS, 14 IA ENTRAÎNÉES", "14 PROJECTS, 14 TRAINED AIS"),
   );
   node(root, "h1", t("Apprenez par l’exemple", "Learn by example"));
   node(
     root,
     "p",
     t(
-      "Chaque film montre une IA déjà entraînée. Ouvrez un jeu pour voir comment elle a appris, avec son réseau dessiné dans Studio et le code expliqué étape par étape.",
-      "Each film shows a trained AI. Open a game to see how it learned, with its network drawn in Studio and the code explained step by step.",
+      "Chaque film montre une IA déjà entraînée. Ouvrez un exemple pour voir comment elle a appris, avec son réseau dessiné dans Studio et le code expliqué étape par étape.",
+      "Each film shows a trained AI. Open an example to see how it learned, with its network drawn in Studio and the code explained step by step.",
     ),
     "intro",
   );
@@ -25,16 +25,16 @@ function wall() {
     [
       t("Pour commencer", "To start"),
       t(
-        "Trois jeux très courts, pour comprendre le principe.",
-        "Three very short games, to get the idea.",
+        "Trois projets très courts, pour comprendre le principe.",
+        "Three very short projects, to get the idea.",
       ),
       ["pong", "catch", "cart"],
     ],
     [
-      t("Créer son jeu", "Make your own game"),
+      t("Créer son projet", "Make your own project"),
       t(
-        "Des petits jeux complets, à copier puis à modifier.",
-        "Small complete games, to copy and then change.",
+        "Des petits projets complets, à copier puis à modifier.",
+        "Small complete projects, to copy and then change.",
       ),
       ["storm", "lander", "starbot", "starteam", "walker"],
     ],
@@ -49,8 +49,8 @@ function wall() {
     [
       t("Démos avancées", "Advanced demos"),
       t(
-        "Des jeux plus grands, pour voir jusqu’où va la même méthode.",
-        "Larger games, to see how far the same method goes.",
+        "Des projets plus grands, pour voir jusqu’où va la même méthode.",
+        "Larger projects, to see how far the same method goes.",
       ),
       ["pilot", "copilot", "flight"],
     ],
@@ -100,8 +100,8 @@ const roles = {
     "The decision: a button, yes or no.",
   ),
   Value: t(
-    "Dit si la partie est bien engagée. Il guide l’entraînement, puis ne sert plus.",
-    "Says how well the game is going. It guides the training, then is no longer used.",
+    "Estime si la suite s’annonce bien. Il guide l’entraînement, puis ne sert plus.",
+    "Estimates how well things are going. It guides the training, then is no longer used.",
   ),
 };
 // How the network was drawn in Studio: a film, and steps that follow it.
@@ -119,8 +119,8 @@ function drawing(id, it) {
     "p",
     it.advanced
       ? t(
-          "Voici le vrai réseau de la démo, construit bloc par bloc dans l’éditeur. Aucune ligne de code : la même méthode sert pour votre jeu.",
-          "This is the real network of the demo, built block by block in the editor. No line of code: the same method works for your game.",
+          "Voici le vrai réseau de la démo, construit bloc par bloc dans l’éditeur. Aucune ligne de code : la même méthode sert pour votre projet.",
+          "This is the real network of the demo, built block by block in the editor. No line of code: the same method works for your project.",
         )
       : t(
           "Tout se fait à la souris, sans une ligne de code. Le réseau est déjà dans le ZIP ; redessinez-le pour comprendre comment il est fait.",
@@ -408,7 +408,7 @@ async function page(id) {
     result,
     "h3",
     it.advanced
-      ? t("Et dans votre jeu ?", "And in your game?")
+      ? t("Et dans votre projet ?", "And in your project?")
       : t("À vous de jouer", "Your turn"),
   );
   const list = node(result, "ul", "", "ideas");

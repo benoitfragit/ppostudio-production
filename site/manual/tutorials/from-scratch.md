@@ -1182,7 +1182,7 @@ means, saw a training fail, understood why, and fixed it with a curriculum.
 
 | You want to | Read |
 |---|---|
-| **change this game**: try a second door, a moving star, a smaller stride | [Write your own game](write-your-own-game.md): what to change in each file |
+| **change this game**: try a second door, a moving star, a smaller stride | [Write your own project](write-your-own-game.md): what to change in each file |
 | put the agent in your own program: `ppokit-run export --project . --output robot.h` writes it as one C file | [Ship your agent](../guides/ship-your-agent.md) |
 | know what happens inside one update, with the formulas | [PPO step by step](ppo-step-by-step.md) |
 | train a team that plays together: two robots, a button and a locked door | [From scratch, part 2](from-scratch-team.md) |

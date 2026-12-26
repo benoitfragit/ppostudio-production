@@ -169,7 +169,7 @@ curriculum if there is one. So this is an estimate, not a score to expect:
   **guides only** marks a [potential](../guides/training-stability.md).
 
 **Longest episode** is the longest one random play met. When random play always ends early, as in Pong, type the time
-limit of your game: it changes the estimates, not the game. **Reset** goes back to
+limit of your episodes: it changes the estimates, not the project. **Reset** goes back to
 the one of random play.
 
 **Settings** exists only when the project has a settings file. A value is editable only where the

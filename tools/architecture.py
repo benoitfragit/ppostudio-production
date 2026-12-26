@@ -49,10 +49,10 @@ def whole(t):
     p.box(10, 10, 460, PROGRAM, 'ppokit-studio', t('dessine, lance et suit les entraînements',
                                                   'designs, starts and follows the trainings'))
     p.box(10, 116, 180, USER, t('Votre projet', 'Your project'), t('des fichiers JSON', 'JSON files'))
-    p.box(290, 116, 180, USER, t('Votre jeu', 'Your game'), t('C++ ou Python', 'C++ or Python'))
+    p.box(290, 116, 180, USER, t('Votre programme', 'Your program'), t('C++ ou Python', 'C++ or Python'))
     p.box(10, 232, 460, PROGRAM, 'ppokit-run', t('mène la boucle d’entraînement', 'runs the training loop'))
     p.box(10, 358, 180, ENGINE, t('Le moteur', 'The engine'), t('réseaux, PPO, MAPPO', 'networks, PPO, MAPPO'))
-    p.box(290, 358, 180, PROGRAM, 'ppokit-viewer', t('montre la partie', 'shows the game'))
+    p.box(290, 358, 180, PROGRAM, 'ppokit-viewer', t('montre la simulation', 'shows the simulation'))
     p.box(10, 478, 220, RESULT, 'checkpoints/', t('courbes, sauvegardes,', 'curves, saves,'),
           t('meilleur agent', 'best agent'))
     p.box(250, 478, 220, RESULT, 'agent.h', t('l’agent seul, en C,', 'the agent alone, in C,'),
@@ -77,12 +77,11 @@ def whole(t):
 
 
 def ways(t):
-    p = Picture(330, t('Trois façons de brancher un jeu', 'Three ways to connect a game'))
+    p = Picture(330, t('Trois façons de brancher un programme', 'Three ways to connect a program'))
     p.box(6, 10, 150, USER, t('Classe C++', 'C++ class'), 'Reset, Step')
     p.box(165, 10, 150, USER, t('Fichier Python', 'Python file'), 'make()')
     p.box(324, 10, 150, USER, t('Votre boucle', 'Your own loop'), 'Act, Learn')
-    p.box(6, 130, 309, PROGRAM, 'ppokit-run', t('joue, entraîne, fait passer les examens',
-                                              'plays, trains, holds the exams'))
+    p.box(6, 130, 309, PROGRAM, 'ppokit-run', t('simule, entraîne, fait passer les examens', 'simulates, trains, holds the exams'))
     p.box(6, 260, 468, ENGINE, t('Le moteur d’apprentissage', 'The learning engine'),
           t('le même dans les trois cas', 'the same in the three cases'))
     p.arrow((81, 66), (81, 128), both=True)
@@ -98,15 +97,15 @@ def ways(t):
 def loop(t):
     p = Picture(556, t('Un entraînement, étape par étape', 'A training, step by step'))
     steps = [
-        (PROGRAM, t('1. Préparer', '1. Prepare'), t('lire le projet, charger le jeu,', 'read the project, load the game,'),
+        (PROGRAM, t('1. Préparer', '1. Prepare'), t('lire le projet, charger la simulation,', 'read the project, load the simulation,'),
          t('construire le réseau', 'build the network')),
-        (USER, t('2. Jouer', '2. Play'), t('le réseau choisit, le jeu répond,', 'the network chooses, the game answers,'),
-         t('dans une ou plusieurs parties à la fois', 'in one or several games at once')),
+        (USER, t('2. Agir', '2. Act'), t('le réseau choisit, la simulation répond,', 'the network chooses, the simulation answers,'),
+         t('dans un ou plusieurs épisodes à la fois', 'in one or several episodes at once')),
         (ENGINE, t('3. Apprendre', '3. Learn'), t('PPO ou MAPPO corrige le réseau', 'PPO or MAPPO corrects the network'),
-         t('avec ce qui vient d’être joué', 'with what was just played')),
+         t('avec ce qui vient de se passer', 'with what just happened')),
         (RESULT, t('4. Écrire', '4. Write'), t('un point sur les courbes,', 'one point on the curves,'),
          t('et parfois une sauvegarde : LATEST', 'and sometimes a save: LATEST')),
-        (PROGRAM, t('5. Examiner', '5. Exam'), t('de temps en temps, sur des parties fixes :', 'now and then, on fixed games:'),
+        (PROGRAM, t('5. Examiner', '5. Exam'), t('de temps en temps, sur des épisodes fixes :', 'now and then, on fixed episodes:'),
          t('le meilleur agent reçu devient BEST', 'the best one that passes becomes BEST')),
     ]
     for row, (color, *words) in enumerate(steps):

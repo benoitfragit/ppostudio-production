@@ -1,5 +1,5 @@
 "use strict";
-// The SDK for the people who write games. The code comes from the example kits, which are built and
+// The SDK for the people who connect their own program. The code comes from the example kits, which are built and
 // run with the published SDK; api/export.c is compiled the same way.
 const french = lang === "fr";
 const topics = [
@@ -16,16 +16,16 @@ const topics = [
         "whole",
         562,
         t(
-          "Studio modifie votre projet et lance ppokit-run. ppokit-run échange observations et actions avec votre jeu et avec le moteur, puis écrit les sauvegardes et exporte l’agent en C.",
-          "Studio edits your project and starts ppokit-run. ppokit-run exchanges observations and actions with your game and with the engine, then writes the saves and exports the agent in C.",
+          "Studio modifie votre projet et lance ppokit-run. ppokit-run échange observations et actions avec votre programme et avec le moteur, puis écrit les sauvegardes et exporte l’agent en C.",
+          "Studio edits your project and starts ppokit-run. ppokit-run exchanges observations and actions with your program and with the engine, then writes the saves and exports the agent in C.",
         ),
       ],
       [
         "loop",
         556,
         t(
-          "Préparer, puis en boucle : jouer, apprendre, écrire, examiner. Le meilleur agent qui réussit l’examen devient BEST.",
-          "Prepare, then again and again: play, learn, write, exam. The best agent that passes the exam becomes BEST.",
+          "Préparer, puis en boucle : agir, apprendre, écrire, examiner. Le meilleur agent qui réussit l’examen devient BEST.",
+          "Prepare, then again and again: act, learn, write, exam. The best agent that passes the exam becomes BEST.",
         ),
       ],
     ],
@@ -62,12 +62,12 @@ const topics = [
       [
         t("Déjà dans l’archive", "Already in the archive"),
         t(
-          "nlohmann/json, le seul code tiers lié à votre jeu. Si votre projet l’a déjà, la vôtre est utilisée.",
-          "nlohmann/json, the only third-party code linked to your game. If your project already has it, yours is used.",
+          "nlohmann/json, le seul code tiers lié à votre programme. Si votre projet l’a déjà, la vôtre est utilisée.",
+          "nlohmann/json, the only third-party code linked to your program. If your project already has it, yours is used.",
         ),
       ],
       [
-        t("À livrer avec le jeu", "To ship with the game"),
+        t("À livrer avec le programme", "To ship with the program"),
         t(
           "Un fichier : ppokit_graph_network (1,4 Mo sous Windows, 2,4 Mo sous Linux). Sous Windows, ajoutez les DLL de Visual C++, fournies dans l’archive Release.",
           "One file: ppokit_graph_network (1.4 MB on Windows, 2.4 MB on Linux). On Windows, add the Visual C++ DLLs, provided in the Release archive.",
@@ -105,7 +105,7 @@ const topics = [
   {
     id: "task",
     name: "task.json",
-    title: t("Décrire le jeu à l’IA", "Describe the game to the AI"),
+    title: t("Décrire le problème à l’IA", "Describe the problem to the AI"),
     text: t(
       "Tout part d’un petit fichier. Il dit ce que l’IA voit, ce qu’elle peut faire et ce qui rapporte des points. Votre code donne ces valeurs dans le même ordre.",
       "Everything starts from one small file. It says what the AI sees, what it can do and what earns points. Your code gives these values in the same order.",
@@ -122,8 +122,8 @@ const topics = [
       [
         '"head": "categorical"',
         t(
-          "Un choix parmi plusieurs : gauche, droite, sauter. L’action est le numéro du choix.",
-          "One choice among several: left, right, jump. The action is the number of the choice.",
+          "Un choix parmi plusieurs : gauche, droite, arrêt. L’action est le numéro du choix.",
+          "One choice among several: left, right, stop. The action is the number of the choice.",
         ),
       ],
       [
@@ -150,8 +150,8 @@ const topics = [
       [
         "metrics",
         t(
-          "Ce qui juge une partie finie : gagnée ou non, durée. L’examen s’en sert, pas l’apprentissage.",
-          "What judges a finished game: won or not, time taken. The exam uses it, the learning does not.",
+          "Ce qui juge un épisode, c’est-à-dire un essai complet : réussi ou non, durée. L’examen s’en sert, pas l’apprentissage.",
+          "What judges an episode, that is one whole try: a success or not, time taken. The exam uses it, the learning does not.",
         ),
       ],
     ],
@@ -167,16 +167,16 @@ const topics = [
     name: t("Votre boucle", "Your loop"),
     pick: [
       "C++ · Agent",
-      t("Mon jeu garde sa boucle", "My game keeps its loop"),
+      t("Mon programme garde sa boucle", "My program keeps its loop"),
       t(
-        "Deux appels par image : Act, puis Learn. Le plus simple pour un jeu qui existe déjà.",
-        "Two calls per frame: Act, then Learn. The simplest for a game that already exists.",
+        "Deux appels par pas : Act, puis Learn. Le plus simple pour un programme qui existe déjà.",
+        "Two calls per step: Act, then Learn. The simplest for a program that already exists.",
       ),
     ],
-    title: t("L’IA dans votre boucle de jeu", "The AI in your game loop"),
+    title: t("L’IA dans votre boucle", "The AI in your loop"),
     text: t(
-      "Votre programme reste le chef. Avant chaque pas, demandez une action ; après, dites ce qu’elle a donné. L’IA apprend pendant que le jeu tourne.",
-      "Your program stays in charge. Before each step, ask for an action; after it, say what it gave. The AI learns while the game runs.",
+      "Votre programme reste le chef. Avant chaque pas, demandez une action ; après, dites ce qu’elle a donné. L’IA apprend pendant qu’il tourne.",
+      "Your program stays in charge. Before each step, ask for an action; after it, say what it gave. The AI learns while it runs.",
     ),
     code: [
       [
@@ -197,22 +197,22 @@ const topics = [
       [
         "Act(observation, action)",
         t(
-          "Écrit l’action à jouer. Pendant l’apprentissage, elle varie un peu pour explorer ; ensuite, c’est la meilleure connue.",
-          "Writes the action to play. While it learns, it varies a little to explore; afterwards it is the best one known.",
+          "Écrit l’action à faire. Pendant l’apprentissage, elle varie un peu pour explorer ; ensuite, c’est la meilleure connue.",
+          "Writes the action to take. While it learns, it varies a little to explore; afterwards it is the best one known.",
         ),
       ],
       [
         "Learn(rewards, end, next)",
         t(
-          "Donne les points du pas, dit si la partie est finie et montre la suite. Renvoie true quand le réseau vient de progresser.",
-          "Gives the points of the step, says whether the game is over and shows what comes next. Returns true when the network was just updated.",
+          "Donne les points du pas, dit si l’épisode est fini et montre la suite. Renvoie true quand le réseau vient de progresser.",
+          "Gives the points of the step, says whether the episode is over and shows what comes next. Returns true when the network was just updated.",
         ),
       ],
       [
         "Learning()",
         t(
-          "Vrai tant que l’IA apprend. Après, le jeu continue avec elle.",
-          "True while the AI learns. Afterwards the game goes on with it.",
+          "Vrai tant que l’IA apprend. Après, le programme continue avec elle.",
+          "True while the AI learns. Afterwards the program goes on with it.",
         ),
       ],
       [
@@ -225,15 +225,15 @@ const topics = [
       [
         "options.learn = false",
         t(
-          "Joue avec l’IA enregistrée, sans rien apprendre ni écrire.",
-          "Plays with the saved AI, learning and writing nothing.",
+          "Agit avec l’IA enregistrée, sans rien apprendre ni écrire.",
+          "Acts with the saved AI, learning and writing nothing.",
         ),
       ],
       [
         "options.control",
         t(
-          "Relie le jeu à Studio : courbes en direct, pause, poids des récompenses.",
-          "Connects the game to Studio: live curves, pause, reward weights.",
+          "Relie le programme à Studio : courbes en direct, pause, poids des récompenses.",
+          "Connects the program to Studio: live curves, pause, reward weights.",
         ),
       ],
     ],
@@ -253,16 +253,16 @@ const topics = [
     name: t("Une classe C++", "A C++ class"),
     pick: [
       "C++ · Environment",
-      t("PPOStudio lance mon jeu", "PPOStudio runs my game"),
+      t("PPOStudio lance ma simulation", "PPOStudio runs my simulation"),
       t(
-        "Une classe avec Reset et Step. Le plus rapide : des milliers de parties, sans affichage.",
-        "One class with Reset and Step. The fastest: thousands of games, without a display.",
+        "Une classe avec Reset et Step. Le plus rapide : des milliers d’épisodes, sans affichage.",
+        "One class with Reset and Step. The fastest: thousands of episodes, without a display.",
       ),
     ],
-    title: t("Le jeu dans une classe", "The game in one class"),
+    title: t("La simulation dans une classe", "The simulation in one class"),
     text: t(
-      "Écrivez les règles dans une classe, puis une ligne l’exporte. PPOStudio la charge, joue à pleine vitesse et sait faire passer des examens.",
-      "Write the rules in one class, then one line exports it. PPOStudio loads it, plays at full speed and can hold exams.",
+      "Écrivez les règles dans une classe, puis une ligne l’exporte. PPOStudio la charge, la fait tourner à pleine vitesse et sait faire passer des examens.",
+      "Write the rules in one class, then one line exports it. PPOStudio loads it, runs it at full speed and can hold exams.",
     ),
     code: [
       [
@@ -278,22 +278,22 @@ const topics = [
       [
         "Constructor(project, seed)",
         t(
-          "Reçoit le dossier du projet et une graine : même graine, mêmes parties.",
-          "Receives the project folder and a seed: same seed, same games.",
+          "Reçoit le dossier du projet et une graine : même graine, mêmes épisodes.",
+          "Receives the project folder and a seed: same seed, same episodes.",
         ),
       ],
       [
         "Reset(observation, world)",
         t(
-          "Commence une partie et la décrit.",
-          "Starts a game and describes it.",
+          "Commence un épisode et le décrit.",
+          "Starts an episode and describes it.",
         ),
       ],
       [
         "Step(action, observation, world, rewards)",
         t(
-          "Joue un pas : bouge le monde, donne les points, dit si c’est fini.",
-          "Plays one step: moves the world, gives the points, says whether it is over.",
+          "Avance d’un pas : bouge le monde, donne les points, dit si c’est fini.",
+          "Runs one step: moves the world, gives the points, says whether it is over.",
         ),
       ],
       [
@@ -307,19 +307,19 @@ const topics = [
     more: [
       t("Comment finit un pas", "How a step ends"),
       [
-        ["StepEnd::Running", t("La partie continue.", "The game goes on.")],
+        ["StepEnd::Running", t("L’épisode continue.", "The episode goes on.")],
         [
           "StepEnd::Terminated",
           t(
-            "Vraiment finie : gagnée, perdue, tombée. Plus rien à gagner ensuite.",
-            "Really over: won, lost, fallen. Nothing left to earn.",
+            "Vraiment fini : réussi, raté, tombé. Plus rien à gagner ensuite.",
+            "Really over: a success, a failure, a fall. Nothing left to earn.",
           ),
         ],
         [
           "StepEnd::Truncated",
           t(
-            "Arrêtée par le temps. Ne la confondez pas avec une défaite : l’IA apprendrait à tort que sa position était mauvaise.",
-            "Stopped by the clock. Do not mix it up with a loss: the AI would wrongly learn that its position was bad.",
+            "Arrêté par le temps. Ne le confondez pas avec un échec : l’IA apprendrait à tort que sa position était mauvaise.",
+            "Stopped by the clock. Do not mix it up with a failure: the AI would wrongly learn that its position was bad.",
           ),
         ],
       ],
@@ -339,15 +339,15 @@ const topics = [
         [
           "ParallelInstances = true",
           t(
-            "Autorise plusieurs parties en même temps, si elles ne partagent rien.",
-            "Allows several games at once, if they share nothing.",
+            "Autorise plusieurs épisodes en même temps, s’ils ne partagent rien.",
+            "Allows several episodes at once, if they share nothing.",
           ),
         ],
         [
           "ResetEvaluation(seed, episode, …)",
           t(
-            "Choisit le départ de chaque partie d’examen.",
-            "Chooses the start of each game of an exam.",
+            "Choisit le départ de chaque épisode d’examen.",
+            "Chooses the start of each episode of an exam.",
           ),
         ],
       ],
@@ -390,8 +390,8 @@ const topics = [
       [
         "available[i]",
         t(
-          "1 si l’agent est présent, 0 sinon. Un agent éliminé ne joue plus et n’apprend plus.",
-          "1 when the agent is there, 0 otherwise. An agent that is out no longer plays nor learns.",
+          "1 si l’agent est présent, 0 sinon. Un agent éliminé n’agit plus et n’apprend plus.",
+          "1 when the agent is there, 0 otherwise. An agent that is out no longer acts nor learns.",
         ),
       ],
       [
@@ -418,16 +418,16 @@ const topics = [
     name: "Python",
     pick: [
       "Python · Gymnasium",
-      t("Mon jeu est en Python", "My game is in Python"),
+      t("Mon programme est en Python", "My program is in Python"),
       t(
-        "Une fonction make() qui rend le jeu. Aucune compilation.",
-        "One make() function that returns the game. Nothing to compile.",
+        "Une fonction make() qui rend la simulation. Aucune compilation.",
+        "One make() function that returns the simulation. Nothing to compile.",
       ),
     ],
-    title: t("Un jeu Python, sans C++", "A Python game, without C++"),
+    title: t("Une simulation Python, sans C++", "A Python simulation, without C++"),
     text: t(
-      "PPOStudio appelle make() et reçoit un jeu au format Gymnasium, avec reset et step. Le reste ne change pas : task.json, Studio, examens, export.",
-      "PPOStudio calls make() and gets a game in the Gymnasium format, with reset and step. The rest is the same: task.json, Studio, exams, export.",
+      "PPOStudio appelle make() et reçoit une simulation au format Gymnasium, avec reset et step. Le reste ne change pas : task.json, Studio, examens, export.",
+      "PPOStudio calls make() and gets a simulation in the Gymnasium format, with reset and step. The rest is the same: task.json, Studio, exams, export.",
     ),
     code: [
       ["flappy", "game.py", "import flappy_bird_gymnasium", "score_limit=20)"],
@@ -437,8 +437,8 @@ const topics = [
       [
         "make(render_mode=None)",
         t(
-          'Rend le jeu. Avec render_mode="human", il ouvre sa fenêtre.',
-          'Returns the game. With render_mode="human" it opens its window.',
+          'Rend la simulation. Avec render_mode="human", elle ouvre sa fenêtre.',
+          'Returns the simulation. With render_mode="human" it opens its window.',
         ),
       ],
       [
@@ -470,10 +470,10 @@ const topics = [
   {
     id: "view",
     name: t("L’image", "The picture"),
-    title: t("Montrer la partie", "Show the game"),
+    title: t("Montrer ce qui se passe", "Show what happens"),
     text: t(
-      "Le jeu remplit « world », le visualiseur le dessine. L’entraînement ne ralentit pas : l’image est envoyée à part, et une rediffusion s’ouvre avec le même code.",
-      "The game fills “world”, the viewer draws it. Training does not slow down: the picture is sent on the side, and a replay opens with the same code.",
+      "Votre code remplit « world », le visualiseur le dessine. L’entraînement ne ralentit pas : l’image est envoyée à part, et une rediffusion s’ouvre avec le même code.",
+      "Your code fills “world”, the viewer draws it. Training does not slow down: the picture is sent on the side, and a replay opens with the same code.",
     ),
     code: [
       [
@@ -488,8 +488,8 @@ const topics = [
       [
         "Receive(frame)",
         t(
-          "Reçoit la dernière image du jeu.",
-          "Receives the latest frame of the game.",
+          "Reçoit la dernière image de la simulation.",
+          "Receives the latest frame of the simulation.",
         ),
       ],
       [
@@ -510,7 +510,7 @@ const topics = [
     name: t("Livrer", "Ship"),
     pick: [
       "C99 · Export",
-      t("Je livre l’IA dans mon jeu", "I ship the AI in my game"),
+      t("Je livre l’IA dans mon produit", "I ship the AI in my product"),
       t(
         "Un seul fichier .h, sans dépendance ni allocation. PC, console, carte embarquée.",
         "A single .h file, no dependency, no allocation. PC, console, embedded board.",
@@ -518,15 +518,15 @@ const topics = [
     ],
     title: t("Livrer l’IA : un seul fichier", "Ship the AI: a single file"),
     text: t(
-      "Une commande transforme l’IA entraînée en un fichier C. Votre jeu n’a plus besoin de PPOStudio.",
-      "One command turns the trained AI into a C file. Your game no longer needs PPOStudio.",
+      "Une commande transforme l’IA entraînée en un fichier C. Votre programme n’a plus besoin de PPOStudio.",
+      "One command turns the trained AI into a C file. Your program no longer needs PPOStudio.",
     ),
     raw: [["Terminal", "ppokit-run export --project . --output agent.h"]],
     fetch: "api/export.c",
     rows: [
       [
         "policy_reset(&state)",
-        t("Au début de chaque partie.", "At the start of every game."),
+        t("Au début de chaque épisode.", "At the start of every episode."),
       ],
       [
         "policy_act(&state, observation, action)",
@@ -571,8 +571,8 @@ const topics = [
       [
         t("« rebuild the libraries »", "“rebuild the libraries”"),
         t(
-          "task.json a changé depuis la compilation. Recompilez le jeu.",
-          "task.json changed since the build. Build the game again.",
+          "task.json a changé depuis la compilation. Recompilez le projet.",
+          "task.json changed since the build. Build the project again.",
         ),
       ],
       [
@@ -618,8 +618,8 @@ async function draw() {
     main,
     "p",
     t(
-      "Votre jeu reste votre jeu. PPOStudio lui ajoute une IA qui apprend. Quel est votre cas ?",
-      "Your game stays your game. PPOStudio adds an AI that learns. Which case is yours?",
+      "Votre programme reste le vôtre : jeu, robot ou simulation. PPOStudio lui ajoute une IA qui apprend. Quel est votre cas ?",
+      "Your program stays yours: a game, a robot or a simulation. PPOStudio adds an AI that learns. Which case is yours?",
     ),
     "intro",
   );

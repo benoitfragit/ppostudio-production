@@ -12,7 +12,7 @@ You need to read simple C++. You do not need to know machine learning.
 | Your program | Use |
 |---|---|
 | keeps its own loop, in C++ | this page |
-| can be cut into "restart" and "one step" | [Write your own game](write-your-own-game.md): PPOStudio runs the loop, which also gives curricula, evaluations and replays |
+| can be cut into "restart" and "one step" | [Write your own project](write-your-own-game.md): PPOStudio runs the loop, which also gives curricula, evaluations and replays |
 | is in Python | [Teach an AI to play Flappy Bird](python-games.md) |
 
 ## 1. See it work
@@ -201,7 +201,7 @@ The reference of the class is in `include/ppokit/host/agent.hpp`, in the SDK.
 
 ---
 
-← [Write your own game](write-your-own-game.md) · [All the documentation](../README.md) · [Teach a robot to walk](walking-robot.md) →
+← [Write your own project](write-your-own-game.md) · [All the documentation](../README.md) · [Teach a robot to walk](walking-robot.md) →
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

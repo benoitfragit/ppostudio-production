@@ -111,7 +111,7 @@ const showroom = (t, at) => ({
       {
         id: "tutorial",
         name: t("Tutoriel", "Tutorial"),
-        title: t("Refaites-le dans votre jeu", "Do it in your own game"),
+        title: t("Refaites-le dans votre projet", "Do it in your own project"),
         steps: [
           [
             t("Écrivez une victoire claire", "Write a clear win"),
@@ -142,7 +142,7 @@ const showroom = (t, at) => ({
             ),
           ],
           [
-            t("Jugez sur des parties neuves", "Judge on new games"),
+            t("Jugez sur des départs nouveaux", "Judge on new starts"),
             t(
               "Dans « Evaluation », gardez une série de départs qui ne sert jamais à l’entraînement.",
               "In “Evaluation”, keep a set of starts that never serves the training.",
@@ -298,13 +298,13 @@ const showroom = (t, at) => ({
       {
         id: "tutorial",
         name: t("Tutoriel", "Tutorial"),
-        title: t("Refaites-le dans votre jeu", "Do it in your own game"),
+        title: t("Refaites-le dans votre projet", "Do it in your own project"),
         steps: [
           [
             t("Entraînez d’abord les mains", "Train the hands first"),
             t(
-              "Un projet PPO où un seul personnage apprend à suivre un but simple. Figez-le quand il réussit.",
-              "A PPO project where one character learns to follow a simple goal. Freeze it when it succeeds.",
+              "Un projet PPO où un seul agent apprend à suivre un but simple. Figez-le quand il réussit.",
+              "A PPO project where one agent learns to follow a simple goal. Freeze it when it succeeds.",
             ),
           ],
           [

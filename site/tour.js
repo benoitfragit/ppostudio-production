@@ -57,7 +57,7 @@ const pages = {
       },
       {
         name: t("Depuis un dossier vide", "From an empty folder"),
-        title: t("Votre propre jeu", "Your own game"),
+        title: t("Votre propre projet", "Your own project"),
         intro: t(
           "Un robot doit rejoindre une étoile en passant par une porte. Il ne connaît pas les règles : il les découvre en jouant.",
           "A robot must reach a star through a door. It does not know the rules: it finds them by playing.",
@@ -248,8 +248,8 @@ const pages = {
             id: "train",
             title: t("Lancer et suivre", "Start and follow"),
             text: t(
-              "« Train » démarre tout. La courbe, le diagnostic et le jeu avancent ensemble.",
-              "“Train” starts everything. The curve, the diagnosis and the game move together.",
+              "« Train » démarre tout. La courbe, le diagnostic et l’image avancent ensemble.",
+              "“Train” starts everything. The curve, the diagnosis and the picture move together.",
             ),
             list: [
               t(
@@ -269,8 +269,8 @@ const pages = {
             id: "evaluation",
             title: t("Lui faire passer un examen", "Give it an exam"),
             text: t(
-              "« Evaluate » la fait jouer une série de parties, ici 64, et compare son score à votre objectif.",
-              "“Evaluate” makes it play a series of games, 64 here, and compares its score with your goal.",
+              "« Evaluate » la fait passer une série d’essais, ici 64, et compare son score à votre objectif.",
+              "“Evaluate” puts it through a series of trials, 64 here, and compares its score with your goal.",
             ),
             film: "studio-evaluation",
           },

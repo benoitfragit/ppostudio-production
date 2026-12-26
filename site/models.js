@@ -89,8 +89,8 @@ function gallery(data) {
     root,
     "p",
     t(
-      "Choisissez un jeu, puis un moment de sa courbe : la vidéo montre comment l’IA jouait à cet instant.",
-      "Pick a game, then a moment on its curve: the film shows how the AI played at that point.",
+      "Choisissez un exemple, puis un moment de sa courbe : la vidéo montre ce que l’IA savait faire à cet instant.",
+      "Pick an example, then a moment on its curve: the film shows what the AI could do at that point.",
     ),
     "intro",
   );
@@ -145,7 +145,7 @@ function gallery(data) {
     const list = node(card, "dl");
     for (const [label, value] of [
       [t("Entraînement", "Training"), duration(it.seconds)],
-      [t("Pas de jeu", "Game steps"), it.steps.toLocaleString(lang)],
+      [t("Pas d’entraînement", "Training steps"), it.steps.toLocaleString(lang)],
       [t("Une décision", "One decision"), micro(it.ns)],
       [t("IA exportée", "Exported AI"), weight(it.bytes)],
     ]) {
@@ -180,11 +180,11 @@ function timings(data) {
   const table = node(box, "table");
   const head = node(node(table, "thead"), "tr");
   for (const name of [
-    t("Jeu", "Game"),
+    t("Exemple", "Example"),
     t("Entraînement", "Training"),
     t("Une décision", "One decision"),
     t("IA exportée", "Exported AI"),
-    t("Pas de jeu", "Game steps"),
+    t("Pas d’entraînement", "Training steps"),
     t("Pas par seconde", "Steps per second"),
   ])
     node(head, "th", name).scope = "col";
@@ -273,7 +273,7 @@ async function independent() {
 #include "agent.h"
 
 policy_state state;
-policy_reset(&state); // ${t("au début de chaque partie", "at the start of each game")}
+policy_reset(&state); // ${t("au début de chaque épisode", "at the start of each episode")}
 
 float seen[5] = {robot_x, robot_y,
                  star_x - robot_x,
@@ -315,12 +315,12 @@ async function training() {
   const hosted = section(
     "hosted",
     t(
-      "Hosted Trainer : l’IA apprend dans votre jeu",
-      "Hosted Trainer: the AI learns inside your game",
+      "Hosted Trainer : l’IA apprend dans votre programme",
+      "Hosted Trainer: the AI learns inside your program",
     ),
     t(
-      "Votre programme garde sa boucle, son moteur et son rythme. Act choisit, Learn apprend.",
-      "Your program keeps its loop, its engine and its pace. Act chooses, Learn learns.",
+      "Il garde sa boucle, son moteur et son rythme. Act choisit, Learn apprend.",
+      "It keeps its loop, its engine and its pace. Act chooses, Learn learns.",
     ),
   );
   let pair = node(hosted, "div", "", "pair turned stage");
@@ -336,8 +336,8 @@ async function training() {
       "Studio connects to it: live curves, pause, reward weights.",
     ),
     t(
-      "Une fois entraînée, l’IA continue de jouer dans la même boucle.",
-      "Once trained, the AI keeps playing in the same loop.",
+      "Une fois entraînée, l’IA continue d’agir dans la même boucle.",
+      "Once trained, the AI keeps acting in the same loop.",
     ),
   ])
     node(list, "li", text);
@@ -379,12 +379,12 @@ async function training() {
   list = node(words, "ul", "", "ideas");
   for (const text of [
     t(
-      "Les réseaux de ces onze jeux y ont été dessinés, sans une ligne de code.",
-      "The networks of these eleven games were drawn in it, without a line of code.",
+      "Les réseaux de ces onze exemples y ont été dessinés, sans une ligne de code.",
+      "The networks of these eleven examples were drawn in it, without a line of code.",
     ),
     t(
-      "Regardez l’IA jouer pendant qu’elle apprend, dans la même fenêtre.",
-      "Watch the AI play while it learns, in the same window.",
+      "Regardez l’IA agir pendant qu’elle apprend, dans la même fenêtre.",
+      "Watch the AI act while it learns, in the same window.",
     ),
     t(
       "Revenez à n’importe quel moment de l’entraînement.",

@@ -2,13 +2,13 @@
 
 [Documentation](../README.md) › Reference
 
-PPOStudio on the public games of the field, beside the scores that other libraries published, and where it stands on
+PPOStudio on the public tasks of the field, beside the scores that other libraries published, and where it stands on
 three standards. The scores of the current version are on the [home page](../../index.html#benchmarks), and every
 training is in [benchmarks.json](../../benchmarks.json).
 
-## The games and the references
+## The tasks and the references
 
-| Game | Agents | Steps | Published score | Source |
+| Task | Agents | Steps | Published score | Source |
 |---|---:|---:|---|---|
 | CartPole-v1 | 1 | 500,000 | 490.04 ± 6.12, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
 | Acrobot-v1 | 1 | 500,000 | -86.36 ± 1.32, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
@@ -22,13 +22,13 @@ We copy the published scores. We do not run the other libraries ourselves.
 
 ## How a score is made
 
-1. Ten agents learn each game, from nothing, with ten different seeds. The steps and the settings are fixed before.
+1. Ten agents learn each task, from nothing, with ten different seeds. The steps and the settings are fixed before.
    Nothing is stopped early, and no seed is left out.
-2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: so do we for its games.
+2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: so do we for its tasks.
    For LunarLander and Simple Spread, the trained agent plays 100 games it has never seen, without exploring.
 3. A test of Welch at 95 % compares our ten scores with the published mean, deviation and number of trainings:
    **above**, **on a par** or **below**. LunarLander has a reference made of one training, which
-   gives no such verdict: we say whether the agents reach 200, the score at which the game counts as solved.
+   gives no such verdict: we say whether the agents reach 200, the score at which the task counts as solved.
 
 The benchmark runs on GitHub for each new version, with the packages that you download, and publishes its scores
 whatever they are. A score below its reference turns the run red.
@@ -46,7 +46,7 @@ Being above a reference does not prove that PPOStudio is better than that librar
 the networks are those that CleanRL and the SB3 Zoo publish, with these differences:
 
 - The learning rate stays constant. CleanRL lowers it to zero during the training.
-- On the MuJoCo games, PPOStudio normalizes the values with `value_normalization: "running"`. CleanRL scales and clips the
+- On the MuJoCo tasks, PPOStudio normalizes the values with `value_normalization: "running"`. CleanRL scales and clips the
   rewards.
 - The published scores are some years old. Today's Gymnasium and MuJoCo are newer, and LunarLander went from version 2
   to 3.
@@ -54,7 +54,7 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
   the training that the running normalization follows too slowly, and the agents learn far less. The
   reference trains twenty times longer and keeps the best moment of its training; we take the last.
 
-A benchmark on seven small games says that the learning works as it should. It says nothing about your game: measure
+A benchmark on seven small tasks says that the learning works as it should. It says nothing about your project: measure
 that with an [exam](cli.md).
 
 ## MISRA C: the exported agent

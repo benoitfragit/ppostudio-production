@@ -35,14 +35,14 @@ The [public headers](cpp-api.md#public-headers) are the only ones installed. A p
 
 ## From 2.1 to 2.2
 
-Nothing to change. Models, projects, journals, replays and built game libraries of 2.1 are read as before. A training started from zero
+Nothing to change. Models, projects, journals, replays and built environment libraries of 2.1 are read as before. A training started from zero
 or resumed gives the same bytes, and the C files exported from a model are the same.
 
 The new key `algorithm` of [`training.json`](project-files.md) is optional. A project that uses it, or a `dqn` section, needs 2.2.
 
 ## From 2.0 to 2.1
 
-Models, projects, journals, replays and built game libraries of 2.0 are read as before. A training started from zero gives the
+Models, projects, journals, replays and built environment libraries of 2.0 are read as before. A training started from zero gives the
 same bytes, except for a team with a memory (`gru`, `lstm`) whose agents leave and come back during an episode: such an agent now
 starts again with an empty memory in training, as it does in evaluation.
 
@@ -57,13 +57,13 @@ starts again with an empty memory in training, as it does in evaluation.
 
 ## From 1.x to 2.0
 
-Version 2.0 stopped installing the headers of the learning engine. Models, project files, journals and built game libraries are
+Version 2.0 stopped installing the headers of the learning engine. Models, project files, journals and built environment libraries are
 read as before: only C++ sources and `CMakeLists.txt` may need a change. Install 2.0 in a new folder, or delete the old one first:
 otherwise the files that 2.0 no longer has stay there, rl_tools among them.
 
 | Your 1.x project has | With 2.0 |
 |---|---|
-| `ppokit/runtime/collector.hpp` or `rollout.hpp` in a game | `ppokit/runtime/step_outcome.hpp` (`StepOutcome`) or `ppokit/runtime/step_end.hpp` (`StepEnd`) |
+| `ppokit/runtime/collector.hpp` or `rollout.hpp` in a project | `ppokit/runtime/step_outcome.hpp` (`StepOutcome`) or `ppokit/runtime/step_end.hpp` (`StepEnd`) |
 | `ppokit/core/observation_normalizer.hpp` | `ppokit/core/observation_normalization_spec.hpp`, for the `"normalize"` key of `task.json` |
 | `GraphLearner` to play a trained model | `network::Policy`, or `network::TeamPolicy` for a team, in `ppokit/network/network_library.hpp` |
 | `GraphLearner` or `HostedTrainer` to train inside a program | `host::Agent` in `ppokit/host/agent.hpp`, or `network::Learner` and `network::TeamLearner` |

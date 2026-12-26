@@ -378,7 +378,7 @@ and PPOStudio refuses to mix the two.
 ppokit-run train --project . --updates 300 --history-every 10 --until-passed flappy_validation --fresh
 ```
 
-This is worth remembering for your own games. When nothing is learned, look first at what the agent sees.
+This is worth remembering for your own projects. When nothing is learned, look first at what the agent sees.
 
 ## 9. Two birds, one brain: MAPPO
 

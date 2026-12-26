@@ -1,12 +1,12 @@
-# Write your own game
+# Write your own project
 
 [Documentation](../README.md) › Tutorials
 
-You have a game in mind and want an agent to learn it. This page shows what to write, on two small complete
-games that you copy and change. You need to read simple C++. You do not need to know machine learning.
+You have a game, a robot to simulate or another problem in mind, and want an agent to learn it. This page shows what to write, on two small complete
+examples that you copy and change. Both are little games, so the page says "the game": read "the simulation" if yours is not one. You need to read simple C++. You do not need to know machine learning.
 
 To write everything yourself from an empty folder, network and curriculum included, follow [From scratch](from-scratch.md).
-Your game is in Python, or you prefer Python? See [Teach an AI to play Flappy Bird](python-games.md): nothing to build.
+Your project is in Python, or you prefer Python? See [Teach an AI to play Flappy Bird](python-games.md): nothing to build.
 Your program must keep its own loop? See [Bring your own loop](your-own-loop.md).
 If you never trained an agent, do [Your first agent, in pictures](first-agent.md) first: 15 minutes, almost no code.
 
@@ -20,7 +20,7 @@ no library to write for the evaluation either: it is a small text file.
 | [3](#3-the-rules-environmentcpp) | read the rules of the game |
 | [4](#4-the-names-taskjson) | give a name to each number |
 | [5](#5-good-enough-the-evaluation) | decide when the agent is good enough |
-| [6](#6-make-it-your-game) | turn the example into your game |
+| [6](#6-make-it-yours) | turn the example into your project |
 | [7](#7-something-goes-wrong) | fix the usual mistakes |
 
 A few words come back everywhere:
@@ -39,7 +39,7 @@ A few words come back everywhere:
 You need PPOStudio installed ([how](../../downloads.html)), CMake and
 a C++ compiler. `$HOME/ppostudio` below is the folder where you installed PPOStudio.
 
-**Choose the example closest to your game:**
+**Choose the example closest to your project:**
 
 | | `lander` | `cart` |
 |---|---|---|
@@ -48,7 +48,7 @@ a C++ compiler. `$HOME/ppostudio` below is the folder where you installed PPOStu
 | Has a picture | yes | no, so fewer files |
 
 This page follows `lander`. `cart` has the same files, in the same order. Without a picture, **Play** shows nothing:
-judge it with **Evaluate**. If you want to watch your game, start from `lander`.
+judge it with **Evaluate**. If you want to watch your agent, start from `lander`.
 
 ![The lander, its motor on, above the ground](../images/your-own-game/play.png)
 
@@ -91,7 +91,7 @@ The build puts the libraries beside `project.json`, where PPOStudio looks for th
 | `environment.cpp` | the rules of the game | **write it** |
 | `task.json` | a name for each number: what the agent sees, does and is rewarded for | **write it** |
 | `eval/validation.json`, `eval/confirmation.json` | when the agent is good enough | **write it**, or use the **Evaluation** page |
-| `network.json` | the brain of the agent | change a word or two, see [step 6](#6-make-it-your-game) |
+| `network.json` | the brain of the agent | change a word or two, see [step 6](#6-make-it-yours) |
 | `visualiser.cpp` | the picture (`lander` only) | change it when the rest works |
 | `training.json`, `project.json`, `CMakeLists.txt` | settings of the training, names of the libraries, how to build | leave them |
 
@@ -253,7 +253,7 @@ There are two evaluations, on different games:
    keep **is at least**, and replace `0.9` with `0.5`: half of the fuel must remain.
 6. Click **Evaluate now**. It saves the file and says *passed* or *failed*.
 
-## 6. Make it your game
+## 6. Make it yours
 
 The example works. Change one thing, build, train, then change the next one: if something breaks, you know what did it.
 
@@ -267,7 +267,7 @@ it sees, neither can the agent.
 | what the agent **sees** | `Observe` | `observation` → `fields`: **one name for each `observation[...]`** | |
 | what it **decides** | the first lines of `Step` | `actions`, see below | `network.json`, see below |
 | a **reward** | `rewards[...]` in `Step` | `rewards` | |
-| a **measure** | `EpisodeMetrics`, and `MetricCount` = how many | `metrics` | `eval/*.json`: its name **and a limit that suits your game**, in both files |
+| a **measure** | `EpisodeMetrics`, and `MetricCount` = how many | `metrics` | `eval/*.json`: its name **and a limit that suits your project**, in both files |
 | what the **picture** shows | the `world[...]` lines, and `WorldSize` = how many | `world` → `fields` | `visualiser.cpp`: `Render`, and the size `4` in `Input("ship", {4})`, `{{"ship", 4}}` and `size() < 4` |
 
 Count twice what the agent sees: with one `observation[...]` more than names, the game builds and runs, but it writes
@@ -298,14 +298,14 @@ set **Start** to **From scratch**, then click **Train**.
 **Each time you build:** stop the training and close the player first, then open the project again in Studio.
 Only the weights of the rewards change without a build, in **Environment → Task**.
 
-**Your game already exists in C++?** Keep it. The class then only calls it: `Reset` starts your game, `Step` gives it
+**Your game or simulator already exists in C++?** Keep it. The class then only calls it: `Reset` starts it again, `Step` gives it
 the action and reads its state.
 
 ## 7. Something goes wrong
 
 | You see | Do this |
 |---|---|
-| **Train** is dimmed | the game is not built: run the two `cmake` commands of step 1 in the folder of your game |
+| **Train** is dimmed | the game is not built: run the two `cmake` commands of step 1 in the folder of your project |
 | `compiled task contract differs from task.json` | `task.json` changed: build again |
 | `... rebuild the libraries` | build again. Still there? `MetricCount` or `WorldSize` is not the number of names in `task.json` |
 | `the task has no categorical action`, or `no Gaussian action` | `network.json` has the wrong block for your action: see step 6 |
@@ -313,10 +313,10 @@ the action and reads its state.
 | `task.json changed its shapes or names` | the former agent does not fit: **From scratch**, or `ppokit-run train --fresh --project .` |
 | It trains but does not learn | check that a won game brings more reward than a lost one, that `Reset` sets every variable, and that the game can be won: write a few steps to the screen with `std::printf`. Then [My agent does not learn](../guides/why-not-learning.md) |
 | **Evaluate** fails, but it said *passed* during the training | the LATEST agent is in a dip; **Play** uses the BEST. Train a little more and evaluate again |
-| The curve is high but the evaluation never passes | `EpisodeMetrics` does not measure what you reward, or a limit does not suit your game |
+| The curve is high but the evaluation never passes | `EpisodeMetrics` does not measure what you reward, or a limit does not suit your project |
 | Another message | [Troubleshooting](../guides/troubleshooting.md) |
 
-The same without Studio, in the folder of your game (`ppokit-run` is in the `bin` folder of PPOStudio):
+The same without Studio, in the folder of your project (`ppokit-run` is in the `bin` folder of PPOStudio):
 
 ```sh
 ppokit-run train --project . --updates 100
