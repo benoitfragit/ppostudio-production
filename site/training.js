@@ -1,10 +1,14 @@
 "use strict";
 // The learning curve of a game, with its measures, on the page of the example, in its tutorial and in the advanced demos.
-// models.json holds the ten examples, curves-advanced.json the larger demos.
+// models.json holds the eleven examples, curves-advanced.json the larger demos.
 const curveNotes = {
   starbot: [
     "La porte rétrécit à chaque exercice réussi. La courbe redescend alors un peu, puis remonte : c’est normal.",
     "The door gets narrower after each exercise passed. The curve then goes down a little and climbs again: this is normal.",
+  ],
+  storm: [
+    "Avec une mémoire, le score retombe parfois pendant quelques mises à jour. PPOStudio garde le meilleur moment sous le nom BEST.",
+    "With a memory, the score sometimes drops for a few updates. PPOStudio keeps the best moment as BEST.",
   ],
   starteam: [
     "Au début, la courbe hésite : l’un doit apprendre à attendre pour que l’autre passe. Elle redescend aussi un peu à chaque exercice plus dur.",
@@ -59,8 +63,8 @@ async function trainingCurve(parent, id) {
       (advanced
         ? ""
         : curveText(
-            "Mesuré avec PPOStudio 2.0.1. Plus la courbe monte, mieux l’IA joue. ",
-            "Measured with PPOStudio 2.0.1. The higher the curve, the better the AI plays. ",
+            `Mesuré avec PPOStudio ${id === "storm" ? "2.0.2" : "2.0.1"}. Plus la courbe monte, mieux l’IA joue. `,
+            `Measured with PPOStudio ${id === "storm" ? "2.0.2" : "2.0.1"}. The higher the curve, the better the AI plays. `,
           )) + (note ? curveText(...note) : ""),
     );
   } catch {

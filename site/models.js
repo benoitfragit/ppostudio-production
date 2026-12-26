@@ -7,6 +7,10 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Each game: its name, what it learned, and the film of the end of the training.
 const games = {
   walker: ["Walker", t("Courir sans tomber", "Run without falling")],
+  storm: [
+    t("L’orage", "The storm"),
+    t("Voler dans le noir, de mémoire", "Fly in the dark, from memory"),
+  ],
   apex: [
     "Apex",
     t("Finir le tour d’un circuit inconnu", "Finish a lap of an unknown track"),
@@ -75,7 +79,11 @@ const weight = (bytes) =>
   decimal(bytes / 1000, bytes < 10000 ? 1 : 0) + t("\u00a0Ko", "\u00a0kB");
 
 function gallery(data) {
-  node(root, "small", t("DIX IA, PARTIES DE ZÉRO", "TEN AIS, FROM SCRATCH"));
+  node(
+    root,
+    "small",
+    t("ONZE IA, PARTIES DE ZÉRO", "ELEVEN AIS, FROM SCRATCH"),
+  );
   node(root, "h1", t("Regardez-les apprendre", "Watch them learn"));
   node(
     root,
@@ -198,8 +206,8 @@ function timings(data) {
     part,
     "p",
     t(
-      "Mesuré avec PPOStudio 2.0.1 sous Linux, sur 4 cœurs d’un Intel Xeon de serveur. Une décision : le fichier C exporté, sur un seul cœur.",
-      "Measured with PPOStudio 2.0.1 on Linux, on 4 cores of an Intel Xeon server. One decision: the exported C file, on a single core.",
+      "Mesuré avec PPOStudio 2.0.1 (2.0.2 pour L’orage) sous Linux, sur 4 cœurs d’un Intel Xeon de serveur. Une décision : le fichier C exporté, sur un seul cœur.",
+      "Measured with PPOStudio 2.0.1 (2.0.2 for The storm) on Linux, on 4 cores of an Intel Xeon server. One decision: the exported C file, on a single core.",
     ),
     "machine",
   );
@@ -251,8 +259,8 @@ async function independent() {
   misraNote(
     words,
     t(
-      "Le fichier C des 13 modèles de ce site est contrôlé selon MISRA C:2012 avec cppcheck : aucun autre écart que les trois assumés.",
-      "The C file of the 13 models of this site is checked against MISRA C:2012 with cppcheck: no deviation other than the three accepted ones.",
+      "Le fichier C des 14 modèles de ce site est contrôlé selon MISRA C:2012 avec cppcheck : aucun autre écart que les trois assumés.",
+      "The C file of the 14 models of this site is checked against MISRA C:2012 with cppcheck: no deviation other than the three accepted ones.",
     ),
   );
   const links = node(words, "div", "", "hop");
@@ -371,8 +379,8 @@ async function training() {
   list = node(words, "ul", "", "ideas");
   for (const text of [
     t(
-      "Les réseaux de ces dix jeux y ont été dessinés, sans une ligne de code.",
-      "The networks of these ten games were drawn in it, without a line of code.",
+      "Les réseaux de ces onze jeux y ont été dessinés, sans une ligne de code.",
+      "The networks of these eleven games were drawn in it, without a line of code.",
     ),
     t(
       "Regardez l’IA jouer pendant qu’elle apprend, dans la même fenêtre.",

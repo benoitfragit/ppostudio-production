@@ -169,8 +169,8 @@ every block with cppcheck and its MISRA addon, and accept only these deviations:
 | 8.9 | the weights are declared together at the top of the file |
 | 21.6 | the console part of the test prints; `POLICY_TEST_NO_MAIN` leaves it out |
 
-The 13 trained models of this site were exported with PPOStudio 2.0.1 and checked the same way, with cppcheck 2.13, for
-32-bit and 64-bit processors. None has any other finding. Each file also compiles with GCC and
+The 14 trained models of this site were exported with PPOStudio 2.0.1 (Storm: 2.0.2) and checked the same way, with
+cppcheck 2.13, for 32-bit and 64-bit processors. None has any other finding. Each file also compiles with GCC and
 `-std=c99 -pedantic -Wall -Wextra -Werror`, and its test replays 16 decisions, identical to the last bit:
 
 | Model | Constants (bytes) | Arrays on the stack (bytes) | Rules reported |
@@ -185,6 +185,7 @@ The 13 trained models of this site were exported with PPOStudio 2.0.1 and checke
 | Flappy Bird | 20,840 | 620 | 2.5, 8.9, 21.6 |
 | Flappy team | 21,410 | 636 | 2.5, 8.9, 21.6 |
 | Apex | 12,512 | 448 | 2.5, 8.9, 21.6 |
+| Storm, with its LSTM | 29,968 | 816 | 2.5, 8.9, 21.6 |
 | Cloudbreak, pilot | 84,512 | 1,180 | 2.5, 8.9, 21.6 |
 | Cloudbreak, copilot | 187,728 | 10,132 | 2.5, 8.9, 21.6 |
 | FlightControl3D | 87,600 | 1,212 | 2.5, 8.9, 21.6 |

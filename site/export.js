@@ -1,6 +1,6 @@
 "use strict";
 // The C99 file of each trained model: its size, and what was checked on it.
-// Measured on 2026-12-25 with PPOStudio 2.0.1: export, then cppcheck 2.13 with its MISRA addon, GCC with -std=c99
+// Measured on 2026-12-25 with PPOStudio 2.0.1 (storm: 2.0.2): export, then cppcheck 2.13 with its MISRA addon, GCC with -std=c99
 // -pedantic -Wall -Wextra -Werror, and the test written by the export.
 const exported = {
   walker: 23895,
@@ -13,6 +13,7 @@ const exported = {
   flappy: 20840,
   flappyteam: 21410,
   apex: 12512,
+  storm: 29968,
   pilot: 84512,
   copilot: 187728,
   flight: 87600,

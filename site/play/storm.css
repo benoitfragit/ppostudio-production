@@ -1,0 +1,125 @@
+.storm {
+  margin: 26px 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0a0f17;
+}
+.storm button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--panel);
+  color: #d5e1ec;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.storm button:hover:not(:disabled) {
+  border-color: var(--mint);
+}
+.storm button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.storm-modes,
+.storm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px;
+}
+.storm-modes [aria-pressed="true"] {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: #08241f;
+  font-weight: bold;
+}
+.storm-view {
+  position: relative;
+  line-height: 1;
+}
+.storm canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.storm-score,
+.storm-word {
+  position: absolute;
+  color: #fff;
+  pointer-events: none;
+}
+.storm-score {
+  top: 14px;
+  left: 16px;
+  font-size: clamp(15px, 2.4vw, 22px);
+}
+.storm-word {
+  top: 14%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(22px, 5vw, 46px);
+  text-shadow: 0 0 24px #000;
+}
+.storm-word.crashed {
+  color: #ff7a6b;
+}
+.storm-word.arrived {
+  color: #5cf2b8;
+}
+.storm-keys {
+  position: absolute;
+  inset: auto 0 12px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+.storm .storm-keys button {
+  width: 72px;
+  height: 60px;
+  background: #0f1926cc;
+  font-size: 24px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.storm-cells {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  gap: 3px;
+  padding: 14px 14px 0;
+}
+.storm-cells i {
+  aspect-ratio: 1;
+  max-height: 22px;
+  width: 100%;
+  border-radius: 3px;
+}
+.storm:not([data-mode="you"]) .storm-keys,
+.storm:not([data-mode="lstm"]) .storm-cells,
+.storm:not([data-mode="lstm"]) .storm-tools {
+  display: none;
+}
+.storm .storm-status {
+  margin: 0;
+  padding: 14px;
+  color: #b0c2d4;
+  font-size: 15px;
+}
+.film + p {
+  margin-top: 12px;
+}
+.storm .storm-pause {
+  min-width: 52px;
+  margin-left: auto;
+}
+.storm-status button {
+  margin-left: 8px;
+}
+@media (max-width: 600px) {
+  .storm-word {
+    top: 30%;
+  }
+}
