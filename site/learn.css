@@ -9,8 +9,7 @@
   --panel: #0f1926;
   background: #080e17;
   color: #f5f8ff;
-  font:
-    16px/1.6 var(--sans);
+  font: 16px/1.6 var(--sans);
 }
 body {
   margin: 0;
@@ -58,7 +57,7 @@ main {
 }
 main {
   padding: 52px 0;
-  min-height: 75vh;
+  min-height: 100vh;
 }
 small {
   display: block;
@@ -157,7 +156,7 @@ dialog {
 .symbol {
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse, #16304b, #0d1926);
+  background: #102029;
   font: 20px var(--mono);
 }
 .details {
@@ -247,8 +246,8 @@ dialog button {
   top: 5px;
   right: 5px;
   background: #1a2939;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   font-size: 26px;
 }
@@ -362,11 +361,6 @@ details p {
   progress {
     flex-shrink: 0;
   }
-  .cta,
-  .outline {
-    font-size: 13px;
-    padding: 8px 10px;
-  }
   .bar {
     flex-wrap: wrap;
     gap: 8px;
@@ -404,7 +398,7 @@ h1 {
   font-size: clamp(32px, 3.8vw, 48px);
 }
 a.card[hidden],
-.skip[hidden] {
+.later[hidden] {
   display: none;
 }
 .cards.courses {
@@ -413,7 +407,6 @@ a.card[hidden],
   margin-top: 30px;
 }
 .courses .card {
-  background: linear-gradient(130deg, #132233, #101926);
   display: flex;
   flex-direction: column;
   transition: border-color 0.2s;
@@ -435,19 +428,6 @@ a.card[hidden],
 .courses .details progress {
   width: 100%;
   margin: 0 0 15px;
-}
-.courses .card:nth-child(2) {
-  --highlight: #acb6ff;
-}
-.courses .card:nth-child(3) {
-  --highlight: #ffce85;
-}
-.courses .card:nth-child(4) {
-  --highlight: #72d7fa;
-}
-.courses .card:not(.featured) small,
-.courses .card:not(.featured) b {
-  color: var(--highlight);
 }
 .courses .card h2 {
   margin: 14px 0 9px;
@@ -474,7 +454,6 @@ a.card[hidden],
   width: 100%;
   max-width: 398px;
   border-radius: 12px;
-  box-shadow: 0 15px 32px #0005;
   border: 1px solid #536478;
 }
 .crumb {
@@ -487,7 +466,7 @@ a.card[hidden],
 .crumb span {
   color: #688093;
 }
-.crumb .cta {
+.crumb .outline {
   margin-left: auto;
 }
 .setup {
@@ -666,13 +645,13 @@ article .figure {
   right: 8px;
   bottom: 8px;
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   background: #0b1528df;
   padding: 5px 10px;
   border-radius: 8px;
 }
 .sample {
-  border-radius: 11px;
+  border-radius: 12px;
 }
 .bar {
   font-size: 14px;
@@ -741,7 +720,7 @@ pre {
 .pager .cta {
   margin-left: auto;
 }
-.skip {
+.later {
   display: inline-block;
   padding: 10px 0;
   color: var(--muted);
@@ -822,14 +801,14 @@ details {
     font-size: 14px;
     gap: 7px;
   }
-  .crumb .cta {
-    font-size: 12px;
+  .crumb .outline {
+    font-size: 14px;
   }
-  .crumb:has(.cta) {
+  .crumb:has(.outline) {
     flex-wrap: wrap;
   }
   .setup summary {
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: -0.15px;
   }
   article li,
@@ -845,10 +824,10 @@ details {
   }
   .pager a {
     padding: 11px 9px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .pager label {
-    font-size: 12px;
+    font-size: 14px;
     gap: 3px;
   }
   .pager input {
@@ -856,29 +835,23 @@ details {
   }
   .bar {
     padding: 5px 10px;
-    font-size: 13px;
+    font-size: 14px;
     gap: 7px;
   }
   pre {
-    font-size: 13px;
+    font-size: 14px;
     padding: 13px;
   }
 }
 @media (max-width: 370px) {
   .setup summary {
-    font-size: 12px;
+    font-size: 14px;
   }
   .crumb {
-    font-size: 13px;
-  }
-  .pager label {
-    font-size: 0;
+    font-size: 14px;
   }
   .pager a {
-    font-size: 12px;
-  }
-  .pager input {
-    margin: 5px;
+    font-size: 14px;
   }
 }
 h1,
@@ -893,4 +866,64 @@ h2 {
   .wall:has(> a:nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* The new words of a step, and what to do when it fails. */
+.words {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 22px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.words dt {
+  color: white;
+  font-weight: 600;
+}
+.words dd {
+  margin: 0;
+  color: #c6d4e2;
+}
+.trouble {
+  margin-top: 14px;
+}
+.trouble strong {
+  display: block;
+  margin-top: 18px;
+  font-weight: 600;
+}
+article .trouble p {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  .words {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .words dd + dt {
+    margin-top: 10px;
+  }
+}
+.platform button {
+  min-height: 44px;
+}
+.dots a {
+  height: 44px;
+}
+.crumb a {
+  padding: 10px 0;
+}
+.pager label {
+  min-height: 44px;
+}
+.pager input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+summary {
+  min-height: 44px;
+  align-content: center;
 }

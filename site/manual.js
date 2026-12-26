@@ -9,7 +9,7 @@ document.documentElement.lang = lang;
 // French sets a space that never breaks inside its quotes and before : ; ! ?
 const t = (fr, en) =>
   lang === "fr"
-    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?])/g, "\u00a0$1")
+    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1")
     : en;
 const sections = [
   [
@@ -27,7 +27,10 @@ const sections = [
       ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
       ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
-      ["write-your-own-game", t("Écrire votre projet", "Write your own project")],
+      [
+        "write-your-own-game",
+        t("Écrire votre projet", "Write your own project"),
+      ],
       ["your-own-loop", t("Garder votre boucle", "Bring your own loop")],
       ["walking-robot", t("Le robot qui marche", "The robot that walks")],
       ["ppo-step-by-step", t("PPO pas à pas", "PPO step by step")],
@@ -130,9 +133,11 @@ function contents() {
     "learn.html?lang=" + lang + "#tutorials",
     "cta",
   );
+  const shelves = node(main, "div", "", "shelves");
   for (const [folder, title, list] of sections) {
-    node(main, "h2", title);
-    const grid = node(main, "div", "", "shelf");
+    const part = node(shelves, "div");
+    node(part, "h2", title);
+    const grid = node(part, "div", "", "shelf");
     for (const [page, label] of list)
       link(grid, label, at(folder + "/" + page));
   }
@@ -177,6 +182,31 @@ async function read(page) {
   for (const img of article.querySelectorAll("img")) {
     img.src = resolve(img.getAttribute("src"), page);
     img.loading = "lazy";
+  }
+  // The films of the guides weigh five times less as videos, and can be stopped.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (!isIntersecting) target.pause();
+      else if (!calm) target.play().catch(() => {});
+  });
+  const moving = article.querySelectorAll('img[src$=".gif"]');
+  const films =
+    moving.length &&
+    (await (
+      await fetch("manual/images/films.json", { cache: "no-cache" })
+    ).json());
+  for (const img of moving) {
+    const film = document.createElement("video");
+    const name = img.getAttribute("src").slice(0, -4);
+    film.src = name + ".mp4";
+    film.poster = name + ".jpg";
+    film.muted = film.loop = film.playsInline = film.controls = true;
+    film.preload = "none";
+    film.setAttribute("aria-label", img.alt);
+    [film.width, film.height] = films[name.replace("manual/images/", "")];
+    img.replaceWith(film);
+    seen.observe(film);
   }
   for (const table of article.querySelectorAll("table")) {
     const box = document.createElement("div");

@@ -4,7 +4,7 @@
 
 Follow these steps in order: each costs more time than the one before, and most problems stop
 at the first two. The commands use the `mypong` project of the
-[quickstart](../tutorials/quickstart.md). Run them from the folder that **holds** `mypong`: if you are still
+[quickstart](../tutorials/quickstart.md), in a terminal that finds `ppokit-run` (the start of the quickstart says how). Run them from the folder that **holds** `mypong`: if you are still
 inside it, `cd ..` first.
 
 | Step | Question | Tool | In Studio |
@@ -183,10 +183,10 @@ ppokit-run tune --project mypong --suite mypong_validation --parallel 4
 ```
 
 It tries your settings and 14 variations of them, and tells you whether one beats them by more than the
-luck of the seeds ([`tune`](../reference/cli.md#tune)). Its last line is the answer:
+luck of the seeds ([`tune`](../reference/cli.md#tune)). Its last line is the answer. On `mypong`:
 
 ```
-Your current settings stay (success.rate 0.3906 after 90 updates): the best other candidate, lr_high (0.625), leads by 0.2344, not more than the noise of the seeds (1.504): nothing to change.
+Your current settings stay (success.rate 0.2656 after 90 updates): the best other candidate, gamma_long (0.2812), leads by 0.01562, not more than the noise of the seeds (0.9903): nothing to change.
 ```
 
 ## Does the agent look at the right thing?

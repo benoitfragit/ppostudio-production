@@ -31,7 +31,7 @@
           "@type": "SoftwareApplication",
           "name": "PPOStudio",
           "url": "https://benoitfragit.github.io/ppostudio-production/",
-          "description": "Train an AI with reinforcement learning (PPO and MAPPO), in a game, a simulated robot or any simulation in C++ or Python.",
+          "description": "Train an AI with reinforcement learning (PPO, MAPPO and DQN), in a game, a simulated robot or any simulation in C++ or Python.",
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Windows, Linux",
           "image": "https://benoitfragit.github.io/ppostudio-production/media/share.png",
@@ -57,6 +57,8 @@
       ]
     </script>
     <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="replays/before-after.jpg" as="image" />
     <link rel="stylesheet" href="style.css" />
     <script src="fresh.js"></script>
     <script defer src="seo.js"></script>
@@ -76,11 +78,11 @@
               Entraînez votre IA.<br />Regardez-la apprendre.
             </h1>
             <p
-              data-en="A game, a robot, a simulation: PPOStudio trains your AI, shows you what it learns, and hands it over as a single file."
+              data-en="A game, a robot, a simulation: PPOStudio trains your AI by reinforcement learning (PPO, MAPPO, DQN), shows you what it learns, and hands it over as a single C file."
             >
-              Un jeu, un robot, une simulation : PPOStudio entraîne votre IA,
-              vous montre ce qu’elle apprend, et vous la livre en un seul
-              fichier.
+              Un jeu, un robot, une simulation : PPOStudio entraîne votre IA par
+              apprentissage par renforcement (PPO, MAPPO, DQN), vous montre ce
+              qu’elle apprend, et vous la livre en un seul fichier C.
             </p>
             <div class="actions">
               <a class="button big" id="get" href="downloads.html"
@@ -89,7 +91,7 @@
                 ><span data-en="Download">Télécharger</span></a
               ><a
                 class="outline big"
-                href="start.html"
+                href="start.html#open"
                 data-en="Try it without code"
                 >Essayer sans code</a
               >
@@ -118,7 +120,7 @@
             <path d="m13 33 8-9 6 4 13-17" />
           </svg>
           <h2 data-en="Train the AI">Entraînez l’IA</h2>
-          <p data-en="On an ordinary PC">Sur un PC ordinaire</p>
+          <p data-en="On a processor, no graphics card">Sur un processeur, sans carte graphique</p>
         </div>
         <div>
           <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -137,7 +139,7 @@
           <div class="tabs"></div>
         </div>
         <button class="shot" aria-label="Zoom">
-          <img src="media/demo.png" alt="PPOStudio" /><span>⤢</span>
+          <img src="media/studio-network.png" width="1280" height="710" alt="PPOStudio" /><span>⤢</span>
         </button>
         <p class="caption"></p>
       </section>
@@ -174,14 +176,14 @@
           preload="none"
           width="1050"
           height="590"
-          poster="replays/net-starteam.jpg"
+          data-poster="replays/net-starteam.jpg"
         >
           <source src="replays/net-starteam.webm" type="video/webm" />
           <source src="replays/net-starteam.mp4" type="video/mp4" />
         </video>
       </section>
       <section class="wrap block" id="gallery">
-        <h2 data-en="Twelve AIs, four fields">Douze IA, quatre domaines</h2>
+        <h2 data-en="Trained AIs, in four fields">Des IA entraînées, dans quatre domaines</h2>
         <p
           class="lead"
           data-en="Everything here is simulated: each AI learned by trying, again and again, without risk."
@@ -189,32 +191,7 @@
           Tout est simulé : chaque IA a appris en essayant, encore et encore,
           sans risque.
         </p>
-        <div class="field" id="industry">
-          <h3 data-en="In industry">Dans l’industrie</h3>
-          <p data-en="Watch, recognise, decide in time.">
-            Observer, reconnaître, décider à temps.
-          </p>
-          <div class="showroom wide">
-            <a href="manual.html?page=tutorials/sort-parts"
-              ><video
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="replays/conveyor.jpg"
-              >
-                <source src="replays/conveyor.webm" type="video/webm" />
-                <source src="replays/conveyor.mp4" type="video/mp4" /></video
-              ><strong data-en="It sorts parts from a video"
-                >Elle trie des pièces sur une vidéo</strong
-              ><span
-                data-en="A camera films a conveyor. The AI recognises screws, nuts, washers and gears, and sets the defects aside."
-                >Une caméra filme un convoyeur. L’IA reconnaît vis, écrous,
-                rondelles et engrenages, et écarte les défauts.</span
-              ><u data-en="Follow the tutorial →">Suivre le tutoriel →</u></a
-            >
-          </div>
-        </div>
+        <button class="films" hidden></button>
         <div class="field" id="advanced">
           <h3 data-en="In aeronautics">Dans l’aéronautique</h3>
           <p data-en="Fly an aircraft, then fly as a team.">
@@ -227,7 +204,7 @@
                 loop
                 playsinline
                 preload="none"
-                poster="tour/show-flight.jpg"
+                data-poster="tour/show-flight.jpg"
               >
                 <source src="tour/show-flight.webm" type="video/webm" />
                 <source src="tour/show-flight.mp4" type="video/mp4" /></video
@@ -244,7 +221,7 @@
                 loop
                 playsinline
                 preload="none"
-                poster="tour/show-cloudbreak.jpg"
+                data-poster="tour/show-cloudbreak.jpg"
               >
                 <source src="tour/show-cloudbreak.webm" type="video/webm" />
                 <source src="tour/show-cloudbreak.mp4" type="video/mp4" /></video
@@ -261,6 +238,32 @@
             Marcher, trouver son chemin, s’entraider.
           </p>
           <div class="gallery" data-field="robotics"></div>
+        </div>
+        <div class="field" id="industry">
+          <h3 data-en="In industry">Dans l’industrie</h3>
+          <p data-en="Watch, recognise, decide in time.">
+            Observer, reconnaître, décider à temps.
+          </p>
+          <div class="showroom wide">
+            <a href="manual.html?page=tutorials/sort-parts"
+              ><video
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-poster="replays/conveyor.jpg"
+              >
+                <source src="replays/conveyor.webm" type="video/webm" />
+                <source src="replays/conveyor.mp4" type="video/mp4" /></video
+              ><strong data-en="It sorts parts from a video"
+                >Elle trie des pièces sur une vidéo</strong
+              ><span
+                data-en="A simulated camera films a conveyor. The AI learns to recognise screws, nuts, washers and gears, and to set the defects aside."
+                >Une caméra simulée filme un convoyeur. L’IA apprend à reconnaître vis, écrous,
+                rondelles et engrenages, et à écarter les défauts.</span
+              ><u data-en="Follow the tutorial →">Suivre le tutoriel (en anglais) →</u></a
+            >
+          </div>
         </div>
         <div class="field" id="games">
           <h3 data-en="In video games">Dans les jeux vidéo</h3>
@@ -312,8 +315,8 @@
           ><a href="manual.html?page=reference/benchmarks#spdx-what-the-packages-contain"
             ><strong>SPDX 2.3</strong
             ><span
-              data-en="The list of everything the packages contain, with the licences."
-              >La liste de tout ce que contiennent les paquets, avec les
+              data-en="What the 64-bit Linux SDK contains, with the licences."
+              >La liste de ce que contient le SDK Linux 64 bits, avec les
               licences.</span
             ></a
           ><a
@@ -336,8 +339,8 @@
             class="more proof-run"
             href="benchmarks.json"
             hidden
-            data-en="The raw run, public"
-            >L’exécution brute, publique</a
+            data-en="The run, on GitHub"
+            >L’exécution complète, sur GitHub</a
           >
         </div>
       </section>
@@ -377,11 +380,11 @@ game.Step(static_cast&lt;int&gt;(key));
     game.Look().data());</code></pre>        </div>
         <dl class="loads">
           <div>
-            <dt data-en="Size on Windows">Poids sous Windows</dt>
+            <dt data-en="To ship with your program, Windows">À livrer avec votre programme, Windows</dt>
             <dd data-en="1.4 MB">1,4 Mo</dd>
           </div>
           <div>
-            <dt data-en="Size on Linux">Poids sous Linux</dt>
+            <dt data-en="To ship with your program, Linux">À livrer avec votre programme, Linux</dt>
             <dd data-en="2.4 MB">2,4 Mo</dd>
           </div>
           <div>
@@ -479,9 +482,9 @@ game.Step(static_cast&lt;int&gt;(key));
           <details>
             <summary data-en="Do I need a graphics card?">Faut-il une carte graphique ?</summary>
             <p
-              data-en="No. Every training shown here ran on a processor. <a href=&quot;models.html&quot;>See how long they took</a>"
+              data-en="No. Every training shown here ran on a processor: from a few seconds for Pong to about 11 hours for Cloudbreak. <a href=&quot;models.html&quot;>See how long they took</a>"
             >
-              Non. Tous les entraînements montrés ici ont tourné sur un processeur. <a href="models.html">Voir les durées</a>
+              Non. Tous les entraînements montrés ici ont tourné sur un processeur : de quelques secondes pour Pong à environ 11 heures pour Cloudbreak. <a href="models.html">Voir les durées</a>
             </p>
           </details>
           <details>
@@ -511,9 +514,9 @@ game.Step(static_cast&lt;int&gt;(key));
           <details>
             <summary data-en="Where can I get help?">Où trouver de l’aide ?</summary>
             <p
-              data-en="The troubleshooting guide covers error messages and AIs that do not learn. For anything else, ask on GitHub. <a href=&quot;manual.html?page=guides/troubleshooting&quot;>Troubleshooting guide</a>"
+              data-en="Two guides cover the usual problems: <a href=&quot;manual.html?page=guides/troubleshooting&quot;>error messages</a> and <a href=&quot;manual.html?page=guides/why-not-learning&quot;>an AI that does not learn</a>. For anything else, <a href=&quot;https://github.com/benoitfragit/ppostudio-production/issues&quot;>ask on GitHub</a>."
             >
-              Le guide de dépannage couvre les messages d’erreur et les IA qui n’apprennent pas. Pour le reste, posez votre question sur GitHub. <a href="manual.html?page=guides/troubleshooting">Guide de dépannage, en anglais</a>
+              Deux guides en anglais couvrent les problèmes courants : <a href="manual.html?page=guides/troubleshooting">les messages d’erreur</a> et <a href="manual.html?page=guides/why-not-learning">une IA qui n’apprend pas</a>. Pour le reste, <a href="https://github.com/benoitfragit/ppostudio-production/issues">posez votre question sur GitHub</a>.
             </p>
           </details>
         </div>
@@ -528,11 +531,11 @@ game.Step(static_cast&lt;int&gt;(key));
         </div>
       </section>
     </main>
-    <dialog id="zoom">
+    <dialog id="zoom" aria-label="Studio">
       <button aria-label="Close">×</button><img alt="" />
       <p></p>
     </dialog>
-    <dialog id="replay">
+    <dialog id="replay" aria-label="Film">
       <div class="mount"></div>
       <a class="project"></a>
       <button class="close">×</button>

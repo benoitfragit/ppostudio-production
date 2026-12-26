@@ -1,0 +1,19 @@
+{
+  "schema": "ppokit.graph/2",
+  "actor": {
+    "nodes": {
+      "room":   { "type": "input", "from": "observation.room" },
+      "layers": { "type": "mlp", "layers": 2, "width": 32, "activation": "tanh" },
+      "heater": { "type": "categorical_head" }
+    },
+    "edges": [ ["room", "layers"], ["layers", "heater"] ]
+  },
+  "critic": {
+    "nodes": {
+      "room":   { "type": "input", "from": "observation.room" },
+      "layers": { "type": "mlp", "layers": 2, "width": 32, "activation": "tanh" },
+      "value":  { "type": "value" }
+    },
+    "edges": [ ["room", "layers"], ["layers", "value"] ]
+  }
+}

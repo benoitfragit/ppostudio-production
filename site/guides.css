@@ -4,8 +4,7 @@
   --line: #253448;
   background: #080e17;
   color: #f2f6ff;
-  font:
-    16px/1.65 var(--sans);
+  font: 16px/1.65 var(--sans);
   scroll-padding-top: 20px;
 }
 * {
@@ -157,8 +156,7 @@ pre code {
 .dl,
 .copy-toolbar button {
   border-radius: 8px;
-  font:
-    700 14px var(--sans);
+  font: 700 14px var(--sans);
   cursor: pointer;
 }
 .dl {

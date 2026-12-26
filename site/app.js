@@ -4,7 +4,11 @@ const en =
   (
     new URLSearchParams(location.search).get("lang") || navigator.language
   ).startsWith("fr") === false;
-const t = (fr, english) => (en ? english : fr);
+// French sets a space that never breaks inside its quotes and before : ; ! ?
+const t = (fr, english) =>
+  en
+    ? english
+    : fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1");
 document.documentElement.lang = t("fr", "en");
 if (en) {
   document
@@ -24,19 +28,19 @@ function make(parent, tag, txt) {
 }
 const views = [
   [
-    "demo",
-    t("Entraînement", "Training"),
-    t(
-      "Suivez les récompenses et regardez votre agent jouer dans la même fenêtre.",
-      "Watch the reward curve and the agent playing side by side.",
-    ),
-  ],
-  [
     "studio-network",
     t("Réseau", "Network"),
     t(
       "Inspectez les couches et les connexions du réseau de l’acteur.",
       "Explore the layers and connections of the actor network.",
+    ),
+  ],
+  [
+    "demo",
+    t("Entraînement", "Training"),
+    t(
+      "Suivez les récompenses et regardez votre agent jouer dans la même fenêtre.",
+      "Watch the reward curve and the agent playing side by side.",
     ),
   ],
   [
@@ -97,8 +101,8 @@ const demos = [
     "flappy",
     t("Flappy en équipe", "Flappy team"),
     t(
-      "Deux oiseaux passent ensemble, sans se toucher",
-      "Two birds fly together and never touch",
+      "Deux oiseaux ont appris à voler ensemble",
+      "Two birds learned to fly together",
     ),
   ],
   [
@@ -234,8 +238,22 @@ function player(target) {
       "--pos",
       (100 * video.currentTime) / (video.duration || 1) + "%",
     );
+    slider.setAttribute(
+      "aria-valuetext",
+      Math.floor(video.currentTime) + t(" secondes", " seconds"),
+    );
     get("output").textContent =
       "0:" + String(Math.floor(video.currentTime)).padStart(2, "0");
+  };
+  // The arrow keys move by one second.
+  slider.onkeydown = (e) => {
+    const move = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[
+      e.key
+    ];
+    if (!move) return;
+    e.preventDefault();
+    slider.value = +slider.value + move;
+    slider.oninput();
   };
   slider.oninput = () => {
     wanted = false;
@@ -248,27 +266,30 @@ function player(target) {
     const [file, name, caption] = split ? opening : demos[index];
     sides.hidden = !split;
     const fallback = get(".fallback");
-    fallback.hidden = false;
+    fallback.hidden = true;
     const type = video.canPlayType("video/webm") ? ".webm" : ".mp4";
     fallback.href = "replays/" + file + type;
     fallback.textContent = t("Ouvrir la vidéo", "Open the video");
     video.poster = "replays/" + file + ".jpg";
-    video.onloadeddata = () => {
-      fallback.hidden = true;
+    video.onerror = () => {
+      fallback.hidden = false;
     };
     video.src = "replays/" + file + type;
     video.setAttribute("aria-label", name + " · " + caption);
     get("strong").textContent = name;
-    get(".deckhead span").textContent =
-      index + 1 + " / " + demos.length;
+    get(".deckhead span").textContent = index + 1 + " / " + demos.length;
     get(".legend").textContent = caption;
     wanted = autoplay;
     refresh();
     sync();
   }
-  get(".prev").onclick = () => load(index - 1, !reduced.matches);
-  get(".next").onclick = () => load(index + 1, !reduced.matches);
-  return { load, sync };
+  get(".prev").onclick = () => load(index - 1, wanted);
+  get(".next").onclick = () => load(index + 1, wanted);
+  const run = (on) => {
+    wanted = on;
+    sync();
+  };
+  return { load, sync, run };
 }
 const hero = player("#featured"),
   detailed = player("#replay .mount");
@@ -290,8 +311,8 @@ demos.forEach(([file, title, desc], i) => {
     loop: true,
     playsInline: true,
     preload: "none",
-    poster: "replays/" + file + ".jpg",
   });
+  preview.dataset.poster = "replays/" + file + ".jpg";
   for (const type of ["webm", "mp4"]) {
     const source = document.createElement("source");
     source.src = "replays/" + file + "." + type;
@@ -328,23 +349,46 @@ $("#ask").href =
   "&body=" +
   encodeURIComponent(
     t(
-      "Bonjour,\n\nMon entreprise ou mon nom :\nMon projet :\nTaille de l’équipe :\nDate prévue :\n\nMerci.",
-      "Hello,\n\nMy company or name:\nMy project:\nTeam size:\nPlanned date:\n\nThank you.",
+      "Bonjour,\n\nMon entreprise ou mon nom :\nMon projet, et le produit qui contiendra l’IA :\nNombre de développeurs :\nSystèmes visés (Windows, Linux, carte embarquée) :\nDate prévue :\n\nMerci.",
+      "Hello,\n\nMy company or name:\nMy project, and the product that will hold the AI:\nNumber of developers:\nTarget systems (Windows, Linux, embedded board):\nPlanned date:\n\nThank you.",
     ),
   );
+// The pictures below the first screen load after the page.
+addEventListener("load", () => {
+  for (const film of document.querySelectorAll("[data-poster]"))
+    film.poster = film.dataset.poster;
+});
 // The films of the advanced demonstrations play while they are on screen.
 const films = new IntersectionObserver(
   (seen) => {
     for (const { target, isIntersecting } of seen)
-      if (isIntersecting && !reduced.matches) target.play().catch(() => {});
+      if (isIntersecting && !still) target.play().catch(() => {});
       else target.pause();
   },
   { threshold: 0.4 },
 );
-for (const film of document.querySelectorAll(
+const looping = document.querySelectorAll(
   ".showroom video, .gallery video, .drawn video",
-))
-  films.observe(film);
+);
+const pause = $(".films");
+let still = reduced.matches;
+function turn() {
+  pause.textContent = still
+    ? t("Animer les vidéos", "Play the films")
+    : t("Figer les vidéos", "Pause the films");
+  for (const film of looping) {
+    films.unobserve(film);
+    if (still) film.pause();
+    else films.observe(film);
+  }
+}
+pause.hidden = false;
+pause.onclick = () => {
+  still = !still;
+  turn();
+  hero.run(!still);
+};
+turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
@@ -481,6 +525,9 @@ $("#older").onclick = () => {
       Catalog.pick(packages, "runtime", os);
     if (!app) return;
     $("#get").href = app.href;
+    // The file downloads, then the page shows what to do with it.
+    $("#get").onclick = () =>
+      setTimeout(() => (location.href = page + "#start"), 1500);
     button.textContent =
       t("Télécharger pour ", "Download for ") + Catalog.names[os];
     line.textContent = `v${app.version} · ${app.arch === "x64" ? 64 : 32} bits · ${Catalog.size(app.size, document.documentElement.lang)}`;

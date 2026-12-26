@@ -169,7 +169,7 @@ every N updates (the Studio's Probes tab); off without the section. A single age
 here: it is `curriculum.json`.
 
 A mistyped key is reported with a suggestion, for example
-`train.json: ppo.gama: unknown PPO parameter (did you mean 'gamma'?)`.
+`training.json: ppo.gama: unknown PPO parameter (did you mean 'gamma'?)`.
 
 ## A game in Python
 

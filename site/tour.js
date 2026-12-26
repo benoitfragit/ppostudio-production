@@ -8,12 +8,12 @@ document.documentElement.lang = lang;
 // French sets a space that never breaks inside its quotes and before : ; ! ?
 const t = (fr, en) =>
   lang === "fr"
-    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?])/g, "\u00a0$1")
+    ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1")
     : en;
 const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
 const pages = {
   start: {
-    title: t("Partir de zéro", "Start from zero"),
+    title: t("Débuter", "Get started"),
     intro: t(
       "Voyez d’abord une IA apprendre, sans écrire de code. Puis suivez la création d’un jeu et de son IA, depuis un dossier vide.",
       "First watch an AI learn, without writing any code. Then follow a game and its AI being made from an empty folder.",
@@ -77,7 +77,10 @@ const pages = {
             ],
             film: "scratch-code",
             link: [
-              t("Suivre le tutoriel complet (en anglais)", "Follow the complete tutorial"),
+              t(
+                "Suivre le tutoriel complet (en anglais)",
+                "Follow the complete tutorial",
+              ),
               at("manual", "&page=tutorials/from-scratch"),
             ],
           },
@@ -108,7 +111,10 @@ const pages = {
             ),
             film: "scratch-result",
             link: [
-              t("Suivre le tutoriel complet (en anglais)", "Follow the complete tutorial"),
+              t(
+                "Suivre le tutoriel complet (en anglais)",
+                "Follow the complete tutorial",
+              ),
               at("manual", "&page=tutorials/from-scratch"),
             ],
           },
@@ -487,7 +493,15 @@ function film(parent, name, title) {
 }
 const main = document.querySelector("main");
 main.replaceChildren();
-if (page.eyebrow) node(main, "small", page.eyebrow);
+if (page.eyebrow) {
+  // An advanced demonstration is one of the examples.
+  link(
+    main,
+    [t("← Tous les exemples", "← All the examples"), at("example")],
+    "all",
+  );
+  node(main, "small", page.eyebrow);
+}
 node(main, "h1", page.title);
 node(main, "p", page.intro, "intro");
 const hop = node(main, "nav", "", "hop");

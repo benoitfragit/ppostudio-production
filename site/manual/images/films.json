@@ -1,0 +1,166 @@
+{
+ "car-racing/before-after": [
+  1230,
+  400
+ ],
+ "first-agent/before-after": [
+  900,
+  485
+ ],
+ "from-scratch/code-environment": [
+  1100,
+  560
+ ],
+ "from-scratch/code-visualiser": [
+  1100,
+  560
+ ],
+ "from-scratch/curriculum": [
+  960,
+  638
+ ],
+ "from-scratch/network-actor": [
+  900,
+  592
+ ],
+ "from-scratch/network-critic": [
+  900,
+  592
+ ],
+ "from-scratch/play-narrow": [
+  400,
+  400
+ ],
+ "from-scratch/play-open": [
+  400,
+  400
+ ],
+ "from-scratch/settings": [
+  960,
+  389
+ ],
+ "from-scratch/starbot-before-after": [
+  832,
+  444
+ ],
+ "from-scratch/train": [
+  860,
+  573
+ ],
+ "from-scratch-team/team-before-after": [
+  884,
+  464
+ ],
+ "from-scratch-team/team-code-environment": [
+  1100,
+  560
+ ],
+ "from-scratch-team/team-mappo": [
+  920,
+  430
+ ],
+ "from-scratch-team/team-network-actor": [
+  900,
+  519
+ ],
+ "from-scratch-team/team-network-critic": [
+  900,
+  519
+ ],
+ "from-scratch-team/team-play": [
+  420,
+  420
+ ],
+ "from-scratch-team/team-selfish": [
+  884,
+  464
+ ],
+ "from-scratch-team/team-training": [
+  860,
+  526
+ ],
+ "gallery/flappy": [
+  460,
+  260
+ ],
+ "gallery/lander": [
+  460,
+  260
+ ],
+ "gallery/pong": [
+  460,
+  260
+ ],
+ "gallery/robot": [
+  460,
+  260
+ ],
+ "gallery/starbot": [
+  460,
+  260
+ ],
+ "gallery/starteam": [
+  460,
+  260
+ ],
+ "python-games/flappy-learning": [
+  880,
+  404
+ ],
+ "python-games/flappy-studio": [
+  900,
+  563
+ ],
+ "python-games/flappy-two-birds": [
+  588,
+  546
+ ],
+ "sort-parts/line": [
+  640,
+  467
+ ],
+ "storm/before-after": [
+  680,
+  212
+ ],
+ "storm/erase": [
+  520,
+  332
+ ],
+ "storm/memory": [
+  520,
+  332
+ ],
+ "storm/network-actor": [
+  800,
+  450
+ ],
+ "storm/network-critic": [
+  800,
+  450
+ ],
+ "storm/transplant": [
+  520,
+  332
+ ],
+ "storm/with-without": [
+  680,
+  212
+ ],
+ "walking-robot/robot-limps": [
+  520,
+  260
+ ],
+ "walking-robot/robot-runs": [
+  520,
+  260
+ ],
+ "walking-robot/robot-three-gaits": [
+  480,
+  458
+ ],
+ "walking-robot/robot-walks": [
+  520,
+  260
+ ]
+}

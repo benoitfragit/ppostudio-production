@@ -33,7 +33,7 @@ here. Allow one hour. Do [From scratch](from-scratch.md) first: what it explains
 The finished files are in [examples/storm](../../examples/storm). Its page has [a version you can
 play](https://benoitfragit.github.io/ppostudio-production/example.html?game=storm): try to beat the pilot.
 
-You need [PPOStudio installed](first-agent.md), with its `bin` folder in `PATH`, CMake and a C++ compiler. Step 10 also
+You need the [C++ SDK of PPOStudio](../../downloads.html), with its `bin` folder in `PATH` ([how](quickstart.md)), CMake and a C++ compiler. Step 10 also
 needs Python 3 and a C compiler. Make an empty folder named `storm`, and open a terminal in it.
 
 ## 1. The idea: what a memory changes

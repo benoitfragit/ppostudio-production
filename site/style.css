@@ -184,6 +184,10 @@ small {
 .release a:hover {
   color: var(--mint);
 }
+/* The film keeps its place while the script loads. */
+#featured {
+  min-height: calc((min(1200px, 100vw - 48px) - 64px) * 0.528 * 0.5625 + 139px);
+}
 .deck {
   position: relative;
   overflow: hidden;
@@ -359,7 +363,7 @@ small {
   border-radius: 10px;
 }
 .tabs button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 15px;
   border-radius: 7px;
   color: var(--muted);
@@ -392,12 +396,18 @@ small {
   bottom: 14px;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   background: #1d2d3c;
   color: white;
   font-size: 21px;
+}
+/* The pictures of the tabs have several heights: the page does not move. */
+.shot img {
+  aspect-ratio: 1280/674;
+  object-fit: cover;
+  object-position: top;
 }
 .shot:hover span {
   background: #35495c;
@@ -444,7 +454,7 @@ small {
   width: 100%;
   aspect-ratio: 16/9;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #141820;
   outline: 0 solid var(--mint);
 }
@@ -814,12 +824,25 @@ dialog .close,
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   background: #1d2d3c;
   color: white;
   font-size: 24px;
+}
+#zoom {
+  padding: 64px 12px 12px;
+}
+@media (max-width: 760px) {
+  /* The picture keeps its size and slides, to be read. */
+  #zoom img {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: 62vh;
+    max-height: none;
+  }
 }
 #replay {
   width: min(850px, 96%);
@@ -831,6 +854,14 @@ dialog .close,
 }
 #replay .deckhead {
   padding-right: 70px;
+}
+.films {
+  min-height: 44px;
+  color: #d5e1ec;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: #4a5d70;
+  text-underline-offset: 4px;
 }
 #replay .close {
   top: 4px;
@@ -897,6 +928,8 @@ dialog .close,
   }
   #featured {
     order: 1;
+    min-height: calc((100vw - 36px) * 0.5625 + 139px);
+    margin-bottom: 14px;
   }
   .flow,
   .split,
@@ -961,14 +994,14 @@ dialog .close,
   }
   pre {
     padding: 18px;
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 @media (max-width: 480px) {
   .sides span {
     margin-left: 6px;
     padding: 4px 7px;
-    font-size: 13px;
+    font-size: 14px;
     white-space: nowrap;
   }
   .hero .actions .big {

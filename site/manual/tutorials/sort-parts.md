@@ -28,8 +28,27 @@ write the game: its files are in the SDK, and we open them one by one. Allow 45 
 | [10](#10-put-it-behind-a-real-camera) | | export it in C |
 | [11](#11-your-own-images) | | know what to change for your own problem |
 
-You need [PPOStudio installed](first-agent.md), version 2.2 or later, with its `bin` folder in `PATH`, CMake and a C++ compiler.
+**You need**, once:
+
+- **the C++ SDK of PPOStudio**, version 2.2 or later, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+  home folder;
+- **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
+
 A graphics card is not needed: everything runs on the processor.
+
+In **each new terminal**, first type the line that lets it find the programs of PPOStudio. On Linux:
+
+```sh
+export PATH="$HOME/ppostudio/bin:$PATH"
+```
+
+On Windows, open **Developer PowerShell for VS 2022** from the Start menu (it also finds `cmake`), then type:
+
+```powershell
+$env:Path = "$HOME\ppostudio\bin;$env:Path"
+```
+
+Check that it works: `ppokit-run --help` must print the list of its commands.
 
 ## 1. An image is a list of numbers
 
@@ -55,7 +74,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostu
 cmake --build build --config Release
 ```
 
-On Windows, copy the folder with the file explorer, and give your own path to `CMAKE_PREFIX_PATH`.
+On Windows, the same lines work in Developer PowerShell.
 
 Two libraries appear beside `project.json`: the line (`conveyor_environment`) and its picture (`conveyor_visualiser`). You can
 also open this folder in Studio: **Open project**, then `project.json`.
@@ -248,9 +267,17 @@ Train each copy the same way, with `--fresh` to start from zero:
 
 ```sh
 ppokit-run train --project ../conveyor_dense --updates 60 --fresh
+ppokit-run train --project ../conveyor_photo --updates 60 --fresh
 ```
 
 Then give both copies the same exam of 1,000 games, without `--best`, because neither passes the 95 % gate:
+
+```sh
+ppokit-run eval --project ../conveyor_dense --suite conveyor_confirmation
+ppokit-run eval --project ../conveyor_photo --suite conveyor_confirmation
+```
+
+`not passed` is expected here, and it is the result, not an error. We obtained:
 
 | Network | All parts | Defects |
 |---|---|---|
@@ -273,8 +300,8 @@ cc -std=c99 -O2 conveyor_test.c -o conveyor_test -lm
 ```
 
 The test program plays recorded pictures through the C code and compares each decision with the original network: they must be
-identical. `conveyor_report.md` gives the memory it needs: here 550 KB of constants. The code follows MISRA C rules, with the exceptions listed in
-the report. [Ship your agent](../guides/ship-your-agent.md) explains how to call it.
+identical. `conveyor_report.md` gives the memory it needs: here 550 KB of constants. The code is checked against MISRA C:2012 with cppcheck,
+with the deviations listed in the report. [Ship your agent](../guides/ship-your-agent.md) explains how to call it.
 
 **This is a game, not a machine.** Real parts have dirt, reflections and overlaps that our drawn camera does not. Before a
 real line, train on pictures close to the real ones, test on many real parts, and keep a safety that does not depend on the AI.

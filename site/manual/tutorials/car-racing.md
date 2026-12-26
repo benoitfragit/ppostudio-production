@@ -29,7 +29,7 @@ Studio](https://benoitfragit.github.io/ppostudio-production/example.html?game=ap
 
 ## 1. Install the game
 
-You need Python 3.10 to 3.13, and [PPOStudio installed](first-agent.md), with its `bin` folder in `PATH`. Make an empty
+You need Python 3.10 to 3.13, and [PPOStudio installed](../../downloads.html), with its `bin` folder in `PATH` ([how](quickstart.md)). Make an empty
 folder named `apex`, open a terminal in it, and type:
 
 ```sh

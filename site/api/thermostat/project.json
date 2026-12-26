@@ -1,0 +1,5 @@
+{
+  "schema": "ppokit.project/1",
+  "name": "thermostat",
+  "program": { "executable": "thermostat", "train": [] }
+}

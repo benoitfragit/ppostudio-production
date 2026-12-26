@@ -8,8 +8,14 @@ written in plain C. No knowledge of machine learning is needed. The training its
 
 ![Left: the untrained paddle stays in a corner and misses. Right: after 800 updates it returns every ball.](../images/first-agent/before-after.gif)
 
-You need PPOStudio installed ([how](../../downloads.html)),
-CMake and a C++ compiler. The pictures come from Linux; the window is the same on Windows.
+**You need**, once:
+
+- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+  home folder;
+- **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
+
+Start Studio with `$HOME/ppostudio/bin/ppokit-studio` in a terminal, or a double-click on `bin\ppokit-studio.exe` on Windows. Allow about 30 minutes. The
+pictures come from Linux; the window is the same on Windows.
 
 | Step | You will |
 |---|---|
@@ -45,18 +51,19 @@ a Pong of your own, whose rules you can change.
 
 ## 1. Create the project
 
-Start `ppokit-studio` and click **New project**. Choose **Pong**, type the name `mypong`, choose a
-folder, then click **Create**.
+Start `ppokit-studio` and click **New project**. Choose **Pong** and type the name `mypong`.
+In **Folder**, replace the last word, PPOStudio, with `agents`: on Windows, PPOStudio is the folder of the program
+itself. Then click **Create**.
 
 ![The New project form: the Pong card is selected, the name is mypong](../images/first-agent/create.png)
 
 ## 2. Build the game once
 
 The game is a small C++ library. The Studio opens the new project on **Overview**, which says **Not
-built yet**. Open a terminal (PowerShell on Windows) and type these three lines, with your own folders:
+built yet**. Open a terminal (on Windows, **Developer PowerShell for VS 2022**, in the Start menu: it finds `cmake`) and type these three lines, with your own folders:
 
 ```sh
-cd "/home/you/mypong"
+cd "/home/you/agents/mypong"
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="/home/you/ppostudio"
 cmake --build build --config Release
 ```
@@ -231,11 +238,12 @@ cd ..
 ppokit-run export --project mypong --output pong_policy.h
 ```
 
-If the terminal does not find `ppokit-run`, write its full path: `$HOME/ppostudio/bin/ppokit-run`.
+If the terminal does not find `ppokit-run`, write its full path: `$HOME/ppostudio/bin/ppokit-run`, or
+`& "$HOME\ppostudio\bin\ppokit-run.exe"` in PowerShell.
 
 Two more files appear, a test and a report. They are for [embedded boards](../guides/ship-your-agent.md#on-an-embedded-board): leave them.
 
-Using it takes three steps: describe the game, ask, move.
+Using it takes three steps: describe the game, ask, move. This is the heart of it, do not type it yet:
 
 ```c
 #define POLICY_IMPLEMENTATION
@@ -254,14 +262,127 @@ static int ask_agent(policy_state* agent, game const* g)
 
 Call `policy_reset(&agent)` at the start of each game, then `ask_agent` once per step.
 
-`pong_game.c` is a complete game built around this function, in
-about 110 lines. Copy it beside `pong_policy.h`, then:
+Here is a complete game built around this function. Create the file `pong_game.c` beside `pong_policy.h`, and paste this:
+
+```c
+/* A small Pong, played by the agent of pong_policy.h.
+ * pong_game: watch one game.  pong_game 1000: play 1000 games and count. */
+#define POLICY_IMPLEMENTATION
+#include "pong_policy.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+/* The rules, copied from task.hpp. The court goes from 0 to 1, y upwards. */
+#define SPEED 0.025f      /* DefaultBallSpeed */
+#define PADDLE_SPEED 0.04f
+#define PADDLE_HALF 0.1f  /* PaddleHalfWidth */
+#define RADIUS 0.02f      /* BallRadius */
+#define GOAL 5            /* GoalHits */
+
+typedef struct { float x, y, vx, vy, paddle; int hits, missed; } game;
+
+static float between(float low, float high) { return low + (high - low) * (float)rand() / (float)RAND_MAX; }
+
+static float clamp(float v, float low, float high) { return v < low ? low : v > high ? high : v; }
+
+static void launch(game* g, float side, float up)
+{
+    float const length = sqrtf(side * side + up * up);
+    g->vx = SPEED * side / length;
+    g->vy = SPEED * up / length;
+}
+
+static void restart(game* g)
+{
+    g->paddle = 0.5f;
+    g->x = between(0.1f, 0.9f);
+    g->y = between(0.6f, 0.9f);
+    g->hits = g->missed = 0;
+    launch(g, between(-0.5f, 0.5f), -1.0f);
+}
+
+/* move: 0 left, 1 stay, 2 right */
+static void step(game* g, int move)
+{
+    g->paddle = clamp(g->paddle + (float)(move - 1) * PADDLE_SPEED, PADDLE_HALF, 1 - PADDLE_HALF);
+    g->x += g->vx;
+    g->y += g->vy;
+    if (g->x < RADIUS) { g->x = 2 * RADIUS - g->x; g->vx = -g->vx; }
+    if (g->x > 1 - RADIUS) { g->x = 2 * (1 - RADIUS) - g->x; g->vx = -g->vx; }
+    if (g->y > 1 - RADIUS) { g->y = 2 * (1 - RADIUS) - g->y; g->vy = -g->vy; }
+    if (g->y <= RADIUS && g->vy < 0) { /* the ball is at the bottom: hit or missed? */
+        float const offset = (g->x - g->paddle) / (PADDLE_HALF + RADIUS);
+        float side;
+        if (fabsf(offset) > 1) { g->missed = 1; return; }
+        ++g->hits;
+        g->y = 2 * RADIUS - g->y;
+        side = clamp(0.7f * offset + between(-0.4f, 0.4f), -0.7f, 0.7f);
+        launch(g, side, sqrtf(1 - side * side));
+    }
+}
+
+static int ask_agent(policy_state* agent, game const* g)
+{
+    /* Same numbers, same order, same scale as Observe() in task.hpp. */
+    float observation[POLICY_OBSERVATION_SIZE] = {
+        2 * g->x - 1, 2 * g->y - 1, g->vx / SPEED, g->vy / SPEED, 2 * g->paddle - 1};
+    float action[POLICY_ACTION_SIZE];
+    policy_act(agent, observation, action);
+    return (int)action[0]; /* 0 left, 1 stay, 2 right */
+}
+
+static void draw(game const* g)
+{
+    int row, column;
+    clock_t const until = clock() + CLOCKS_PER_SEC / 40;
+    printf("\nreturns %d / %d\n", g->hits, GOAL);
+    for (row = 11; row >= 0; --row) {
+        putchar('|');
+        for (column = 0; column < 40; ++column)
+            putchar(row == (int)(g->y * 12) && column == (int)(g->x * 40) ? 'O' : ' ');
+        puts("|");
+    }
+    printf("%*s========\n", 1 + (int)((g->paddle - PADDLE_HALF) * 40), "");
+    fflush(stdout);
+    while (clock() < until) { } /* wait 1/40 of a second */
+}
+
+int main(int argc, char** argv)
+{
+    int const games = argc > 1 ? atoi(argv[1]) : 1;
+    int played, won = 0;
+    long steps = 0, moves = 0;
+    srand(1); /* change this number to play other games */
+    for (played = 0; played < games; ++played) {
+        game g;
+        policy_state agent;
+        restart(&g);
+        policy_reset(&agent); /* at the start of each game */
+        while (!g.missed && g.hits < GOAL) {
+            int const move = ask_agent(&agent, &g); /* once per step */
+            step(&g, move);
+            ++steps;
+            moves += move != 1;
+            if (argc < 2) draw(&g);
+        }
+        won += g.hits == GOAL;
+    }
+    printf("won %d of %d, moved on %.0f %% of the steps\n", won, games, steps ? 100.0 * moves / steps : 0.0);
+    return 0;
+}
+```
+
+Then build it and play:
 
 ```sh
 cc -std=c99 -O2 pong_game.c -o pong_game -lm
 ./pong_game          # watch one game in the terminal
 ./pong_game 1000     # play 1000 games
 ```
+
+You see the ball, and the paddle that waits under it:
 
 ```
 returns 4 / 5
@@ -271,14 +392,14 @@ returns 4 / 5
                ========
 ```
 
-(The picture is shortened.) The two agents of this page, over 1000 games:
+(The picture is shortened.) The two agents of this page, over 1000 games. The last digits may change with your computer:
 
 ```
 won 1000 of 1000, moved on 83 % of the steps     the first agent
 won 989 of 1000, moved on 14 % of the steps      the calm agent
 ```
 
-On Windows, in a Developer Command Prompt: `cl /O2 pong_game.c`, then `pong_game 1000`.
+On Windows, in Developer PowerShell: `cl /O2 pong_game.c`, then `.\pong_game 1000`.
 
 **The one rule to remember:** give the agent the same numbers, in the same order and on the same
 scale, as during training. A mistake here gives no error, only an agent that plays badly.

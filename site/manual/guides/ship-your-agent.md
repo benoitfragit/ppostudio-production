@@ -8,12 +8,16 @@ standard headers of C, allocates nothing, and plays the deterministic action
 (the most likely one), as `ppokit-run play` does. It is written for small processors too:
 see [On an embedded board](#on-an-embedded-board).
 
+**You need** a trained project, a C compiler, and 15 minutes. This page uses the `mypong` project of the
+[quickstart](../tutorials/quickstart.md): do it first, 10 minutes. Type every command in the folder `mypong`, in a terminal that finds
+`ppokit-run` ([how](../tutorials/quickstart.md)).
+
 ```sh
 ppokit-run export --project . --output pong_policy.h
 ```
 
 ```
-Exported ./checkpoints/policy.ppokit (task 'mypong', 5 observations, 1 actions) to pong_policy.h.
+Exported ./checkpoints/best/policy.ppokit (task 'mypong', 5 observations, 1 actions) to pong_policy.h.
 Use it: #define POLICY_IMPLEMENTATION in one source file, include the header, then policy_reset(&state) and policy_act(&state, observation, action).
 Memory: 5392 bytes of constants, 4 per agent, 292 of arrays on the stack. Details: pong_policy_report.md.
 Check it on the machine that will run it: pong_policy_test.c.
@@ -64,7 +68,7 @@ int policy_act(policy_state* state, const float* observation, float* action);   
 ## In your loop
 
 Feed the observation exactly as `task.hpp` computes it during training. For the Pong
-template, positions are in [-1, 1] and velocities in units of the default ball speed.
+template, positions are in [-1, 1] and velocities in units of the default ball speed. Create `game.c` beside `pong_policy.h`:
 
 ```c
 #define POLICY_IMPLEMENTATION
@@ -99,11 +103,11 @@ step 2: paddle -0.16, move 0
 step 3: paddle -0.24, move 0
 ```
 
-The ball is to the left and falling: the paddle goes left. With MSVC: `cl /O2 game.c`
-(no `-lm`). Keep one `policy_state` per agent; a team exports the actor one agent runs.
+The ball is to the left and falling: the paddle goes left. On Windows, in Developer PowerShell
+for VS 2022: `cl /O2 game.c` (no `-lm`), then `.\game`. Keep one `policy_state` per agent; a team exports the actor one agent runs.
 
-A complete game driven by the exported agent, about 110 lines of C:
-`pong_game.c`, explained in
+A complete game driven by the exported agent, to paste and play:
+`pong_game.c`, in
 [Your first agent, step 7](../tutorials/first-agent.md#7-put-the-agent-in-your-program-in-plain-c).
 
 ## When the agent refuses
@@ -160,8 +164,8 @@ Nothing to turn on: every export is written this way.
    ```
 3. **Write your own safety rule** around the agent, by hand, and decide what to do when it refuses.
 
-The code follows MISRA C:2012, the coding rules of embedded C. The tests of PPOStudio check exports that use
-every block with cppcheck and its MISRA addon, and accept only these deviations:
+The code is checked against MISRA C:2012, the coding rules of embedded C, with cppcheck and its MISRA addon. The tests of
+PPOStudio check exports that use every block, and accept only these deviations:
 
 | Rule | Why |
 |---|---|
@@ -194,10 +198,10 @@ To check your own export, with cppcheck and Python installed:
 
 ```sh
 cppcheck --addon=misra --std=c99 --platform=unix32 --enable=all --inconclusive --quiet --suppress=missingIncludeSystem \
-  --suppress=checkersReport --suppress=unusedFunction -DPOLICY_IMPLEMENTATION -DPOLICY_TEST_NO_MAIN agent_test.c
+  --suppress=checkersReport --suppress=unusedFunction -DPOLICY_IMPLEMENTATION -DPOLICY_TEST_NO_MAIN pong_policy_test.c
 ```
 
-cppcheck does not cover every rule: a project that needs compliance runs its own tool on the file.
+It must report rules 2.5, 8.9 and 21.6 only. cppcheck does not cover every rule: a project that needs compliance runs its own tool on the file.
 
 **The code is not certified.** A certification (DO-178C, ISO 26262...) covers a whole product, and no tool
 can prove that a network decides well on every observation.
@@ -228,11 +232,11 @@ Its actions equal those of the network library **bit for bit** when:
 - with `-fno-builtin` for GCC. Without it, GCC computes a function of a value it knows in advance, `tanhf(0.3f)` for
   instance, and rounds it better than the C library: the last bit of a very small network may change.
 
-`Tools/tests/export/policy_export_tests.cpp` proves it, compiling each header with
+The tests of PPOStudio check it for each version, compiling each header with
 `cc -std=c99 -pedantic -Wall -Wextra -Werror` and comparing the actions, clipped as above, with the library on
 hundreds of seeded observations, for: a Gaussian, a categorical and a recurrent policy;
 every vector block; conv1d, conv2d and pool2d with every padding; every set block; and the
-actor of the BluePatrol attention network (nine agents, sets of red and blue tracks).
+actor of an attention network for a team of nine agents.
 
 ## Limits
 

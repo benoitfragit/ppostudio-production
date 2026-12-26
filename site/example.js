@@ -6,11 +6,7 @@ const order = Object.keys(examples);
 const game = (id) => at("example", "&game=" + id);
 function wall() {
   describe();
-  node(
-    root,
-    "small",
-    t("14 projets, 14 IA entraînées", "14 projects, 14 trained AIs"),
-  );
+  node(root, "small", t("Exemples", "Examples"));
   node(root, "h1", t("Apprenez par l’exemple", "Learn by example"));
   node(
     root,
@@ -279,8 +275,139 @@ function playStorm() {
     node(proof, "div", "", "actions"),
     t("Refaire tout cela chez vous", "Do all this at home"),
     at("learn", "#lesson/storm"),
-    "cta",
+    "outline",
   );
+}
+// What to install and what to type, on each system.
+function atHome(id, it) {
+  const run = node(root, "section", "", "topic");
+  run.id = "run";
+  node(run, "h2", t("Lancez-le chez vous", "Run it at home"));
+  if (id === "pong") {
+    node(run, "p", it.runText, "intro");
+    shells(
+      run,
+      '"$HOME/ppostudio/bin/ppokit-studio"',
+      '& "$HOME\\ppostudio\\bin\\ppokit-studio.exe"',
+      french,
+    );
+    return;
+  }
+  node(
+    run,
+    "p",
+    it.python
+      ? t(
+          "Il vous faut l’application PPOStudio et Python 3.10 à 3.13. Le jeu s’installe dans le dossier de l’exemple seulement.",
+          "You need the PPOStudio application and Python 3.10 to 3.13. The game installs in the folder of the example only.",
+        )
+      : t(
+          "Il vous faut le SDK C++, CMake et un compilateur.",
+          "You need the C++ SDK, CMake and a compiler.",
+        ),
+    "intro",
+  );
+  const list = node(run, "ol", "", "ideas");
+  for (const text of [
+    t(
+      "Installez PPOStudio : le dossier extrait doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
+      "Install PPOStudio: the extracted folder must be called ppostudio and be in your home folder.",
+    ),
+    t(
+      `Extrayez ${id}.zip dans votre dossier personnel. Vous devez obtenir un dossier ${id} qui contient project.json.`,
+      `Extract ${id}.zip in your home folder. You must get a folder ${id} that holds project.json.`,
+    ),
+    it.python
+      ? t(
+          "Ouvrez un terminal (PowerShell sous Windows) et lancez ces commandes.",
+          "Open a terminal (PowerShell on Windows) and run these commands.",
+        )
+      : t(
+          "Ouvrez un terminal (sous Windows, « Developer PowerShell for VS 2022 ») et lancez ces commandes.",
+          "Open a terminal (on Windows, “Developer PowerShell for VS 2022”) and run these commands.",
+        ),
+  ])
+    node(list, "li", text);
+  const actions = node(run, "div", "", "actions");
+  link(
+    actions,
+    it.python
+      ? t("Installer PPOStudio", "Install PPOStudio")
+      : t("Installer le SDK", "Install the SDK"),
+    at("downloads"),
+    "outline",
+  );
+  link(
+    actions,
+    t("Télécharger le ZIP", "Download the ZIP"),
+    "examples/" + id + ".zip",
+    "outline",
+  ).download = "";
+  if (!it.python)
+    link(
+      actions,
+      t("Installer CMake et un compilateur", "Install CMake and a compiler"),
+      at("learn", "#lesson/pong/3"),
+      "outline",
+    );
+  else
+    link(
+      actions,
+      t("Installer Python", "Install Python"),
+      at("learn", "#lesson/flappy/1"),
+      "outline",
+    );
+  const extra = it.python
+    ? t(
+        "Sous Ubuntu ou Debian, si la commande venv échoue : sudo apt install python3-venv",
+        "On Ubuntu or Debian, if the venv command fails: sudo apt install python3-venv",
+      )
+    : id === "walker" &&
+      t(
+        "Il faut aussi une connexion internet : la première commande cmake télécharge MuJoCo et GLFW. Sous Linux, tapez d’abord : sudo apt install xorg-dev",
+        "You also need an internet connection: the first cmake command downloads MuJoCo and GLFW. On Linux, first type: sudo apt install xorg-dev",
+      );
+  if (extra) node(run, "p", extra);
+  const configure =
+    'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"';
+  const build = "cmake --build build --config Release";
+  const launch = it.run.split("\n").filter((line) => line !== build);
+  const usesTools = launch.some((line) => line.startsWith("ppokit-"));
+  const [linux, windows] = [
+    [
+      `cd "$HOME/${id}"`,
+      usesTools && 'export PATH="$HOME/ppostudio/bin:$PATH"',
+      ...(it.python
+        ? [
+            "python3 -m venv .venv",
+            ".venv/bin/python -m pip install " + it.python,
+          ]
+        : [configure, build]),
+      ...launch,
+    ],
+    [
+      `cd "$HOME\\${id}"`,
+      usesTools && '$env:Path = "$HOME\\ppostudio\\bin;$env:Path"',
+      ...(it.python
+        ? [
+            "python -m venv .venv",
+            ".\\.venv\\Scripts\\python.exe -m pip install " + it.python,
+          ]
+        : [configure, build]),
+      ...launch.map((line) => line.replace(/^\.\/(\w+)/, ".\\$1.exe")),
+    ],
+  ].map((lines) => lines.filter(Boolean).join("\n"));
+  shells(run, linux, windows, french);
+  if (it.lesson)
+    link(
+      node(run, "div", "", "actions"),
+      t(
+        "Bloqué ? Le tutoriel explique chaque étape",
+        "Stuck? The tutorial explains every step",
+      ),
+      at("learn", "#lesson/" + id),
+      "outline",
+    );
 }
 async function page(id) {
   const it = examples[id];
@@ -300,8 +427,6 @@ async function page(id) {
   const video = moving(box, it.film, it.name);
   video.controls = true;
   onScreen.observe(video);
-  if (id === "storm") playStorm();
-  drawing(id, it);
   const trio = node(root, "div", "", "trio");
   for (const [title, text] of [
     [t("Elle voit", "It sees"), it.sees],
@@ -332,6 +457,8 @@ async function page(id) {
     node(cell, "span", text);
   });
 
+  if (id === "storm") playStorm();
+  drawing(id, it);
   const learns = node(root, "section", "", "topic");
   learns.id = "curve";
   node(learns, "h2", t("Regardez-la apprendre", "Watch it learn"));
@@ -378,28 +505,7 @@ async function page(id) {
       french,
     );
   });
-  if (it.run) {
-    const run = node(root, "section", "", "topic");
-    node(run, "h2", t("Lancez-le chez vous", "Run it at home"));
-    node(
-      run,
-      "p",
-      it.runText ||
-        t(
-          "Téléchargez PPOStudio et le ZIP de l’exemple, puis ouvrez un terminal dans son dossier.",
-          "Download PPOStudio and the ZIP of the example, then open a terminal in its folder.",
-        ),
-      "intro",
-    );
-    const build = it.build
-      ? 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"\ncmake --build build --config Release\n'
-      : it.python
-        ? `python3 -m venv .venv\n.venv/bin/python -m pip install ${it.python}\n`
-        : id === "walker"
-          ? 'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"\n'
-          : "";
-    codeBlock(run, build + it.run, "Terminal", french);
-  }
+  if (it.run) atHome(id, it);
   exportedCode(root, id);
   const result = node(root, "section", "", "topic");
   node(result, "h2", t("Le résultat mesuré", "The measured result"));
@@ -424,7 +530,12 @@ async function page(id) {
   else {
     link(
       actions,
-      t("Télécharger le ZIP", "Download the ZIP"),
+      id === "pong"
+        ? t(
+            "Télécharger la configuration (ZIP)",
+            "Download the configuration (ZIP)",
+          )
+        : t("Télécharger le ZIP", "Download the ZIP"),
       "examples/" + id + ".zip",
       "cta",
     ).download = "";

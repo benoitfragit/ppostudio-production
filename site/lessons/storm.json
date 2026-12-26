@@ -4,20 +4,20 @@
     "The storm · Give an AI a memory"
   ],
   "summary": [
-    "Entraînez un vaisseau à voler dans le noir grâce à un LSTM, retirez-lui sa mémoire, puis ouvrez-la. Il faut le SDK, CMake 3.21 ou plus récent et un compilateur C++17. La lecture de la mémoire demande aussi Python 3 et gcc.",
-    "Train a ship to fly in the dark with an LSTM, take its memory away, then open it. You’ll need the SDK, CMake 3.21 or newer and a C++17 compiler. Reading the memory also needs Python 3 and gcc."
+    "Entraînez un vaisseau à voler dans le noir grâce à une mémoire, retirez-la-lui, puis regardez ce qu’elle contient. Il faut le SDK de PPOStudio, l’archive storm.zip, CMake 3.21 ou plus récent et un compilateur C++17. La lecture de la mémoire demande aussi Python 3 et un compilateur C.",
+    "Train a ship to fly in the dark with a memory, take it away, then look at what it holds. You’ll need the PPOStudio SDK, the archive storm.zip, CMake 3.21 or newer and a C++17 compiler. Reading the memory also needs Python 3 and a C compiler."
   ],
   "steps": [
     {
       "title": ["Jouer, puis comprendre", "Play, then understand"],
       "body": [
-        "Un éclair montre trois passages, puis il fait noir. Prenez les commandes : vous verrez pourquoi il faut une mémoire.",
-        "A flash shows three gaps, then it is dark. Take the controls: you will see why a memory is needed."
+        "Un vaisseau traverse un canyon la nuit. Un éclair montre trois passages, puis il fait noir. Prenez les commandes : vous verrez pourquoi il faut une mémoire. Rien à installer pour cette étape.",
+        "A ship crosses a canyon at night. A flash shows three gaps, then it is dark. Take the controls: you will see why a memory is needed. Nothing to install for this step."
       ],
       "play": true,
       "check": [
-        "Vous savez dire ce qui manque à l’IA sans LSTM : dans le noir, rien de ce qu’elle voit ne dit où passer.",
-        "You can say what the AI without an LSTM is missing: in the dark, nothing it sees says where to go."
+        "Vous savez dire ce qui manque à l’IA sans LSTM : dans le noir, rien de ce qu’elle reçoit ne dit où passer.",
+        "You can say what the AI without an LSTM is missing: in the dark, nothing it receives says where to go."
       ],
       "instructions": [
         [
@@ -32,40 +32,94 @@
           "Revenez sur « Avec LSTM » et effacez sa mémoire juste après un éclair.",
           "Go back to “With an LSTM” and erase its memory just after a flash."
         ]
+      ],
+      "words": [
+        [
+          ["LSTM", "LSTM"],
+          [
+            "Un bloc du réseau qui garde des nombres d’un instant à l’autre : c’est la mémoire de l’IA.",
+            "A block of the network that keeps numbers from one moment to the next: it is the memory of the AI."
+          ]
+        ]
       ]
     },
     {
       "title": [
-        "Repérer le projet et le compiler",
-        "Locate the project and build it"
+        "Installer et compiler le projet",
+        "Install and build the project"
       ],
       "body": [
-        "Extrayez storm.zip et ouvrez un terminal dans storm, à côté de project.json. Les commandes cherchent le SDK dans $HOME/ppostudio.",
-        "Extract storm.zip and open a terminal in storm, beside project.json. The commands look for the SDK in $HOME/ppostudio."
+        "Ce jeu est écrit en C++ : il faut le compiler une fois, c’est-à-dire le traduire en fichiers que l’ordinateur peut exécuter. Les commandes cherchent le SDK dans le dossier ppostudio de votre dossier personnel.",
+        "This game is written in C++: you must build it once, that is, translate it into files that the computer can run. The commands look for the SDK in the folder ppostudio of your home folder."
       ],
-      "code": "export PATH=\"$HOME/ppostudio/bin:$PATH\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
-      "windows": "$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
+      "code": "cd \"$HOME/storm\"\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
+      "windows": "cd \"$HOME\\storm\"\n$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
       "file": "CMakeLists.txt",
       "check": [
-        "Les bibliothèques storm_environment et storm_visualiser sont à côté de project.json.",
-        "The storm_environment and storm_visualiser libraries are beside project.json."
+        "Le texte se termine par « Built target storm_libraries » sous Linux, sans erreur sous Windows. Trois bibliothèques sont apparues à côté de project.json : storm_environment, storm_visualiser et ppokit_graph_network.",
+        "The text ends with “Built target storm_libraries” on Linux, without an error on Windows. Three libraries have appeared beside project.json: storm_environment, storm_visualiser and ppokit_graph_network."
       ],
       "instructions": [
         [
-          "Compilez une seule fois. Gardez ce terminal pour la suite.",
-          "Build once. Keep this terminal for the next steps."
+          "Installez le SDK, qui contient aussi l’application. Si le dossier ppostudio vient de l’application seule, supprimez-le d’abord. Installez ensuite les outils : sudo apt install cmake g++ sous Ubuntu ou Debian ; Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
+          "Install the SDK, which also holds the application. If the folder ppostudio comes from the application alone, delete it first. Then install the tools: sudo apt install cmake g++ on Ubuntu or Debian; Visual Studio 2022 with “Desktop development with C++” on Windows."
         ],
         [
-          "Vous préférez tout écrire vous-même ? Le guide complet part d’un dossier vide : Documentation, « Donner une mémoire : le LSTM ».",
-          "You prefer to write everything yourself? The complete guide starts from an empty folder: Documentation, “Give a memory: LSTM”."
+          "Extrayez storm.zip dans votre dossier personnel. Sous Windows, avec « Extraire tout », remplacez la destination proposée par C:\\Users\\votre-nom. Vous devez obtenir un dossier storm qui contient project.json.",
+          "Extract storm.zip in your home folder. On Windows, with “Extract All”, replace the suggested destination with C:\\Users\\your-name. You must get a folder storm that holds project.json."
+        ],
+        [
+          "Ouvrez un terminal (« Developer PowerShell for VS 2022 » sous Windows) et tapez les commandes ci-dessous. La première ligne cmake prépare la compilation, la seconde la fait. Gardez cette fenêtre pour toute la suite.",
+          "Open a terminal (“Developer PowerShell for VS 2022” on Windows) and type the commands below. The first cmake line prepares the build, the second one does it. Keep this window for all the next steps."
+        ]
+      ],
+      "sdk": true,
+      "words": [
+        [
+          ["compiler", "build"],
+          [
+            "Traduire le code C++ en bibliothèques, des fichiers .so sous Linux et .dll sous Windows.",
+            "To translate the C++ code into libraries, files in .so on Linux and .dll on Windows."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          [
+            "« Could not find a package configuration file provided by \"PPOStudio\" »",
+            "“Could not find a package configuration file provided by \"PPOStudio\"”"
+          ],
+          [
+            "CMake ne trouve pas le SDK. Vérifiez que ppostudio, dans votre dossier personnel, contient les dossiers bin, include et lib. S’il n’a pas include, c’est l’application seule : installez le SDK. Supprimez ensuite le dossier build et recommencez.",
+            "CMake does not find the SDK. Check that ppostudio, in your home folder, holds the folders bin, include and lib. If it has no include, it is the application alone: install the SDK. Then delete the folder build and start again."
+          ]
+        ],
+        [
+          [
+            "« ppokit-run: command not found », ou un message équivalent sous Windows",
+            "“ppokit-run: command not found”, or a similar message on Windows"
+          ],
+          [
+            "Le terminal ne trouve pas PPOStudio. Vérifiez que le dossier ppostudio de votre dossier personnel contient directement bin, puis retapez les commandes de cette étape. Elles sont à refaire dans chaque nouveau terminal.",
+            "The terminal does not find PPOStudio. Check that the folder ppostudio in your home folder holds bin directly, then type the commands of this step again. They are needed in each new terminal."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "Écrire ce jeu depuis un dossier vide (en anglais)",
+            "Write this game from an empty folder"
+          ],
+          "manual.html?page=tutorials/storm-lstm"
         ]
       ]
     },
     {
       "title": ["Trouver la nuit dans le code", "Find the night in the code"],
       "body": [
-        "L’IA reçoit sept nombres à chaque pas. L’éclair ne dure qu’un pas sur dix-huit : le reste du temps, les trois passages valent zéro.",
-        "The AI gets seven numbers at each step. The flash lasts one step out of eighteen: the rest of the time, the three gaps are zero."
+        "L’IA reçoit sept nombres à chaque pas : la place et la vitesse du vaisseau, la distance du prochain mur, puis la lumière et trois passages. L’éclair ne dure qu’un pas sur dix-huit : le reste du temps, les quatre derniers valent zéro.",
+        "The AI gets seven numbers at each step: the place and speed of the ship, the distance to the next wall, then the light and three gaps. The flash lasts one step out of eighteen: the rest of the time, the last four are zero."
       ],
       "file": "environment.cpp",
       "check": [
@@ -74,8 +128,8 @@
       ],
       "instructions": [
         [
-          "Dans environment.cpp, lisez la fonction Show : repérez light, puis les zéros.",
-          "In environment.cpp, read the Show function: find light, then the zeros."
+          "Dans environment.cpp, cherchez la fonction Show. La ligne light dit quand il y a un éclair ; plus bas, les passages sont remplacés par 0 quand il fait noir.",
+          "In environment.cpp, look for the function Show. The line light says when there is a flash; below, the gaps are replaced by 0 when it is dark."
         ],
         [
           "Dans task.json, retrouvez les trois groupes ship, wall et flash.",
@@ -85,63 +139,127 @@
           "Remarquez que world reçoit tous les murs. Il sert au dessin, jamais à l’IA.",
           "Notice that world gets all the walls. It is for the picture, never for the AI."
         ]
+      ],
+      "words": [
+        [
+          ["pas", "step"],
+          [
+            "Un instant du jeu : l’IA voit, décide, et le vaisseau avance. Il y en a dix par seconde dans la fenêtre.",
+            "One moment of the game: the AI sees, decides, and the ship moves on. The window shows ten a second."
+          ]
+        ],
+        [
+          ["observation", "observation"],
+          [
+            "Les nombres que l’IA reçoit à chaque pas pour décider.",
+            "The numbers that the AI gets at each step to decide."
+          ]
+        ]
       ]
     },
     {
       "title": ["Placer le LSTM dans Studio", "Place the LSTM in Studio"],
       "body": [
-        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
-        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
+        "Le réseau est le « cerveau » qui s’entraîne. Celui de l’exemple est déjà prêt : cette étape est facultative et vous apprend à le dessiner vous-même. Regardez le film, puis faites pareil. Touchez une étape du film pour aller à ce moment.",
+        "The network is the “brain” that is trained. The one of the example is ready: this step is optional and teaches you to draw it yourself. Watch the film, then do the same. Pick a step of the film to go to that moment."
       ],
       "network": true,
       "file": "network.json",
       "check": [
-        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
-        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
+        "Sous le dessin, Studio affiche « Ready to train. ». Un message orange dit au contraire ce qui manque.",
+        "Below the drawing, Studio shows “Ready to train.”. An orange message tells you instead what is missing."
       ],
       "instructions": [
         [
-          "Ouvrez le projet avec ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
-          "Open the project with ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
+          "Lancez Studio avec la commande ci-dessous et ouvrez la page « Network ». Partez d’un endroit vide du dessin, tirez un cadre autour de tous les blocs et appuyez sur Suppr, dans « Actor » puis dans « Critic ». Laissez « Observers » tel quel : il envoie l’image à la fenêtre du jeu.",
+          "Start Studio with the command below and open the page “Network”. Start from an empty place of the drawing, pull a box around all the blocks and press Delete, in “Actor” then in “Critic”. Leave “Observers” as it is: it sends the picture to the window of the game."
         ],
         [
-          "Ne donnez au LSTM que flash et wall : c’est tout ce qui mérite d’être retenu.",
-          "Give the LSTM only flash and wall: this is all that is worth keeping."
+          "Faites glisser les blocs depuis « + Add block » ; un double-clic ouvre leurs réglages. Dans le LSTM, nommé memory, ne faites entrer que flash et wall : c’est tout ce qui mérite d’être retenu.",
+          "Drag the blocks from “+ Add block”; a double-click opens their settings. Into the LSTM, named memory, feed only flash and wall: this is all that is worth keeping."
         ],
         [
-          "Reliez ship directement au Concat « now » : ce qui se voit toujours contourne la mémoire.",
-          "Wire ship straight to the Concat “now”: what is always visible goes around the memory."
+          "Reliez ship directement au Concat nommé now, un bloc qui met des nombres bout à bout. Ce qui se voit toujours n’a pas besoin de passer par la mémoire.",
+          "Wire ship straight to the Concat named now, a block that puts numbers end to end. What is always visible does not need to go through the memory."
         ],
-        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
+        [
+          "Enregistrez avec Ctrl+S, puis fermez Studio pour retrouver le terminal.",
+          "Save with Ctrl+S, then close Studio to get the terminal back."
+        ]
+      ],
+      "code": "ppokit-studio .",
+      "words": [
+        [
+          ["acteur (Actor)", "actor"],
+          [
+            "Le réseau qui choisit les actions. C’est lui que l’on garde à la fin.",
+            "The network that chooses the actions. It is the one you keep at the end."
+          ]
+        ],
+        [
+          ["critique (Critic)", "critic"],
+          [
+            "Le réseau qui estime les points encore à venir. Il conseille l’acteur, seulement pendant l’entraînement.",
+            "The network that estimates the points still to come. It advises the actor, only during training."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          ["Le dessin ne ressemble plus à rien", "The drawing is a mess"],
+          [
+            "Annulez avec Ctrl+Z. Vous pouvez aussi fermer Studio sans enregistrer, ou reprendre network.json dans l’archive ZIP.",
+            "Undo with Ctrl+Z. You can also close Studio without saving, or take network.json from the ZIP archive again."
+          ]
+        ],
+        [
+          [
+            "Un bloc se déplace au lieu d’être entouré",
+            "A block moves instead of being selected"
+          ],
+          [
+            "Le cadre doit partir d’un endroit vide. Annulez avec Ctrl+Z et recommencez depuis un coin du dessin, en bas à droite des blocs.",
+            "The box must start from an empty place. Undo with Ctrl+Z and start again from a corner of the drawing, below and to the right of the blocks."
+          ]
+        ]
       ]
     },
     {
       "title": ["Comprendre les trois portes", "Understand the three gates"],
       "body": [
-        "Le LSTM garde une liste de nombres d’un pas à l’autre. À chaque pas, trois petites portes décident quoi oublier, quoi ajouter et quoi dire. Personne ne les programme : l’entraînement les règle.",
-        "The LSTM keeps a list of numbers from one step to the next. At each step, three small gates decide what to forget, what to add and what to say. Nobody programs them: the training sets them."
+        "Le LSTM garde une liste de nombres d’un pas à l’autre. À chaque pas, trois « portes », de petits calculs, décident quoi oublier, quoi ajouter et quoi dire au reste du réseau. Personne ne les programme : l’entraînement les règle.",
+        "The LSTM keeps a list of numbers from one step to the next. At each step, three “gates”, small calculations, decide what to forget, what to add and what to tell the rest of the network. Nobody programs them: the training sets them."
       ],
       "image": "storm-cell.png",
       "check": [
-        "Vous distinguez les poids, appris une fois pour toutes, et la mémoire, remise à zéro au début de chaque partie.",
-        "You can tell the weights, learned once and for all, from the memory, which is reset at the start of each game."
+        "Vous distinguez les poids, appris pendant l’entraînement, et la mémoire, remise à zéro au début de chaque partie.",
+        "You can tell the weights, learned during the training, from the memory, which is reset at the start of each game."
       ],
       "instructions": [
         [
-          "Suivez le schéma de gauche à droite : l’ancienne mémoire, ce qu’on oublie, ce qu’on ajoute, la nouvelle mémoire.",
+          "Suivez le schéma de gauche à droite : l’ancienne mémoire (Memory), ce qu’on oublie (Forget gate), ce qu’on ajoute (Input gate), la nouvelle mémoire (New memory).",
           "Follow the diagram from left to right: the old memory, what is forgotten, what is added, the new memory."
         ],
         [
           "Imaginez l’éclair : la porte d’entrée (Input gate) s’ouvre pour écrire les trois passages.",
           "Picture the flash: the input gate opens to write the three gaps."
         ]
+      ],
+      "words": [
+        [
+          ["poids", "weights"],
+          [
+            "Les nombres internes du réseau, réglés par l’entraînement. Ils ne changent plus quand l’IA joue.",
+            "The inner numbers of the network, set by the training. They no longer change when the AI plays."
+          ]
+        ]
       ]
     },
     {
       "title": ["Régler jusqu’où il apprend", "Set how far back it learns"],
       "body": [
-        "sequence_length est le réglage qui compte. L’entraînement ne cherche les causes que sur ce nombre de pas : il doit dépasser ce qu’il faut retenir.",
-        "sequence_length is the setting that matters. The training only looks for causes over this number of steps: it must be longer than what must be remembered."
+        "Pour apprendre, PPOStudio découpe les parties en morceaux, et ne relie une cause à son effet qu’à l’intérieur d’un morceau. sequence_length est la longueur de ces morceaux : elle doit dépasser le nombre de pas à retenir.",
+        "To learn, PPOStudio cuts the games into pieces, and only links a cause to its effect inside one piece. sequence_length is the length of these pieces: it must be longer than the number of steps to remember."
       ],
       "image": "storm-sequence.png",
       "file": "training.json",
@@ -151,43 +269,91 @@
       ],
       "instructions": [
         [
-          "Dans training.json, trouvez sequence_length : 32. Il faut retenir 18 pas.",
-          "In training.json, find sequence_length: 32. There are 18 steps to remember."
+          "Dans training.json, trouvez sequence_length : 32. Le vaisseau doit retenir 18 pas : l’éclair et le dernier mur tiennent dans le même morceau.",
+          "In training.json, find sequence_length: 32. The ship must remember 18 steps: the flash and the last wall fit in the same piece."
         ],
         [
-          "Lisez le graphique : chaque point est un entraînement complet.",
-          "Read the chart: each dot is a complete training."
+          "Lisez le graphique : chaque point est un entraînement complet, la barre est leur moyenne. Avec 8, le vaisseau ne passe que 2 ou 3 murs sur 12.",
+          "Read the chart: each dot is a complete training, the bar is their average. With 8, the ship passes only 2 or 3 walls out of 12."
         ]
       ]
     },
     {
       "title": ["Entraîner le pilote", "Train the pilot"],
       "body": [
-        "Quarante mises à jour prennent environ 40 secondes sur un ordinateur à quatre processeurs. Si aucune ligne ne dit new BEST, relancez la même commande : elle continue.",
-        "Forty updates take about 40 seconds on a computer with four processors. If no line says new BEST, run the same command again: it goes on."
+        "Le pilote joue, puis se corrige, et recommence 40 fois. Cela prend environ une minute sur un ordinateur à quatre processeurs.",
+        "The pilot plays, then corrects itself, and starts again 40 times. It takes about a minute on a computer with four processors."
       ],
       "code": "ppokit-run train --project . --updates 40 --history-every 2",
       "curve": true,
       "check": [
-        "Une ligne storm_validation affiche « passed, new BEST », souvent entre les mises à jour 20 et 35.",
-        "A storm_validation line shows “passed, new BEST”, often between updates 20 and 35."
+        "Au moins une ligne storm_validation affiche « passed, new BEST ». Chez nous, c’est aux mises à jour 20 et 35.",
+        "At least one storm_validation line shows “passed, new BEST”. On our computer, it is at updates 20 and 35."
       ],
       "instructions": [
         [
-          "Lancez l’entraînement et suivez arrived.rate : c’est la part des trajets complets.",
-          "Start the training and follow arrived.rate: it is the share of complete flights."
+          "Lancez l’entraînement. Toutes les cinq mises à jour, une ligne « evaluation 'storm_validation' » donne le résultat de 256 parties.",
+          "Start the training. Every five updates, a line “evaluation 'storm_validation'” gives the result of 256 games."
         ],
         [
-          "Le score peut retomber à la fin. Ce n’est pas grave : le meilleur pilote est gardé sous le nom BEST.",
-          "The score may drop at the end. It does not matter: the best pilot is kept as BEST."
+          "Suivez arrived.rate, la part des trajets complets : 0,95 veut dire 95 sur 100, et c’est le seuil de réussite.",
+          "Follow arrived.rate, the share of complete flights: 0.95 means 95 out of 100, and this is the pass mark."
+        ],
+        [
+          "Le score peut retomber à la fin, et la dernière ligne afficher « not passed ». Ce n’est pas grave : le meilleur pilote est gardé sous le nom BEST.",
+          "The score may drop at the end, and the last line show “not passed”. It does not matter: the best pilot is kept as BEST."
+        ]
+      ],
+      "words": [
+        [
+          ["mise à jour (update)", "update"],
+          [
+            "Un tour d’entraînement : le pilote joue 16 384 pas, puis le réseau est corrigé d’après les points obtenus.",
+            "One round of training: the pilot plays 16,384 steps, then the network is corrected from the points it got."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          ["Aucune ligne n’affiche « new BEST »", "No line shows “new BEST”"],
+          [
+            "Les calculs diffèrent un peu d’un ordinateur à l’autre. Relancez la même commande : elle continue pour 40 mises à jour de plus.",
+            "Calculations differ a little from one computer to another. Run the same command again: it goes on for 40 more updates."
+          ]
+        ],
+        [
+          [
+            "« the project 'storm' is not built yet »",
+            "“the project 'storm' is not built yet”"
+          ],
+          [
+            "Les bibliothèques du jeu manquent. Copiez les lignes que le message affiche, elles compilent le projet.",
+            "The libraries of the game are missing. Copy the lines that the message shows, they build the project."
+          ]
+        ],
+        [
+          ["« trained for another network »", "“trained for another network”"],
+          [
+            "Le réseau a changé depuis un entraînement précédent. Ajoutez --fresh à la commande : l’ancien entraînement est rangé dans checkpoints/archive et le nouveau part de zéro.",
+            "The network changed since an earlier training. Add --fresh to the command: the former training goes to checkpoints/archive and the new one starts from nothing."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "L’agent n’apprend pas ? Guide en anglais",
+            "The agent does not learn? Guide"
+          ],
+          "manual.html?page=guides/why-not-learning"
         ]
       ]
     },
     {
       "title": ["Passer l’examen et regarder", "Take the exam and watch"],
       "body": [
-        "1 024 parties qu’il n’a jamais vues. La fenêtre du film nécessite un écran.",
-        "1,024 games it has never seen. The window needs a display."
+        "Le pilote passe un examen de 1 024 parties qu’il n’a jamais vues. Vous enregistrez ensuite des vols pour les regarder ; la fenêtre du lecteur demande un écran.",
+        "The pilot takes an exam of 1,024 games it has never seen. You then record flights to watch them; the window of the player needs a screen."
       ],
       "code": "ppokit-run eval --project . --suite storm_confirmation --best\nppokit-run eval --project . --suite storm_validation --best --replay\nppokit-viewer --view storm_visualiser --replay checkpoints/evaluation_storm_validation.ppkr --replay-rate 10",
       "films": [
@@ -202,25 +368,45 @@
       ],
       "file": "eval/storm_confirmation.json",
       "check": [
-        "L’examen affiche « passed ». Dans la fenêtre, le vaisseau tourne avant de voir le mur.",
-        "The exam shows “passed”. In the window, the ship turns before the wall is lit."
+        "L’examen affiche « passed ». Dans la fenêtre, le vaisseau tourne dans le noir vers le bon passage. Les murs y restent un peu visibles pour vous ; l’IA, elle, ne les voit que pendant l’éclair.",
+        "The exam shows “passed”. In the window, the ship turns towards the right gap in the dark. The walls stay faintly visible for you; the AI only sees them during the flash."
       ],
       "instructions": [
         [
-          "Lancez l’examen final avec le meilleur pilote.",
-          "Run the final exam with the best pilot."
+          "Lancez la première commande : l’examen final du meilleur pilote.",
+          "Run the first command: the final exam of the best pilot."
         ],
         [
-          "Enregistrez quelques vols, puis ouvrez-les dans le lecteur.",
-          "Record a few flights, then open them in the player."
+          "Lancez la deuxième : elle rejoue 256 parties et les enregistre dans le fichier evaluation_storm_validation.ppkr.",
+          "Run the second one: it plays 256 games and records them in the file evaluation_storm_validation.ppkr."
+        ],
+        [
+          "Lancez la troisième pour ouvrir l’enregistrement. Barre d’espace : pause. Flèches gauche et droite : image par image. Fermez la fenêtre pour continuer.",
+          "Run the third one to open the recording. Space bar: pause. Left and right arrows: one picture at a time. Close the window to go on."
+        ]
+      ],
+      "trouble": [
+        [
+          ["« no BEST policy yet »", "“no BEST policy yet”"],
+          [
+            "Aucun examen n’a été réussi pendant l’entraînement. Relancez la commande de l’étape précédente.",
+            "No exam was passed during the training. Run the command of the previous step again."
+          ]
+        ],
+        [
+          ["« GLFW: Failed to initialize »", "“GLFW: Failed to initialize”"],
+          [
+            "Le terminal n’a pas accès à un écran. Les deux premières commandes n’en ont pas besoin ; pour la troisième, il faut un ordinateur avec un bureau.",
+            "The terminal has no access to a screen. The first two commands do not need one; for the third, you need a computer with a desktop."
+          ]
         ]
       ]
     },
     {
       "title": ["Lui retirer sa mémoire", "Take its memory away"],
       "body": [
-        "Refaites le même entraînement avec un réseau identique, où une couche ordinaire remplace le LSTM. C’est la seule façon de savoir s’il sert vraiment.",
-        "Run the same training with an identical network, where an ordinary layer replaces the LSTM. It is the only way to know whether it is really useful."
+        "Comment savoir si la mémoire sert vraiment ? Refaites le même entraînement avec un réseau identique, où une couche ordinaire, qui ne retient rien, remplace le LSTM.",
+        "How do you know whether the memory is really useful? Run the same training with an identical network, where an ordinary layer, which keeps nothing, replaces the LSTM."
       ],
       "code": "cmake -E copy_directory . ../storm_without\ncmake -E copy without_lstm/network.json ../storm_without/network.json\nppokit-run train --project ../storm_without --updates 40 --fresh\nppokit-run eval --project ../storm_without --suite storm_confirmation",
       "file": "without_lstm/network.json",
@@ -236,25 +422,29 @@
       ],
       "image": "storm-learning.png",
       "check": [
-        "L’examen affiche « not passed » et arrived.rate 0. Nos cinq essais donnent tous le même résultat, et un réseau plus gros n’y change rien.",
-        "The exam shows “not passed” and arrived.rate 0. Our five tries all give the same result, and a larger network changes nothing."
+        "L’examen affiche « not passed » et arrived.rate 0 : c’est le résultat attendu, pas une panne. Nos cinq essais donnent tous 0, et un réseau plus gros n’y change rien.",
+        "The exam shows “not passed” and arrived.rate 0: this is the expected result, not a failure of the program. Our five tries all give 0, and a larger network changes nothing."
       ],
       "instructions": [
         [
-          "Copiez le projet à côté, remplacez son réseau, puis entraînez-le.",
-          "Copy the project beside it, replace its network, then train it."
+          "Les deux premières commandes copient le projet dans storm_without, à côté, et y mettent l’autre réseau. Votre premier pilote reste intact.",
+          "The first two commands copy the project to storm_without, beside it, and put the other network there. Your first pilot stays untouched."
         ],
         [
-          "Comparez les deux network.json : seul le bloc memory change.",
-          "Compare the two network.json files: only the memory block changes."
+          "Les deux suivantes entraînent la copie, puis lui font passer l’examen. --fresh veut dire : repartir de zéro.",
+          "The next two train the copy, then give it the exam. --fresh means: start from nothing."
+        ],
+        [
+          "Comparez network.json et without_lstm/network.json : seul le bloc memory change, dans l’acteur et dans le critique.",
+          "Compare network.json and without_lstm/network.json: only the memory block changes, in the actor and in the critic."
         ]
       ]
     },
     {
       "title": ["Lire dans sa mémoire", "Read its memory"],
       "body": [
-        "Exportez le pilote en C : sa mémoire devient un tableau de 64 nombres que votre programme peut lire. read_memory.py y retrouve la place des passages, dans le noir.",
-        "Export the pilot to C: its memory becomes an array of 64 numbers that your program can read. read_memory.py finds the place of the gaps in it, in the dark."
+        "La commande export écrit le pilote en langage C. Sa mémoire devient un tableau de 64 nombres, que votre programme peut lire. Le script read_memory.py y retrouve la place des passages, en plein noir.",
+        "The export command writes the pilot in C. Its memory becomes an array of 64 numbers, which your program can read. The script read_memory.py finds the place of the gaps in it, in the dark."
       ],
       "code": "ppokit-run export --project . --output agent.h\ngcc -std=c99 -O2 -shared -fPIC pilot.c -o pilot.so -lm\npython3 -m venv .venv\n.venv/bin/python -m pip install numpy\n.venv/bin/python read_memory.py",
       "file": "read_memory.py",
@@ -269,25 +459,51 @@
         ]
       ],
       "check": [
-        "« Reading the memory » affiche une erreur moyenne bien plus petite que celle d’une réponse au hasard.",
-        "“Reading the memory” shows an average error much smaller than the one of a guess."
+        "Sous « Reading the memory », l’erreur moyenne est environ dix fois plus petite que celle d’une réponse donnée sans la mémoire : chez nous, 0,02 à 0,04 contre 0,34.",
+        "Under “Reading the memory”, the average error is about ten times smaller than that of a guess without the memory: on our computer, 0.02 to 0.04 against 0.34."
       ],
       "instructions": [
         [
-          "Exportez, compilez avec gcc, puis lancez le script. Sous Windows, compilez pilot.c en pilot.dll : nous ne l’avons pas essayé.",
-          "Export, build with gcc, then run the script. On Windows, build pilot.c as pilot.dll: we have not tried it."
+          "Sous Linux, lancez les commandes : exporter, compiler avec gcc, installer numpy dans un dossier .venv du projet, puis lire la mémoire. Si python3 -m venv échoue sous Ubuntu ou Debian : sudo apt install python3-venv",
+          "On Linux, run the commands: export, build with gcc, install numpy in a folder .venv of the project, then read the memory. If python3 -m venv fails on Ubuntu or Debian: sudo apt install python3-venv"
+        ],
+        [
+          "Sous Windows, après l’export, ouvrez « x64 Native Tools Command Prompt » depuis le menu Démarrer, tapez cd %USERPROFILE%\\storm, puis cl /O2 /LD pilot.c /Fe:pilot.dll. Nous n’avons pas essayé cette étape sous Windows.",
+          "On Windows, after the export, open “x64 Native Tools Command Prompt” from the Start menu, type cd %USERPROFILE%\\storm, then cl /O2 /LD pilot.c /Fe:pilot.dll. We have not tried this step on Windows."
         ],
         [
           "Dans le film, les cadres verts viennent de cette lecture, pas du jeu.",
           "In the film, the green frames come from this reading, not from the game."
+        ]
+      ],
+      "windows": "ppokit-run export --project . --output agent.h\n# Now build pilot.dll (instruction 2), then come back here:\npython -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install numpy\n.\\.venv\\Scripts\\python.exe read_memory.py",
+      "trouble": [
+        [
+          [
+            "« pilot.so: cannot open shared object file »",
+            "“pilot.so: cannot open shared object file”"
+          ],
+          [
+            "La bibliothèque n’a pas été compilée. Relancez la ligne gcc dans le dossier storm et lisez son message.",
+            "The library was not built. Run the gcc line again in the folder storm and read its message."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "Mettre un agent dans votre programme (en anglais)",
+            "Put an agent in your program"
+          ],
+          "manual.html?page=guides/ship-your-agent"
         ]
       ]
     },
     {
       "title": ["L’effacer, puis l’échanger", "Erase it, then exchange it"],
       "body": [
-        "Deux expériences du même script prouvent que le pilote suit sa mémoire, et rien d’autre.",
-        "Two experiments of the same script prove that the pilot follows its memory, and nothing else."
+        "Le script de l’étape précédente a aussi fait deux expériences. Elles montrent que, dans le noir, le pilote suit sa mémoire.",
+        "The script of the previous step also ran two experiments. They show that, in the dark, the pilot follows its memory."
       ],
       "file": "read_memory.py",
       "films": [
@@ -309,44 +525,77 @@
         ]
       ],
       "check": [
-        "Mémoire effacée : moins de 4 murs en moyenne sur 12. Mémoire d’un autre : il suit les passages de l’autre vaisseau, pas les siens.",
-        "Memory erased: fewer than 4 walls out of 12 on average. Memory of another: it follows the gaps of the other ship, not its own."
+        "Mémoire effacée après l’éclair : autour de 4 murs passés sur 12, contre 12 normalement. Effacée juste avant : presque aucun effet, car l’éclair la remplit de nouveau. Mémoire d’un autre : le vaisseau vole vers les passages de l’autre.",
+        "Memory erased after the flash: around 4 walls passed out of 12, against 12 normally. Erased just before: almost no effect, because the flash fills it again. Memory of another: the ship flies to the gaps of the other one."
       ],
       "instructions": [
         [
-          "Relisez les lignes « Memory erased » et « Memory transplanted » du script.",
-          "Read the lines “Memory erased” and “Memory transplanted” of the script again."
+          "Relisez la ligne « Memory erased » : la mémoire est mise à zéro juste après le deuxième éclair.",
+          "Read the line “Memory erased” again: the memory is set to zero just after the second flash."
         ],
         [
-          "Dans read_memory.py, changez le pas où erase agit, et devinez le résultat avant de lancer.",
-          "In read_memory.py, change the step at which erase acts, and guess the result before you run it."
+          "Puis « Memory transplanted » : un vaisseau reçoit la mémoire d’un autre, qui a vu d’autres passages.",
+          "Then “Memory transplanted”: a ship gets the memory of another one, which saw other gaps."
+        ],
+        [
+          "Dans la fonction erase de read_memory.py, remplacez STEPS_PER_WALL + 1 par STEPS_PER_WALL - 1 : l’effacement a lieu juste avant l’éclair. Devinez le résultat, puis relancez le script.",
+          "In the function erase of read_memory.py, replace STEPS_PER_WALL + 1 with STEPS_PER_WALL - 1: the memory is erased just before the flash. Guess the result, then run the script again."
         ]
-      ]
+      ],
+      "code": ".venv/bin/python read_memory.py",
+      "windows": ".\\.venv\\Scripts\\python.exe read_memory.py"
     },
     {
       "title": ["Savoir quand s’en servir", "Know when to use it"],
       "body": [
-        "Une seule question : avec ce que l’IA voit maintenant, pourriez-vous jouer ? Si oui, une mémoire ne fait que ralentir l’entraînement.",
-        "One question: with what the AI sees now, could you play? If you could, a memory only makes the training slower."
+        "Posez-vous une seule question : avec ce que l’IA voit maintenant, pourriez-vous jouer ? Si oui, elle n’a pas besoin de mémoire, et un réseau simple s’entraîne plus vite.",
+        "Ask yourself one question: with what the AI sees now, could you play? If you could, it needs no memory, and a simple network trains faster."
       ],
-      "code": "ppokit-run train --project . --updates 40 --fresh",
+      "code": "ppokit-run train --project . --updates 40 --fresh\nppokit-run eval --project . --suite storm_confirmation --best",
       "file": "network.json",
       "check": [
-        "Vous savez choisir : tout est visible, un MLP ; quelque chose a disparu, un GRU d’abord, puis un LSTM.",
-        "You know how to choose: everything is visible, an MLP; something has disappeared, a GRU first, then an LSTM."
+        "Avec gru, l’examen affiche aussi « passed ». Vous savez choisir : tout est visible, un MLP ; quelque chose a disparu, un GRU d’abord, puis un LSTM.",
+        "With gru, the exam shows “passed” too. You know how to choose: everything is visible, an MLP; something has disappeared, a GRU first, then an LSTM."
       ],
       "instructions": [
         [
-          "Essayez « gru » à la place de « lstm » dans network.json, deux fois : ici, il réussit aussi bien avec moins de poids.",
-          "Try “gru” instead of “lstm” in network.json, twice: here, it does as well with fewer weights."
+          "Essayez un autre bloc de mémoire, plus léger : dans network.json, remplacez « lstm » par « gru », aux deux endroits, enregistrez, puis lancez les commandes. L’ancien entraînement est rangé dans checkpoints/archive.",
+          "Try another memory block, a lighter one: in network.json, replace “lstm” with “gru”, in both places, save, then run the commands. The former training goes to checkpoints/archive."
         ],
         [
-          "Donnez d’abord à l’IA ce que le jeu sait déjà, comme une vitesse : c’est plus simple qu’une mémoire.",
-          "First give the AI what the game already knows, such as a speed: it is simpler than a memory."
+          "Pour vos projets, donnez d’abord à l’IA ce que le programme sait déjà, comme une vitesse : c’est plus simple qu’une mémoire.",
+          "For your projects, first give the AI what the program already knows, such as a speed: it is simpler than a memory."
         ],
         [
-          "Dans votre programme, gardez un policy_state par agent et appelez policy_reset au début de chaque épisode.",
-          "In your program, keep one policy_state for each agent and call policy_reset at the start of each game."
+          "Si vous utilisez le pilote exporté en C, gardez un policy_state par agent et appelez policy_reset au début de chaque partie. Sinon, il vole avec les souvenirs de la partie d’avant.",
+          "If you use the pilot exported to C, keep one policy_state for each agent and call policy_reset at the start of each game. Otherwise it flies with the memories of the game before."
+        ]
+      ],
+      "words": [
+        [
+          ["MLP", "MLP"],
+          [
+            "Le bloc ordinaire, sans mémoire : des couches de calcul qui ne connaissent que le présent.",
+            "The ordinary block, without a memory: layers of calculation that only know the present."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          ["« no BEST policy yet »", "“no BEST policy yet”"],
+          [
+            "Relancez l’entraînement sans --fresh : il continue pour 40 mises à jour de plus.",
+            "Run the training again without --fresh: it goes on for 40 more updates."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "Tout le tutoriel de l’orage, avec les mesures (en anglais)",
+            "The whole storm tutorial, with the measurements"
+          ],
+          "manual.html?page=tutorials/storm-lstm"
         ]
       ]
     }

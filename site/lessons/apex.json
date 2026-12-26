@@ -4,54 +4,106 @@
     "Apex · Learn to drive a racing car"
   ],
   "summary": [
-    "Prenez un jeu de course de Gymnasium, entraînez son pilote, puis testez-le sur 64 circuits inédits. Il faut Python 3.10 à 3.13 et PPOStudio. Rien à compiler, sauf l’export en C à la fin.",
-    "Take a racing game of Gymnasium, train its driver, then test it on 64 unseen circuits. You’ll need Python 3.10 to 3.13 and PPOStudio. Nothing to build, except the C export at the end."
+    "Prenez un jeu de course existant, entraînez son pilote, puis testez-le sur 64 circuits inédits. Il faut l’application PPOStudio, l’archive apex.zip et Python, de la version 3.10 à la version 3.13. Rien à compiler, sauf pour la dernière étape, facultative.",
+    "Take an existing racing game, train its driver, then test it on 64 unseen circuits. You’ll need the PPOStudio application, the archive apex.zip and Python, from version 3.10 to version 3.13. Nothing to build, except for the last step, which is optional."
   ],
   "steps": [
     {
-      "title": ["Repérer le projet", "Locate the project"],
-      "body": [
-        "Gardez le même terminal pour toutes les commandes. PPOStudio est extrait dans $HOME/ppostudio.",
-        "Use the same terminal for every command. PPOStudio is extracted in $HOME/ppostudio."
+      "title": [
+        "Préparer le terminal et le projet",
+        "Get the terminal and the project ready"
       ],
-      "code": "export PATH=\"$HOME/ppostudio/bin:$PATH\"\nppokit-run --help",
-      "windows": "$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\nppokit-run --help",
+      "body": [
+        "Un projet est un dossier qui réunit le jeu, le réseau et les réglages. Celui-ci est complet. Il reste à dire au terminal où il se trouve, et où se trouve PPOStudio.",
+        "A project is a folder that holds the game, the network and the settings. This one is complete. You only have to tell the terminal where it is, and where PPOStudio is."
+      ],
+      "code": "cd \"$HOME/apex\"\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\nppokit-run --help\npython3 --version",
+      "windows": "cd \"$HOME\\apex\"\n$env:Path = \"$HOME\\ppostudio\\bin;$env:Path\"\nppokit-run --help\npython --version",
       "file": "project.json",
       "check": [
-        "Le champ environment désigne game.py.",
-        "The environment field points to game.py."
+        "ppokit-run affiche la liste de ses commandes, de train à export. Python affiche un numéro de version entre 3.10 et 3.13.",
+        "ppokit-run prints the list of its commands, from train to export. Python prints a version number from 3.10 to 3.13."
       ],
       "instructions": [
         [
-          "Extrayez apex.zip et ouvrez un terminal dans apex, à côté de project.json.",
-          "Extract apex.zip and open a terminal in apex alongside project.json."
+          "Installez PPOStudio comme l’indique la page de téléchargement. Le dossier doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Install PPOStudio as the download page says. The folder must be called ppostudio and be in your home folder."
         ],
         [
-          "Dans project.json, repérez libraries : le jeu est un simple fichier Python.",
-          "Find libraries in project.json: the game is a plain Python file."
+          "Extrayez apex.zip dans votre dossier personnel. Sous Windows, avec « Extraire tout », remplacez la destination proposée par C:\\Users\\votre-nom. Vous devez obtenir un dossier apex qui contient project.json.",
+          "Extract apex.zip in your home folder. On Windows, with “Extract All”, replace the suggested destination with C:\\Users\\your-name. You must get a folder apex that holds project.json."
+        ],
+        [
+          "Ouvrez un terminal (PowerShell sous Windows), tapez les commandes ci-dessous et gardez cette fenêtre pour toute la suite. Le point de « --project . », plus loin, veut dire « le dossier où je suis ».",
+          "Open a terminal (PowerShell on Windows), type the commands below and keep this window for all the next steps. The dot of “--project .”, further on, means “the folder I am in”."
+        ],
+        [
+          "Ouvrez project.json et repérez libraries, à la fin. environment y désigne game.py : le jeu est un simple fichier Python.",
+          "Open project.json and find libraries, at the end. environment points to game.py there: the game is a plain Python file."
+        ]
+      ],
+      "trouble": [
+        [
+          [
+            "« ppokit-run: command not found », ou un message équivalent sous Windows",
+            "“ppokit-run: command not found”, or a similar message on Windows"
+          ],
+          [
+            "Le terminal ne trouve pas PPOStudio. Vérifiez que le dossier ppostudio de votre dossier personnel contient directement bin, puis retapez les commandes de cette étape. Elles sont à refaire dans chaque nouveau terminal.",
+            "The terminal does not find PPOStudio. Check that the folder ppostudio in your home folder holds bin directly, then type the commands of this step again. They are needed in each new terminal."
+          ]
+        ],
+        [
+          [
+            "Python est introuvable, ou Windows parle du Microsoft Store",
+            "Python is not found, or Windows mentions the Microsoft Store"
+          ],
+          [
+            "Python n’est pas installé. Sous Windows, prenez Python 3.13 sur python.org/downloads/windows et cochez « Add python.exe to PATH » dans l’installeur. Ouvrez ensuite un nouveau terminal et retapez les commandes. Sous Ubuntu ou Debian : sudo apt install python3 python3-venv.",
+            "Python is not installed. On Windows, get Python 3.13 from python.org/downloads/windows and tick “Add python.exe to PATH” in the installer. Then open a new terminal and type the commands again. On Ubuntu or Debian: sudo apt install python3 python3-venv."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Python pour Windows", "Python for Windows"],
+          "https://www.python.org/downloads/windows/"
         ]
       ]
     },
     {
       "title": ["Installer le jeu à part", "Install the game on its own"],
       "body": [
-        "Le jeu et ses bibliothèques vont dans .venv, dans ce dossier seulement. PPOStudio n’en dépend pas, et le trouve sans activation.",
-        "The game and its libraries go in .venv, in this folder only. PPOStudio does not depend on them, and finds .venv without activation."
+        "Le jeu de course vient de Gymnasium, une collection de jeux pour les IA. Il va dans un dossier .venv, à l’intérieur du projet. PPOStudio trouve ce dossier tout seul, vous n’avez rien à activer.",
+        "The racing game comes from Gymnasium, a collection of games for AIs. It goes in a folder .venv, inside the project. PPOStudio finds this folder by itself, you have nothing to activate."
       ],
       "code": "python3 -m venv .venv\n.venv/bin/python -m pip install \"gymnasium[box2d]==1.4.0\"",
       "windows": "python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install \"gymnasium[box2d]==1.4.0\"",
       "check": [
-        "L’installation de gymnasium 1.4.0 et de Box2D se termine sans erreur.",
-        "Installation of gymnasium 1.4.0 and Box2D finishes without errors."
+        "La fin du texte contient « Successfully installed », avec box2d et gymnasium-1.4.0 dans la liste. Une remarque « new release of pip » est sans importance.",
+        "The end of the text contains “Successfully installed”, with box2d and gymnasium-1.4.0 in the list. A notice about a “new release of pip” does not matter."
       ],
       "instructions": [
         [
-          "Créez l’environnement virtuel dans le projet.",
-          "Create the virtual environment inside the project."
+          "Créez l’environnement virtuel avec la première commande. Sous Ubuntu ou Debian, si elle échoue, tapez d’abord : sudo apt install python3-venv",
+          "Create the virtual environment with the first command. On Ubuntu or Debian, if it fails, first type: sudo apt install python3-venv"
         ],
         [
-          "Installez la version du jeu indiquée dans la commande.",
-          "Install the game version specified in the command."
+          "Votre Python est plus récent que 3.13 ? Installez aussi Python 3.13, puis commencez la commande par python3.13 sous Linux ou par py -3.13 sous Windows, à la place de python3 ou de python.",
+          "Is your Python newer than 3.13? Install Python 3.13 as well, then start the command with python3.13 on Linux or py -3.13 on Windows, instead of python3 or python."
+        ],
+        [
+          "Installez le jeu avec la seconde commande. Il faut une connexion internet, cette fois seulement.",
+          "Install the game with the second command. It needs an internet connection, this once."
+        ]
+      ],
+      "words": [
+        [
+          ["environnement virtuel", "virtual environment"],
+          [
+            "Un Python réservé à un dossier : ce qu’on y installe ne touche pas au reste de l’ordinateur.",
+            "A Python kept for one folder: what you install in it does not touch the rest of the computer."
+          ]
         ]
       ]
     },
@@ -61,47 +113,92 @@
         "Turn the road into eight numbers"
       ],
       "body": [
-        "Ce jeu montre une image. Une IA apprend bien plus vite avec quelques nombres : game.py les calcule à partir de la route.",
-        "This game shows a picture. An AI learns much faster from a few numbers: game.py works them out from the road."
+        "Ce jeu montre une image, soit des milliers de points de couleur. Quelques nombres bien choisis suffisent, et l’IA apprend bien plus vite : game.py les calcule à partir de la route.",
+        "This game shows a picture, thousands of coloured dots. A few well-chosen numbers are enough, and the AI learns much faster: game.py works them out from the road."
       ],
       "file": "game.py",
       "image": "apex-numbers.png",
       "check": [
-        "Vous retrouvez les huit noms dans task.json, dans le même ordre.",
-        "You find the eight names in task.json, in the same order."
+        "Vous retrouvez les huit noms de l’image dans task.json, dans le même ordre.",
+        "You find the eight names of the picture in task.json, in the same order."
       ],
       "instructions": [
         [
-          "Dans game.py, lisez la fonction look() : l’écart au milieu de la route, le cap, puis la direction de trois points plus loin.",
-          "In game.py, read look(): the distance to the middle of the road, the heading, then the direction of three points further on."
+          "Dans game.py, lisez la liste seen, à la fin de la fonction look(). D’abord l’écart au milieu de la route (offset) et l’angle entre la voiture et la route (heading).",
+          "In game.py, read the list seen, at the end of the function look(). First the distance to the middle of the road (offset) and the angle between the car and the road (heading)."
         ],
         [
-          "Repérez les trois derniers : la vitesse, la rotation et le dernier coup de volant.",
-          "Find the last three: the speed, the spin and the last turn of the wheel."
+          "Viennent ensuite les directions de trois points de la route, de plus en plus loin : near, middle et far. C’est ce qui permet de voir venir un virage.",
+          "Then come the directions of three points of the road, further and further away: near, middle and far. This is what lets it see a bend coming."
+        ],
+        [
+          "Repérez les trois derniers : la vitesse (speed), la rotation de la voiture (spin) et le dernier coup de volant (wheel).",
+          "Find the last three: the speed, the rotation of the car (spin) and the last turn of the wheel (wheel)."
+        ]
+      ],
+      "words": [
+        [
+          ["observation", "observation"],
+          [
+            "Les nombres que l’agent, c’est-à-dire le pilote, reçoit à chaque décision. Ici, il y en a huit.",
+            "The numbers that the agent, here the driver, gets for each decision. Here there are eight."
+          ]
         ]
       ]
     },
     {
-      "title": ["Lire ce qu’elle gagne", "Read what it earns"],
+      "title": ["Lire ce que le pilote gagne", "Read what the driver earns"],
       "body": [
-        "La fonction step() compte les points. L’IA tient le volant ; une règle simple tient les pédales et freine avant les virages.",
-        "step() counts the points. The AI holds the wheel; a simple rule holds the pedals and brakes before the bends."
+        "À chaque décision, la fonction step() compte les points. L’IA tient seulement le volant : une règle simple, écrite dans pedals(), accélère et freine avant les virages.",
+        "At each decision, the function step() counts the points. The AI only holds the wheel: a simple rule, written in pedals(), speeds up and brakes before the bends."
       ],
       "file": "game.py",
       "code": ".venv/bin/python -c \"import game; g=game.make(); print(g.observation_space.shape, g.action_space); g.close()\"",
       "windows": ".\\.venv\\Scripts\\python.exe -c \"import game; g=game.make(); print(g.observation_space.shape, g.action_space); g.close()\"",
       "check": [
-        "Vous savez pourquoi une voiture arrêtée ne gagne rien : seule la route nouvelle rapporte.",
-        "You know why a parked car earns nothing: only new road pays."
+        "Le terminal affiche (8,) Discrete(7) : huit nombres reçus, un choix entre sept.",
+        "The terminal prints (8,) Discrete(7): eight numbers in, one choice out of seven."
       ],
       "instructions": [
         [
-          "Repérez les points : 100 pour toute la route, 10 pour le tour fini, −10 pour une sortie de route.",
-          "Find the points: 100 for the whole road, 10 for the finished lap, −10 for leaving the road."
+          "Dans step(), trouvez la ligne points : 100 à partager sur toute la route, 10 de plus pour un tour fini, −10 pour une sortie de route.",
+          "In step(), find the line points: 100 shared over the whole road, 10 more for a finished lap, −10 for leaving the road."
         ],
         [
-          "Distinguez les deux fins : lap ou lost termine la partie ; le temps écoulé la coupe seulement.",
-          "Tell the two ends apart: lap or lost ends the game; running out of time only cuts it."
+          "Remarquez que seule la route nouvelle rapporte : une voiture arrêtée ne gagne rien.",
+          "Notice that only new road pays: a parked car earns nothing."
+        ],
+        [
+          "Lancez la commande pour vérifier que le jeu démarre : elle affiche ce que le pilote voit, puis ses choix.",
+          "Run the command to check that the game starts: it prints what the driver sees, then its choices."
+        ]
+      ],
+      "words": [
+        [
+          ["récompense", "reward"],
+          [
+            "Les points donnés à chaque décision. L’agent cherche à en gagner le plus possible.",
+            "The points given at each decision. The agent tries to win as many as it can."
+          ]
+        ],
+        [
+          ["action", "action"],
+          [
+            "Ce que l’agent répond. Discrete(7) veut dire : un choix entre sept positions du volant.",
+            "What the agent answers. Discrete(7) means: one choice out of seven positions of the wheel."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          [
+            "« ModuleNotFoundError: No module named 'gymnasium' »",
+            "“ModuleNotFoundError: No module named 'gymnasium'”"
+          ],
+          [
+            "Le jeu n’est pas installé dans le dossier .venv de ce projet. Refaites les deux commandes de l’étape d’installation, depuis le dossier du projet.",
+            "The game is not installed in the .venv folder of this project. Run both commands of the installation step again, from the project folder."
+          ]
         ]
       ]
     },
@@ -111,47 +208,141 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
-        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
+        "Le réseau est le « cerveau » qui s’entraîne. Celui de l’exemple est déjà prêt : cette étape est facultative et vous apprend à le dessiner vous-même. Regardez le film, puis faites pareil. Touchez une étape du film pour aller à ce moment.",
+        "The network is the “brain” that is trained. The one of the example is ready: this step is optional and teaches you to draw it yourself. Watch the film, then do the same. Pick a step of the film to go to that moment."
       ],
       "network": true,
       "check": [
-        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
-        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
+        "Sous le dessin, Studio affiche « Ready to train. ». Un message orange dit au contraire ce qui manque.",
+        "Below the drawing, Studio shows “Ready to train.”. An orange message tells you instead what is missing."
       ],
       "file": "network.json",
       "instructions": [
         [
-          "Ouvrez Apex dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
-          "Open Apex in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
+          "Lancez Studio avec la commande ci-dessous et ouvrez la page « Network ». Partez d’un endroit vide du dessin et tirez un cadre autour de tous les blocs, puis appuyez sur Suppr. Faites-le dans « Actor », puis dans « Critic ».",
+          "Start Studio with the command below and open the page “Network”. Start from an empty place of the drawing and pull a box around all the blocks, then press Delete. Do it in “Actor”, then in “Critic”."
         ],
         [
-          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
-          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
+          "Cliquez sur « + Add block » et faites glisser chaque bloc sur le dessin. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs du film. Tirez ensuite les fils d’un point à l’autre.",
+          "Click “+ Add block” and drag each block onto the drawing. Double-click a block to open its settings: give it the name and the values of the film. Then pull the wires from one dot to the other."
         ],
-        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
+        [
+          "Le jeu envoie deux groupes de nombres, road et car. Le bloc Concat, nommé features, les met bout à bout.",
+          "The game sends two groups of numbers, road and car. The Concat block, named features, puts them end to end."
+        ],
+        [
+          "Enregistrez avec Ctrl+S, puis fermez Studio pour retrouver le terminal.",
+          "Save with Ctrl+S, then close Studio to get the terminal back."
+        ]
+      ],
+      "code": "ppokit-studio .",
+      "words": [
+        [
+          ["acteur (Actor)", "actor"],
+          [
+            "Le réseau qui choisit les actions. C’est lui que l’on garde à la fin.",
+            "The network that chooses the actions. It is the one you keep at the end."
+          ]
+        ],
+        [
+          ["critique (Critic)", "critic"],
+          [
+            "Le réseau qui estime les points encore à venir. Il conseille l’acteur, seulement pendant l’entraînement.",
+            "The network that estimates the points still to come. It advises the actor, only during training."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          ["Le dessin ne ressemble plus à rien", "The drawing is a mess"],
+          [
+            "Annulez avec Ctrl+Z. Vous pouvez aussi fermer Studio sans enregistrer, ou reprendre network.json dans l’archive ZIP.",
+            "Undo with Ctrl+Z. You can also close Studio without saving, or take network.json from the ZIP archive again."
+          ]
+        ],
+        [
+          [
+            "Un bloc se déplace au lieu d’être entouré",
+            "A block moves instead of being selected"
+          ],
+          [
+            "Le cadre doit partir d’un endroit vide. Annulez avec Ctrl+Z et recommencez depuis un coin du dessin, en bas à droite des blocs.",
+            "The box must start from an empty place. Undo with Ctrl+Z and start again from a corner of the drawing, below and to the right of the blocks."
+          ]
+        ]
       ]
     },
     {
       "title": ["Entraîner le pilote", "Train the driver"],
       "body": [
-        "Soixante mises à jour prennent une à deux minutes sur un ordinateur à quatre processeurs.",
-        "Sixty updates take one to two minutes on a computer with four processors."
+        "Le pilote roule, puis se corrige, et recommence 60 fois. Comptez une à trois minutes sur un ordinateur à quatre processeurs.",
+        "The driver races, then corrects itself, and starts again 60 times. Allow one to three minutes on a computer with four processors."
       ],
       "file": "eval/apex_validation.json",
       "code": "ppokit-run train --project . --updates 60 --history-every 5",
       "check": [
-        "Une ligne apex_validation affiche « passed ». Le meilleur pilote est gardé sous le nom BEST.",
-        "An apex_validation line shows “passed”. The best driver is kept as BEST."
+        "Une ligne apex_validation affiche « passed, new BEST ». Chez nous, c’est à la mise à jour 10, et tous les tours sont finis à partir de la 15.",
+        "An apex_validation line shows “passed, new BEST”. On our computer it is at update 10, and all the laps are finished from update 15."
       ],
       "instructions": [
-        ["Lancez l’entraînement.", "Start the training."],
         [
-          "Suivez lap.rate toutes les cinq mises à jour : c’est la part des tours finis sur 16 circuits.",
-          "Follow lap.rate every five updates: it is the share of finished laps on 16 circuits."
+          "Lancez la commande et laissez-la finir. Pour arrêter avant, appuyez une fois sur Ctrl+C : l’entraînement est enregistré.",
+          "Run the command and let it finish. To stop earlier, press Ctrl+C once: the training is saved."
+        ],
+        [
+          "Toutes les cinq mises à jour, repérez une ligne « evaluation 'apex_validation' » : le pilote court sur 16 circuits, toujours les mêmes.",
+          "Every five updates, find a line “evaluation 'apex_validation'”: the driver races on 16 circuits, always the same ones."
+        ],
+        [
+          "Suivez lap.rate, la part des tours finis : 1 veut dire tous. Il faut 0,9 pour réussir.",
+          "Follow lap.rate, the share of finished laps: 1 means all of them. It takes 0.9 to pass."
         ]
       ],
-      "curve": true
+      "curve": true,
+      "words": [
+        [
+          ["mise à jour (update)", "update"],
+          [
+            "Un tour d’entraînement : le pilote prend 4 096 décisions, puis le réseau est corrigé d’après les points obtenus.",
+            "One round of training: the driver takes 4,096 decisions, then the network is corrected from the points it got."
+          ]
+        ],
+        [
+          ["BEST", "BEST"],
+          [
+            "Le meilleur pilote vu pendant l’entraînement : celui qui finit le plus de tours, puis le plus rapide.",
+            "The best driver seen during the training: the one that finishes the most laps, then the fastest."
+          ]
+        ]
+      ],
+      "trouble": [
+        [
+          ["« trained for another network »", "“trained for another network”"],
+          [
+            "Le réseau a changé depuis un entraînement précédent. Ajoutez --fresh à la commande : l’ancien entraînement est rangé dans checkpoints/archive et le nouveau part de zéro.",
+            "The network changed since an earlier training. Add --fresh to the command: the former training goes to checkpoints/archive and the new one starts from nothing."
+          ]
+        ],
+        [
+          [
+            "« ModuleNotFoundError: No module named 'gymnasium' »",
+            "“ModuleNotFoundError: No module named 'gymnasium'”"
+          ],
+          [
+            "Le jeu n’est pas installé dans le dossier .venv de ce projet. Refaites les deux commandes de l’étape d’installation, depuis le dossier du projet.",
+            "The game is not installed in the .venv folder of this project. Run both commands of the installation step again, from the project folder."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "L’agent n’apprend pas ? Guide en anglais",
+            "The agent does not learn? Guide"
+          ],
+          "manual.html?page=guides/why-not-learning"
+        ]
+      ]
     },
     {
       "title": [
@@ -159,61 +350,125 @@
         "Test on 64 unknown circuits"
       ],
       "body": [
-        "Ces circuits n’ont servi ni à apprendre ni à choisir le meilleur pilote.",
-        "These circuits were used neither to learn nor to choose the best driver."
+        "Ces circuits n’ont servi ni à apprendre ni à choisir le meilleur pilote. C’est le vrai test : le pilote sait-il conduire, ou connaît-il seulement ses circuits ?",
+        "These circuits were used neither to learn nor to choose the best driver. This is the real test: can the driver drive, or does it only know its own circuits?"
       ],
       "file": "eval/apex_confirmation.json",
-      "code": "ppokit-run eval --project . --suite apex_confirmation --best",
+      "code": "ppokit-run eval --project . --suite apex_confirmation --best\nppokit-run eval --project . --suite apex_confirmation --policy checkpoints/history/00000000/policy.ppokit",
       "check": [
-        "Le premier examen affiche « passed ». Le second affiche lap.rate 0.",
-        "The first exam shows “passed”. The second shows lap.rate 0."
+        "Le premier examen affiche « passed », avec un lap.rate proche de 1. Le second affiche « not passed », avec lap.rate 0.",
+        "The first exam shows “passed”, with a lap.rate close to 1. The second shows “not passed”, with lap.rate 0."
       ],
       "instructions": [
-        ["Lancez l’examen.", "Run the exam."],
         [
-          "Refaites-le avec --policy checkpoints/history/00000000/policy.ppokit pour voir le pilote d’avant l’entraînement.",
-          "Run it again with --policy checkpoints/history/00000000/policy.ppokit to see the driver before the training."
+          "Lancez la première commande : le meilleur pilote passe l’examen.",
+          "Run the first command: the best driver takes the exam."
+        ],
+        [
+          "Lancez la seconde : le même examen, pour le pilote d’avant l’entraînement. Il échoue, et c’est attendu : on mesure ainsi ce que l’entraînement a apporté.",
+          "Run the second one: the same exam, for the driver before the training. It fails, and this is expected: it measures what the training brought."
+        ],
+        [
+          "Dans eval/apex_confirmation.json, repérez gates : il faut finir au moins 85 % des tours.",
+          "In eval/apex_confirmation.json, find gates: at least 85 % of the laps must be finished."
+        ]
+      ],
+      "trouble": [
+        [
+          ["« no BEST policy yet »", "“no BEST policy yet”"],
+          [
+            "Aucun examen n’a encore été réussi pendant l’entraînement. Relancez la commande de l’étape précédente : elle continue là où elle s’est arrêtée.",
+            "No exam was passed during the training yet. Run the command of the previous step again: it goes on from where it stopped."
+          ]
         ]
       ]
     },
     {
       "title": ["Regarder la course", "Watch the race"],
       "body": [
-        "Cette étape nécessite un écran.",
-        "You need a display for this step."
+        "La vraie fenêtre du jeu s’ouvre et l’IA tient le volant. Il faut un ordinateur avec un écran.",
+        "The real window of the game opens and the AI holds the wheel. You need a computer with a screen."
       ],
       "code": "ppokit-run play --project . --best",
       "check": [
-        "La voiture ralentit avant les virages et finit son tour.",
-        "The car slows down before the bends and finishes its lap."
+        "La voiture ralentit avant les virages et finit ses tours, en 20 à 30 secondes environ. Le terminal affiche une ligne par course, avec un peu plus de 100 points pour un tour fini.",
+        "The car slows down before the bends and finishes its laps, in about 20 to 30 seconds. The terminal prints one line for each race, with a little more than 100 points for a finished lap."
       ],
       "instructions": [
         [
-          "Lancez une course et laissez l’IA conduire. Fermez la fenêtre pour arrêter.",
-          "Start a race and let the AI drive. Close the window to stop."
+          "Lancez la commande : le pilote fait cinq courses, chacune sur un autre circuit. Fermez la fenêtre pour arrêter avant.",
+          "Run the command: the driver runs five races, each on another circuit. Close the window to stop earlier."
+        ]
+      ],
+      "trouble": [
+        [
+          [
+            "Des lignes s’affichent, mais aucune fenêtre",
+            "Lines appear, but no window"
+          ],
+          [
+            "Le terminal n’a pas accès à un écran, par exemple sur un ordinateur distant. Les parties sont quand même jouées et leurs points affichés. Lancez la commande sur un ordinateur avec un bureau pour les voir.",
+            "The terminal has no access to a screen, on a remote computer for example. The games are still played and their points printed. Run the command on a computer with a desktop to see them."
+          ]
         ]
       ]
     },
     {
-      "title": ["Emporter le pilote en C", "Take the driver away as C"],
+      "title": [
+        "Emporter le pilote en C (facultatif)",
+        "Take the driver away as C (optional)"
+      ],
       "body": [
-        "L’IA devient un fichier C99 sans PPOStudio. Ici, une petite bibliothèque la branche sur le même jeu. Sous Windows, compilez pilot.c en pilot.dll. Le code suit les règles MISRA C:2012, contrôlées avec cppcheck, hors trois écarts expliqués dans le guide complet.",
-        "The AI becomes one C99 file without PPOStudio. Here, a small library plugs it into the same game. On Windows, build pilot.c as pilot.dll. The code follows the MISRA C:2012 rules, checked with cppcheck, except for three deviations explained in the complete guide."
+        "Le pilote entraîné peut quitter PPOStudio : la commande export l’écrit dans un seul fichier en langage C, à mettre dans votre propre programme. Ici, une petite bibliothèque le branche sur le même jeu, pour vérifier qu’il conduit pareil.",
+        "The trained driver can leave PPOStudio: the export command writes it as a single file in C, to put in your own program. Here, a small library plugs it into the same game, to check that it drives the same way."
       ],
       "file": "pilot.c",
       "code": "ppokit-run export --project . --output agent.h\ngcc -std=c99 -O2 -shared -fPIC pilot.c -o pilot.so -lm\n.venv/bin/python drive_with_c.py 4",
       "check": [
-        "Le terminal affiche « Lap finished ».",
-        "The terminal shows “Lap finished”."
+        "Une course s’affiche, conduite par le code C, puis le terminal écrit « Lap finished in », suivi du temps en secondes.",
+        "A race is shown, driven by the C code, then the terminal prints “Lap finished in”, followed by the time in seconds."
       ],
       "instructions": [
         [
-          "Exportez, compilez, puis lancez une course sur le circuit 4.",
-          "Export, build, then start a race on circuit 4."
+          "Sous Linux, installez gcc si besoin (sudo apt install gcc), puis lancez les trois commandes : exporter, compiler, faire une course sur le circuit 4.",
+          "On Linux, install gcc if needed (sudo apt install gcc), then run the three commands: export, build, race on circuit 4."
         ],
         [
-          "Lisez pilot.c : start() au départ, steer() à chaque décision.",
-          "Read pilot.c: start() at the start, steer() for each decision."
+          "Sous Windows, il faut Visual Studio avec les outils C++. Après l’export, ouvrez « x64 Native Tools Command Prompt » depuis le menu Démarrer, tapez cd %USERPROFILE%\\apex, puis cl /O2 /LD pilot.c /Fe:pilot.dll. Nous n’avons pas essayé cette étape sous Windows.",
+          "On Windows, you need Visual Studio with the C++ tools. After the export, open “x64 Native Tools Command Prompt” from the Start menu, type cd %USERPROFILE%\\apex, then cl /O2 /LD pilot.c /Fe:pilot.dll. We have not tried this step on Windows."
+        ],
+        [
+          "Lisez pilot.c : start() est appelée au départ de chaque course, steer() à chaque décision. Ce sont les deux seuls appels à prévoir dans un programme.",
+          "Read pilot.c: start() is called at the start of each race, steer() for each decision. These are the only two calls a program needs."
+        ]
+      ],
+      "windows": "ppokit-run export --project . --output agent.h\n# Now build pilot.dll (instruction 2), then come back here:\n.\\.venv\\Scripts\\python.exe drive_with_c.py 4",
+      "trouble": [
+        [
+          [
+            "« pilot.so: cannot open shared object file »",
+            "“pilot.so: cannot open shared object file”"
+          ],
+          [
+            "La bibliothèque n’a pas été compilée. Relancez la ligne gcc dans le dossier apex et lisez son message.",
+            "The library was not built. Run the gcc line again in the folder apex and read its message."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          [
+            "Mettre un agent dans votre programme (en anglais)",
+            "Put an agent in your program"
+          ],
+          "manual.html?page=guides/ship-your-agent"
+        ],
+        [
+          [
+            "Refaire ce projet fichier par fichier (en anglais)",
+            "Write this project file by file"
+          ],
+          "manual.html?page=tutorials/car-racing"
         ]
       ]
     }

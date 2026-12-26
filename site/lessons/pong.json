@@ -4,8 +4,8 @@
     "Pong · Train a paddle in Studio"
   ],
   "summary": [
-    "L’archive Pong du site contient uniquement les configurations. Pour compiler et exporter un agent en C99, créez un nouveau projet dans Studio en suivant ce guide. Pour le compiler, il faut le SDK, CMake 3.21 ou plus récent et un compilateur C++17.",
-    "The Pong archive on this site contains configuration files only. To build the game and export a C99 agent, follow this guide to create a new project in Studio. Building it takes the SDK, CMake 3.21 or later and a C++17 compiler."
+    "Les deux premières étapes demandent seulement l’application PPOStudio. Les étapes 3 à 5 installent le SDK, CMake et un compilateur, puis compilent votre projet. Studio crée lui-même les fichiers de Pong : l’archive ZIP contient des configurations à lire, elle n’est pas nécessaire ici.",
+    "The first two steps only need the PPOStudio application. Steps 3 to 5 install the SDK, CMake and a compiler, then build your project. Studio creates the Pong files itself: the ZIP archive holds configuration files to read, you do not need it here."
   ],
   "steps": [
     {
@@ -14,74 +14,271 @@
         "Watch a first training run"
       ],
       "body": [
-        "La démo utilise ses propres réglages et fonctionne sans compilation.",
-        "The demo has its own settings and needs no build."
+        "Studio est la fenêtre de PPOStudio. Sa démo est prête à l’emploi : au départ, le programme ne sait pas jouer, puis il apprend sous vos yeux.",
+        "Studio is the window of PPOStudio. Its demo is ready to use: at first the program cannot play, then it learns while you watch."
+      ],
+      "instructions": [
+        [
+          "Téléchargez l’application avec le bouton ci-dessus. Suivez les trois étapes de la page de téléchargement : le dossier doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Download the application with the button above. Follow the three steps of the download page: the folder must be called ppostudio and be in your home folder."
+        ],
+        [
+          "Lancez Studio : double-clic sur ppokit-studio.exe, dans ppostudio\\bin, sous Windows ; commande ci-dessous dans un terminal sous Linux.",
+          "Start Studio: double-click ppokit-studio.exe in ppostudio\\bin on Windows; on Linux, run the command below in a terminal."
+        ],
+        [
+          "Cliquez sur « Watch an AI learn Pong ». L’entraînement commence tout seul.",
+          "Click “Watch an AI learn Pong”. The training starts by itself."
+        ],
+        [
+          "Regardez la courbe à gauche : elle donne les points gagnés par partie. À droite, l’agent déplace la raquette.",
+          "Look at the curve on the left: it shows the points won per game. On the right, the agent moves the paddle."
+        ]
+      ],
+      "words": [
+        [
+          ["agent", "agent"],
+          [
+            "Le programme qui joue et qui apprend. Ici, il commande la raquette.",
+            "The program that plays and learns. Here it controls the paddle."
+          ]
+        ],
+        [
+          ["entraînement", "training"],
+          [
+            "L’agent joue un grand nombre de parties et se corrige d’après les points obtenus.",
+            "The agent plays many games and corrects itself from the points it gets."
+          ]
+        ],
+        [
+          ["terminal", "terminal"],
+          [
+            "Une fenêtre où l’on tape des commandes. Sous Windows, elle s’appelle PowerShell.",
+            "A window where you type commands. On Windows it is called PowerShell."
+          ]
+        ]
       ],
       "code": "\"$HOME/ppostudio/bin/ppokit-studio\"",
       "windows": "& \"$HOME\\ppostudio\\bin\\ppokit-studio.exe\"",
       "image": "demo.png",
       "check": [
-        "Une partie se termine au premier échec ou après cinq renvois.",
-        "A game ends on the first miss or after five returns."
-      ],
-      "instructions": [
-        [
-          "Lancez Studio (double-clic sur bin\\ppokit-studio.exe sous Windows) et cliquez sur « Watch an AI learn Pong ».",
-          "Start Studio (double-click bin\\ppokit-studio.exe on Windows) and click “Watch an AI learn Pong”."
-        ],
-        [
-          "Observez la raquette à droite et les points par partie sur la courbe à gauche.",
-          "Watch the paddle on the right and the points per game on the left."
-        ]
+        "En haut, Studio affiche « It learned! The best agent plays. » après quelques secondes. La courbe est montée vers 5 : l’agent renvoie la balle cinq fois, le maximum d’une partie.",
+        "At the top, Studio shows “It learned! The best agent plays.” after a few seconds. The curve has climbed towards 5: the agent returns the ball five times, the most a game allows."
       ]
     },
     {
       "title": ["Créer votre propre projet", "Create your own project"],
       "body": [
-        "Créez un projet distinct pour la suite.",
-        "Create a separate project for the next steps."
-      ],
-      "image": "create.png",
-      "check": [
-        "Sur « Overview », la mention « Not built yet » est normale à ce stade.",
-        "On “Overview”, “Not built yet” is expected at this point."
+        "La démo montre un agent déjà réglé. Pour changer le jeu, le réseau ou les réglages, il vous faut votre propre projet.",
+        "The demo shows an agent that is already set up. To change the game, the network or the settings, you need a project of your own."
       ],
       "instructions": [
         [
-          "Revenez à l’accueil avec la flèche en haut à gauche.",
-          "Return home using the top-left arrow."
+          "Revenez à l’accueil avec la flèche en haut à gauche, puis cliquez sur « New project ».",
+          "Go back to the start screen with the arrow at the top left, then click “New project”."
         ],
         [
-          "Ouvrez « New project », choisissez « Pong » et nommez le projet mypong.",
-          "Open “New project”, select “Pong” and name it mypong."
+          "Choisissez la carte « Pong » et tapez mypong dans « Name ».",
+          "Choose the “Pong” card and type mypong in “Name”."
         ],
         [
-          "Choisissez un dossier accessible en écriture, hors de ppostudio, et cliquez sur « Create ».",
-          "Choose a writable folder outside ppostudio and click “Create”."
+          "Dans « Folder », remplacez le dernier mot, PPOStudio, par agents. Le chemin devient par exemple /home/votre-nom/agents ou C:\\Users\\votre-nom\\agents. Studio crée ce dossier.",
+          "In “Folder”, replace the last word, PPOStudio, with agents. The path becomes for example /home/your-name/agents or C:\\Users\\your-name\\agents. Studio creates that folder."
+        ],
+        [
+          "Laissez « Use a curriculum » décoché et cliquez sur « Create ».",
+          "Leave “Use a curriculum” unticked and click “Create”."
         ]
+      ],
+      "words": [
+        [
+          ["projet", "project"],
+          [
+            "Un dossier qui réunit le jeu, le réseau et les réglages, puis les agents entraînés.",
+            "A folder that holds the game, the network and the settings, then the trained agents."
+          ]
+        ]
+      ],
+      "image": "create.png",
+      "trouble": [
+        [
+          [
+            "Vous avez gardé le dossier PPOStudio proposé",
+            "You kept the suggested PPOStudio folder"
+          ],
+          [
+            "Recommencez avec agents. Sous Windows, PPOStudio et ppostudio désignent le même dossier : votre projet se retrouverait au milieu du programme, qui sera remplacé plus loin.",
+            "Start again with agents. On Windows, PPOStudio and ppostudio are the same folder: your project would sit inside the program, which is replaced later on."
+          ]
+        ]
+      ],
+      "check": [
+        "Studio ouvre mypong sur la page « Overview », avec la mention « Not built yet ». C’est normal : le jeu est écrit, mais il n’est pas encore compilé.",
+        "Studio opens mypong on the “Overview” page, which says “Not built yet”. This is expected: the game is written, but not built yet."
+      ]
+    },
+    {
+      "title": [
+        "Installer CMake et un compilateur",
+        "Install CMake and a compiler"
+      ],
+      "body": [
+        "Le jeu Pong est écrit en C++. L’ordinateur ne peut pas exécuter ce texte directement : un compilateur le traduit en programme. Cela s’installe une seule fois.",
+        "The Pong game is written in C++. The computer cannot run this text directly: a compiler translates it into a program. You install this only once."
+      ],
+      "instructions": [
+        [
+          "Sous Linux (Ubuntu, Debian), ouvrez un terminal et tapez les commandes ci-dessous une par une. La première demande votre mot de passe : rien ne s’affiche pendant la frappe. Si une question apparaît, répondez o ou y, puis Entrée.",
+          "On Linux (Ubuntu, Debian), open a terminal and run the commands below one at a time. The first asks for your password: nothing shows while you type. If a question appears, answer y, then Enter."
+        ],
+        [
+          "Sous Windows, installez Visual Studio 2022 Community avec le lien plus bas. Dans l’installeur, cochez « Développement Desktop en C++ » : CMake et le compilateur en font partie. Le téléchargement pèse plusieurs gigaoctets.",
+          "On Windows, install Visual Studio 2022 Community with the link further down. In the installer, tick “Desktop development with C++”: it includes CMake and the compiler. The download takes several gigabytes."
+        ],
+        [
+          "Toujours sous Windows, ouvrez « Developer PowerShell for VS 2022 » depuis le menu Démarrer. Utilisez cette fenêtre pour toutes les commandes de ce tutoriel : le PowerShell ordinaire ne trouve ni cl ni ce CMake.",
+          "Still on Windows, open “Developer PowerShell for VS 2022” from the Start menu. Use this window for every command of this tutorial: the ordinary PowerShell finds neither cl nor this CMake."
+        ],
+        [
+          "Vérifiez les deux outils avec les commandes ci-dessous.",
+          "Check both tools with the commands below."
+        ]
+      ],
+      "words": [
+        [
+          ["compilateur", "compiler"],
+          [
+            "Le programme qui traduit le code C++ en fichiers que l’ordinateur peut exécuter. Dans Studio, « built » veut dire compilé.",
+            "The program that translates C++ code into files the computer can run. Doing this is called building."
+          ]
+        ],
+        [
+          ["CMake", "CMake"],
+          [
+            "L’outil qui lit la recette du projet, CMakeLists.txt, et appelle le compilateur avec les bons réglages.",
+            "The tool that reads the recipe of the project, CMakeLists.txt, and calls the compiler with the right settings."
+          ]
+        ]
+      ],
+      "code": "sudo apt update\nsudo apt install cmake g++\ncmake --version\ng++ --version",
+      "windows": "cmake --version\ncl",
+      "more": [
+        [
+          [
+            "Installeur de Visual Studio 2022 Community (Windows)",
+            "Visual Studio 2022 Community installer (Windows)"
+          ],
+          "https://aka.ms/vs/17/release/vs_community.exe"
+        ]
+      ],
+      "check": [
+        "cmake --version affiche 3.21 ou plus. g++ --version affiche 11 ou plus sous Linux ; sous Windows, cl affiche une ligne qui contient « Microsoft (R) C/C++ ».",
+        "cmake --version shows 3.21 or higher. g++ --version shows 11 or higher on Linux; on Windows, cl prints a line that contains “Microsoft (R) C/C++”."
+      ]
+    },
+    {
+      "title": [
+        "Remplacer l’application par le SDK",
+        "Replace the application with the SDK"
+      ],
+      "body": [
+        "L’application ne contient pas les fichiers dont le compilateur a besoin. Le SDK les ajoute, et il contient aussi Studio : il prend donc la place de l’application.",
+        "The application does not have the files the compiler needs. The SDK adds them, and it also has Studio: so it takes the place of the application."
+      ],
+      "instructions": [
+        [
+          "Fermez Studio, puis renommez l’ancien dossier avec la commande ci-dessous. Sous Windows, il peut contenir vos projets, dont la démo pong_demo : déplacez dans agents ceux que vous voulez garder avant de le supprimer un jour.",
+          "Close Studio, then rename the old folder with the command below. On Windows it may hold your projects, including the demo pong_demo: move the ones you want to keep into agents before you ever delete it."
+        ],
+        [
+          "Ouvrez la page de téléchargement avec le bouton ci-dessous et cliquez sur le bouton de la carte « Le SDK C++ ».",
+          "Open the download page with the button below and click the button of the “The C++ SDK” card."
+        ],
+        [
+          "Suivez les étapes affichées plus bas sur la même page. Sous Windows, ouvrez « Tout faire avec PowerShell » pour voir les lignes : elles extraient cette fois le SDK. Son dossier doit aussi s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Follow the steps shown lower on the same page. On Windows, open “Do it all with PowerShell” to see the lines: this time they extract the SDK. Its folder must also be called ppostudio and be in your home folder."
+        ]
+      ],
+      "sdk": true,
+      "words": [
+        [
+          ["SDK", "SDK"],
+          [
+            "« Kit de développement » : les programmes de PPOStudio, avec les fichiers pour compiler ses propres projets.",
+            "“Software development kit”: the PPOStudio programs, plus the files to build your own projects."
+          ]
+        ]
+      ],
+      "code": "mv \"$HOME/ppostudio\" \"$HOME/ppostudio-application\"",
+      "windows": "Rename-Item \"$HOME\\ppostudio\" ppostudio-application",
+      "check": [
+        "Le dossier ppostudio contient maintenant bin, include, lib et share. L’application n’avait que bin et share. Votre projet, dans agents, n’a pas bougé.",
+        "The ppostudio folder now holds bin, include, lib and share. The application only had bin and share. Your project, in agents, has not moved."
       ]
     },
     {
       "title": ["Compiler le jeu", "Build the game"],
       "body": [
-        "Il faut le SDK C++, qui contient aussi l’application. Fermez Studio, renommez l’ancien dossier ppostudio en « ppostudio-ancien » et mettez le SDK à sa place. Ne supprimez pas l’ancien dossier : sous Windows, il peut contenir vos projets. Déplacez-les d’abord. Il faut aussi CMake et un compilateur : sudo apt install cmake g++ sous Linux, Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
-        "This takes the C++ SDK, which also holds the application. Close Studio, rename the old ppostudio folder to “ppostudio-old” and put the SDK in its place. Do not delete the old folder: on Windows it may hold your projects. Move them out first. It also takes CMake and a compiler: sudo apt install cmake g++ on Linux, Visual Studio 2022 with “Desktop development with C++” on Windows."
-      ],
-      "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
-      "windows": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release",
-      "check": [
-        "Le bouton « Train » devient actif. Gardez le terminal ouvert pour l’export.",
-        "The “Train” button becomes active. Keep the terminal open for export."
+        "La première commande va dans le dossier du projet, la deuxième prépare la compilation, la troisième compile. La dernière ouvre votre projet dans Studio.",
+        "The first command goes to the project folder, the second prepares the build, the third builds. The last one opens your project in Studio."
       ],
       "instructions": [
         [
-          "Ouvrez un terminal dans le dossier mypong créé par Studio, à côté de CMakeLists.txt.",
-          "Open a terminal next to CMakeLists.txt in the mypong folder created by Studio."
+          "Copiez toutes les lignes ci-dessous dans le terminal (Developer PowerShell sous Windows) et appuyez sur Entrée.",
+          "Copy all the lines below into the terminal (Developer PowerShell on Windows) and press Enter."
         ],
         [
-          "Adaptez le chemin ou utilisez les commandes de « How to build it » sur la page Overview.",
-          "Adjust the path or use the commands from “How to build it” on Overview."
+          "Attendez la fin de la compilation, qui prend quelques secondes à une minute.",
+          "Wait for the build to end: it takes from a few seconds to a minute."
+        ],
+        [
+          "Sous Linux, laissez ce terminal ouvert tant que vous utilisez Studio : le fermer ferme aussi Studio.",
+          "On Linux, leave this terminal open while you use Studio: closing it closes Studio too."
         ]
+      ],
+      "code": "cd \"$HOME/agents/mypong\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\n\"$HOME/ppostudio/bin/ppokit-studio\" .",
+      "windows": "cd \"$HOME\\agents\\mypong\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME\\ppostudio\"\ncmake --build build --config Release\n& \"$HOME\\ppostudio\\bin\\ppokit-studio.exe\" .",
+      "trouble": [
+        [
+          [
+            "« No CMAKE_CXX_COMPILER could be found »",
+            "“No CMAKE_CXX_COMPILER could be found”"
+          ],
+          [
+            "CMake ne trouve pas de compilateur. Sous Linux : sudo apt install g++. Sous Windows, ajoutez « Développement Desktop en C++ » dans Visual Studio Installer. Supprimez ensuite le dossier build et relancez les deux commandes cmake.",
+            "CMake finds no compiler. On Linux: sudo apt install g++. On Windows, add “Desktop development with C++” in Visual Studio Installer. Then delete the build folder and run the two cmake commands again."
+          ]
+        ],
+        [
+          [
+            "« Could not find a package configuration file provided by \"PPOStudio\" »",
+            "“Could not find a package configuration file provided by \"PPOStudio\"”"
+          ],
+          [
+            "Le dossier ppostudio manque, n’est pas dans votre dossier personnel, ou contient l’application au lieu du SDK. Vérifiez qu’il contient include et lib à côté de bin, puis relancez les commandes.",
+            "The ppostudio folder is missing, is not in your home folder, or holds the application instead of the SDK. Check that it has include and lib beside bin, then run the commands again."
+          ]
+        ],
+        [
+          [
+            "« does not appear to contain CMakeLists.txt »",
+            "“does not appear to contain CMakeLists.txt”"
+          ],
+          [
+            "Le terminal n’est pas dans le dossier du projet. Refaites la commande cd, puis relancez les suivantes.",
+            "The terminal is not in the project folder. Run the cd command again, then the ones after it."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Tous les messages d’erreur (en anglais)", "All the error messages"],
+          "manual.html?page=guides/troubleshooting"
+        ]
+      ],
+      "check": [
+        "Studio s’ouvre sur mypong. « Overview » dit « Not trained yet » et le bouton « Train », en haut à droite, est actif.",
+        "Studio opens on mypong. “Overview” says “Not trained yet” and the “Train” button, at the top right, is active."
       ]
     },
     {
@@ -90,142 +287,333 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Regardez le film, puis faites pareil : chaque bloc est posé à la souris. Touchez une étape pour aller à ce moment.",
-        "Watch the film, then do the same: each block is placed with the mouse. Pick a step to go to that moment."
+        "Le réseau transforme ce que l’agent observe en décision. Regardez le film, puis faites pareil. Touchez une étape pour aller à ce moment. Vous pouvez aussi garder le réseau fourni, qui est le même, et passer à la suite.",
+        "The network turns what the agent observes into a decision. Watch the film, then do the same. Pick a step to go to that moment. You can also keep the network provided, which is the same, and go on."
       ],
       "network": true,
       "check": [
-        "En bas de la page, Studio affiche « Ready to train ». Vous pouvez aussi garder le réseau fourni et passer à la suite.",
-        "At the bottom of the page, Studio shows “Ready to train”. You can also keep the network provided and go on."
+        "En bas de la page, Studio affiche « Ready to train. ».",
+        "At the bottom of the page, Studio shows “Ready to train.”."
       ],
       "file": "network.json",
       "instructions": [
         [
-          "Ouvrez Pong dans ppokit-studio, page « Network ». Entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
-          "Open Pong in ppokit-studio, page “Network”. Draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”."
+          "Dans Studio, ouvrez la page « Network ». Dans l’onglet « Critic », entourez tous les blocs à la souris et appuyez sur Suppr. Faites pareil dans « Actor ».",
+          "In Studio, open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Ajoutez les blocs un par un avec « + Add block », donnez-leur les noms du film, puis tirez les fils.",
-          "Add the blocks one by one with “+ Add block”, give them the names of the film, then pull the wires."
+          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : tapez son nom dans « Name », puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group ».",
+          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: type its name in “Name”, then press Enter. For an Input block, also choose “Group”."
         ],
-        ["Enregistrez avec Ctrl+S.", "Save with Ctrl+S."]
+        [
+          "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",
+          "Connect the blocks: pull a wire from the dot on the right of a block to the dot on the left of the next one."
+        ],
+        [
+          "Enregistrez avec Ctrl+S. Une erreur ? Ctrl+Z annule la dernière action.",
+          "Save with Ctrl+S. A mistake? Ctrl+Z undoes the last action."
+        ]
+      ],
+      "trouble": [
+        [
+          [
+            "« missing a categorical_head node »",
+            "“missing a categorical_head node”"
+          ],
+          [
+            "Il manque le dernier bloc de l’acteur, « Categorical head », qui choisit l’action. Ajoutez-le et reliez-le à trunk. Ce message est normal tant que l’acteur est vide.",
+            "The last block of the actor is missing: “Categorical head”, which chooses the action. Add it and connect it to trunk. This message is normal while the actor is empty."
+          ]
+        ],
+        [
+          [
+            "« expected \"observation.<group>\" »",
+            "“expected \"observation.<group>\"”"
+          ],
+          [
+            "Un bloc Input ne sait pas quoi lire. Double-cliquez dessus et choisissez « Group ».",
+            "An Input block does not know what to read. Double-click it and choose “Group”."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Le rôle de chaque bloc (en anglais)", "What each block does"],
+          "manual.html?page=reference/blocks"
+        ]
+      ],
+      "words": [
+        [
+          ["réseau de neurones", "neural network"],
+          [
+            "Un calcul fait de blocs reliés, dont les nombres internes changent pendant l’entraînement.",
+            "A calculation made of connected blocks, whose inner numbers change during training."
+          ]
+        ],
+        [
+          ["acteur", "actor"],
+          [
+            "La partie du réseau qui choisit l’action.",
+            "The part of the network that chooses the action."
+          ]
+        ],
+        [
+          ["critique", "critic"],
+          [
+            "La partie qui estime les points à venir. Elle aide l’acteur à apprendre et ne sert plus ensuite.",
+            "The part that estimates the points to come. It helps the actor to learn and is not needed afterwards."
+          ]
+        ]
       ]
     },
     {
-      "title": ["Suivre la progression", "Follow the learning curve"],
-      "body": [
-        "Un renvoi rapporte un point et un échec en coûte un.",
-        "A return earns one point and a miss costs one."
+      "title": [
+        "Entraîner et suivre la progression",
+        "Train and follow the progress"
       ],
-      "image": "run.png",
-      "check": [
-        "Un score de 5 correspond à cinq renvois consécutifs. Le projet enregistre une copie de l’agent toutes les dix mises à jour.",
-        "A score of 5 means five consecutive returns. The project saves a snapshot every ten updates."
+      "body": [
+        "L’agent joue, compare ses points à ce que le critique attendait, puis corrige son réseau. Il recommence 800 fois. Un renvoi rapporte un point et un échec en coûte un.",
+        "The agent plays, compares its points with what the critic expected, then corrects its network. It does so 800 times. A return earns one point and a miss costs one."
       ],
       "instructions": [
         [
-          "Cliquez sur « Train » et ouvrez « Training → Progress ».",
-          "Click “Train” and open “Training → Progress”."
+          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress », et montre l’agent à droite.",
+          "Click “Train”. Studio opens the “Training” page, “Progress” tab, and shows the agent on the right."
         ],
         [
-          "Attendez les 800 mises à jour. Le score fluctue pendant que l’agent explore.",
-          "Let all 800 updates finish. The score fluctuates as the agent explores."
+          "Lisez « Return per episode » : c’est le nombre moyen de points par partie.",
+          "Read “Return per episode”: it is the average number of points per game."
+        ],
+        [
+          "Attendez « Train finished. » en haut à gauche. Comptez une dizaine de secondes sur un ordinateur récent, plus sur un ancien.",
+          "Wait for “Train finished.” at the top left. Allow about ten seconds on a recent computer, more on an old one."
         ]
       ],
-      "curve": true
+      "words": [
+        [
+          ["épisode", "episode"],
+          [
+            "Une partie, du lancer de la balle jusqu’au premier échec ou au cinquième renvoi.",
+            "One game, from the serve to the first miss or the fifth return."
+          ]
+        ],
+        [
+          ["mise à jour (update)", "update"],
+          [
+            "Un cycle : l’agent joue un peu, puis corrige son réseau.",
+            "One cycle: the agent plays a little, then corrects its network."
+          ]
+        ],
+        [
+          ["récompense (reward)", "reward"],
+          [
+            "Les points donnés à l’agent après une action. Leur somme sur un épisode s’appelle « return ».",
+            "The points given to the agent after an action. Their sum over an episode is called the return."
+          ]
+        ]
+      ],
+      "image": "run.png",
+      "curve": true,
+      "trouble": [
+        [
+          [
+            "Le bouton « Train » est grisé et « Overview » dit « Not built yet »",
+            "The “Train” button is dimmed and “Overview” says “Not built yet”"
+          ],
+          [
+            "Le jeu n’est pas compilé. Refaites l’étape « Compiler le jeu » et lisez la première erreur affichée dans le terminal.",
+            "The game is not built. Do the step “Build the game” again and read the first error shown in the terminal."
+          ]
+        ],
+        [
+          ["La fenêtre du jeu reste vide", "The game window stays empty"],
+          [
+            "Un autre projet joue sans doute en même temps : tous utilisent le même canal, le port 47000. Arrêtez l’autre partie ou l’autre entraînement, puis cliquez de nouveau sur « Play ».",
+            "Another project is probably playing at the same time: they all use the same channel, port 47000. Stop the other game or training, then click “Play” again."
+          ]
+        ]
+      ],
+      "more": [
+        [
+          ["Mon agent n’apprend pas (en anglais)", "My agent does not learn"],
+          "manual.html?page=guides/why-not-learning"
+        ]
+      ],
+      "check": [
+        "La courbe part de moins de 0 et finit le plus souvent à 5, soit cinq renvois. Elle saute beaucoup, et c’est normal : pendant l’entraînement, l’agent essaie parfois un geste au hasard pour découvrir mieux.",
+        "The curve starts below 0 and is mostly at 5 at the end, that is five returns. It jumps a lot, and this is normal: during training, the agent sometimes tries a random move to discover something better."
+      ]
     },
     {
       "title": ["Mesurer les victoires", "Measure the win rate"],
       "body": [
-        "L’évaluation teste l’agent sans exploration.",
-        "Evaluation tests the agent without exploration."
-      ],
-      "image": "best.png",
-      "check": [
-        "Une valeur success.rate de 1 signifie que l’agent a remporté toutes les parties de cette série. BEST peut provenir d’une étape antérieure.",
-        "A success.rate of 1 means the agent won every game in that suite. BEST may come from an earlier update."
+        "La courbe mélange le niveau de l’agent et ses essais au hasard. L’évaluation est un examen : des parties nouvelles, sans aucun geste au hasard.",
+        "The curve mixes the level of the agent with its random tries. The evaluation is an exam: new games, without any random move."
       ],
       "instructions": [
         [
-          "Vérifiez le modèle dans « Launch settings », puis cliquez sur « Evaluate ».",
-          "Check the model in “Launch settings”, then click “Evaluate”."
+          "Cliquez sur « Evaluate », en haut à droite. La page « Evaluation » s’ouvre.",
+          "Click “Evaluate”, at the top right. The “Evaluation” page opens."
         ],
         [
-          "Repérez mypong_validation et mypong_confirmation dans la console.",
-          "Find mypong_validation and mypong_confirmation in the console."
+          "Ouvrez l’onglet mypong_validation, puis mypong_confirmation. Dans « Results », lisez « Last evaluation on demand ».",
+          "Open the mypong_validation tab, then mypong_confirmation. Under “Results”, read “Last evaluation on demand”."
         ],
         [
-          "Ouvrez « Evaluation → mypong_validation → Keep as BEST » pour lire les critères de sélection.",
-          "Open “Evaluation → mypong_validation → Keep as BEST” to see the selection criteria."
+          "Dans mypong_validation, lisez aussi la ligne BEST : elle dit à quelle mise à jour le meilleur agent a été gardé.",
+          "In mypong_validation, also read the BEST line: it says at which update the best agent was kept."
         ]
+      ],
+      "words": [
+        [
+          ["graine (seed)", "seed"],
+          [
+            "Un nombre qui fixe le hasard : la même graine redonne la même partie. L’examen utilise des graines réservées.",
+            "A number that sets the dice: the same seed gives the same game again. The exam uses seeds of its own."
+          ]
+        ],
+        [
+          ["BEST", "BEST"],
+          [
+            "Le meilleur agent de l’entraînement selon la validation, gardé dans son propre fichier.",
+            "The best agent of the training according to the validation, kept in its own file."
+          ]
+        ]
+      ],
+      "image": "best.png",
+      "check": [
+        "Les deux séries affichent « passed ». success.rate est la part de parties gagnées : 1 signifie toutes, et il faut au moins 0.95 à la validation. BEST vient souvent d’une mise à jour bien avant la 800e : l’agent jouait déjà sans faute.",
+        "Both series show “passed”. success.rate is the share of games won: 1 means all of them, and validation needs at least 0.95. BEST often comes from an update well before the 800th: the agent already played without a mistake."
       ]
     },
     {
       "title": ["Rejouer les mêmes parties", "Replay the same games"],
       "body": [
-        "Les copies successives rejouent les mêmes parties.",
-        "Successive snapshots replay the same games."
-      ],
-      "image": "time-machine.png",
-      "check": [
-        "Comparez la position de la raquette sur une même trajectoire de balle au début et à la fin de l’entraînement.",
-        "Compare the paddle position along the same ball path early and late in training."
+        "Pendant l’entraînement, Studio a gardé des copies de l’agent à différents moments. Il les fait toutes jouer sur les mêmes parties : vous voyez l’agent progresser.",
+        "During training, Studio kept copies of the agent at different moments. It makes them all play the same games: you see the agent improve."
       ],
       "instructions": [
         [
-          "Dans « Training → Time machine », cliquez sur « Build timeline ».",
-          "In “Training → Time machine”, click “Build timeline”."
+          "Ouvrez « Training → Time machine » et cliquez sur « Build timeline ». Attendez quelques secondes.",
+          "Open “Training → Time machine” and click “Build timeline”. Wait a few seconds."
         ],
         [
-          "Choisissez une copie du début et cliquez sur « Play ».",
-          "Choose an early snapshot and click “Play”."
+          "Cliquez sur le premier point de la courbe (update 0), puis sur « Play », sous la courbe. Le lecteur s’ouvre.",
+          "Click the first point of the curve (update 0), then “Play”, below the curve. The player opens."
         ],
         [
-          "Dans le lecteur, passez à la copie suivante avec PageDown.",
-          "Press PageDown in the player to advance one snapshot."
+          "Dans le lecteur, la touche Page suivante (PageDown) passe à la copie suivante, Page précédente (PageUp) à la précédente. Le numéro de la copie est écrit en bas.",
+          "In the player, press PageDown for the next copy and PageUp for the previous one. The number of the copy is written at the bottom."
         ]
+      ],
+      "image": "time-machine.png",
+      "trouble": [
+        [
+          ["Les touches ne font rien", "The keys do nothing"],
+          [
+            "Cliquez d’abord dans la fenêtre du lecteur : c’est elle qui doit recevoir les touches.",
+            "Click inside the player window first: it must be the one that receives the keys."
+          ]
+        ]
+      ],
+      "check": [
+        "À la copie 0, la raquette dérive pendant que la balle tombe à côté. Sur la dernière, elle attend sous la balle. Studio écrit aussi à quel moment l’agent a réussi l’examen : « It clicked at update… ».",
+        "At copy 0, the paddle drifts while the ball falls beside it. On the last one, it waits under the ball. Studio also writes when the agent passed the exam: “It clicked at update…”."
       ]
     },
     {
       "title": ["Lire une décision", "Inspect a decision"],
       "body": [
-        "Les barres représentent les probabilités des trois actions.",
-        "The bars show the probabilities of the three actions."
+        "Le lecteur peut montrer ce que l’agent voit et à quel point il est sûr de lui. C’est utile pour comprendre une erreur.",
+        "The player can show what the agent sees and how sure it is. This helps to understand a mistake."
+      ],
+      "instructions": [
+        [
+          "Dans le lecteur, appuyez sur X : un panneau s’ouvre à droite.",
+          "In the player, press X: a panel opens on the right."
+        ],
+        [
+          "Allez à la dernière copie. Depuis la première, un seul appui sur Page précédente (PageUp) suffit.",
+          "Go to the last copy. From the first one, a single press on PageUp is enough."
+        ],
+        [
+          "Sous « distribution », lisez les trois lignes : move = 0 pour gauche, 1 pour immobile, 2 pour droite. Espace met le lecteur en pause.",
+          "Under “distribution”, read the three lines: move = 0 for left, 1 for stay, 2 for right. Space pauses the player."
+        ],
+        [
+          "Plus bas, « observation.ball » et « observation.paddle » donnent les cinq nombres que l’agent reçoit.",
+          "Below, “observation.ball” and “observation.paddle” give the five numbers the agent receives."
+        ]
+      ],
+      "words": [
+        [
+          ["observation", "observation"],
+          [
+            "Ce que l’agent reçoit à chaque pas : ici, position et vitesse de la balle, et position de la raquette.",
+            "What the agent receives at each step: here the position and speed of the ball, and the position of the paddle."
+          ]
+        ],
+        [
+          ["probabilité", "probability"],
+          [
+            "La chance donnée à chaque geste, en pour cent. Le total fait 100 %.",
+            "The chance given to each move, in per cent. The total is 100%."
+          ]
+        ]
       ],
       "image": "xray.png",
       "check": [
-        "Identifiez le choix favori de l’agent. 0 signifie gauche, 1 immobile et 2 droite.",
-        "Identify the preferred move. 0 means left, 1 stay and 2 right."
-      ],
-      "instructions": [
-        ["Dans le lecteur, appuyez sur X.", "Press X in the player."],
-        [
-          "Sur la dernière copie, observez la ligne move quand la balle redescend.",
-          "On the last snapshot, watch the move row as the ball drops."
-        ]
+        "La ligne verte est le geste choisi. Sur la première copie, les trois barres se ressemblent : l’agent hésite. Sur la dernière, une barre dépasse souvent nettement les autres.",
+        "The green line is the chosen move. On the first copy, the three bars look alike: the agent hesitates. On the last one, one bar is often much longer than the others."
       ]
     },
     {
-      "title": ["Exporter l’agent en C99", "Export the agent to C99"],
+      "title": ["Emporter l’agent en langage C", "Take the agent away in C"],
       "body": [
-        "L’export utilise BEST par défaut si une évaluation a réussi pendant l’entraînement. Le code suit les règles MISRA C:2012, contrôlées avec cppcheck, hors trois écarts expliqués dans le guide complet.",
-        "Export uses BEST by default if an evaluation passed during training. The code follows the MISRA C:2012 rules, checked with cppcheck, except for three deviations explained in the complete guide."
-      ],
-      "code": "\"$HOME/ppostudio/bin/ppokit-run\" export --project . --output pong_policy.h",
-      "windows": "& \"$HOME\\ppostudio\\bin\\ppokit-run.exe\" export --project . --output pong_policy.h",
-      "check": [
-        "Vérifiez la présence de pong_policy.h, du test pong_policy_test.c et du rapport mémoire pong_policy_report.md.",
-        "Look for pong_policy.h, its test pong_policy_test.c and the memory report pong_policy_report.md."
+        "L’export écrit l’agent dans un seul fichier C. Votre programme peut l’utiliser sans PPOStudio ni autre bibliothèque.",
+        "The export writes the agent into a single C file. Your program can use it without PPOStudio or any other library."
       ],
       "instructions": [
         [
-          "Lancez l’export dans le terminal ouvert dans mypong.",
-          "Run the export in the terminal you left open in mypong."
+          "Ouvrez un nouveau terminal : sous Linux, l’autre est occupé par Studio. Lancez les commandes ci-dessous.",
+          "Open a new terminal: on Linux, the other one is busy with Studio. Run the commands below."
         ],
         [
-          "À l’intégration, respectez l’ordre et l’échelle des observations de Observe() dans task.hpp.",
-          "When integrating, keep the order and scale of observations from Observe() in task.hpp."
+          "Lisez la première ligne : best/policy.ppokit signifie que l’export a pris l’agent BEST. C’est son choix par défaut dès qu’une évaluation a réussi pendant l’entraînement.",
+          "Read the first line: best/policy.ppokit means that the export took the BEST agent. It does so by default as soon as an evaluation passed during training."
+        ],
+        [
+          "Dans votre programme, donnez à l’agent les cinq mêmes nombres, dans le même ordre et à la même échelle que la fonction Observe() de task.hpp. Une erreur ici ne s’affiche pas : l’agent joue mal, c’est tout.",
+          "In your program, give the agent the same five numbers, in the same order and on the same scale as the Observe() function of task.hpp. A mistake here shows no message: the agent just plays badly."
         ]
+      ],
+      "words": [
+        [
+          ["C99", "C99"],
+          [
+            "Une version très répandue du langage C, que presque tous les compilateurs acceptent, même pour les petites cartes électroniques.",
+            "A widespread version of the C language, which almost every compiler accepts, even for small electronic boards."
+          ]
+        ]
+      ],
+      "code": "cd \"$HOME/agents/mypong\"\n\"$HOME/ppostudio/bin/ppokit-run\" export --project . --output pong_policy.h",
+      "windows": "cd \"$HOME\\agents\\mypong\"\n& \"$HOME\\ppostudio\\bin\\ppokit-run.exe\" export --project . --output pong_policy.h",
+      "more": [
+        [
+          [
+            "Un jeu complet en C avec cet agent (en anglais)",
+            "A complete C game with this agent"
+          ],
+          "manual.html?page=tutorials/first-agent"
+        ],
+        [
+          ["Intégrer son agent (en anglais)", "Ship your agent"],
+          "manual.html?page=guides/ship-your-agent"
+        ]
+      ],
+      "check": [
+        "Trois fichiers sont apparus dans mypong : pong_policy.h, l’agent ; pong_policy_test.c, un test à lancer sur la machine cible ; pong_policy_report.md, la mémoire utilisée et les règles de codage MISRA C:2012 contrôlées.",
+        "Three files appeared in mypong: pong_policy.h, the agent; pong_policy_test.c, a test to run on the target machine; pong_policy_report.md, the memory used and the MISRA C:2012 coding rules that were checked."
       ]
     }
   ]

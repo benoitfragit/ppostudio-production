@@ -371,11 +371,11 @@ embeddings. A set element cannot be the changed input.
 
 The easy way is Studio: **Training → Time machine → Try another input...** fills in the options below for you.
 
-Open one replay and its matching X-ray. From the installed Pong project directory,
-after evaluating `pong_confirmation` with `--replay --xray`, run
+Open one replay and its matching X-ray. In the folder of the `mypong` project,
+after evaluating `mypong_validation` with `--replay --xray`, run
 
 ```sh
-ppokit-viewer --view pong_visualiser --replay checkpoints/evaluation_pong_confirmation.ppkr \
+ppokit-viewer --view mypong_visualiser --replay checkpoints/evaluation_mypong_validation.ppkr \
   --shift-project . --shift-policy checkpoints/policy.ppokit \
   --coordinate 4 --delta 0.1 --lower -1 --upper 1
 ```
@@ -416,7 +416,7 @@ ppokit-run play --project . --episodes 3
 
 ```
 ...
-Policy a696227c2279aa9935a732723318b406c5cb8af90f2ca5ae33ffa7b734b53b8e, context checkpoint.
+Policy a696227c2279aa9935a732723318b406c5cb8af90f2ca5ae33ffa7b734b53b8e, context best.
 episode 1: return 5, 375 steps, terminated
 episode 2: return 5, 338 steps, terminated
 episode 3: return 5, 376 steps, terminated
@@ -933,10 +933,15 @@ ppokit-run tune --project . --parallel 2
 
 ```
 Tune: 15 candidates x 2 seeds around training.json, successive halving over 3 rungs (to updates 10, 30, 90; the best third continues, resumed), ranked by success.rate (higher is better) on suite 'mypong_validation', 2 at once, into .../checkpoints/tune.
-Rung 1/3: 15 candidates, 15 runs, to update 10
-  run 1/15 ... 
-  continue: current, lr_high, clip_low, epochs_low, gamma_short, gamma_long
+Rung 1/3: 15 candidates, 30 runs, to update 10
+  run 1/30 current seed 1: 0
 ...
+Your current settings stay (success.rate 0.2656 after 90 updates): the best other candidate, gamma_long (0.2812), leads by 0.01562, not more than the noise of the seeds (0.9903): nothing to change.
+```
+
+When a candidate does win, the end reads like this instead, and `--apply` writes it:
+
+```
 Winner: lr_high, success.rate 0.75 after 90 updates, against 0.375 for the current settings (a lead of 0.375, more than the noise of the seeds, ...).
   Actor learning rate: 0.0003 -> 0.0009 (3x larger). Adam step size of the policy network.
   Critic learning rate: 0.001 -> 0.003 (3x larger). Adam step size of the value network.

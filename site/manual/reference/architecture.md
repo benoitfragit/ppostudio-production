@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Reference
 
-What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.1.
+What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.2.
 
 - [The whole picture](#the-whole-picture)
 - [Entry points](#entry-points)
@@ -16,7 +16,7 @@ What the pieces of PPOStudio are, how they talk to each other, and where your co
 
 ![Studio edits your project and starts ppokit-run. ppokit-run exchanges observations and actions with your program and with the learning engine, sends frames to the viewer, writes the checkpoints and exports the agent as one C file.](../../architecture/whole-en.svg)
 
-Blue is yours, yellow is our programs, violet is the learning engine, green is what a training produces.
+Mint is what you write; the rest is provided.
 
 Three choices explain the rest:
 

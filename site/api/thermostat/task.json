@@ -1,0 +1,14 @@
+{
+  "schema": "ppokit.task/1",
+  "name": "thermostat",
+  "namespace": "thermostat",
+  "observation": {
+    "room": { "fields": ["difference"] }
+  },
+  "actions": {
+    "heater": { "head": "categorical", "names": ["heater"], "categories": 2 }
+  },
+  "rewards": {
+    "Comfort": { "label": "Close to 20 degrees", "weight": 1.0 }
+  }
+}

@@ -121,3 +121,5 @@ page (`../guides/x.md`), a title (`#title`), an example of the site (`../../exam
 
 The build repository types the code of `tutorials/from-scratch.md`, `from-scratch-team.md` and `python-games.md` in its CI:
 keep their code blocks complete and in order.
+
+After adding a GIF to `site/manual/images`, run `python3 tools/films.py`: the site plays a small video in its place.

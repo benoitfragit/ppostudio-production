@@ -19,6 +19,19 @@
     p === page && hash ? hash : p + ".html?lang=" + lang + hash;
   const brand =
     '<img src="mark.svg" width="30" height="30" alt=""><span>PPO<b>Studio</b></span>';
+  const main = document.querySelector("main");
+  const jump = add(
+    bar,
+    "button",
+    t("Aller au contenu", "Skip to content"),
+    "jump",
+  );
+  jump.onclick = () => {
+    const start = main.querySelector("article") || main;
+    start.tabIndex = -1;
+    start.focus();
+    start.scrollIntoView();
+  };
   const inner = add(bar, "div", "", "nav-inner");
   anchor(inner, "", path("index"), "nav-brand").innerHTML = brand;
   const toggle = add(inner, "button", "", "burger");
@@ -35,18 +48,68 @@
 
   // [page, part of the page, name, what is there]
   const product = [
-    ["studio", "", t("L’éditeur", "The editor"), t("Dessiner, entraîner, regarder", "Draw, train, watch")],
-    ["models", "", t("IA entraînées", "Trained AIs"), t("Leur courbe, du début à la fin", "Their curve, from start to end")],
-    ["index", "#benchmarks", t("Mesures", "Benchmarks"), t("Face aux scores publiés", "Beside published scores")],
-    ["index", "#versions", "Versions", t("Ce qui a changé", "What has changed")],
+    [
+      "studio",
+      "",
+      t("L’éditeur", "The editor"),
+      t("Dessiner, entraîner, regarder", "Draw, train, watch"),
+    ],
+    [
+      "models",
+      "",
+      t("IA entraînées", "Trained AIs"),
+      t("Leur courbe, du début à la fin", "Their curve, from start to end"),
+    ],
+    [
+      "index",
+      "#benchmarks",
+      t("Mesures", "Benchmarks"),
+      t("Face aux scores publiés", "Beside published scores"),
+    ],
+    [
+      "index",
+      "#versions",
+      "Versions",
+      t("Ce qui a changé", "What has changed"),
+    ],
   ];
   const learning = [
-    ["start", "", t("Débuter", "Get started"), t("La démo, puis un projet de zéro", "The demo, then a project from zero")],
-    ["learn", "#tutorials", t("Tutoriels", "Tutorials"), t("Pas à pas, à votre rythme", "Step by step, at your pace")],
-    ["example", "", t("Exemples", "Examples"), t("Des projets complets à ouvrir", "Complete projects to open")],
-    ["manual", "", t("Guides complets", "Complete guides"), t("Tout le détail, en anglais", "Every detail")],
-    ["learn", "#reference", t("Référence", "Reference"), t("Commandes et réglages", "Commands and settings")],
+    [
+      "start",
+      "",
+      t("Débuter", "Get started"),
+      t(
+        "La démo, puis un projet de zéro",
+        "The demo, then a project from zero",
+      ),
+    ],
+    [
+      "learn",
+      "#tutorials",
+      t("Tutoriels", "Tutorials"),
+      t("Pas à pas, à votre rythme", "Step by step, at your pace"),
+    ],
+    [
+      "example",
+      "",
+      t("Exemples", "Examples"),
+      t("Des projets complets à ouvrir", "Complete projects to open"),
+    ],
+    [
+      "manual",
+      "",
+      t("Guides complets", "Complete guides"),
+      t("Tout le détail, en anglais", "Every detail"),
+    ],
+    [
+      "learn",
+      "#reference",
+      t("Référence", "Reference"),
+      t("Commandes et réglages", "Commands and settings"),
+    ],
   ];
+  const narrow = matchMedia("(max-width: 850px)");
+  narrow.onchange = () => open(false);
   const links = [];
   function entry(parent, [p, hash, name, about]) {
     const a = anchor(parent, name, path(p, hash));
@@ -61,7 +124,8 @@
     const button = add(group, "button", name);
     const panel = add(group, "div", "", "panel");
     entries.forEach((one) => entry(panel, one));
-    button.onclick = () => unfold(group.classList.contains("open") ? null : group);
+    button.onclick = () =>
+      unfold(group.classList.contains("open") ? null : group);
     return group;
   });
   entry(menu, ["api", "", "SDK"]);
@@ -83,10 +147,12 @@
       "Train an AI in a game, a robot or a simulation, on Windows and Linux.",
     ),
   );
-  const issues =
-    "https://github.com/benoitfragit/ppostudio-production/issues";
+  const issues = "https://github.com/benoitfragit/ppostudio-production/issues";
   for (const [title, entries] of [
-    [t("Produit", "Product"), [...product, ["downloads", "", t("Télécharger", "Download")]]],
+    [
+      t("Produit", "Product"),
+      [...product, ["downloads", "", t("Télécharger", "Download")]],
+    ],
     [t("Apprendre", "Learn"), learning],
     [
       t("Développeurs et entreprises", "Developers and companies"),
@@ -100,34 +166,50 @@
     add(column, "strong", title);
     for (const [p, hash, name] of entries) anchor(column, name, path(p, hash));
   }
-  anchor(columns.lastChild, t("Texte de la licence", "Licence text"), "LICENSE.txt");
-  anchor(columns.lastChild, t("Aide et questions ↗", "Help and questions ↗"), issues);
+  anchor(
+    columns.lastChild,
+    t("Texte de la licence", "Licence text"),
+    "LICENSE.txt",
+  );
+  anchor(
+    columns.lastChild,
+    t("Aide et questions ↗", "Help and questions ↗"),
+    issues,
+  );
   const legal = add(foot, "div", "", "legal");
   add(legal, "span", "© 2026 benoitfragit");
   add(
     legal,
     "span",
-    t(
-      "Gratuit pour un usage non commercial",
-      "Free for noncommercial use",
-    ),
+    t("Gratuit pour un usage non commercial", "Free for noncommercial use"),
   );
 
   function unfold(chosen) {
     for (const group of groups) {
       group.classList.toggle("open", group === chosen);
-      group.firstChild.setAttribute("aria-expanded", String(group === chosen));
+      // On a phone every group is open: its name is not a button.
+      const button = group.firstChild;
+      button.disabled = narrow.matches;
+      if (narrow.matches) button.removeAttribute("aria-expanded");
+      else button.setAttribute("aria-expanded", String(group === chosen));
     }
   }
   function open(active) {
     unfold(null);
     bar.classList.toggle("open", active);
+    // The page does not slide behind the menu of a phone.
+    document.documentElement.classList.toggle(
+      "menu-open",
+      active && narrow.matches,
+    );
     toggle.setAttribute("aria-expanded", String(active));
     toggle.setAttribute(
       "aria-label",
       active ? t("Fermer le menu", "Close menu") : "Menu",
     );
   }
+  // The advanced demonstrations are examples with a page of their own.
+  const place = ["flight", "cloudbreak"].includes(page) ? "example" : page;
   function update() {
     open(false);
     const query = new URLSearchParams(location.search);
@@ -141,7 +223,7 @@
           : route
         : route;
     for (const [a, p, hash] of links)
-      if (p === page && (!hash || hash === current))
+      if (p === place && (!hash || hash === current))
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     for (const group of groups)
@@ -150,6 +232,16 @@
         Boolean(group.querySelector("[aria-current]")),
       );
   }
+  // In the French texts written in the pages, no line starts with : ; ! or ?
+  if (lang === "fr")
+    for (const part of document.querySelectorAll("[data-en]")) {
+      const texts = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+      while (texts.nextNode())
+        texts.currentNode.data = texts.currentNode.data.replace(
+          /\s([»:;!?%])/g,
+          "\u00a0$1",
+        );
+    }
   toggle.onclick = () => open(!bar.classList.contains("open"));
   menu.addEventListener("click", (e) => {
     if (e.target.closest("a")) open(false);
