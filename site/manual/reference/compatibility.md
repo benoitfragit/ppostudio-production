@@ -33,6 +33,13 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.1 to 2.2
+
+Nothing to change. Models, projects, journals, replays and built game libraries of 2.1 are read as before. A training started from zero
+or resumed gives the same bytes, and the C files exported from a model are the same.
+
+The new key `algorithm` of [`training.json`](project-files.md) is optional. A project that uses it, or a `dqn` section, needs 2.2.
+
 ## From 2.0 to 2.1
 
 Models, projects, journals, replays and built game libraries of 2.0 are read as before. A training started from zero gives the

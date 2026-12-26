@@ -612,7 +612,7 @@ const topics = [
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  node(main, "small", "PPOSTUDIO SDK 2.1 · C++17 · PYTHON · C99");
+  node(main, "small", "PPOSTUDIO SDK 2.2 · C++17 · PYTHON · C99");
   node(main, "h1", t("Le SDK en une page", "The SDK on one page"));
   node(
     main,

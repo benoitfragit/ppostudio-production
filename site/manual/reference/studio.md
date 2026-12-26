@@ -115,7 +115,7 @@ hover over it.
 | | Settings | With which settings does the simulation run? |
 | | Curriculum | Should training start easy, and how far has it got? |
 | Network | | Which blocks turn observations into actions and values? |
-| Training | Settings | Which PPO settings, could better ones be found, and is a change really better? |
+| Training | Settings | Which algorithm and settings, could better ones be found, and is a change really better? |
 | | Progress | Is the training going well, right now? |
 | | Time machine | How did the agent learn, and when did it click? |
 | Evaluation | | On which seeds, and with which conditions, is the agent judged? |
@@ -223,7 +223,8 @@ Block reference: [Network blocks](blocks.md).
 
 ![The five settings that matter most, then Find good settings and Try a change](../images/studio/studio-settings.png)
 
-This tab edits the PPO settings in `training.json`. A status line says whether the values work
+This tab edits the learning settings in `training.json`. The first line chooses the **learning algorithm** of a single agent, PPO or DQN; the
+settings below it are those of this algorithm. The rest of this section describes PPO. A status line says whether the values work
 together. The five settings that matter most come first (learning rate, horizon, data per update,
 exploration, parallel environments), each with its state ("default", or a Reset link when
 `training.json` sets it). The **?** beside a name says what the setting does. Rates and

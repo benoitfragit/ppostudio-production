@@ -863,7 +863,7 @@ ppokit-run tune --project DIR --apply
 
 Tries 15 candidates around `training.json` (the current settings, learning rates ×3 and ÷3,
 entropy, clip, epochs, minibatch, gamma, lambda), each on S seeds (default 2, from the seed
-of `training.json`). Successive halving: all candidates train to a third of the budget,
+of `training.json`). It knows PPO and MAPPO: a project that learns with DQN is refused, and `sweep` compares its settings. Successive halving: all candidates train to a third of the budget,
 the best third continue (resumed) to the next rung, up to `--budget-updates` (default 90:
 rungs at 10, 30 and 90). The current settings always continue, for comparison. Each run
 trains on one thread on a copy; nothing is changed in the project until `--apply`.
