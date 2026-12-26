@@ -8,18 +8,16 @@
   color: #f2f6ff;
   scroll-padding-top: 90px;
   font:
-    16px/1.55 Arial,
-    sans-serif;
+    16px/1.55 var(--sans);
 }
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse 80% 520px at 50% 60px, #10293a, transparent);
 }
 main {
-  width: min(92%, 1080px);
+  width: var(--page);
   margin: auto;
 }
 [hidden] {
@@ -33,10 +31,10 @@ h2,
 h3 {
   margin: 0;
   line-height: 1.13;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
 }
 h1 {
-  font-size: clamp(2.1rem, 6vw, 3.9rem);
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
 }
 h2 {
   font-size: clamp(1.6rem, 3.4vw, 2.3rem);
@@ -82,7 +80,7 @@ small {
   padding: 10px 22px;
   background: none;
   color: var(--dim);
-  font: 700 0.95rem Arial;
+  font: 700 0.95rem var(--sans);
   cursor: pointer;
 }
 .os button:hover {
@@ -102,15 +100,13 @@ small {
 .card {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 12px;
   overflow: hidden;
   min-width: 0;
 }
 .card.main {
   border-color: #2c6a63;
-  background:
-    radial-gradient(ellipse at 20% 0, #17464a, transparent 65%), #0e1c29;
-  box-shadow: 0 18px 60px #020711aa;
+  background: #102029;
 }
 .pitch {
   padding: clamp(22px, 3.2vw, 36px);
@@ -136,7 +132,7 @@ small {
   border-radius: 99px;
   background: var(--mint);
   color: #08241c;
-  font: 700 0.8rem/1.5 Arial;
+  font: 700 0.8rem/1.5 var(--sans);
 }
 .badge.quiet {
   background: #20324a;
@@ -180,7 +176,7 @@ small {
   padding: 10px 20px;
   border: 1px solid var(--mint);
   border-radius: 11px;
-  font: 700 1rem/1.25 Arial;
+  font: 700 1rem/1.25 var(--sans);
   text-decoration: none;
   cursor: pointer;
 }
@@ -288,7 +284,7 @@ main[data-state="empty"] .needs {
   position: relative;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   padding-bottom: 22px;
 }
@@ -304,7 +300,7 @@ main[data-state="empty"] .needs {
   border-radius: 50%;
   background: var(--mint);
   color: #08241c;
-  font: 700 1rem Arial;
+  font: 700 1rem var(--sans);
 }
 .art {
   height: 150px;
@@ -337,11 +333,11 @@ main[data-state="empty"] .needs {
   overflow-wrap: anywhere;
 }
 code {
-  font: 0.92em/1.6 monospace;
+  font: 0.92em/1.6 var(--mono);
 }
 .code {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: #0b131e;
 }
@@ -361,7 +357,7 @@ code {
   border-radius: 8px;
   background: #1b3341;
   color: #edfffc;
-  font: 700 0.88rem Arial;
+  font: 700 0.88rem var(--sans);
   cursor: pointer;
 }
 .bar button:hover {
@@ -412,12 +408,12 @@ table {
   width: 100%;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 6px 18px 10px;
 }
 caption {
   text-align: left;
-  font: 700 1.15rem Arial;
+  font: 700 1.15rem var(--sans);
   padding: 0 4px 12px;
 }
 caption svg {
@@ -494,7 +490,7 @@ input {
   padding: 12px;
   background: var(--panel);
   border: 1px solid #4a617e;
-  font: 400 1rem Arial;
+  font: 400 1rem var(--sans);
   color: inherit;
 }
 input::placeholder {
@@ -515,7 +511,7 @@ form button:disabled {
 output {
   color: var(--mint);
   overflow-wrap: anywhere;
-  font: 0.88rem/1.55 monospace;
+  font: 0.88rem/1.55 var(--mono);
 }
 output.error {
   color: #ffa799;

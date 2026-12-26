@@ -28,7 +28,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--panel);
   box-shadow: 0 24px 60px #01081199;
@@ -107,7 +107,7 @@
   margin-top: 26px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--panel);
 }
 .timings table {
