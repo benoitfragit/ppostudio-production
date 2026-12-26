@@ -174,27 +174,42 @@ STUDENT = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228
            2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042]
 
 
+def spread(deviation, count):
+    """Half of the 95 % interval of a mean, from the deviation between its trainings."""
+    return STUDENT[min(count - 1, 30) - 1] * deviation / math.sqrt(count)
+
+
 def compare(scores, reference):
-    """Welch's test at 95 % between our seeds and the published mean, deviation and number of seeds."""
-    mean, deviation = statistics.fmean(scores), statistics.stdev(scores)
-    ours, theirs = deviation ** 2 / len(scores), reference["deviation"] ** 2 / reference["seeds"]
-    difference = mean - reference["mean"]
+    """Welch's test at 95 % between our seeds and the published mean, deviation and number of seeds.
+
+    Returns the difference and its margin: a difference smaller than its margin proves nothing.
+    """
+    ours, theirs = statistics.stdev(scores) ** 2 / len(scores), reference["deviation"] ** 2 / reference["seeds"]
+    difference = statistics.fmean(scores) - reference["mean"]
     if ours + theirs == 0:
-        return "same" if difference == 0 else "above" if difference > 0 else "below"
+        return difference, 0.0
     freedom = (ours + theirs) ** 2 / (ours ** 2 / (len(scores) - 1) + theirs ** 2 / (reference["seeds"] - 1))
-    margin = STUDENT[min(max(int(freedom), 1), 30) - 1] * math.sqrt(ours + theirs)
-    return "above" if difference > margin else "below" if difference < -margin else "same"
+    return difference, STUDENT[min(max(int(freedom), 1), 30) - 1] * math.sqrt(ours + theirs)
 
 
 def summarise(name, game, runs):
     scores = [run[game["measure"]] for run in runs]
+    reference = dict(game["reference"])
     row = {"game": name, "steps": game["steps"], "seeds": len(runs), "measure": game["measure"],
            "mean": round(statistics.fmean(scores), 2), "deviation": round(statistics.stdev(scores), 2),
+           "interval": round(spread(statistics.stdev(scores), len(scores)), 2),
            "exam": round(statistics.fmean(run["exam"] for run in runs), 2), "random": game["random"],
-           "seconds": round(statistics.median(run["seconds"] for run in runs), 1), "reference": game["reference"], "runs": runs}
+           "seconds": round(statistics.median(run["seconds"] for run in runs), 1), "reference": reference, "runs": runs}
     # A reference made of one run has no spread between seeds: the two numbers are shown, and nothing is concluded.
-    row["verdict"] = compare(scores, game["reference"]) if game["reference"]["seeds"] > 1 else "not compared"
+    row["verdict"] = "not compared"
+    if reference["seeds"] > 1:
+        reference["interval"] = round(spread(reference["deviation"], reference["seeds"]), 2)
+        difference, margin = compare(scores, reference)
+        row["difference"], row["margin"] = round(difference, 2), round(margin, 2)
+        row["verdict"] = "above" if difference > margin else "below" if difference < -margin else "same"
     row["floor"] = game.get("floor")
+    if row["floor"] is not None:
+        row["reached"] = sum(score >= row["floor"] for score in scores)
     row["passed"] = row["verdict"] != "below" and (row["floor"] is None or row["mean"] >= row["floor"])
     return row
 

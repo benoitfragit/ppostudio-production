@@ -100,7 +100,7 @@
       "choices": 5,
       "team": 3,
       "steps": 1000000,
-      "measure": "exam",
+      "measure": "training",
       "random": -230.18,
       "reference": {
         "name": "EPyMARL",
