@@ -1,0 +1,84 @@
+# Benchmarks and standards
+
+[Documentation](../README.md) › Reference
+
+PPOStudio on the public games of the field, beside the scores that other libraries published, and where it stands on
+three standards. The scores of the current version are on the [home page](../../index.html#benchmarks), and every
+training is in [benchmarks.json](../../benchmarks.json).
+
+## The games and the references
+
+| Game | Agents | Steps | Published score | Source |
+|---|---:|---:|---|---|
+| CartPole-v1 | 1 | 500,000 | 490.04 ± 6.12, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
+| Acrobot-v1 | 1 | 500,000 | -86.36 ± 1.32, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
+| LunarLander-v3 | 1 | 1,000,000 | 242.12 ± 31.82, 1 training, on version 2 | [SB3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md) |
+| HalfCheetah-v4 | 1 | 1,000,000 | 1442.64 ± 46.03, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
+| Hopper-v4 | 1 | 1,000,000 | 2382.86 ± 271.74, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
+| Walker2d-v4 | 1 | 1,000,000 | 2287.95 ± 571.78, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
+| Simple Spread | 3, MAPPO | 1,000,000 | -133.54 ± 3.08 (95 % interval), 5 trainings of 20,000,000 steps | [EPyMARL](https://arxiv.org/abs/2006.07869) |
+
+We copy the published scores. We do not run the other libraries ourselves.
+
+## How a score is made
+
+1. Ten agents learn each game, from nothing, with ten different seeds. The steps and the settings are fixed before.
+   Nothing is stopped early, and no seed is left out.
+2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: so do we for its games.
+   For LunarLander and Simple Spread, the trained agent plays 100 games it has never seen, without exploring.
+3. A test of Welch at 95 % compares our ten scores with the published mean, deviation and number of trainings:
+   **above**, **on a par** or **below**. LunarLander has a reference made of one training, which
+   gives no such verdict: we say whether the agents reach 200, the score at which the game counts as solved.
+
+The benchmark runs on GitHub for each new version, with the packages that you download, and publishes its scores
+whatever they are. A score below its reference turns the run red.
+[The harness](https://github.com/benoitfragit/ppostudio-production/tree/main/benchmarks) is public:
+
+```sh
+python -m pip install -r benchmarks/requirements.txt
+python benchmarks/get_sdk.py sdk
+python benchmarks/run.py --sdk sdk --out results.json
+```
+
+## What is not identical
+
+Being above a reference does not prove that PPOStudio is better than that library in general. The settings and the size of
+the networks are those that CleanRL and the SB3 Zoo publish, with these differences:
+
+- The learning rate stays constant. CleanRL lowers it to zero during the training.
+- On the MuJoCo games, PPOStudio normalizes the values with `value_normalization: "running"`. CleanRL scales and clips the
+  rewards.
+- The published scores are some years old. Today's Gymnasium and MuJoCo are newer, and LunarLander went from version 2
+  to 3.
+- On Simple Spread, the settings are ours, chosen on other seeds. The discount is 0.9 instead of the usual 0.99: with 0.99, the values change so much during
+  the training that the running normalization follows too slowly, and the agents learn far less. The
+  reference trains twenty times longer and keeps the best moment of its training; we take the last.
+
+A benchmark on seven small games says that the learning works as it should. It says nothing about your game: measure
+that with an [exam](cli.md).
+
+## MISRA C: the exported agent
+
+The C that PPOStudio exports is checked against MISRA C:2012 with cppcheck, with three deviations, each explained in
+[Ship your agent](../guides/ship-your-agent.md). cppcheck covers a part of the rules only. This is a check, not a certification.
+
+## SPDX: what the packages contain
+
+SPDX (ISO/IEC 5962) is the standard format for the list of the components inside a program, with their versions, origins and
+licences: [the list for the SDK 2.2.0](../../sbom/ppostudio-sdk-2.2.0-linux-x64.spdx.json). It has every minimum element that the
+NTIA asks for, checked with its `ntia-conformance-checker`.
+
+## ISO/IEC 25059: where we stand
+
+ISO/IEC 25059:2023 lists the qualities to look at in a system that uses AI. This is our own review of what the standard adds
+for AI, made without an auditor. **It is not a certification, and PPOStudio does not claim to conform.**
+
+| Quality | State | What there is, and what is missing |
+|---|---|---|
+| Functional correctness | Covered | Exams on games never seen in the training, and this benchmark at each version |
+| Functional adaptability | Partly | A training resumes, with new settings or a harder stage. The exported agent never learns on its own |
+| User controllability | Covered | Pause, stop, resume and change settings while it trains, from Studio |
+| Transparency | Partly | Open file formats, every number of a training on disk, the network drawn. No written card of data and limits for each agent |
+| Robustness | Partly | Several seeds, and an exact copy between the training and the exported C. No standard test with noisy or broken observations |
+| Intervenability | Partly | A training can be stopped at any time. Once shipped, stopping the agent is the job of your program |
+| Societal and ethical risks | Not covered | They depend on what you do with the agent: assess them for your product |

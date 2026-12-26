@@ -1,0 +1,116 @@
+{
+  "games": {
+    "CartPole-v1": {
+      "observation": 4,
+      "choices": 2,
+      "steps": 500000,
+      "measure": "training",
+      "random": 22.23,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 490.04,
+        "deviation": 6.12,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "Acrobot-v1": {
+      "observation": 6,
+      "choices": 3,
+      "steps": 500000,
+      "measure": "training",
+      "random": -499.78,
+      "reference": {
+        "name": "CleanRL",
+        "mean": -86.36,
+        "deviation": 1.32,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "LunarLander-v3": {
+      "observation": 8,
+      "choices": 4,
+      "steps": 1000000,
+      "measure": "exam",
+      "settings": {
+        "rollout_steps": 16384,
+        "environments": 16,
+        "minibatch": 64,
+        "actor_learning_rate": 0.0003,
+        "critic_learning_rate": 0.0003,
+        "gamma": 0.999,
+        "lambda": 0.98
+      },
+      "random": -187.39,
+      "reference": {
+        "name": "SB3 Zoo",
+        "mean": 242.12,
+        "deviation": 31.82,
+        "seeds": 1,
+        "url": "https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md",
+        "steps": 1000000
+      },
+      "floor": 200
+    },
+    "HalfCheetah-v4": {
+      "observation": 17,
+      "actions": 6,
+      "steps": 1000000,
+      "measure": "training",
+      "random": -285.84,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 1442.64,
+        "deviation": 46.03,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "Hopper-v4": {
+      "observation": 11,
+      "actions": 3,
+      "steps": 1000000,
+      "measure": "training",
+      "random": 19.25,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 2382.86,
+        "deviation": 271.74,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "Walker2d-v4": {
+      "observation": 17,
+      "actions": 6,
+      "steps": 1000000,
+      "measure": "training",
+      "random": 2.58,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 2287.95,
+        "deviation": 571.78,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "Simple Spread": {
+      "observation": 18,
+      "choices": 5,
+      "team": 3,
+      "steps": 1000000,
+      "measure": "exam",
+      "random": -230.18,
+      "reference": {
+        "name": "EPyMARL",
+        "mean": -133.54,
+        "deviation": 2.48,
+        "seeds": 5,
+        "url": "https://arxiv.org/abs/2006.07869",
+        "steps": 20000000
+      },
+      "first_seed": 101
+    }
+  }
+}

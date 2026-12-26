@@ -38,6 +38,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
                 assert head(page) == (f'{root}{"" if name == "index" else name + ".html"}?lang={lang}', 3), page.url
                 assert (page.title() == page.locator('title').get_attribute('data-english')) == (lang == 'en'), page.url
+                if name == 'index':
+                    page.locator('#benchmarks[data-state=ready]').wait_for()
+                    games = json.loads(pathlib.Path('benchmarks/references.json').read_text(encoding='utf-8'))['games']
+                    assert page.locator('.score').count() == len(games)
+                    for bar in page.locator('.score u').evaluate_all('all => all.map(e => e.offsetWidth / e.parentNode.offsetWidth)'):
+                        assert 0 < bar <= 1.01, bar
+                    assert page.locator('.score').first.locator('strong').first.inner_text().strip()
                 if name in ('flight', 'cloudbreak'):
                     page.locator('.training svg').first.wait_for()
                     count = 2 if name == 'cloudbreak' else 1

@@ -64,6 +64,7 @@ const sections = [
       ["cmake-package", t("Paquet CMake", "CMake package")],
       ["cpp-api", t("Interface C++", "C++ interface")],
       ["compatibility", t("Compatibilité", "Compatibility")],
+      ["benchmarks", t("Bancs d’essai et normes", "Benchmarks and standards")],
     ],
   ],
 ];
