@@ -230,7 +230,7 @@ in step 7.
         world[2] = static_cast<float>(steps_) / StepsPerWall;
         world[3] = light ? 1.0F : 0.0F;
         world[4] = crashed_ ? -1.0F : Arrived() ? 1.0F : 0.0F;
-        std::copy(gaps_.begin(), gaps_.end(), world + 5);
+        for (int i = 0; i < Walls; ++i) world[5 + i] = static_cast<float>(gaps_[i]);
     }
 
     std::mt19937 random_;
@@ -535,9 +535,35 @@ cmake --build build --config Release
 
 ## 6. Put the LSTM in the network
 
-Type this file, or draw it in Studio (`ppokit-studio .`, page **Network**). [This
-film](https://benoitfragit.github.io/ppostudio-production/example.html?game=storm#build) shows each block being placed.
-Type at least the last part, from `components`: it plugs in the picture, and is not drawn.
+This is where the pilot gets its memory. Draw it with the mouse: open the project with `ppokit-studio .` and click
+**Network**. The page is blank. If you have never drawn a network, [From scratch](from-scratch.md) shows each gesture
+more slowly.
+
+**Draw the actor**, the player:
+
+![In Studio, the actor is built from an empty page: three inputs, a concat, the LSTM, a second concat, an MLP and a categorical head](../images/storm/network-actor.gif)
+
+1. **What it sees.** Click **+ Add block**, and drag **Input** onto the page. Double-click it: in **Group**, choose
+   `observation.ship`, and name it `ship`. Press Enter after each name. Do the same for `wall`, with `observation.wall`,
+   and `flash`, with `observation.flash`.
+2. **What is worth keeping.** Drag **Concat** and name it `seen`. Wire `flash` to `in1` and `wall` to `in2`.
+3. **The memory.** Type `lstm` in the search box, drag **LSTM (memory)**, name it `memory`, and set **Width** to 32. Wire
+   `seen` to `memory`.
+4. **The memory and the present, side by side.** Drag another **Concat**, named `now`. Wire `ship` to `in1`, `wall` to
+   `in2`, and `memory` to `in3`.
+5. **Think.** Drag **MLP**, named `think`, with **Layers** at 1 and **Width** at 64. Wire `now` to `think`.
+6. **Decide.** Drag **Categorical head**, named `steer`. Wire `think` to `steer`.
+
+**Draw the critic**, its coach:
+
+![The critic is built the same way, with its own LSTM, and ends with a Value block](../images/storm/network-critic.gif)
+
+Click **Critic**, at the top, and build the same network. Only the last block changes: **Value**, named `value`. Then
+click **Save**.
+
+**Finish the file.** Studio wrote the first two parts of `network.json`, `actor` and `critic`. Open the file and
+add the last part, from `components` to the end: it plugs in the picture of step 4. You can also type the whole file, it
+is the same network:
 
 ```json
 {
@@ -690,6 +716,9 @@ evaluation 'storm_validation' at update 40: 256 episodes, not passed  [arrived.r
 `arrived.rate` is the share of games where the ship passes the twelve walls. It can go down for a moment, as it does here
 at the end: this is common with a memory. It does not matter, BEST keeps the pilot of update 35. Your numbers may differ
 a little.
+
+**No `new BEST` in your terminal?** The same training gives other numbers on another computer: on our Windows machine, the
+40 updates stop at 0.949, just under the 0.95 asked for. Run the same command again: it goes on for 40 more updates.
 
 Now the final exam:
 
@@ -1056,7 +1085,7 @@ train with `--fresh`. How many steps must now be remembered? Is 32 still enough?
 |---|---|
 | `arrived.rate` stays at 0 | the network has no LSTM (step 6), or `sequence_length` is too short (step 7) |
 | it learns, then falls for a few updates | common with a memory. BEST keeps the good pilot; `--best` uses it |
-| it stays under 0.95 after 40 updates | run the same command again: it goes on for 40 more |
+| `no BEST policy yet` | no exam reached 0.95 (step 8): run the same command again: it goes on for 40 more |
 | `trained for another network` | the network changed since the last training: add `--fresh` |
 | **Play** shows nothing | `components` and `observers` are missing at the end of `network.json` |
 | `read_memory.py` does not find `pilot.so` | run it in the folder of the project, after the `gcc` command |

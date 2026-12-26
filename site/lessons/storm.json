@@ -163,8 +163,8 @@
     {
       "title": ["Entraîner le pilote", "Train the pilot"],
       "body": [
-        "Quarante mises à jour prennent environ 40 secondes sur un ordinateur à quatre processeurs.",
-        "Forty updates take about 40 seconds on a computer with four processors."
+        "Quarante mises à jour prennent environ 40 secondes sur un ordinateur à quatre processeurs. Si aucune ligne ne dit new BEST, relancez la même commande : elle continue.",
+        "Forty updates take about 40 seconds on a computer with four processors. If no line says new BEST, run the same command again: it goes on."
       ],
       "code": "ppokit-run train --project . --updates 40 --history-every 2",
       "curve": true,
