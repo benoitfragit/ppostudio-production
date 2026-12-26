@@ -535,9 +535,35 @@ cmake --build build --config Release
 
 ## 6. Put the LSTM in the network
 
-Type this file, or draw it in Studio (`ppokit-studio .`, page **Network**). [This
-film](https://benoitfragit.github.io/ppostudio-production/example.html?game=storm#build) shows each block being placed.
-Type at least the last part, from `components`: it plugs in the picture, and is not drawn.
+This is where the pilot gets its memory. Draw it with the mouse: open the project with `ppokit-studio .` and click
+**Network**. The page is blank. If you have never drawn a network, [From scratch](from-scratch.md) shows each gesture
+more slowly.
+
+**Draw the actor**, the player:
+
+![In Studio, the actor is built from an empty page: three inputs, a concat, the LSTM, a second concat, an MLP and a categorical head](../images/storm/network-actor.gif)
+
+1. **What it sees.** Click **+ Add block**, and drag **Input** onto the page. Double-click it: in **Group**, choose
+   `observation.ship`, and name it `ship`. Press Enter after each name. Do the same for `wall`, with `observation.wall`,
+   and `flash`, with `observation.flash`.
+2. **What is worth keeping.** Drag **Concat** and name it `seen`. Wire `flash` to `in1` and `wall` to `in2`.
+3. **The memory.** Type `lstm` in the search box, drag **LSTM (memory)**, name it `memory`, and set **Width** to 32. Wire
+   `seen` to `memory`.
+4. **The memory and the present, side by side.** Drag another **Concat**, named `now`. Wire `ship` to `in1`, `wall` to
+   `in2`, and `memory` to `in3`.
+5. **Think.** Drag **MLP**, named `think`, with **Layers** at 1 and **Width** at 64. Wire `now` to `think`.
+6. **Decide.** Drag **Categorical head**, named `steer`. Wire `think` to `steer`.
+
+**Draw the critic**, its coach:
+
+![The critic is built the same way, with its own LSTM, and ends with a Value block](../images/storm/network-critic.gif)
+
+Click **Critic**, at the top, and build the same network. Only the last block changes: **Value**, named `value`. Then
+click **Save**.
+
+**Finish the file.** Studio wrote the first two parts of `network.json`, `actor` and `critic`. Open the file and
+add the last part, from `components` to the end: it plugs in the picture of step 4. You can also type the whole file, it
+is the same network:
 
 ```json
 {
