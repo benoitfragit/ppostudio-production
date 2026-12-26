@@ -4,7 +4,7 @@
   python tools/speed.py --sdk FOLDER_OF_PPOSTUDIO --out speed.json [--examples cart lander] [--repeat 1]
 
 Each example trains from nothing for the number of updates that its page shows, three times; the median is kept. Its agent
-is then exported, and the C file is timed alone on one core. The last measure adds 1, 5 or 20 ms of computation to each
+is then exported, and the C file is timed alone on one core, on numbers drawn at random. Conveyor, longer, trains once. The last measure adds 1, 5 or 20 ms of computation to each
 step of the Cart example: a stand-in for a heavy simulation. README.md says what the numbers mean.
 """
 
@@ -75,20 +75,33 @@ int main(void)
     return 0;
 }
 """
-# Burns processor time inside Step, as a simulation does: a sleep would hide what several copies cost.
-LOAD = """
-        for (timespec start = Now(), now = start;
-             (now.tv_sec - start.tv_sec) * 1000000000LL + (now.tv_nsec - start.tv_nsec) < %d * 1000000LL;)
-            now = Now();
-"""
-CLOCK = """
-#include <time.h>
-static timespec Now()
+# A fixed amount of work inside Step: sums over a small array, as a simulation does over its bodies. Two copies that share
+# a core slow each other down here, as they would in a real one. A sleep, or a clock, would hide it.
+WORK = """
+#include <algorithm>
+#include <chrono>
+static double Work(long rounds)
 {
-    timespec time;
-    clock_gettime(CLOCK_THREAD_CPUTIME_ID, &time);
-    return time;
+    static thread_local double memory[2048] = {1.0};
+    double* const bodies = memory;
+    for (long round = 0; round < rounds; ++round)
+        for (int i = 0; i < 2048; ++i) bodies[i] = 0.999 * bodies[i] + 0.001 * bodies[(i * 7 + 1) & 2047] + 1e-6;
+    return bodies[0];
 }
+/* Rounds that take one millisecond, measured once when the library is loaded, on one thread, with nothing else running. */
+static long const Millisecond = [] {
+    double times[101];
+    static volatile double kept;
+    kept = Work(20000);
+    for (double& time : times)
+    {
+        auto const start = std::chrono::steady_clock::now();
+        kept = Work(1000);
+        time = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
+    }
+    std::sort(times, times + 101);
+    return static_cast<long>(1000 / times[50]);
+}();
 """
 
 
@@ -157,7 +170,8 @@ def slow(sdk, work, run):
         text = source.read_text(encoding="utf-8")
         if text.count(anchor) != 1:
             raise RuntimeError("the Cart example has changed: its Step is not where the load goes")
-        text = text.replace(anchor, LOAD % milliseconds + anchor).replace("\nnamespace {\n", CLOCK + "\nnamespace {\n", 1)
+        text = text.replace(anchor, f"        static volatile double kept;\n        kept = Work({milliseconds} * Millisecond);\n" + anchor)
+        text = text.replace("\nnamespace {\n", WORK + "\nnamespace {\n", 1)
         source.write_text(text, encoding="utf-8")
         build(folder, sdk)
         # No exam at the end: it would cost more than the training, and is not timed.

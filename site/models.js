@@ -236,8 +236,8 @@ function timings(speed) {
     part,
     "p",
     t(
-      `Une simulation lourde décide presque seule de la durée : le nombre de pas divisé par les pas par seconde. Sur un processeur à ${many} cœurs, ${many} simulations côte à côte vont jusqu’à ${gain} fois plus vite. Ici, nous avons ajouté du calcul à chaque pas de Cart.`,
-      `A heavy simulation decides the duration almost alone: the number of steps divided by the steps per second. On a processor with ${many} cores, ${many} simulations side by side go up to ${gain} times faster. Here, we added computation to each step of Cart.`,
+      `Si votre simulation est lente, c’est elle qui fixe la durée : le nombre de pas ÷ les pas par seconde. Pour le montrer, nous avons ajouté du calcul à chaque pas de Cart. Sur cette machine, ${many} simulations côte à côte vont ${gain} fois plus vite qu’une seule.`,
+      `If your simulation is slow, it sets the duration: the number of steps ÷ the steps per second. To show it, we added computation to each step of Cart. On this machine, ${many} simulations side by side go ${gain} times faster than one.`,
     ),
   );
   table(
@@ -247,8 +247,8 @@ function timings(speed) {
       t("1 simulation", "1 simulation"),
       t(`${many} simulations`, `${many} simulations`),
       t(
-        `Un million de pas, avec ${many}`,
-        `One million steps, with ${many}`,
+        `Un million de pas, avec ${many} (calculé)`,
+        `One million steps, with ${many} (calculated)`,
       ),
     ],
     [...new Set(speed.slow.map((it) => it.milliseconds))].map((added) => [
@@ -273,8 +273,8 @@ function timings(speed) {
     part,
     "p",
     t(
-      `Mesuré par une machine publique de GitHub, avec PPOStudio ${speed.version} sous Linux : ${speed.cores} cœurs, ${speed.processor}. Une décision : le fichier C exporté, sur un seul cœur. Les courbes et les vidéos du haut viennent d’entraînements plus anciens, un peu plus lents. `,
-      `Measured by a public machine of GitHub, with PPOStudio ${speed.version} on Linux: ${speed.cores} cores, ${speed.processor}. One decision: the exported C file, on a single core. The curves and films above come from older trainings, a little slower. `,
+      `Mesuré par une machine partagée de GitHub, où les temps changent un peu d’une fois à l’autre, avec PPOStudio ${speed.version} sous Linux : ${speed.cores} cœurs, ${speed.processor}. Une décision : le fichier C exporté, sur un seul cœur. Les courbes, les vidéos et les durées du haut viennent d’entraînements plus anciens, sur une autre machine. `,
+      `Measured by a shared machine of GitHub, where times change a little from one run to the next, with PPOStudio ${speed.version} on Linux: ${speed.cores} cores, ${speed.processor}. One decision: the exported C file, on a single core. The curves, films and training times above come from older trainings, on another machine. `,
     ),
     "machine",
   );
