@@ -47,6 +47,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     for mark in page.locator('.score i > *').evaluate_all('all => all.map(e => { const m = e.getBoundingClientRect(), i = e.parentNode.getBoundingClientRect(); return [m.left - i.left, i.right - m.right, m.width] })'):
                         assert min(mark[:2]) > -4 and mark[2] > 0, mark
                     assert page.locator('.score').first.locator('strong').first.inner_text().strip()
+                if name == 'models':
+                    page.goto(f'{root}models.html?lang={lang}#export')
+                    page.wait_for_function('document.querySelector("#export") && Math.abs(document.querySelector("#export").getBoundingClientRect().top) < 200')
                 if name in ('flight', 'cloudbreak'):
                     page.locator('.training svg').first.wait_for()
                     count = 2 if name == 'cloudbreak' else 1

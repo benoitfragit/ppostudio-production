@@ -221,8 +221,8 @@ async function independent() {
     "export",
     t("Cette IA joue sans PPOStudio", "This AI plays without PPOStudio"),
     t(
-      "Voici un autre jeu, écrit pour cette page. Il ne contient que le fichier C exporté. Déplacez l’étoile ou la porte : l’IA s’adapte.",
-      "Here is another game, written for this page. All it holds is the exported C file. Move the star or the door: the AI adapts.",
+      "Voici un autre jeu, écrit pour cette page. Il ne contient que le fichier C exporté. Déplacez l’étoile ou la porte : l’IA réagit.",
+      "Here is another game, written for this page. All it holds is the exported C file. Move the star or the door: the AI reacts.",
     ),
   );
   const box = node(part, "div", "", "film arcade");
@@ -424,5 +424,8 @@ async function training() {
   timings(data);
   await independent();
   await training();
+  // The sections did not exist when the browser looked for the one of the address.
+  if (!Object.hasOwn(games, location.hash.slice(1)))
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
   root.dataset.state = "ready";
 })();

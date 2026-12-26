@@ -12,7 +12,7 @@ training is in [benchmarks.json](../../benchmarks.json).
 |---|---:|---:|---|---|
 | CartPole-v1 | 1 | 500,000 | 490.04 ± 6.12, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
 | Acrobot-v1 | 1 | 500,000 | -86.36 ± 1.32, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
-| LunarLander-v3 | 1 | 1,000,000 | 242.12 ± 31.82, 1 training, on version 2 | [SB3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md) |
+| LunarLander-v3 | 1 | 1,000,000 | 242.12, 1 training (± 31.82 between its games), on version 2 | [SB3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md) |
 | HalfCheetah-v4 | 1 | 1,000,000 | 1442.64 ± 46.03, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
 | Hopper-v4 | 1 | 1,000,000 | 2382.86 ± 271.74, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
 | Walker2d-v4 | 1 | 1,000,000 | 2287.95 ± 571.78, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
@@ -23,13 +23,13 @@ We copy the published scores. We do not run the other libraries ourselves.
 ## How a score is made
 
 1. Ten agents learn each task, from nothing, with ten different seeds. The steps and the settings are fixed before.
-   Nothing is stopped early, and no seed is left out.
-2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: so do we for its tasks.
+   Nothing is stopped early, and no seed is left out. One measure was corrected afterwards, for Simple Spread: see below.
+2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: for its tasks, we take the last updates that hold at least 100 games.
    The agents still explore a little in those games, and so do those of EPyMARL in their exams: Simple Spread uses the same
    rule. For LunarLander, the trained agent plays 100 games it has never seen, without exploring, as the SB3 Zoo does.
 3. Welch's t-test at the 95 % level compares our ten scores with the published mean, deviation and number of trainings:
    **above**, **below**, or **no proven difference** when the gap is smaller than its margin. That last verdict does not
-   say that the two are equal: with three published trainings, only a large gap can be proven. LunarLander has a reference
+   say that the two are equal: with three published trainings, only a large gap can be proven. With six comparisons, one small gap can also appear by chance: read a single "above" with care. LunarLander has a reference
    made of one training, which gives no verdict: we count the agents that reach 200, the score at which the task is solved.
 
 On the chart, each dot is one training. The line is the mean, and the band is its 95 % interval (Student), from the deviation
@@ -59,7 +59,7 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
 - The published deviations come from three to five trainings, and may be computed with a formula that makes them a little
   smaller. Corrected for it, no verdict changes.
 - Our Simple Spread score was first compared without exploration (-123.5, "above"). EPyMARL's MAPPO still draws its actions at
-  random during its exams, in its current code, so we now compare the score with exploration: no proven difference.
+  random during its exams, in its current code, so we now compare the score with exploration: no proven difference. The run of 2.2.0 on GitHub still shows the first comparison.
 - On Simple Spread, the settings are ours, chosen on other seeds. The discount is 0.9 instead of the usual 0.99: with 0.99, the values change so much during
   the training that the running normalization follows too slowly, and the agents learn far less. The
   reference trains twenty times longer and keeps the best moment of its training; we take the last.

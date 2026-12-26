@@ -56,8 +56,8 @@
     head.children[2].textContent =
       verdicts[row.verdict] ||
       t(
-        `Réussi par ${row.reached} agents sur ${row.seeds}`,
-        `Solved by ${row.reached} agents out of ${row.seeds}`,
+        `Réussi ${row.reached} fois sur ${row.seeds}`,
+        `Solved ${row.reached} times out of ${row.seeds}`,
       );
     for (const [who, value, margin, dots, cls] of [
       ["PPOStudio", row.mean, row.interval, scores, "ours"],
@@ -65,7 +65,7 @@
     ]) {
       const line = card.appendChild(document.createElement("div"));
       line.className = "line " + cls;
-      line.innerHTML = "<span></span><i></i><strong></strong>";
+      line.innerHTML = "<span></span><i aria-hidden=true></i><strong></strong>";
       line.children[0].textContent = who;
       const track = line.children[1];
       const put = (tag, value) => {
@@ -82,8 +82,8 @@
     }
   }
   part.querySelector(".measured").textContent = t(
-    `PPOStudio ${data.version}. Un point : un entraînement complet, parti de zéro. Le trait vertical est la moyenne, la bande sa marge à 95 %. L’échelle part du score d’une IA qui agit au hasard, et plus à droite, c’est mieux. « Pas d’écart démontré » ne veut pas dire « égal » : les deux scores sont trop proches, ou trop variables, pour conclure. LunarLander est réussi à partir de 200 ; son score publié vient d’un seul entraînement, sur la version précédente du jeu.`,
-    `PPOStudio ${data.version}. A dot: one complete training, from nothing. The vertical line is the mean, the band its 95% margin. The scale starts at the score of random actions, and further right is better. “No proven difference” does not mean “equal”: the two scores are too close, or vary too much, to conclude. LunarLander is solved from 200; its published score comes from a single training, on the previous version of the game.`,
+    `PPOStudio ${data.version}. Un point : un entraînement complet, parti de zéro. Le trait vertical est la moyenne ; la bande montre où se trouve sans doute la vraie moyenne (marge à 95 %). L’échelle part du score d’une IA qui agit au hasard, et plus à droite, c’est mieux. « Pas d’écart démontré » ne veut pas dire « égal » : les deux scores sont trop proches, ou trop variables, pour conclure. Deux bandes peuvent se chevaucher un peu alors que l’écart est démontré : le test porte sur l’écart lui-même. LunarLander est réussi à partir de 200 ; son score publié vient d’un seul entraînement, sur la version précédente du jeu.`,
+    `PPOStudio ${data.version}. A dot: one complete training, from nothing. The vertical line is the mean; the band shows where the true mean probably lies (95% margin). The scale starts at the score of random actions, and further right is better. “No proven difference” does not mean “equal”: the two scores are too close, or vary too much, to conclude. Two bands can overlap slightly and the gap still be proven: the test looks at the gap itself. LunarLander is solved from 200; its published score comes from a single training, on the previous version of the game.`,
   );
   if (data.run) {
     const proof = part.querySelector(".proof-run");

@@ -91,8 +91,8 @@ const topics = [
       ]),
       say(
         t(
-          "PPOStudio n’impose pas d’horloge : un pas dure le temps que vous décidez. Gardez la même durée dans l’entraînement et dans le produit. Pour décider toutes les 4 images, appelez l’IA toutes les 4 images.",
-          "PPOStudio sets no clock: a step lasts as long as you decide. Keep the same duration in the training and in the product. To decide every 4 frames, call the AI every 4 frames.",
+          "PPOStudio n’impose pas d’horloge : un pas dure le temps que vous décidez. Gardez la même durée dans l’entraînement et dans le produit. Pour décider toutes les 4 images, appelez l’IA toutes les 4 images et gardez son action entre-temps.",
+          "PPOStudio sets no clock: a step lasts as long as you decide. Keep the same duration in the training and in the product. To decide every 4 frames, call the AI every 4 frames and keep its action in between.",
         ),
       ),
       links(
