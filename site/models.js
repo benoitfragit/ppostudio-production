@@ -82,7 +82,7 @@ function gallery(data) {
   node(
     root,
     "small",
-    t("ONZE IA, PARTIES DE ZÉRO", "ELEVEN AIS, FROM SCRATCH"),
+    t("Onze IA, parties de zéro", "Eleven AIs, from scratch"),
   );
   node(root, "h1", t("Regardez-les apprendre", "Watch them learn"));
   node(

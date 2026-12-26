@@ -10,12 +10,10 @@
   background: #080e17;
   color: #f5f8ff;
   font:
-    16px/1.6 Arial,
-    sans-serif;
+    16px/1.6 var(--sans);
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse 75% 400px at 85% 0, #102638, transparent);
 }
 button,
 a,
@@ -49,7 +47,7 @@ main:focus {
   outline: none;
 }
 main {
-  width: min(1120px, 91%);
+  width: var(--page);
   margin: auto;
 }
 .actions,
@@ -65,9 +63,7 @@ main {
 small {
   display: block;
   color: var(--mint);
-  font: 600 12px/1.6 monospace;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
+  font: 600 14px/1.6 var(--sans);
 }
 main > a + small {
   margin-top: 24px;
@@ -80,13 +76,13 @@ p {
 h1 {
   font-size: clamp(34px, 4.2vw, 56px);
   line-height: 1.08;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.025em;
   margin: 12px 0 18px;
 }
 h2 {
   font-size: clamp(23px, 2.4vw, 32px);
   line-height: 1.2;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   margin: 9px 0 14px;
 }
 p {
@@ -144,7 +140,7 @@ details,
 dialog {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
 }
 .card:hover {
@@ -162,7 +158,7 @@ dialog {
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse, #16304b, #0d1926);
-  font: 20px monospace;
+  font: 20px var(--mono);
 }
 .details {
   padding: 20px;
@@ -306,7 +302,7 @@ pre {
   padding: 16px;
   overflow: auto;
   max-height: 65vh;
-  font: 14px/1.65 monospace;
+  font: 14px/1.65 var(--mono);
   background: #0b131e;
   tab-size: 4;
 }
@@ -401,10 +397,6 @@ main:has(.split) {
   padding-top: 20px;
   position: relative;
 }
-small {
-  font-size: 12px;
-  letter-spacing: 1px;
-}
 .intro {
   font-size: 17px;
 }
@@ -464,9 +456,7 @@ a.card[hidden],
   grid-column: 1/-1;
   display: grid;
   grid-template-columns: 55% 45%;
-  background:
-    radial-gradient(ellipse at 68% 30%, #18474d, transparent 58%),
-    linear-gradient(115deg, #112a32, #0c212d);
+  background: #102029;
   border-color: #29565b;
 }
 .courses .featured .details {
@@ -479,7 +469,6 @@ a.card[hidden],
   padding: 24px;
   display: grid;
   place-items: center;
-  background: radial-gradient(#93fff218 1px, transparent 1px) 0 0/14px 14px;
 }
 .feature-art img {
   width: 100%;
@@ -567,7 +556,7 @@ aside a span {
   border: 1px solid #344454;
   min-width: 24px;
   height: 24px;
-  font: 13px Arial;
+  font: 13px var(--sans);
   border-radius: 50%;
 }
 aside .active span {
@@ -587,7 +576,7 @@ article {
 article h1 {
   font-size: clamp(28px, 3.3vw, 40px);
   margin: 12px 0 22px;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .stepIndex {
   display: flex;
@@ -660,7 +649,7 @@ article li:before {
   display: grid;
   place-items: center;
   background: #1a303e;
-  font: 600 14px Arial;
+  font: 600 14px var(--sans);
   color: #85e6de;
   border-radius: 7px;
   flex-shrink: 0;
@@ -731,9 +720,6 @@ pre {
 .check {
   margin: 24px 0 0;
   border-radius: 12px;
-}
-.check small {
-  letter-spacing: 0.5px;
 }
 .check p {
   font-size: 16px;

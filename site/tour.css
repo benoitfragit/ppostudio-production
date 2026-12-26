@@ -55,7 +55,7 @@
   margin-top: 84px;
   padding: 34px;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--panel);
 }
 @media (max-width: 860px) {
@@ -71,7 +71,7 @@
 .scene h3 {
   font-size: 23px;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   margin: 14px 0 10px;
 }
 .notes {
@@ -83,7 +83,7 @@
 .notes > div,
 .recipe li {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--panel);
   padding: 20px 22px;
 }

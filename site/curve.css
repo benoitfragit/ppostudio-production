@@ -68,7 +68,7 @@
   margin: 24px 0;
   padding: 22px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--panel);
 }
 .training ul {

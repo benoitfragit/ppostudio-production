@@ -99,7 +99,7 @@ main.reading {
   padding: 1px 5px;
   border-radius: 5px;
   background: #16222f;
-  font: 0.9em monospace;
+  font: 0.9em var(--mono);
   overflow-wrap: anywhere;
 }
 .reading .code {

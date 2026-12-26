@@ -260,7 +260,7 @@ function player(target) {
     video.setAttribute("aria-label", name + " · " + caption);
     get("strong").textContent = name;
     get(".deckhead span").textContent =
-      "0" + (index + 1) + " / " + String(demos.length).padStart(2, "0");
+      index + 1 + " / " + demos.length;
     get(".legend").textContent = caption;
     wanted = autoplay;
     refresh();
@@ -495,49 +495,3 @@ $("#older").onclick = () => {
     }
   } catch {}
 })();
-
-// Project a sampled surface. This decorative graphic is independent of training data.
-const canvas = $(".art canvas"),
-  ctx = canvas.getContext("2d");
-function render() {
-  const scale = Math.min(2, devicePixelRatio);
-  canvas.width = canvas.clientWidth * scale;
-  canvas.height = canvas.clientHeight * scale;
-  ctx.scale(canvas.width / 880, canvas.height / 550);
-  function point(u, v) {
-    const hill = (a, b, w) => Math.exp(-((u - a) ** 2 + (v - b) ** 2) / w);
-    const h =
-      245 * hill(0.56, 0.45, 0.048) +
-      115 * hill(0.22, 0.72, 0.023) +
-      128 * hill(0.85, 0.76, 0.024) +
-      50 * Math.sin(u * 8 + v * 5);
-    return [30 + u * 790 + (v - 0.5) * 190, 200 + v * 245 - h];
-  }
-  for (let j = 0; j < 68; j++) {
-    const v = j / 68;
-    const gradient = ctx.createLinearGradient(100, 0, 720, 0);
-    gradient.addColorStop(0, "#5279d9");
-    gradient.addColorStop(0.55, "#56f6df");
-    gradient.addColorStop(1, "#8583ff");
-    ctx.strokeStyle = gradient;
-    ctx.lineWidth = 0.85;
-    ctx.beginPath();
-    for (let i = 0; i <= 92; i++) ctx.lineTo(...point(i / 92, v));
-    ctx.lineTo(950, 550);
-    ctx.lineTo(-100, 550);
-    ctx.closePath();
-    ctx.fillStyle = "#0b1724";
-    ctx.fill();
-    ctx.globalAlpha = 0.62;
-    ctx.stroke();
-    ctx.globalAlpha = 0.29;
-    for (let i = 0; i < 92; i++) {
-      ctx.beginPath();
-      ctx.moveTo(...point(i / 92, v));
-      ctx.lineTo(...point(i / 92, v + 1 / 68));
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-}
-new ResizeObserver(render).observe(canvas);

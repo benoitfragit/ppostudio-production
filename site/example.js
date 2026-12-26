@@ -9,7 +9,7 @@ function wall() {
   node(
     root,
     "small",
-    t("14 PROJETS, 14 IA ENTRAÎNÉES", "14 PROJECTS, 14 TRAINED AIS"),
+    t("14 projets, 14 IA entraînées", "14 projects, 14 trained AIs"),
   );
   node(root, "h1", t("Apprenez par l’exemple", "Learn by example"));
   node(

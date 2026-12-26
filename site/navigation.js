@@ -3,68 +3,124 @@
   const page = bar.dataset.page;
   const lang = document.documentElement.lang;
   const t = (fr, en) => (lang === "fr" ? fr : en);
+  function add(parent, tag, text = "", cls = "") {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    if (cls) e.className = cls;
+    parent.append(e);
+    return e;
+  }
   function anchor(parent, text, href, cls = "") {
-    const a = document.createElement("a");
-    a.textContent = text;
+    const a = add(parent, "a", text, cls);
     a.href = href;
-    a.className = cls;
-    parent.append(a);
     return a;
   }
-  const inner = document.createElement("div");
-  inner.className = "nav-inner";
-  bar.append(inner);
   const path = (p, hash = "") =>
     p === page && hash ? hash : p + ".html?lang=" + lang + hash;
-  const logo = anchor(inner, "", path("index"), "nav-brand");
-  logo.innerHTML =
-    '<img src="mark.svg" width="31" height="31" alt="">PPO<span>Studio</span>';
-  const toggle = document.createElement("button");
-  toggle.className = "burger";
+  const brand =
+    '<img src="mark.svg" width="30" height="30" alt=""><span>PPO<b>Studio</b></span>';
+  const inner = add(bar, "div", "", "nav-inner");
+  anchor(inner, "", path("index"), "nav-brand").innerHTML = brand;
+  const toggle = add(inner, "button", "", "burger");
   toggle.setAttribute("aria-controls", "menu");
   toggle.innerHTML =
     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
-  const menu = document.createElement("div");
+  const menu = add(inner, "div");
   menu.id = "menu";
   menu.setAttribute("role", "navigation");
   menu.setAttribute(
     "aria-label",
     t("Navigation principale", "Main navigation"),
   );
-  const routes = [
-    ["start", "", t("Débuter", "Start")],
-    ["studio", "", t("L’éditeur", "The editor")],
-    ["models", "", t("Démos", "Demos")],
-    ["learn", "#tutorials", t("Tutoriels", "Tutorials")],
-    ["example", "", t("Exemples", "Examples")],
-    ["api", "", t("SDK", "SDK")],
-    ["learn", "#reference", t("Référence", "Reference")],
-    ["index", "#licence", t("Licence", "Licence")],
+
+  // [page, part of the page, name, what is there]
+  const product = [
+    ["studio", "", t("L’éditeur", "The editor"), t("Dessiner, entraîner, regarder", "Draw, train, watch")],
+    ["models", "", t("IA entraînées", "Trained AIs"), t("Leur courbe, du début à la fin", "Their curve, from start to end")],
+    ["index", "#benchmarks", t("Mesures", "Benchmarks"), t("Face aux scores publiés", "Beside published scores")],
+    ["index", "#versions", "Versions", t("Ce qui a changé", "What has changed")],
   ];
-  inner.append(toggle, menu);
-  const links = routes.map(([p, hash, name]) =>
-    anchor(menu, name, path(p, hash)),
-  );
+  const learning = [
+    ["start", "", t("Débuter", "Get started"), t("La démo, puis un projet de zéro", "The demo, then a project from zero")],
+    ["learn", "#tutorials", t("Tutoriels", "Tutorials"), t("Pas à pas, à votre rythme", "Step by step, at your pace")],
+    ["example", "", t("Exemples", "Examples"), t("Des projets complets à ouvrir", "Complete projects to open")],
+    ["manual", "", t("Guides complets", "Complete guides"), t("Tout le détail, en anglais", "Every detail")],
+    ["learn", "#reference", t("Référence", "Reference"), t("Commandes et réglages", "Commands and settings")],
+  ];
+  const links = [];
+  function entry(parent, [p, hash, name, about]) {
+    const a = anchor(parent, name, path(p, hash));
+    if (about) add(a, "span", about);
+    links.push([a, p, hash]);
+  }
+  const groups = [
+    [t("Produit", "Product"), product],
+    [t("Apprendre", "Learn"), learning],
+  ].map(([name, entries]) => {
+    const group = add(menu, "div", "", "group");
+    const button = add(group, "button", name);
+    const panel = add(group, "div", "", "panel");
+    entries.forEach((one) => entry(panel, one));
+    button.onclick = () => unfold(group.classList.contains("open") ? null : group);
+    return group;
+  });
+  entry(menu, ["api", "", "SDK"]);
+  entry(menu, ["index", "#licence", "Licence"]);
   const locale = anchor(inner, t("EN", "FR"), "", "nav-lang");
   locale.setAttribute("aria-label", t("English", "Français"));
   anchor(inner, t("Télécharger", "Download"), path("downloads"), "dl");
-  const foot = document.createElement("div");
-  foot.className = "sitefoot";
+
+  const foot = add(document.body, "div", "", "sitefoot");
   foot.setAttribute("role", "contentinfo");
-  document.body.append(foot);
-  const row = document.createElement("div");
-  row.textContent = "© 2026 benoitfragit";
-  foot.append(row);
-  anchor(row, t("Page du SDK", "SDK page"), path("api"));
-  anchor(row, t("Guides complets", "Complete guides"), path("manual"));
-  anchor(row, "Versions", path("index", "#versions"));
-  anchor(row, t("Licence", "Licence"), "LICENSE.txt");
-  anchor(
-    row,
-    t("Aide ↗", "Help ↗"),
-    "https://github.com/benoitfragit/ppostudio-production/issues",
+  const columns = add(foot, "div", "", "columns");
+  const about = add(columns, "div");
+  add(about, "div", "", "nav-brand").innerHTML = brand;
+  add(
+    about,
+    "p",
+    t(
+      "Entraîner une IA dans un jeu, un robot ou une simulation, sous Windows et Linux.",
+      "Train an AI in a game, a robot or a simulation, on Windows and Linux.",
+    ),
   );
+  const issues =
+    "https://github.com/benoitfragit/ppostudio-production/issues";
+  for (const [title, entries] of [
+    [t("Produit", "Product"), [...product, ["downloads", "", t("Télécharger", "Download")]]],
+    [t("Apprendre", "Learn"), learning],
+    [
+      t("Développeurs et entreprises", "Developers and companies"),
+      [
+        ["api", "", t("SDK C++ et Python", "C++ and Python SDK")],
+        ["index", "#licence", t("Licence commerciale", "Commercial licence")],
+      ],
+    ],
+  ]) {
+    const column = add(columns, "div");
+    add(column, "strong", title);
+    for (const [p, hash, name] of entries) anchor(column, name, path(p, hash));
+  }
+  anchor(columns.lastChild, t("Texte de la licence", "Licence text"), "LICENSE.txt");
+  anchor(columns.lastChild, t("Aide et questions ↗", "Help and questions ↗"), issues);
+  const legal = add(foot, "div", "", "legal");
+  add(legal, "span", "© 2026 benoitfragit");
+  add(
+    legal,
+    "span",
+    t(
+      "Gratuit pour un usage non commercial",
+      "Free for noncommercial use",
+    ),
+  );
+
+  function unfold(chosen) {
+    for (const group of groups) {
+      group.classList.toggle("open", group === chosen);
+      group.firstChild.setAttribute("aria-expanded", String(group === chosen));
+    }
+  }
   function open(active) {
+    unfold(null);
     bar.classList.toggle("open", active);
     toggle.setAttribute("aria-expanded", String(active));
     toggle.setAttribute(
@@ -84,19 +140,28 @@
           ? "#tutorials"
           : route
         : route;
-    links.forEach((a, i) => {
-      if (routes[i][0] === page && (!routes[i][1] || routes[i][1] === current))
+    for (const [a, p, hash] of links)
+      if (p === page && (!hash || hash === current))
         a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
-    });
+    for (const group of groups)
+      group.classList.toggle(
+        "current",
+        Boolean(group.querySelector("[aria-current]")),
+      );
   }
   toggle.onclick = () => open(!bar.classList.contains("open"));
-  menu.onclick = () => open(false);
+  menu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) open(false);
+  });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && bar.classList.contains("open")) {
-      open(false);
-      toggle.focus();
-    }
+    if (e.key !== "Escape") return;
+    const button = bar.classList.contains("open")
+      ? toggle
+      : bar.querySelector(".group.open > button");
+    if (!button) return;
+    open(false);
+    button.focus();
   });
   document.addEventListener("click", (e) => {
     if (!bar.contains(e.target)) open(false);

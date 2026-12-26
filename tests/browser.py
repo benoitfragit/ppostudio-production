@@ -167,10 +167,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.wait_for_function('l => document.documentElement.lang === l', arg='en' if lang == 'fr' else 'fr')
 
             def navigate(section):
-                if width <= 1050:
+                if width <= 850:
                     page.locator('.burger').click()
+                else:
+                    page.locator('.topbar .group', has=page.locator(f'a[href="#{section}"]')).locator('button').click()
                 page.locator(f'#menu a[href="#{section}"]').click()
-                assert not page.locator('.topbar.open').count()
+                assert not page.locator('.topbar.open, .group.open').count()
 
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
@@ -276,6 +278,26 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     page.locator('.skip').click()
     page.wait_for_url('**/pong/3')
     assert page.locator('aside progress').get_attribute('value') == '1'
+    # The menu: its groups open and close with the mouse and the keyboard, and every link leads somewhere.
+    page.set_viewport_size(dict(width=1380, height=890))
+    page.goto(f'{root}index.html?lang=fr')
+    first, second = page.locator('.topbar .group > button').all()
+    first.click()
+    second.click()
+    assert page.locator('.topbar .group.open').count() == 1 and first.get_attribute('aria-expanded') == 'false'
+    page.keyboard.press('Escape')
+    assert not page.locator('.topbar .group.open').count()
+    for href in page.eval_on_selector_all('#menu a, .sitefoot a, #questions a', 'all => all.map(a => a.href)'):
+        if href.startswith(root):
+            url = urlparse(href)
+            assert os.path.isfile(url.path[1:]), href
+            if url.path.endswith('index.html') and url.fragment:
+                assert page.locator('#' + url.fragment).count() == 1, href
+    # The page for an unknown address, served here under the address of the real site.
+    page.route('**/ppostudio-production/**', lambda route: route.fulfill(
+        path='site/' + (urlparse(route.request.url).path.split('/ppostudio-production/')[1] or '404.html')))
+    page.goto(f'{root[:-5]}ppostudio-production/')
+    assert page.locator('h1:visible').count() == 1 and page.locator('.sitefoot').is_visible()
     page.close()
 
     # Downloads, with a made-up catalog of 16 packages, then with none.

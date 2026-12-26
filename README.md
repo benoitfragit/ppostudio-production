@@ -104,7 +104,9 @@ configuration set only. The site and CI do not read the upstream repository.
 Keep any additions to the example data under review as public source material.
 Figures are from the corresponding public tutorials for the same version.
 
-navigation.js writes the header and the footer of every page. The navigation links to `learn.html#tutorials`, `#examples` and `#reference`.
+navigation.js writes the header and the footer of every page. navigation.css, loaded by every page, also holds the typefaces
+(site/fonts/, SIL Open Font License) and the page width.
+site/404.html is what GitHub Pages shows at an unknown address. The navigation links to `learn.html#tutorials`, `#examples` and `#reference`.
 Each lesson has bilingual instructions and an expected result. The tutorial
 list resumes at the first unchecked step. Completion and command platform
 preferences use browser storage. When writes fail, completion lasts only

@@ -2,7 +2,7 @@
 .film {
   position: relative;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: #0a0c10;
   box-shadow: 0 24px 60px #01081199;
@@ -120,7 +120,7 @@
   padding: 1px 8px;
   border-radius: 6px;
   background: #1a2836;
-  font-family: ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 13px;
   font-style: normal;
 }
