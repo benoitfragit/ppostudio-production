@@ -122,6 +122,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
                     assert page.locator('.gallery button').count() == 9
+                    # The home page sorts the AIs by field, and no field is empty.
+                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [1, 2, 3, 6]
                     for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name

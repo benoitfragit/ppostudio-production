@@ -279,8 +279,11 @@ modal.onclose = () => {
 };
 zoom.onclose = hero.sync;
 $(".shot").addEventListener("click", hero.sync);
+// The home page sorts the AIs by field; those of industry and aeronautics are written in index.html.
+const robots = ["walker", "starbot", "starteam"];
 demos.forEach(([file, title, desc], i) => {
-  const b = make(".gallery", "button", "");
+  const field = robots.includes(file) ? "robotics" : "games";
+  const b = make(`.gallery[data-field=${field}]`, "button", "");
   const preview = document.createElement("video");
   Object.assign(preview, {
     muted: true,
