@@ -54,6 +54,7 @@ const sections = [
     "reference",
     t("Référence", "Reference"),
     [
+      ["architecture", t("Architecture", "Architecture")],
       ["studio", t("Le Studio", "The Studio")],
       ["cli", t("Ligne de commande", "Command line")],
       ["project-files", t("Fichiers du projet", "Project files")],

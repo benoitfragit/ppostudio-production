@@ -93,6 +93,17 @@
   margin: 34px 0 0;
   font-size: 19px;
 }
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+.pictures img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
 .calls {
   margin: 14px 0 0;
   border: 1px solid var(--line);

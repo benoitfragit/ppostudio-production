@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="562" viewBox="0 0 480 562" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>L’architecture de PPOStudio</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fa4b8"/></marker></defs>
+<rect x="10" y="10" width="460" height="55" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
+<text x="240.0" y="34" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">ppokit-studio</text>
+<text x="240.0" y="54" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">dessine, lance et suit les entraînements</text>
+<rect x="10" y="116" width="180" height="55" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
+<text x="100.0" y="140" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Votre projet</text>
+<text x="100.0" y="160" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">des fichiers JSON</text>
+<rect x="290" y="116" width="180" height="55" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
+<text x="380.0" y="140" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Votre jeu</text>
+<text x="380.0" y="160" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">C++ ou Python</text>
+<rect x="10" y="232" width="460" height="55" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
+<text x="240.0" y="256" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">ppokit-run</text>
+<text x="240.0" y="276" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">mène la boucle d’entraînement</text>
+<rect x="10" y="358" width="180" height="55" rx="10" fill="#0f1926" stroke="#c9a6ff" stroke-width="2"/>
+<text x="100.0" y="382" font-size="16" fill="#c9a6ff" font-weight="bold" text-anchor="middle">Le moteur</text>
+<text x="100.0" y="402" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">réseaux, PPO, MAPPO</text>
+<rect x="290" y="358" width="180" height="55" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
+<text x="380.0" y="382" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">ppokit-viewer</text>
+<text x="380.0" y="402" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">montre la partie</text>
+<rect x="10" y="478" width="220" height="74" rx="10" fill="#0f1926" stroke="#6af2cd" stroke-width="2"/>
+<text x="120.0" y="502" font-size="16" fill="#6af2cd" font-weight="bold" text-anchor="middle">checkpoints/</text>
+<text x="120.0" y="522" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">courbes, sauvegardes,</text>
+<text x="120.0" y="541" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">meilleur agent</text>
+<rect x="250" y="478" width="220" height="74" rx="10" fill="#0f1926" stroke="#6af2cd" stroke-width="2"/>
+<text x="360.0" y="502" font-size="16" fill="#6af2cd" font-weight="bold" text-anchor="middle">agent.h</text>
+<text x="360.0" y="522" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">l’agent seul, en C,</text>
+<text x="360.0" y="541" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">sans PPOStudio</text>
+<polyline points="100,66 100,114" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="110" y="95" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">modifie</text>
+<polyline points="215,66 215,230" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="225" y="95" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">lance, met en pause, arrête</text>
+<polyline points="100,172 100,230" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<polyline points="380,174 380,230" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<text x="372" y="194" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="end">actions</text>
+<text x="372" y="213" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="end">observations, points</text>
+<polyline points="100,290 100,356" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<text x="110" y="318" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">observations,</text>
+<text x="110" y="337" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">actions</text>
+<polyline points="380,288 380,356" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="372" y="328" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="end">images</text>
+<polyline points="240,288 240,446 120,446 120,476" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<polyline points="240,446 360,446 360,476" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)"/>
+<text x="370" y="466" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">export</text>
+</svg>

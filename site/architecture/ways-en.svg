@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" font-family="Arial, Helvetica, sans-serif" role="img">
+<title>Three ways to connect a game</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fa4b8"/></marker></defs>
+<rect x="6" y="10" width="150" height="55" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
+<text x="81.0" y="34" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">C++ class</text>
+<text x="81.0" y="54" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">Reset, Step</text>
+<rect x="165" y="10" width="150" height="55" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
+<text x="240.0" y="34" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Python file</text>
+<text x="240.0" y="54" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">make()</text>
+<rect x="324" y="10" width="150" height="55" rx="10" fill="#0f1926" stroke="#7cc4ff" stroke-width="2"/>
+<text x="399.0" y="34" font-size="16" fill="#7cc4ff" font-weight="bold" text-anchor="middle">Your own loop</text>
+<text x="399.0" y="54" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">Act, Learn</text>
+<rect x="6" y="130" width="309" height="55" rx="10" fill="#0f1926" stroke="#ffce7a" stroke-width="2"/>
+<text x="160.5" y="154" font-size="16" fill="#ffce7a" font-weight="bold" text-anchor="middle">ppokit-run</text>
+<text x="160.5" y="174" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">plays, trains, holds the exams</text>
+<rect x="6" y="260" width="468" height="55" rx="10" fill="#0f1926" stroke="#c9a6ff" stroke-width="2"/>
+<text x="240.0" y="284" font-size="16" fill="#c9a6ff" font-weight="bold" text-anchor="middle">The learning engine</text>
+<text x="240.0" y="304" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="middle">the same in the three cases</text>
+<polyline points="81,66 81,128" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<text x="91" y="102" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">library</text>
+<polyline points="240,66 240,128" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<text x="250" y="102" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="start">process</text>
+<polyline points="160,186 160,258" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<polyline points="399,66 399,258" fill="none" stroke="#8fa4b8" stroke-width="2" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
+<text x="389" y="226" font-size="14" fill="#b0c2d4" font-weight="normal" text-anchor="end">direct calls</text>
+</svg>
