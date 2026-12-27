@@ -30,7 +30,7 @@ simulation : ses fichiers sont dans le SDK. Comptez 30 minutes. L'entraînement 
 
 **Il vous faut**, une fois :
 
-- **le SDK C++ de PPOStudio**, version 2.4 ou plus récente, pas l'application seule : [téléchargez-le](../../downloads.html) et mettez-le dans le dossier
+- **le SDK C++ de PPOStudio**, version 2.4 ou plus récente, pas l'application seule : [téléchargez-le](../../downloads.html?product=sdk) et mettez-le dans le dossier
   `ppostudio` de votre dossier personnel. La version 2.3 refuse ce projet ;
 - **CMake et un compilateur C++**. Sous Linux : `sudo apt install cmake g++`. Sous Windows : Visual Studio 2022 avec « Développement Desktop en C++ ».
 

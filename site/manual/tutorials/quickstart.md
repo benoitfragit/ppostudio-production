@@ -10,7 +10,7 @@ You prefer buttons? [Your first agent, in pictures](first-agent.md) does the sam
 
 **You need**, once:
 
-- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html?product=sdk) and put it in the folder `ppostudio` of your
   home folder;
 - **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
 
@@ -41,7 +41,8 @@ Check that it works: `ppokit-run --help` must print the list of its commands.
 ## 1. Create your own Pong project and build its task
 
 A project is a folder. Its task is a small C++ library, built once, in that folder. Did you already make a `mypong` in
-the Studio? Use another name here, such as `mypong2`, in every line.
+the Studio? Use another name here, such as `mypong2`, in every line. If the first line says that
+the folder `agents` exists, go on: that is fine.
 
 ```sh
 mkdir "$HOME/agents"

@@ -11,7 +11,7 @@ Something else? Find your line here, or search this page for a few words of your
 |---|---|
 | `ppokit-run: command not found`, or *not recognized as the name of a cmdlet* | this terminal does not know the folder of PPOStudio. Type `export PATH="$HOME/ppostudio/bin:$PATH"` on Linux, or `$env:Path = "$HOME\ppostudio\bin;$env:Path"` in PowerShell, again in each new terminal |
 | `cmake: command not found`, `CMAKE_CXX_COMPILER not set` or `No CMAKE_CXX_COMPILER could be found` | CMake or the C++ compiler is missing. Linux: `sudo apt install cmake g++`. Windows: install Visual Studio 2022 with "Desktop development with C++", then type the commands in **Developer PowerShell for VS 2022**. Delete the folder `build` before you try again |
-| `Could not find a package configuration file provided by "PPOStudio"` | the folder after `CMAKE_PREFIX_PATH` is wrong, or you installed the application and not the [C++ SDK](../../downloads.html). The right folder holds `bin`, `include` and `lib` |
+| `Could not find a package configuration file provided by "PPOStudio"` | the folder after `CMAKE_PREFIX_PATH` is wrong, or you installed the application and not the [C++ SDK](../../downloads.html?product=sdk). The right folder holds `bin`, `include` and `lib` |
 | **Train** is dimmed, or `is not built yet` | [build the project](#finding-the-project-and-its-libraries) |
 | `rebuild the libraries`, or `compiled task contract differs` | [build again](#libraries-that-do-not-match): `cmake --build build --config Release` |
 | `cannot be loaded` | the former agent does not fit the project any more: [train from scratch](#checkpoints-that-do-not-match) |

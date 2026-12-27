@@ -169,8 +169,14 @@ update 80: mean return 2.65466, passed
 
 ```sh
 T=checkpoints/timeline/squad_validation
-ppokit-viewer --view squad_visualiser --replay $T/00000000.ppkr --replay-label "update 0" \
-  --replay $T/00000080.ppkr --replay-label "update 80"
+ppokit-viewer --view squad_visualiser --replay $T/00000000.ppkr --replay-label "update 0" --replay $T/00000080.ppkr --replay-label "update 80"
+```
+
+In PowerShell:
+
+```powershell
+$T = "checkpoints/timeline/squad_validation"
+ppokit-viewer --view squad_visualiser --replay "$T/00000000.ppkr" --replay-label "update 0" --replay "$T/00000080.ppkr" --replay-label "update 80"
 ```
 
 At update 0 the agents stay huddled and cover 0 of 3 targets; agents too close to a
@@ -184,8 +190,7 @@ policy, for every agent and for the critic:
 
 ```sh
 ppokit-run eval --project . --suite squad_validation --model LATEST --replay --xray
-ppokit-run xray-audit --project . --policy checkpoints/policy.ppokit \
-  --xray-file checkpoints/evaluation_squad_validation.xray --expected-episodes 32
+ppokit-run xray-audit --project . --policy checkpoints/policy.ppokit --xray-file checkpoints/evaluation_squad_validation.xray --expected-episodes 32
 ```
 
 ```

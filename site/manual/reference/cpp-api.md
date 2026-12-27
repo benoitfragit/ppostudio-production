@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Reference
 
-The comments of the headers are the reference: they are in `include/ppokit/` of the [SDK](../../downloads.html).
+The comments of the headers are the reference: they are in `include/ppokit/` of the [SDK](../../downloads.html?product=sdk).
 
 ## Public headers
 

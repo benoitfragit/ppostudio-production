@@ -4,6 +4,29 @@ const french = lang === "fr";
 const root = document.querySelector("main");
 const order = Object.keys(examples);
 const game = (id) => at("example", "&game=" + id);
+// These two have a complete guide instead of a page of this one.
+const guided = {
+  conveyor: {
+    name: t("Trier des pièces en vidéo", "Sort parts from a video"),
+    tech: t("C++ · DQN · guide en anglais", "C++ · DQN"),
+    film: "replays/conveyor",
+    lead: t(
+      "Une caméra filme un convoyeur : l’IA reconnaît les pièces et oriente le tri.",
+      "A camera films a conveyor: the AI recognises the parts and steers the sorting gate.",
+    ),
+    guide: "sort-parts",
+  },
+  tanks: {
+    name: t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
+    tech: "C++ · SAC",
+    film: "replays/tanks",
+    lead: t(
+      "L’IA règle deux pompes, puis se mesure à un régulateur PID.",
+      "The AI sets two pumps, then is compared with a PID controller.",
+    ),
+    guide: "four-tanks",
+  },
+};
 function wall() {
   describe();
   node(root, "small", t("Exemples", "Examples"));
@@ -43,6 +66,14 @@ function wall() {
       ["apex", "flappy", "flappyteam"],
     ],
     [
+      t("Dans l’industrie", "In industry"),
+      t(
+        "Deux machines simulées, chacune avec son tutoriel complet.",
+        "Two simulated machines, each with its complete tutorial.",
+      ),
+      ["conveyor", "tanks"],
+    ],
+    [
       t("Démos avancées", "Advanced demos"),
       t(
         "Des projets plus grands, pour voir jusqu’où va la même méthode.",
@@ -56,8 +87,12 @@ function wall() {
     node(section, "p", text, "intro");
     const grid = node(section, "div", "", "wall");
     for (const id of ids) {
-      const { name, tech, film, lead } = examples[id];
-      const card = link(grid, "", game(id));
+      const { name, tech, film, lead, guide } = examples[id] ?? guided[id];
+      const card = link(
+        grid,
+        "",
+        guide ? at("manual", "&page=tutorials/" + guide) : game(id),
+      );
       onScreen.observe(moving(card, film, name));
       node(card, "small", tech);
       node(card, "strong", name + " →");
@@ -334,7 +369,7 @@ function atHome(id, it) {
     it.python
       ? t("Installer PPOStudio", "Install PPOStudio")
       : t("Installer le SDK", "Install the SDK"),
-    at("downloads"),
+    at("downloads", it.python ? "" : "&product=sdk"),
     "outline",
   );
   link(
@@ -566,6 +601,8 @@ async function show() {
   let [id, part] = location.hash.slice(1).split("/");
   if (!Object.hasOwn(examples, id))
     [id, part] = [new URLSearchParams(location.search).get("game"), id];
+  if (Object.hasOwn(guided, id))
+    return location.replace(at("manual", "&page=tutorials/" + guided[id].guide));
   if (Object.hasOwn(examples, id)) await page(id);
   else wall();
   if (part === "build") document.querySelector("#build")?.scrollIntoView();

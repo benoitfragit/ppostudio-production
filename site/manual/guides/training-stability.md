@@ -227,7 +227,7 @@ configuration.
   curriculum completed before `updates` has succeeded: it is evaluated where it ended,
   ranked like any run and counted in `"curriculum_completed"`.
 - `output` is relative to the spec's folder (default `<spec name>.sweep`) and must be
-  **outside the project**.
+  **outside the project**, or in a new folder of its `checkpoints/`.
 - Seeds range from 0 to 4294967295.
 - `rank_by` is any metric the suite reports, built-in or of the task, and a `weights`
   variant trains its copies with `train --reward-weights` (see

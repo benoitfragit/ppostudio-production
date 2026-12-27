@@ -38,7 +38,7 @@ A few words come back everywhere:
 
 **You need**, once:
 
-- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html) and put it in the folder `ppostudio` of your
+- **the C++ SDK of PPOStudio**, not the application alone: [download it](../../downloads.html?product=sdk) and put it in the folder `ppostudio` of your
   home folder;
 - **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
 

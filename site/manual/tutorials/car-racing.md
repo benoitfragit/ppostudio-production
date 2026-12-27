@@ -343,7 +343,7 @@ shows this network built with the mouse in Studio.
 }
 ```
 
-Then two exams, in a folder named `eval`. **The first helps to choose**: every 5 updates, it plays 16 circuits and keeps
+Then two exams, in a folder `eval`: create it with `mkdir eval`. **The first helps to choose**: every 5 updates, it plays 16 circuits and keeps
 the best driver. The best one finishes the most laps, then takes the least time. `eval/apex_validation.json`:
 
 ```json

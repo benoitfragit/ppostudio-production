@@ -67,7 +67,7 @@ latest policy.
 ```
 ppokit-run train --project DIR [--updates N | --until-update N] [--save-every N] [--fresh | --resume]
                  [--until-passed SUITE] [--evaluate-every N] [--max-seconds S] [--threads auto|N] [--probe-every N]
-                 [--no-curriculum | --curriculum FILE] [--history-every N [--history-keep K]]
+                 [--reward-weights FILE] [--no-curriculum | --curriculum FILE] [--history-every N [--history-keep K]]
                  [--until-curriculum | --curriculum-stage NAME --one-curriculum-stage] [--restart-curriculum]
 ```
 
@@ -261,8 +261,7 @@ the project in between. Both file paths resolve relative to the project unless a
 
 ```sh
 ppokit-run eval --project . --suite mypong_validation --model LATEST --replay --xray
-ppokit-run xray-audit --project . --policy checkpoints/policy.ppokit \
-  --xray-file checkpoints/evaluation_mypong_validation.xray
+ppokit-run xray-audit --project . --policy checkpoints/policy.ppokit --xray-file checkpoints/evaluation_mypong_validation.xray
 ```
 
 ```
@@ -326,9 +325,7 @@ actor file used for the recording. Both file paths resolve relative to the proje
 absolute.
 
 ```sh
-ppokit-run xray-shift --project . --policy checkpoints/policy.ppokit \
-  --xray-file checkpoints/evaluation_mypong_validation.xray \
-  --record 0 --coordinate 4 --delta 0.1 --lower -1 --upper 1
+ppokit-run xray-shift --project . --policy checkpoints/policy.ppokit --xray-file checkpoints/evaluation_mypong_validation.xray --record 0 --coordinate 4 --delta 0.1 --lower -1 --upper 1
 ```
 
 ```
@@ -375,9 +372,7 @@ Open one replay and its matching X-ray. In the folder of the `mypong` project,
 after evaluating `mypong_validation` with `--replay --xray`, run
 
 ```sh
-ppokit-viewer --view mypong_visualiser --replay checkpoints/evaluation_mypong_validation.ppkr \
-  --shift-project . --shift-policy checkpoints/policy.ppokit \
-  --coordinate 4 --delta 0.1 --lower -1 --upper 1
+ppokit-viewer --view mypong_visualiser --replay checkpoints/evaluation_mypong_validation.ppkr --shift-project . --shift-policy checkpoints/policy.ppokit --coordinate 4 --delta 0.1 --lower -1 --upper 1
 ```
 
 The replay starts paused with the X-ray open. Press **F7** to subtract one step

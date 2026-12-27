@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Reference
 
-Your program is a CMake project of its own. It finds PPOStudio with `find_package`, from the [SDK you downloaded](../../downloads.html).
+Your program is a CMake project of its own. It finds PPOStudio with `find_package`, from the [SDK you downloaded](../../downloads.html?product=sdk).
 `ppokit-new <name>` writes all of this for you: read this page to do it by hand.
 
 - [With an installed PPOStudio](#with-an-installed-ppostudio)

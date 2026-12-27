@@ -133,7 +133,7 @@ just under its maximum of 5, and the evaluation passed.
 | Critic fit (explained variance) | below 0: problem; below 0.3: worth a look | compare the target scale and value loss before changing any setting |
 | Policy change (approximate KL) | above `target_kl` (or 0.05 without one): worth a look; above twice that: problem | lower `actor_learning_rate` |
 | Clipped samples (clip fraction) | above 30 % | lower `actor_learning_rate` |
-| Skipped actor steps | any skip in the last update | the policy tried to move too far: lower `actor_learning_rate` |
+| Skipped actor steps | 10 % of the steps or more | the policy tries to move too far: lower `actor_learning_rate`. A few skips at the end of an update are normal |
 | Exploration (entropy) | falling without a clear rise in comparable returns | check an independent evaluation before changing `entropy_coefficient` |
 | Numerical stability | a non-finite statistic, or a value loss grown a thousandfold | restart from a good checkpoint with a lower learning rate; check the rewards' scale |
 

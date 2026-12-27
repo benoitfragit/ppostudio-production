@@ -33,7 +33,7 @@ here. Allow one hour. Do [From scratch](from-scratch.md) first: what it explains
 The finished files are in [examples/storm](../../examples/storm). Its page has [a version you can
 play](https://benoitfragit.github.io/ppostudio-production/example.html?game=storm): try to beat the pilot.
 
-You need the [C++ SDK of PPOStudio](../../downloads.html), with its `bin` folder in `PATH` ([how](quickstart.md)), CMake and a C++ compiler. Step 10 also
+You need the [C++ SDK of PPOStudio](../../downloads.html?product=sdk), with its `bin` folder in `PATH` ([how](quickstart.md)), CMake and a C++ compiler. Step 10 also
 needs Python 3 and a C compiler. Make an empty folder named `storm`, and open a terminal in it.
 
 ## 1. The idea: what a memory changes
@@ -662,7 +662,7 @@ missing, it is 16. Step 11 shows what happens when it is too short.
 `rollout_steps` and `minibatch` are larger than usual: the steps of one piece look alike, so each correction needs many
 pieces.
 
-Two exams, on games that the training never sees. This one, `eval/storm_validation.json`, runs during the training and
+Two exams, on games that the training never sees, in a folder `eval`: create it with `mkdir eval`. This one, `eval/storm_validation.json`, runs during the training and
 keeps the best pilot:
 
 ```json
@@ -741,8 +741,8 @@ ppokit-viewer --view storm_visualiser --replay checkpoints/evaluation_storm_vali
 
 ## 9. Take the memory away
 
-How do we know that the LSTM does the work? Train the same pilot without it. Create `without_lstm/network.json`. It is the
-same file with one change, in the actor and in the critic: `memory` is a dense layer of the same width, which keeps
+How do we know that the LSTM does the work? Train the same pilot without it. Type `mkdir without_lstm`, then create
+`without_lstm/network.json`. It is the same file with one change, in the actor and in the critic: `memory` is a dense layer of the same width, which keeps
 nothing.
 
 ```json
@@ -817,6 +817,10 @@ Not one complete flight in 1,024. One training can be lucky or unlucky, so we ra
 | with the LSTM, 5 trainings | 98.1 to 99.2 % | 11.9 |
 | without it, 5 trainings | 0 % | 1.2 |
 | without it, but much larger (2 layers of 128), 3 trainings | 0 % | 1.1 |
+
+The pilots with an LSTM are the BEST of each training. Without one, no pilot passes the first exam, so there is no BEST: they are
+the last ones. Is that fair? At the same moment, update 40, the last pilots with an LSTM complete 93.6 to 99.7 % of the flights, and
+those without it still 0 %.
 
 The last line matters. **A larger network does not replace a memory.** It thinks better about what it sees, and it sees
 nothing.
