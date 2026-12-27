@@ -23,8 +23,8 @@
           "Download the application with the button above. Follow the three steps of the download page: the folder must be called ppostudio and be in your home folder."
         ],
         [
-          "Lancez Studio : double-clic sur ppokit-studio.exe, dans ppostudio\\bin, sous Windows ; commande ci-dessous dans un terminal sous Linux.",
-          "Start Studio: double-click ppokit-studio.exe in ppostudio\\bin on Windows; on Linux, run the command below in a terminal."
+          "Lancez Studio : double-clic sur ppokit-studio.exe, dans ppostudio\\bin, sous Windows ; sous Linux, ouvrez un terminal (Ctrl+Alt+T sous Ubuntu), collez la commande ci-dessous avec Ctrl+Maj+V et appuyez sur Entrée.",
+          "Start Studio: double-click ppokit-studio.exe in ppostudio\\bin on Windows; on Linux, open a terminal (Ctrl+Alt+T on Ubuntu), paste the command below with Ctrl+Shift+V and press Enter."
         ],
         [
           "Cliquez sur « Watch an AI learn Pong ». L’entraînement commence tout seul.",
@@ -287,8 +287,8 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Le réseau transforme ce que l’agent observe en décision. Regardez le film, puis faites pareil. Touchez une étape pour aller à ce moment. Vous pouvez aussi garder le réseau fourni, qui est le même, et passer à la suite.",
-        "The network turns what the agent observes into a decision. Watch the film, then do the same. Pick a step to go to that moment. You can also keep the network provided, which is the same, and go on."
+        "Le réseau transforme ce que l’agent observe en décision. Regardez le film, puis faites pareil. Touchez une étape pour aller à ce moment. Vous pouvez aussi garder le réseau fourni, qui est le même, et passer à la suite ; si vous avez déjà effacé des blocs, Ctrl+Z les ramène.",
+        "The network turns what the agent observes into a decision. Watch the film, then do the same. Pick a step to go to that moment. You can also keep the network provided, which is the same, and go on; if you already deleted blocks, Ctrl+Z brings them back."
       ],
       "network": true,
       "check": [
@@ -321,8 +321,8 @@
             "“missing a categorical_head node”"
           ],
           [
-            "Il manque le dernier bloc de l’acteur, « Categorical head », qui choisit l’action. Ajoutez-le et reliez-le à trunk. Ce message est normal tant que l’acteur est vide.",
-            "The last block of the actor is missing: “Categorical head”, which chooses the action. Add it and connect it to trunk. This message is normal while the actor is empty."
+            "Il manque le dernier bloc de l’acteur, « Categorical head », qui choisit l’action. Ajoutez-le et reliez-le à trunk. Ce message est normal tant que l’acteur est vide, comme « missing a value node » pour le critique.",
+            "The last block of the actor is missing: “Categorical head”, which chooses the action. Add it and connect it to trunk. This message is normal while the actor is empty, like “missing a value node” for the critic."
           ]
         ],
         [
@@ -372,8 +372,8 @@
         "Train and follow the progress"
       ],
       "body": [
-        "L’agent joue, compare ses points à ce que le critique attendait, puis corrige son réseau. Il recommence 800 fois. Un renvoi rapporte un point et un échec en coûte un.",
-        "The agent plays, compares its points with what the critic expected, then corrects its network. It does so 800 times. A return earns one point and a miss costs one."
+        "L’agent joue, compare ses points à ce que le critique attendait, puis corrige son réseau. Il recommence des centaines de fois. Un renvoi rapporte un point et un échec en coûte un.",
+        "The agent plays, compares its points with what the critic expected, then corrects its network. It does so hundreds of times. A return earns one point and a miss costs one."
       ],
       "instructions": [
         [
@@ -482,8 +482,8 @@
       ],
       "image": "best.png",
       "check": [
-        "Les deux séries affichent « passed ». success.rate est la part de parties gagnées : 1 signifie toutes, et il faut au moins 0.95 à la validation. BEST vient souvent d’une mise à jour bien avant la 800e : l’agent jouait déjà sans faute.",
-        "Both series show “passed”. success.rate is the share of games won: 1 means all of them, and validation needs at least 0.95. BEST often comes from an update well before the 800th: the agent already played without a mistake."
+        "Les deux examens affichent « passed ». success.rate est la part de parties gagnées : 1 signifie toutes, et il faut au moins 0.95 à la validation. BEST vient souvent d’une mise à jour bien avant la 800e : l’agent jouait déjà sans faute.",
+        "Both exams show “passed”. success.rate is the share of games won: 1 means all of them, and validation needs at least 0.95. BEST often comes from an update well before the 800th: the agent already played without a mistake."
       ]
     },
     {
@@ -570,13 +570,13 @@
     {
       "title": ["Emporter l’agent en langage C", "Take the agent away in C"],
       "body": [
-        "L’export écrit l’agent dans un seul fichier C. Votre programme peut l’utiliser sans PPOStudio ni autre bibliothèque.",
-        "The export writes the agent into a single C file. Your program can use it without PPOStudio or any other library."
+        "L’export écrit l’agent dans un seul fichier C, pong_policy.h. Votre programme peut l’utiliser sans PPOStudio ni autre bibliothèque.",
+        "The export writes the agent into a single C file, pong_policy.h. Your program can use it without PPOStudio or any other library."
       ],
       "instructions": [
         [
-          "Ouvrez un nouveau terminal : sous Linux, l’autre est occupé par Studio. Lancez les commandes ci-dessous.",
-          "Open a new terminal: on Linux, the other one is busy with Studio. Run the commands below."
+          "Ouvrez un nouveau terminal (Developer PowerShell sous Windows) : sous Linux, l’autre est occupé par Studio. Lancez les commandes ci-dessous.",
+          "Open a new terminal (Developer PowerShell on Windows): on Linux, the other one is busy with Studio. Run the commands below."
         ],
         [
           "Lisez la première ligne : best/policy.ppokit signifie que l’export a pris l’agent BEST. C’est son choix par défaut dès qu’une évaluation a réussi pendant l’entraînement.",

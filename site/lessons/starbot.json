@@ -149,8 +149,8 @@
     {
       "title": ["Compiler le jeu", "Build the game"],
       "body": [
-        "Le jeu est écrit en C++ : il faut le compiler une fois avant de l’utiliser. Une version adaptée des noms de task.json est créée au passage, pour que le code et le fichier restent d’accord.",
-        "The game is written in C++: build it once before you use it. This also turns the names of task.json into C++, so that the code and the file agree."
+        "Le jeu est écrit en C++ : il faut le compiler une fois avant de l’utiliser.",
+        "The game is written in C++: build it once before you use it."
       ],
       "instructions": [
         [
@@ -158,8 +158,8 @@
           "Run the commands below in the terminal. The first prepares the build, the second builds, the last one shows the result."
         ],
         [
-          "Plus tard, si vous changez environment.cpp ou les champs de task.json, fermez Studio et relancez la deuxième commande. Changer seulement le poids d’une récompense ne demande pas de recompiler.",
-          "Later, if you change environment.cpp or the fields of task.json, close Studio and run the second command again. Changing only the weight of a reward needs no new build."
+          "Plus tard, si vous changez environment.cpp ou les champs de task.json, fermez Studio et relancez la deuxième commande. Pour changer le poids d’une récompense sans recompiler, passez par Studio, page « Environment ».",
+          "Later, if you change environment.cpp or the fields of task.json, close Studio and run the second command again. To change the weight of a reward without building again, use Studio, page “Environment”."
         ]
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nls *.so",

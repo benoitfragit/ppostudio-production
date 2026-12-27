@@ -80,7 +80,7 @@ their tries, and how they use it to correct the agent.
 <text x="284.0" y="361.5" class="dark" text-anchor="middle">PPO</text>
 </svg></figure>
 
-1. **One agent, or a team?** A team is several agents that work together, such as two robots where one holds the door for the other.
+1. **One agent, or a team?** A team is several agents that work together, such as two robots where one holds the door for the other. An opponent does not make a team.
 2. **Is each try quick or slow?** A simple game plays thousands of decisions a second: tries are quick. A tank of water takes about a minute to react: tries are slow.
 3. **What does the agent decide?** *Left, right or stay* is a **choice in a list**. *Open the valve to 40%* is an **amount**.
 

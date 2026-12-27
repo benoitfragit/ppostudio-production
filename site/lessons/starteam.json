@@ -13,8 +13,8 @@
       ],
       "instructions": [
         [
-          "Téléchargez le SDK (carte « Le SDK C++ » de la page de téléchargement) et l’exemple avec les boutons ci-dessus. Si vous avez suivi le tutoriel Pong, le SDK est déjà en place. Sinon, le SDK extrait doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
-          "Download the SDK (“The C++ SDK” card of the download page) and the example with the buttons above. If you followed the Pong tutorial, the SDK is already in place. Otherwise, the extracted SDK must be called ppostudio and be in your home folder."
+          "Téléchargez le SDK (carte « Le SDK C++ » de la page de téléchargement) et l’exemple avec les boutons ci-dessus. Si vous avez suivi le tutoriel Pong, le SDK est déjà en place. Sinon, le SDK extrait doit s’appeler ppostudio et se trouver dans votre dossier personnel. S’il existe déjà et vient de l’application seule, fermez Studio et renommez-le d’abord en ppostudio-application.",
+          "Download the SDK (“The C++ SDK” card of the download page) and the example with the buttons above. If you followed the Pong tutorial, the SDK is already in place. Otherwise, the extracted SDK must be called ppostudio and be in your home folder. If it exists already and comes from the application alone, close Studio and rename it to ppostudio-application first."
         ],
         [
           "Dans votre dossier personnel, créez un dossier agents s’il n’existe pas. Extrayez starteam.zip et déplacez-y le dossier starteam, celui qui contient directement project.json. Windows crée parfois un dossier starteam dans un autre : prenez celui de l’intérieur.",
@@ -156,8 +156,8 @@
     {
       "title": ["Compiler le jeu", "Build the game"],
       "body": [
-        "Le jeu est écrit en C++ : il faut le compiler une fois avant de l’utiliser. Une version adaptée des noms de task.json est créée au passage, pour que le code et le fichier restent d’accord.",
-        "The game is written in C++: build it once before you use it. This also turns the names of task.json into C++, so that the code and the file agree."
+        "Le jeu est écrit en C++ : il faut le compiler une fois avant de l’utiliser.",
+        "The game is written in C++: build it once before you use it."
       ],
       "instructions": [
         [
@@ -165,8 +165,8 @@
           "Run the commands below in the terminal. The first prepares the build, the second builds, the last one shows the result."
         ],
         [
-          "Plus tard, si vous changez environment.cpp ou les champs de task.json, fermez Studio et relancez la deuxième commande. Changer seulement le poids d’une récompense ne demande pas de recompiler.",
-          "Later, if you change environment.cpp or the fields of task.json, close Studio and run the second command again. Changing only the weight of a reward needs no new build."
+          "Plus tard, si vous changez environment.cpp ou les champs de task.json, fermez Studio et relancez la deuxième commande. Pour changer le poids d’une récompense sans recompiler, passez par Studio, page « Environment ».",
+          "Later, if you change environment.cpp or the fields of task.json, close Studio and run the second command again. To change the weight of a reward without building again, use Studio, page “Environment”."
         ]
       ],
       "code": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\nls *.so",
@@ -462,8 +462,8 @@
           "Read the last line. caught.rate is the share of games won, from 0 to 1."
         ],
         [
-          "Ne réglez pas l’agent d’après ce résultat. Si vous le faites, changez first dans le fichier de la suite pour un nouvel examen.",
-          "Do not tune the agent with this result. If you do, change first in the file of the suite for a new exam."
+          "Ne réglez pas l’agent d’après ce résultat. Si vous le faites, changez le nombre après « first » dans eval/starteam_confirmation.json, par exemple 9001 : l’examen aura d’autres parties.",
+          "Do not tune the agent with this result. If you do, change the number after “first” in eval/starteam_confirmation.json, for example to 9001: the exam then has other games."
         ]
       ],
       "words": [
@@ -501,8 +501,8 @@
           "The large disc is the button: green when the door is open, red when it is closed."
         ],
         [
-          "Sur plusieurs parties, notez qui tient le bouton et qui traverse, puis comparez avec leurs positions de départ. Échap ferme le jeu.",
-          "Over several games, note who holds the button and who crosses, then compare with where they started. Esc closes the game."
+          "Sur plusieurs parties, regardez qui tient le bouton et qui traverse. Échap ferme le jeu.",
+          "Over several games, watch who holds the button and who crosses. Esc closes the game."
         ]
       ],
       "code": "ppokit-studio .",

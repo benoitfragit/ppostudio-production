@@ -81,7 +81,7 @@ leurs essais, et comment ils s’en servent pour corriger l’agent.
 <text x="284.0" y="361.5" class="dark" text-anchor="middle">PPO</text>
 </svg></figure>
 
-1. **Un seul agent, ou une équipe ?** Une équipe, ce sont plusieurs agents qui travaillent ensemble, comme deux robots dont l’un tient la porte à l’autre.
+1. **Un seul agent, ou une équipe ?** Une équipe, ce sont plusieurs agents qui travaillent ensemble, comme deux robots dont l’un tient la porte à l’autre. Un adversaire ne fait pas une équipe.
 2. **Chaque essai est-il rapide ou lent ?** Un jeu simple joue des milliers de décisions par seconde : les essais sont rapides. Une cuve d’eau met environ une minute à réagir : les essais sont lents.
 3. **Que décide l’agent ?** *Gauche, droite ou ne pas bouger*, c’est un **choix dans une liste**. *Ouvrir la vanne à 40 %*, c’est une **quantité**.
 
