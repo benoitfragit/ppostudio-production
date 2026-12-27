@@ -1,57 +1,66 @@
 {
  "schema": 1,
- "version": "2.4.0",
+ "version": "2.5.0",
  "date": "2026-12-27",
  "passed": true,
  "checks": {
   "reference:Stable-Baselines3": {
    "passed": true,
-   "comparisons": 4,
-   "largest_distance": 7.402143620767249e-06,
+   "comparisons": 6,
+   "largest_distance": 7.402143620799986e-06,
    "limit": 0.0001,
    "distances": {
-    "PPO, continuous actions": 2.3774612056652824e-06,
-    "PPO, a list of choices": 2.1166223278319625e-06,
-    "DQN": 1.9397171169280056e-06,
-    "SAC": 7.402143620767249e-06
+    "PPO, continuous actions": 2.39546039303791e-06,
+    "PPO, a list of choices": 2.0936978175706228e-06,
+    "DQN": 1.9298367628378726e-06,
+    "imitation, commands": 1.4844049974490564e-06,
+    "imitation, a list of choices": 1.9382559229588376e-06,
+    "SAC": 7.402143620799986e-06
    }
   },
   "reference:PyTorch": {
    "passed": true,
-   "comparisons": 15,
-   "largest_distance": 3.064716789354542e-06,
+   "comparisons": 18,
+   "largest_distance": 3.064716789221101e-06,
    "limit": 0.0001,
    "distances": {
-    "PPO: mlp, three kinds of actions": 1.8479864250831167e-06,
-    "PPO: conv2d, pool2d, dense": 1.582821527071099e-06,
-    "PPO: dense, layer_norm": 2.7206561327923703e-06,
-    "PPO: gru": 2.562248975448213e-06,
-    "PPO: lstm": 1.989360710083803e-06,
-    "PPO: entity_encoder, set_attention, masked_pool": 2.007368421390528e-06,
-    "DQN: huber loss, simple targets": 1.506369028412915e-06,
-    "DQN: huber loss, double targets": 1.4540969624497967e-06,
-    "DQN: squared loss, simple targets": 1.700944450388346e-06,
-    "DQN: squared loss, double targets": 1.6279392807051186e-06,
-    "SAC: learned temperature, two learning rates": 2.400201250030234e-06,
-    "SAC: fixed temperature": 2.584250767294291e-06,
-    "SAC: limited gradients": 2.3887882489951024e-06,
-    "SAC: two groups of actions, narrow deviations": 3.064716789354542e-06,
-    "MAPPO: a team that loses agents": 2.418226717097703e-06
+    "PPO: mlp, three kinds of actions": 1.8479864249648815e-06,
+    "PPO: conv2d, pool2d, dense": 1.5828215270756974e-06,
+    "PPO: dense, layer_norm": 2.720656132762696e-06,
+    "PPO: gru": 2.562248975155525e-06,
+    "PPO: lstm": 1.989360710142035e-06,
+    "PPO: entity_encoder, set_attention, masked_pool": 2.007368421352686e-06,
+    "DQN: huber loss, simple targets": 1.5063690284015834e-06,
+    "DQN: huber loss, double targets": 1.454096962446161e-06,
+    "DQN: squared loss, simple targets": 1.7009444508015631e-06,
+    "DQN: squared loss, double targets": 1.6279392811012852e-06,
+    "SAC: learned temperature, two learning rates": 2.4002012498473642e-06,
+    "SAC: fixed temperature": 2.5842507673558413e-06,
+    "SAC: limited gradients": 2.388788248953963e-06,
+    "SAC: two groups of actions, narrow deviations": 3.064716789221101e-06,
+    "imitation: squared loss, three kinds of actions": 1.4806139354547615e-06,
+    "imitation: squared loss, clipped commands": 1.5148100975502305e-06,
+    "imitation: likelihood, three kinds of actions": 1.512831110365332e-06,
+    "MAPPO: a team that loses agents": 2.418226717013076e-06
    }
   },
   "mistakes": {
    "passed": true,
-   "mistakes": 8,
-   "seen": 8,
+   "mistakes": 12,
+   "seen": 12,
    "distances": {
-    "a cut episode counts as lost": 0.3210896615623377,
+    "a cut episode counts as lost": 0.3210896615623378,
     "advantages flow across cut episodes": 0.7220397160250239,
-    "another epsilon in Adam": 0.011335090955510168,
+    "another epsilon in Adam": 0.011335090955510142,
     "SAC: no correction for tanh": 1.5375296045031135,
     "SAC: one critic instead of two": 0.7035081651337475,
-    "SAC: the temperature taken after its step": 0.11198352931044772,
+    "SAC: the temperature taken after its step": 0.11198352931044775,
     "SAC: a cut episode counts as lost": 0.4090040592104073,
-    "lost agents weigh on the advantages": 0.13681020591443352
+    "imitation: the action of the next line": 0.8018942079090415,
+    "imitation: the bounds of the commands forgotten": 0.45295201300681726,
+    "imitation: an episode kept aside is learned from": 0.6415050317431245,
+    "imitation: a choice that weighs double": 0.30121948656548697,
+    "lost agents weigh on the advantages": 0.13681020591443321
    }
   },
   "export": {
@@ -73,7 +82,7 @@
   "kills": {
    "passed": true,
    "kills": 120,
-   "updates": 1016,
+   "updates": 834,
    "damaged": []
   },
   "damaged_files": {
@@ -83,9 +92,9 @@
   },
   "memory": {
    "passed": true,
-   "updates": 4590,
-   "early_kilobytes": 10060,
-   "late_kilobytes": 10060
+   "updates": 4010,
+   "early_kilobytes": 10088,
+   "late_kilobytes": 10096
   }
  }
 }
