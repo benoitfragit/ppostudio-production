@@ -41,6 +41,12 @@ DQN = {"rollout_steps": 100, "environments": 1, "replay_steps": 10000, "minibatc
        "learning_rate": 2.5e-4, "gamma": 0.99, "target_every": 50, "double_targets": "off", "loss": "squared",
        "max_gradient_norm": 0, "initial_exploration": 1.0, "final_exploration": 0.05, "exploration_updates": 2500}
 
+# The settings of cleanrl/sac_continuous_action.py: one gradient step for each step of the game, here by blocks of 256, and a
+# temperature that starts at 1. README.md lists what differs.
+SAC = {"rollout_steps": 256, "environments": 1, "replay_steps": 1000000, "random_steps": 5000, "minibatch": 256,
+       "gradient_steps": 256, "learning_rate": 3e-4, "critic_learning_rate": 1e-3, "gamma": 0.99, "target_rate": 0.005,
+       "temperature": "automatic", "initial_temperature": 1.0, "entropy_per_action": -1.0}
+
 # Three agents, one shared actor, and a critic that sees the team.
 TEAM = {"rollout_steps": 4000, "environments": 4, "minibatch": 600, "epochs": 5, "actor_learning_rate": 7e-4,
         "critic_learning_rate": 7e-4, "gamma": 0.9, "lambda": 0.95, "clip": 0.2, "entropy_coefficient": 0.01,
@@ -90,6 +96,19 @@ def value_network():
     return graph
 
 
+def judge_network():
+    """The networks of cleanrl/sac_continuous_action.py: two hidden layers of 256; the critic reads the state and the action."""
+    trunk = {"type": "mlp", "layers": 2, "width": 256, "activation": "relu"}
+    graph = network("gaussian_head")
+    graph["actor"]["nodes"]["trunk"] = trunk
+    graph["actor"]["nodes"]["action"].update({"log_std": "state", "log_std_min": -20, "log_std_max": 2})
+    graph["critic"] = {
+        "nodes": {"state": {"type": "input", "from": "observation.state"}, "action": {"type": "input", "from": "action"},
+                  "together": {"type": "concat"}, "trunk": trunk, "value": {"type": "value"}},
+        "edges": [["state", "together.in1"], ["action", "together.in2"], ["together", "trunk"], ["trunk", "value"]]}
+    return graph
+
+
 @functools.cache
 def download(address):
     """One file, kept for the other seeds. GitHub sometimes answers 503 when several jobs ask at once: ask again."""
@@ -116,12 +135,14 @@ def fetch_spread(folder):
 
 def write_project(folder, name, game, seed, network_library, episodes):
     continuous, team = "actions" in game, game.get("team", 1)
+    dqn, sac = (game.get("algorithm") == name for name in ("dqn", "sac"))
     state = {"size": game["observation"]}
-    if continuous or team > 1:
-        # CleanRL does it for MuJoCo only, so do we.
+    if (continuous and not sac) or team > 1:
+        # CleanRL does it for MuJoCo with PPO only, so do we.
         state["normalize"] = "running"
     if continuous:
-        action = {"head": "gaussian", "size": game["actions"], "bounds": [-1, 1], "map": "clip"}
+        action = {"head": "gaussian", "size": game["actions"], "bounds": game.get("bounds", [-1, 1]),
+                  "map": "tanh" if sac else "clip"}
     else:
         action = {"head": "categorical", "names": ["choice"], "categories": game["choices"]}
     task = {"schema": "ppokit.task/1", "name": "benchmark", "namespace": "benchmark",
@@ -131,10 +152,9 @@ def write_project(folder, name, game, seed, network_library, episodes):
         task["agents"] = {"min": team, "max": team}
         task["critic"] = {**{key: {"size": game["observation"]} for key in ("own", "team_mean", "team_max")},
                           "living": {"size": 1}, "team": {"size": 1}}
-    dqn = game.get("algorithm") == "dqn"
-    settings = DQN if dqn else TEAM if team > 1 else MUJOCO if continuous else CLASSIC
+    settings = SAC if sac else DQN if dqn else TEAM if team > 1 else MUJOCO if continuous else CLASSIC
     settings = dict(settings, seed=seed, **game.get("settings", {}))
-    graph = (value_network() if dqn else team_network() if team > 1
+    graph = (judge_network() if sac else value_network() if dqn else team_network() if team > 1
              else network("gaussian_head" if continuous else "categorical_head"))
     files = {
         "project.json": {
@@ -144,7 +164,7 @@ def write_project(folder, name, game, seed, network_library, episodes):
             "libraries": {"environment": "game.py", "network": str(network_library)}},
         "task.json": task,
         "network.json": graph,
-        "training.json": {"schema": "ppokit.train/1", **({"algorithm": "dqn", "dqn": settings} if dqn else {"ppo": settings})},
+        "training.json": {"schema": "ppokit.train/1", **({"algorithm": game["algorithm"], game["algorithm"]: settings} if dqn or sac else {"ppo": settings})},
         # Games never seen in the training: the seeds of the trainings start at 1.
         "eval/exam.json": {"schema": "ppokit.eval/1", "suite": "exam", "seeds": {"first": 100001, "count": episodes},
                            "episodes": 1, "policy": "deterministic"},
@@ -226,6 +246,13 @@ def compare(scores, reference):
     return difference, STUDENT[min(max(int(freedom), 1), 30) - 1] * math.sqrt(ours + theirs)
 
 
+def playable(game, version):
+    """Whether this version of PPOStudio has the algorithm of the game. A build that says no version has them all."""
+    def order(text):
+        return [int(part) for part in text.split("-")[0].split(".")]
+    return version is None or order(version) >= order(game.get("since", "0"))
+
+
 def summarise(name, game, runs):
     scores = [run[game["measure"]] for run in runs]
     reference = dict(game["reference"])
@@ -254,12 +281,16 @@ def main():
     parser.add_argument("--out", type=pathlib.Path, help="the results, in JSON")
     parser.add_argument("--games", nargs="+", help="only these games")
     parser.add_argument("--seeds", type=int, default=10, help="agents trained for each game")
+    parser.add_argument("--part", default="1/1", help="2/3 plays the second third of the seeds; merge.py puts the parts together")
     parser.add_argument("--episodes", type=int, default=100, help="games of the final exam")
     parser.add_argument("--jobs", type=int, default=os.cpu_count(), help="trainings at the same time")
     parser.add_argument("--work", type=pathlib.Path, help="keep the projects in this folder")
     options = parser.parse_args()
     if options.seeds < 2:
         parser.error("--seeds must be 2 or more: one training proves nothing")
+    part, parts = (int(number) for number in options.part.split("/"))
+    if not 1 <= part <= parts or options.seeds < 2 * parts:
+        parser.error("--part must be like 2/3, and hold at least two seeds")
     end, library = (".exe", ".dll") if os.name == "nt" else ("", ".so")
     options.run = str((options.sdk / f"bin/ppokit-run{end}").resolve(strict=True))
     options.network = (options.sdk / f"bin/ppokit_graph_network{library}").resolve(strict=True)
@@ -268,6 +299,10 @@ def main():
     if unknown:
         parser.error(f"unknown games: {', '.join(sorted(unknown))}; there are {', '.join(games)}")
     games = {name: game for name, game in games.items() if not options.games or name in options.games}
+    published = options.sdk / "VERSION"
+    version = published.read_text(encoding="utf-8").strip() if published.exists() else None
+    for name in [name for name in games if not playable(games[name], version)]:
+        print(f"{name} needs PPOStudio {games.pop(name)['since']}: skipped with {version}", flush=True)
     with tempfile.TemporaryDirectory() as temporary:
         options.work = (options.work or pathlib.Path(temporary)).resolve()
         # The longest trainings first, so that no processor waits at the end.
@@ -275,7 +310,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool:
             pending = [pool.submit(train, options, name, games[name], seed)
                        for name in order
-                       for seed in range(games[name].get("first_seed", 1), games[name].get("first_seed", 1) + options.seeds)]
+                       for seed in [games[name].get("first_seed", 1) + index for index in range(part - 1, options.seeds, parts)]]
             runs = []
             for done in concurrent.futures.as_completed(pending):
                 try:
@@ -294,8 +329,6 @@ def main():
         versions = {"python": platform.python_version()}
         for library in ("gymnasium", "mujoco", "numpy"):
             versions[library] = importlib.metadata.version(library)
-        published = options.sdk / "VERSION"
-        version = published.read_text(encoding="utf-8").strip() if published.exists() else None
         options.out.write_text(json.dumps({"schema": "ppostudio.benchmark/1", "version": version, "libraries": versions,
                                            "games": rows}, indent=1) + "\n", encoding="utf-8")
     return 0 if all(row["passed"] for row in rows) else 3

@@ -40,7 +40,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 assert (page.title() == page.locator('title').get_attribute('data-english')) == (lang == 'en'), page.url
                 if name == 'index':
                     page.locator('#benchmarks[data-state=ready]').wait_for()
-                    games = json.loads(pathlib.Path('benchmarks/references.json').read_text(encoding='utf-8'))['games']
+                    games = json.loads(pathlib.Path('site/benchmarks.json').read_text(encoding='utf-8'))['games']
                     assert page.locator('.score').count() == len(games)
                     assert page.locator('.score s').count() == 10 * len(games)
                     # Every mark stays on its line, up to half its own width.

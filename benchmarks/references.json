@@ -85,6 +85,34 @@
       },
       "floor": 200
     },
+    "Pendulum-v1 SAC": {
+      "environment": "Pendulum-v1",
+      "algorithm": "sac",
+      "since": "2.4.0",
+      "observation": 3,
+      "actions": 1,
+      "bounds": [
+        -2,
+        2
+      ],
+      "steps": 20000,
+      "measure": "exam",
+      "settings": {
+        "random_steps": 100,
+        "learning_rate": 0.001,
+        "critic_learning_rate": 0.001
+      },
+      "random": -1222.31,
+      "reference": {
+        "name": "SB3 Zoo",
+        "mean": -156.995,
+        "deviation": 88.714,
+        "seeds": 1,
+        "url": "https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md",
+        "steps": 20000
+      },
+      "floor": -200
+    },
     "HalfCheetah-v4": {
       "observation": 17,
       "actions": 6,
@@ -97,6 +125,23 @@
         "deviation": 46.03,
         "seeds": 3,
         "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "HalfCheetah-v4 SAC": {
+      "environment": "HalfCheetah-v4",
+      "algorithm": "sac",
+      "since": "2.4.0",
+      "observation": 17,
+      "actions": 6,
+      "steps": 1000000,
+      "measure": "training",
+      "random": -285.84,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 9634.89,
+        "deviation": 1423.73,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/sac/"
       }
     },
     "Hopper-v4": {
@@ -113,6 +158,23 @@
         "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
       }
     },
+    "Hopper-v4 SAC": {
+      "environment": "Hopper-v4",
+      "algorithm": "sac",
+      "since": "2.4.0",
+      "observation": 11,
+      "actions": 3,
+      "steps": 1000000,
+      "measure": "training",
+      "random": 19.25,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 2310.46,
+        "deviation": 342.82,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/sac/"
+      }
+    },
     "Walker2d-v4": {
       "observation": 17,
       "actions": 6,
@@ -125,6 +187,23 @@
         "deviation": 571.78,
         "seeds": 3,
         "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "Walker2d-v4 SAC": {
+      "environment": "Walker2d-v4",
+      "algorithm": "sac",
+      "since": "2.4.0",
+      "observation": 17,
+      "actions": 6,
+      "steps": 1000000,
+      "measure": "training",
+      "random": 2.58,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 3591.45,
+        "deviation": 911.33,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/sac/"
       }
     },
     "Simple Spread": {
