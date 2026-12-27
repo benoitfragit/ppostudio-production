@@ -71,8 +71,9 @@ starts again with an empty memory in training, as it does in evaluation.
 ## From 1.x to 2.0
 
 Version 2.0 stopped installing the headers of the learning engine. Models, project files, journals and built environment libraries are
-read as before: only C++ sources and `CMakeLists.txt` may need a change. Install 2.0 in a new folder, or delete the old one first:
-otherwise the files that 2.0 no longer has stay there, rl_tools among them.
+read as before: only C++ sources and `CMakeLists.txt` may need a change. Install 2.0 in a new folder, or rename the old one first:
+otherwise the files that 2.0 no longer has stay there, rl_tools among them. Do not delete the old folder before you have moved your projects
+out of it: on Windows it may hold them.
 
 | Your 1.x project has | With 2.0 |
 |---|---|

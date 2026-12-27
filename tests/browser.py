@@ -60,7 +60,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 if name == 'models':
                     # Every example is timed, and so is the slow simulation.
                     page.locator('main[data-state=ready]').wait_for()
-                    assert [page.locator('.timings').nth(i).locator('tbody tr').count() for i in (0, 1)] == [12, 3]
+                    # A row for each example that speed.yml measured: it publishes a new one without changing this test.
+                    speed = json.loads(pathlib.Path('site/speed.json').read_text(encoding='utf-8'))
+                    rows = [len(speed['examples']), len({it['milliseconds'] for it in speed['slow']})]
+                    assert [page.locator('.timings').nth(i).locator('tbody tr').count() for i in (0, 1)] == rows
                     assert 'NaN' not in page.inner_text('#timings') and 'undefined' not in page.inner_text('#timings')
                     page.goto(f'{root}models.html?lang={lang}#export')
                     page.wait_for_function('document.querySelector("#export") && Math.abs(document.querySelector("#export").getBoundingClientRect().top) < 200')
