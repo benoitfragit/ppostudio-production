@@ -61,8 +61,8 @@
       ],
       "instructions": [
         [
-          "Installez le SDK, qui contient aussi l’application. Si le dossier ppostudio vient de l’application seule, supprimez-le d’abord. Installez ensuite les outils : sudo apt install cmake g++ sous Ubuntu ou Debian ; Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
-          "Install the SDK, which also holds the application. If the folder ppostudio comes from the application alone, delete it first. Then install the tools: sudo apt install cmake g++ on Ubuntu or Debian; Visual Studio 2022 with “Desktop development with C++” on Windows."
+          "Installez le SDK, qui contient aussi l’application. Si le dossier ppostudio vient de l’application seule, fermez Studio et renommez-le d’abord en ppostudio-application. Ne le supprimez pas : sous Windows, il peut contenir vos projets. Installez ensuite les outils : sudo apt install cmake g++ sous Ubuntu ou Debian ; Visual Studio 2022 avec « Développement Desktop en C++ » sous Windows.",
+          "Install the SDK, which also holds the application. If the folder ppostudio comes from the application alone, close Studio and rename it to ppostudio-application first. Do not delete it: on Windows it may hold your projects. Then install the tools: sudo apt install cmake g++ on Ubuntu or Debian; Visual Studio 2022 with “Desktop development with C++” on Windows."
         ],
         [
           "Extrayez storm.zip dans votre dossier personnel. Sous Windows, avec « Extraire tout », remplacez la destination proposée par C:\\Users\\votre-nom. Vous devez obtenir un dossier storm qui contient project.json.",
