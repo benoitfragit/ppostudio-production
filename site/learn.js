@@ -537,7 +537,7 @@ async function lesson(parent, id, number) {
     link(
       node(page, "div", "", "actions"),
       t("Télécharger le SDK", "Download the SDK"),
-      "downloads.html?lang=" + lang,
+      "downloads.html?lang=" + lang + "&product=sdk",
       "outline",
     );
   if (step.words) {

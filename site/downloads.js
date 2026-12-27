@@ -45,6 +45,12 @@ async function start() {
   let detected = {}; // what the browser says
   let os = ""; // the system shown; empty when it is unknown
   let chosen; // the archive the three steps are about
+  // downloads.html?product=sdk: the steps are those of the SDK, on both systems.
+  const wanted = () =>
+    chosen?.product ||
+    (new URLSearchParams(location.search).get("product") === "sdk"
+      ? "sdk"
+      : "runtime");
 
   const pick = (product, system, arch) =>
     Catalog.pick(packages, product, system, arch) ||
@@ -53,7 +59,7 @@ async function start() {
   function choose(system) {
     os = system;
     chosen =
-      pick("runtime", os, os === detected.os ? detected.arch : "") ||
+      pick(wanted(), os, os === detected.os ? detected.arch : "") ||
       packages.find((p) => p.os === os);
     render();
   }
@@ -131,7 +137,7 @@ async function start() {
           b.onclick = () => {
             if (os) return choose(system);
             // Both systems stay in the cards: only the steps change.
-            chosen = pick("runtime", system) || chosen;
+            chosen = pick(wanted(), system) || chosen;
             steps();
           };
         }

@@ -403,8 +403,8 @@
         [
           ["« not passed »", "“not passed”"],
           [
-            "Ce n’est pas une panne : l’oiseau est jugé trop faible sur ces parties. Entraînez-le jusqu’à sa prochaine réussite : ppokit-run train --project . --updates 100 --until-passed flappy_validation, puis refaites l’examen.",
-            "This is not a failure of the program: the bird is judged too weak on these games. Train it until it passes again: ppokit-run train --project . --updates 100 --until-passed flappy_validation, then run the exam again."
+            "Ce n’est pas une panne : l’oiseau est jugé trop faible sur ces parties. Entraînez-le jusqu’à sa prochaine réussite : ppokit-run train --project . --updates 100 --until-passed flappy_validation. Avant de repasser l’examen, changez ses parties : dans eval/flappy_confirmation.json, remplacez 7001 par 8001. Un examen qui a servi à décider n’est plus une surprise.",
+            "This is not a failure of the program: the bird is judged too weak on these games. Train it until it passes again: ppokit-run train --project . --updates 100 --until-passed flappy_validation. Before you run the exam again, change its games: in eval/flappy_confirmation.json, replace 7001 with 8001. An exam that was used to decide is no longer a surprise."
           ]
         ]
       ]

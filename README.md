@@ -3,7 +3,7 @@
 ### ▶ [Website, live demos and downloads: benoitfragit.github.io/ppostudio-production](https://benoitfragit.github.io/ppostudio-production/)
 
 **Train an AI in a game, a robot or a simulation, and watch it learn.** PPOStudio is a reinforcement learning application and C++ SDK
-(PPO, MAPPO for a team, and DQN), for Windows and Linux. It works with programs in Python and C++.
+(PPO, MAPPO for a team, DQN and SAC), for Windows and Linux. It works with programs in Python and C++.
 
 [![The same robot: it falls before its training, it runs after a few minutes](docs/before-after.gif)](https://benoitfragit.github.io/ppostudio-production/)
 

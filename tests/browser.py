@@ -109,11 +109,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.wait_for_function('document.querySelector(".arcade .keys b").textContent === "1 / 1"')
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.wall a').count() == 14
+                    assert page.locator('.wall a').count() == 16
+                    guides = page.locator('.wall a[href^="manual.html"]').evaluate_all('a => a.map(e => e.search.split("page=")[1])')
+                    assert guides == ['tutorials/sort-parts', 'tutorials/four-tanks']
                     for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/{name}.{kind}'), name
-                    for card in page.locator('.wall a').evaluate_all('a => a.map(e => e.search)'):
+                    for card in page.locator('.wall a[href^="example.html"]').evaluate_all('a => a.map(e => e.search)'):
                         page.goto(f'{root}example.html{card}')
                         page.locator('main[data-state=ready] .step').first.wait_for()
                         assert head(page) == (f'{root}example.html{card}', 3), card
@@ -387,6 +389,15 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     assert links(view, '.get[data-product=runtime] a') == [link('runtime', 'linux')]
     assert '-runtime-9.8.7-linux-x64-release.tar.gz' in view.inner_text('#terminal pre')
     assert view.evaluate('document.activeElement.value') == 'linux'
+    # A link to the SDK shows the steps of the SDK, and another system keeps them.
+    sdk = visit('downloads', systems['linux'], stub.catalog())
+    sdk.goto(sdk.url + '&product=sdk')
+    sdk.wait_for_selector('main[data-state=ready]')
+    assert '-sdk-9.8.7-linux-x64-release.tar.gz' in sdk.inner_text('#terminal pre')
+    sdk.locator('#system button[value=windows]').click()
+    sdk.locator('#terminal summary').click()
+    assert '-sdk-9.8.7-windows-x64-release.zip' in sdk.inner_text('#terminal pre')
+    sdk.context.close()
     # The steps follow the archive taken in the table.
     view.evaluate("document.addEventListener('click', e => e.target.closest('a') && e.preventDefault())")
     view.locator(f'.matrix a[href="{link("sdk", "windows", "x86", "debug")}"]').click()

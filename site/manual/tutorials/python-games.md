@@ -262,7 +262,7 @@ scratch](from-scratch.md#6-build-the-brain-the-actor-and-the-critic) shows how.
 | `actor_learning_rate`, `critic_learning_rate` | how much one pack changes each brain |
 | `gamma` | how far ahead it looks. 0.99: about 100 steps, the time to cross almost three pipes |
 | `entropy_coefficient` | a little curiosity: it keeps trying both choices |
-| `target_kl` | a safety: the lesson stops early if the actor is changing too much at once |
+| `target_kl` | a safety: when a pack would change the actor too much, the actor skips it. The critic still learns from it |
 | `value_normalization` | puts the guesses of the critic on a small, steady scale, as `normalize` does for the numbers it reads |
 | `seed` | the luck of this training. The same number gives the same training again |
 
@@ -719,7 +719,8 @@ Good to know:
 - **A curriculum.** A curriculum goes from easy to hard, stage by stage. The settings of a stage (`payload`) become the
   arguments of `make()`. `make(render_mode=None, pipe_gap=100)` can start with `{"pipe_gap": 160}`, and make the hole
   smaller later. [From scratch](from-scratch.md#11-make-it-hard-the-curriculum) shows how to write the stages.
-- **Pictures.** A game that shows only an image is not a good choice here: PPOStudio learns from numbers.
+- **Pictures.** Numbers learn faster: give them when the game has them. For a game that shows only an image, [Sort parts from a
+  video](sort-parts.md) explains the blocks that read one.
 - **Speed.** Each game runs in its own Python. As many `environments` as your computer has processors is a good start.
 - **Your trained bird elsewhere.** `ppokit-run export` writes the actor in one C file: see [Ship your
   agent](../guides/ship-your-agent.md).

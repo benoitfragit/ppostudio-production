@@ -77,11 +77,10 @@ const pages = {
             ],
             film: "scratch-code",
             link: [
-              t(
-                "Suivre le tutoriel complet (en anglais)",
-                "Follow the complete tutorial",
-              ),
-              at("manual", "&page=tutorials/from-scratch"),
+              t("Suivre le tutoriel", "Follow the complete tutorial"),
+              lang === "fr"
+                ? at("learn", "#lesson/starbot")
+                : at("manual", "&page=tutorials/from-scratch"),
             ],
           },
           {
@@ -111,11 +110,10 @@ const pages = {
             ),
             film: "scratch-result",
             link: [
-              t(
-                "Suivre le tutoriel complet (en anglais)",
-                "Follow the complete tutorial",
-              ),
-              at("manual", "&page=tutorials/from-scratch"),
+              t("Suivre le tutoriel", "Follow the complete tutorial"),
+              lang === "fr"
+                ? at("learn", "#lesson/starbot")
+                : at("manual", "&page=tutorials/from-scratch"),
             ],
           },
         ],

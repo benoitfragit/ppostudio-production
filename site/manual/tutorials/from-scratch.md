@@ -32,7 +32,7 @@ yours with them. [Something goes wrong](#something-goes-wrong) lists the usual m
 
 ## 0. Install PPOStudio
 
-Follow [Install PPOStudio](../../downloads.html): a few minutes, once, on Linux or Windows. PPOStudio is then in the folder
+Follow [Install PPOStudio](../../downloads.html?product=sdk): a few minutes, once, on Linux or Windows. PPOStudio is then in the folder
 `ppostudio` of your home folder. Choose the **C++ SDK**, not the application alone, and install CMake and a C++ compiler: on Linux,
 `sudo apt install cmake g++`; on Windows, Visual Studio 2022 with "Desktop development with C++".
 

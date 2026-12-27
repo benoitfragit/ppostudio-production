@@ -129,7 +129,7 @@ const topics = [
         ),
       ),
       links(
-        [t("Télécharger le SDK", "Download the SDK"), at("downloads")],
+        [t("Télécharger le SDK", "Download the SDK"), at("downloads", "&product=sdk")],
         [
           t("Demander une licence", "Ask for a licence"),
           at("index", "#licence"),
