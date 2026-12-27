@@ -399,10 +399,10 @@ for ordinary playback.
 
 ```
 ppokit-run play --project DIR [--episodes N] [--best [--suite NAME] | --model ROLE | --policy FILE]
-                [--realtime [--step-seconds S]] [--curriculum-stage NAME]
+                [--realtime [--step-seconds S]] [--curriculum-stage NAME] [--teacher]
 ```
 
-Plays N episodes (default 5) with the deterministic policy. `--realtime` waits
+Plays N episodes (default 5) with the deterministic policy, or with the teacher of the project (`--teacher`). `--realtime` waits
 `--step-seconds` (default 0.02) between steps, so that a live viewer can follow.
 
 ```sh
@@ -422,6 +422,49 @@ mean return over 3 episodes: 5
 (followed by `for suite 'NAME'` when it is the BEST of one suite).
 A project has a BEST once a suite with a `"best"` section has passed. With `--suite NAME`, a
 suite that keeps no BEST of its own plays the one BEST of the project, as [`eval`](#eval) does.
+
+## demonstrate
+
+```
+ppokit-run demonstrate --project DIR [--episodes N] [--seed S] [--name NAME] [--best | --model ROLE | --policy FILE] [--reward-weights FILE]
+```
+
+Plays the teacher of the project and records its decisions in `demonstrations/teacher.csv`. With `--best`, `--model` or `--policy`, a trained agent is the
+teacher. The teacher is `void Teacher(float* action)` in the C++ class of the environment, or `def teacher(game, observation)` in a Python game: it gives the command for the present state.
+[Copy a controller](../tutorials/copy-a-controller.md) is the tutorial.
+
+```sh
+ppokit-run demonstrate --project . --episodes 100
+```
+
+```
+Teacher of tanks_environment.so
+Recorded 100 episodes, mean return -24.5318: ./demonstrations/teacher.csv
+  teacher.csv: 100 episodes, 13200 decisions
+```
+
+`eval --teacher` scores the teacher on a suite, and `train` does it by itself before it copies.
+
+## demonstrations
+
+`ppokit-run demonstrations --project DIR` checks every `.csv` of the folder `demonstrations/`, yours included, and names the line of a mistake. It prints the smallest and the largest value of each
+column: one that stands out is often on the wrong scale. The columns are described in [Project files](project-files.md#imitation-and-improve).
+
+## improve
+
+```
+ppokit-run improve --project DIR [--algorithm sac|ppo] [--settings FILE] [--best | --policy FILE] [--reward-weights FILE]
+```
+
+Prepares a training that goes on from the BEST of a copy, or from the file of `--policy`. It trains nothing: it keeps the settings of the copy in
+`demonstrations/copy.training.json` and writes the new ones in `training.json`. Then:
+
+```sh
+ppokit-run train --project . --fresh
+```
+
+It chooses SAC when the critic of `network.json` reads the action, PPO otherwise; `--algorithm` decides. The settings are those of `--settings`, else those Studio kept for this algorithm, else the
+defaults. When the project cannot be trained that way, nothing is written and the reason is given.
 
 ## timeline
 
@@ -1065,6 +1108,8 @@ Measures written to /home/me/mypong/bench.json.
 What the figures mean and how to act on them: [Performance](../guides/performance.md).
 
 ## Other programs
+
+`ppokit-run`, `ppokit-new` and `ppokit-viewer` print their version with `--version`.
 
 | Program | Usage |
 |---|---|

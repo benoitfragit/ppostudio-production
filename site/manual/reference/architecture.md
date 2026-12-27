@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Reference
 
-What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.4.
+What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.5.
 
 - [The whole picture](#the-whole-picture)
 - [Entry points](#entry-points)
@@ -92,7 +92,7 @@ with a message. [The C++ interface](cpp-api.md) lists the headers.
 ## Good to know
 
 - **It computes on the CPU.** No graphics card is needed, nor used for the learning.
-- **Four algorithms: PPO, MAPPO, DQN and, since version 2.4, SAC.** Another one needs your own learning engine.
+- **Five algorithms: PPO, MAPPO, DQN, SAC and, since version 2.5, imitation.** Another one needs your own learning engine.
 - **More threads change the speed, not the result**: see [Performance](../guides/performance.md).
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit

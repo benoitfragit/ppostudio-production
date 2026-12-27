@@ -213,6 +213,37 @@ avec ce qu’il voit lui-même. Une fois l’entraînement fini, l’entraîneur
 
 </div>
 
+## Et si quelqu’un sait déjà faire ?
+
+<div class="algorithm">
+
+### Imitation : l’apprenti
+
+<figure class="diagram"><svg viewBox="0 0 340 86" role="img" aria-label="Le professeur travaille, l’agent le copie, puis il le dépasse.">
+<rect x="2" y="16" width="96" height="56" rx="10" class="on"/>
+<text x="50.0" y="40.5" text-anchor="middle">Le professeur</text>
+<text x="50.0" y="56.5" text-anchor="middle">travaille</text>
+<path class="line" d="M98,44H112"/>
+<path class="tip" d="M120,44l-8,-5L112,49z"/>
+<rect x="122" y="16" width="96" height="56" rx="10" class="on"/>
+<text x="170.0" y="40.5" text-anchor="middle">L’agent</text>
+<text x="170.0" y="56.5" text-anchor="middle">le copie</text>
+<path class="line" d="M218,44H232"/>
+<path class="tip" d="M240,44l-8,-5L232,49z"/>
+<rect x="242" y="16" width="96" height="56" rx="10" class="on"/>
+<text x="290.0" y="40.5" text-anchor="middle">Puis il</text>
+<text x="290.0" y="56.5" text-anchor="middle">le dépasse</text>
+</svg></figure>
+
+Un régulateur, un programme ou une autre IA fait déjà le travail. L’agent lit ses décisions et apprend à faire pareil, en quelques secondes, sans jouer et sans récompense.
+Ensuite, SAC ou PPO peut continuer à partir de cette copie, avec les récompenses, pour faire mieux.
+
+- **Prenez-la** quand un professeur existe et que les essais sont lents ou coûteux, ou pour mettre le même comportement dans un fichier C.
+- **Évitez-la** pour une équipe, pour un réseau avec une mémoire, ou si l’agent ne voit pas ce que voit son professeur. La copie seule vaut au mieux son professeur.
+- **À essayer :** [Copier un régulateur, puis faire mieux](../tutorials/copy-a-controller.md), depuis la version 2.5.
+
+</div>
+
 ## Côte à côte
 
 <div class="versus">
@@ -249,12 +280,12 @@ Avec le même nombre de décisions, SAC fait mieux. Avec vingt fois plus, PPO ga
 Studio est en anglais : les mots en gras sont ceux que vous verrez.
 
 1. Ouvrez votre projet, puis la page **Training**, onglet **Settings**.
-2. La première ligne est **Learning algorithm** (l’algorithme d’apprentissage). Choisissez PPO, DQN ou SAC. Un algorithme qui ne peut pas apprendre votre projet est grisé : laissez la souris dessus pour lire pourquoi. Une équipe apprend toujours avec MAPPO.
+2. La première ligne est **Learning algorithm** (l’algorithme d’apprentissage). Choisissez PPO, DQN, SAC ou Imitation. Un algorithme qui ne peut pas apprendre votre projet est grisé : laissez la souris dessus pour lire pourquoi. Une équipe apprend toujours avec MAPPO.
 3. Avec SAC, Studio donne la liste de ce qui manque à votre projet. Cliquez sur **Fix** (réparer) à côté de chaque ligne. Le **?** explique la raison.
 4. Si Studio dit que l’environnement doit être recompilé, lancez la commande qu’il donne.
 5. Lancez un nouvel entraînement.
 
-**Un modèle entraîné ne passe pas d’un algorithme à l’autre.** Le nouveau repart de zéro. Gardez une copie de votre projet si vous voulez comparer les deux.
+**Un modèle entraîné ne passe pas d’un algorithme à l’autre.** Le nouveau repart de zéro. Seule exception : une copie faite par imitation, que SAC ou PPO peut améliorer. Gardez une copie de votre projet si vous voulez comparer les deux.
 
 Le même choix s’écrit à la ligne `algorithm` de [`training.json`](../reference/project-files.md#trainingjson) (page en anglais).
 

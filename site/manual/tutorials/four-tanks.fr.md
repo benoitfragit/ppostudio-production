@@ -368,4 +368,4 @@ Commencez toujours par la dernière. Si deux graines diffèrent plus que vos deu
 
 Pour votre propre machine : [Écrire votre projet](write-your-own-game.md) (en anglais) si PPOStudio peut lancer votre simulation, [Garder votre boucle](your-own-loop.md) (en anglais) si votre programme doit garder la main. Partez de l'exemple des cuves.
 
-Pour la suite : [Project files](../reference/project-files.md) (en anglais) décrit tous les fichiers que vous avez ouverts, et [Sort parts from a video](sort-parts.md) (en anglais) montre DQN, l'algorithme des choix dans une liste.
+Pour la suite : [Copier un régulateur, puis faire mieux](copy-a-controller.md) part du PID de cette page. [Project files](../reference/project-files.md) (en anglais) décrit tous les fichiers que vous avez ouverts, et [Sort parts from a video](sort-parts.md) (en anglais) montre DQN, l'algorithme des choix dans une liste.

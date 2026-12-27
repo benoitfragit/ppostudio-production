@@ -141,7 +141,7 @@ The actor, the critic, optional `team_critic`, `components`, `observers` and
 | `minimum_log_std`, `maximum_log_std` | -5, 2 | -10 to 2, -10 to 5 | bounds of the log standard deviation |
 | `seed` | 1 | 0 to 4294967295 | seed of the run |
 
-`algorithm` chooses how the agent learns: `ppo` (the default for one agent), `mappo` (the default for a team), `dqn` since version 2.2, or `sac` since version 2.4.
+`algorithm` chooses how the agent learns: `ppo` (the default for one agent), `mappo` (the default for a team), `dqn` since version 2.2, `sac` since version 2.4, or [`imitation`](#imitation-and-improve) since version 2.5. Studio keeps the settings of an algorithm you leave in a file beside this one, such as `training.sac.json`, and takes them back when you return to it.
 [Which algorithm?](../guides/algorithms.md) helps you choose. DQN
 teaches **one agent** that makes **one choice in a list** (one `categorical` action), with a network without `gru` or `lstm` and without
 running normalisation of the observations. [Sort parts from a video](../tutorials/sort-parts.md#5-dqn-learn-from-the-past) shows it at work. Its settings are in a `dqn`
@@ -191,6 +191,47 @@ Its settings are in a `sac` section:
 | `initial_temperature` | 0.1 | 1e-6 to 100 | its value at the start |
 | `entropy_per_action` | -1 | -10 to 2 | how random the learned temperature keeps each action; lower is more precise |
 | `seed` | 1 | 0 to 4294967295 | seed of the run |
+
+### Imitation and improve
+
+Since version 2.5. `"algorithm": "imitation"` teaches **one agent**, without `gru` or `lstm`, to copy the decisions recorded in `demonstrations/`.
+[Copy a controller](../tutorials/copy-a-controller.md) shows it at work. No reward is needed, and nothing is played while it learns. Its settings are in an `imitation` section:
+
+| Key | Default | Range | Meaning |
+|---|---|---|---|
+| `learning_rate` | 1e-3 | 1e-7 to 0.1 | Adam step |
+| `minibatch` | 256 | 1 to 65536 | decisions drawn at random for each correction |
+| `gradient_steps` | 100 | 1 to 1048576 | corrections per update |
+| `max_gradient_norm` | 0 (off) | 0 to 100 | bound of the global gradient norm |
+| `loss` | `squared` | `squared`, `likelihood` | `squared`: the distance to the command of the teacher. `likelihood`: the agent also learns how much its teacher varies. A choice in a list always uses the likelihood |
+| `validation_every` | 5 | 0 to 1000 | one episode out of this many is kept aside, to check the copy; 0 keeps none |
+| `seed` | 1 | 0 to 4294967295 | seed of the run |
+
+Three measures follow the copy: `agreement` (1: always what the teacher did), `imitation_loss`, and `validation_loss` on the episodes kept aside. When the last one
+rises while the other falls, the copy learns by heart: record more demonstrations. The agreement is not the score: only the tests of `eval/` make the copy play.
+
+The demonstrations are every `.csv` of the folder `demonstrations/`, with one line for each decision:
+
+| Column | Contents |
+|---|---|
+| `episode` | a number that changes when an episode starts |
+| `observation.<group>.<field>` | what the agent sees, on the scale of the environment. `observation.<group>[<i>]` for a group without field names |
+| `action.<group>.<name>` | what the teacher does, in the unit of the environment; for a choice, its number from 0 |
+| `reward`, `end` | only to improve the copy with SAC: the total reward of the decision, and 1 if it ended the game, 0 otherwise (also 0 when a time limit cut it) |
+
+The separator is a comma, a semicolon or a tab. The order of the columns is free, and other columns are ignored. An empty cell, a value that is not a number or a command beyond its
+bounds is refused, with its line.
+
+The section `improve` makes a training start from a copy. **Improve the copy** in Studio and [`ppokit-run improve`](cli.md#improve) write it for you, for SAC or PPO:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `policy` | none | the policy file to start from. Same `task.json` and `network.json` as this project |
+| `demonstrations` | `false` | SAC only: the demonstrations are the first steps of the replay memory. Keep their folder |
+| `deviation` | 0.2 | how far the agent tries around the decisions of the copy, as a share of half the range of a command |
+| `critic_updates` | 5 | updates during which the critic learns alone first: it knows nothing yet, and would spoil the copy |
+
+### Optimizer and probes
 
 `optimizer`: `adam` is `reference` (default) or `rltools`, with an optional `epsilon`
 (default 1e-8, or 1e-7 for `rltools`). `probes.every`: measure the network blocks of a **team**

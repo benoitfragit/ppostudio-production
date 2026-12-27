@@ -33,6 +33,16 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.4 to 2.5
+
+Models, projects, journals and replays of 2.4 are read as before. **Build your projects again**: the learning code is in the library copied in
+each project, and an old one keeps the behaviour of 2.4.
+
+An ordinary PPO or MAPPO training gives the same numbers, to the last bit. A training may differ when it met one of the faults corrected in 2.5: MAPPO with
+advantages that are nearly equal, steps far beyond `target_kl`, `value_clip` together with `value_normalization: "running"`, and SAC resumed in short sessions, which now learns.
+
+A project that uses `"algorithm": "imitation"` or a section `improve` in `training.json` needs 2.5.
+
 ## From 2.3 to 2.4
 
 Nothing to change. Models, projects, journals, replays and built environment libraries of 2.3 are read as before. A training gives the

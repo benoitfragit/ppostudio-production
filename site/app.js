@@ -329,8 +329,7 @@ demos.forEach(([file, title, desc], i) => {
     const source = $("#replay .project");
     source.href =
       "example.html?lang=" + document.documentElement.lang + "&game=" + kit;
-    source.textContent =
-      t("Explorer le projet ", "Explore project ") + title;
+    source.textContent = t("Explorer le projet ", "Explore project ") + title;
     modal.showModal();
     hero.sync();
     detailed.load(i, true);
@@ -391,6 +390,11 @@ pause.onclick = () => {
 turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
+  [
+    "2.5.0",
+    "L’IA peut apprendre d’un professeur : elle copie un régulateur, un programme ou une autre IA en quelques secondes, puis continue seule pour le dépasser. Après la mise à jour, recompilez vos projets.",
+    "The AI can learn from a teacher: it copies a controller, a program or another AI in a few seconds, then goes on alone to do better. After the update, build your projects again.",
+  ],
   [
     "2.4.0",
     "Un quatrième algorithme : SAC, pour les commandes continues comme une vanne, un moteur ou un volant. Nouvel exemple : Quatre cuves, une IA qui règle deux pompes. Les projets de la 2.3 restent valables.",

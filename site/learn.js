@@ -282,8 +282,7 @@ function courses(parent) {
     if (featured) {
       art(a, "replays/" + id + ".jpg");
       fromScratch(grid);
-      sortParts(grid);
-      fourTanks(grid);
+      guides(grid);
     }
   }
 }
@@ -321,65 +320,63 @@ function fromScratch(grid) {
   node(desc, "b", t("Commencer", "Start"), "outline");
   art(a, "tour/scratch-code.jpg");
 }
-// The guide on images and DQN, in manual/ too.
-function sortParts(grid) {
+// A complete guide of manual/, listed with the lessons.
+function guide(grid, page, kind, title, text) {
   const a = link(
     grid,
     "",
-    "manual.html?lang=" + lang + "&page=tutorials/sort-parts",
+    "manual.html?lang=" + lang + "&page=tutorials/" + page,
     "card",
   );
   const desc = node(a, "div", "", "details");
-  node(
-    desc,
-    "small",
+  node(desc, "small", kind);
+  node(desc, "h2", title);
+  node(desc, "p", text);
+  node(desc, "b", t("Commencer", "Start"));
+}
+function guides(grid) {
+  guide(
+    grid,
+    "sort-parts",
     t(
       "Convoyeur  ·  C++ · DQN  ·  guide en anglais",
       "Conveyor  ·  C++ · DQN  ·  complete guide",
     ),
-  );
-  node(desc, "h2", t("Trier des pièces en vidéo", "Sort parts from a video"));
-  node(
-    desc,
-    "p",
+    t("Trier des pièces en vidéo", "Sort parts from a video"),
     t(
       "Une caméra filme un convoyeur. L’IA reconnaît vis, écrous, rondelles, engrenages et défauts, et oriente le tri.",
       "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defects, and steers the sorting gate.",
     ),
   );
-  node(desc, "b", t("Commencer", "Start"));
-}
-// The guide on SAC, in manual/ too.
-function fourTanks(grid) {
-  const a = link(
+  guide(
     grid,
-    "",
-    "manual.html?lang=" + lang + "&page=tutorials/four-tanks",
-    "card",
-  );
-  const desc = node(a, "div", "", "details");
-  node(
-    desc,
-    "small",
+    "four-tanks",
     t(
       "Quatre cuves  ·  C++ · SAC  ·  guide complet",
       "Four tanks  ·  C++ · SAC  ·  complete guide",
     ),
-  );
-  node(
-    desc,
-    "h2",
     t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
-  );
-  node(
-    desc,
-    "p",
     t(
       "Deux pompes, des tuyaux croisés, des capteurs imprécis. L’IA règle la puissance des pompes, puis se mesure à un régulateur PID.",
       "Two pumps, crossed pipes, noisy sensors. The AI sets the power of the pumps, then is compared with a PID controller.",
     ),
   );
-  node(desc, "b", t("Commencer", "Start"));
+  guide(
+    grid,
+    "copy-a-controller",
+    t(
+      "Quatre cuves  ·  C++ · Imitation  ·  guide complet",
+      "Four tanks  ·  C++ · Imitation  ·  complete guide",
+    ),
+    t(
+      "Copier un régulateur, puis faire mieux",
+      "Copy a controller, then do better",
+    ),
+    t(
+      "L’IA copie un régulateur PID en quelques secondes, sans récompense, puis continue seule pour le dépasser.",
+      "The AI copies a PID controller in a few seconds, without rewards, then goes on alone to do better.",
+    ),
+  );
 }
 function snippet(parent, code, title, source = false) {
   const block = node(parent, "div", "", "sample");
@@ -694,8 +691,8 @@ function algorithms(parent) {
   link(
     node(parent, "div", "", "actions"),
     t(
-      "PPO, DQN, SAC, MAPPO : quel algorithme choisir ?",
-      "PPO, DQN, SAC, MAPPO: which algorithm?",
+      "PPO, DQN, SAC, MAPPO, imitation : quel algorithme choisir ?",
+      "PPO, DQN, SAC, MAPPO, imitation: which algorithm?",
     ),
     "manual.html?lang=" + lang + "&page=guides/algorithms",
     "outline",
@@ -704,10 +701,7 @@ function algorithms(parent) {
 function manual(parent) {
   link(
     node(parent, "div", "", "actions"),
-    t(
-      "Tout lire : les guides complets",
-      "Read it all: the complete guides",
-    ),
+    t("Tout lire : les guides complets", "Read it all: the complete guides"),
     "manual.html?lang=" + lang,
     "outline",
   );
