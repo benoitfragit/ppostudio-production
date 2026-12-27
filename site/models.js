@@ -202,8 +202,9 @@ function timings(speed) {
       `No graphics card. At 60 frames per second, one decision takes from ${percent(Math.min(...share))} to ${percent(Math.max(...share))} of the time of a frame. The longest is that of Conveyor, an AI that looks at pictures.`,
     ),
   );
-  // The examples of the SDK that have a tutorial, and no page of their own.
+  // The examples that are not among the games above.
   const others = {
+    booster: ["Booster"],
     conveyor: [t("Convoyeur", "Conveyor")],
     tanks: [t("Quatre cuves", "Four tanks")],
   };
