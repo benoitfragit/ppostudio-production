@@ -1,6 +1,7 @@
 # PPOStudio against the published scores of its field, with the packages that anyone can download.
 #
-# A new version in the catalog starts it: nine tests on seven games, ten trainings each. The scores go on the site whatever they are, and the
+# A new version in the catalog starts it: thirteen tests on eight games, ten trainings each. The robots of SAC take hours: their
+# ten trainings are shared by three machines. The scores go on the site whatever they are, and the
 # run turns red when one is below its reference (benchmarks/README.md).
 # A pull request that changes the benchmark plays everything too, and publishes nothing.
 name: Benchmarks
@@ -18,13 +19,24 @@ concurrency:
   cancel-in-progress: true
 jobs:
   play:
-    name: ${{ matrix.game }}
+    name: ${{ matrix.game }} ${{ matrix.part }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        game: [CartPole-v1, CartPole-v1 DQN, Acrobot-v1, Acrobot-v1 DQN, LunarLander-v3, HalfCheetah-v4, Hopper-v4, Walker2d-v4, Simple Spread]
+        game: [CartPole-v1, CartPole-v1 DQN, Acrobot-v1, Acrobot-v1 DQN, LunarLander-v3, Pendulum-v1 SAC, HalfCheetah-v4, Hopper-v4, Walker2d-v4, Simple Spread]
+        part: [1/1]
+        include:
+          - { game: HalfCheetah-v4 SAC, part: 1/3 }
+          - { game: HalfCheetah-v4 SAC, part: 2/3 }
+          - { game: HalfCheetah-v4 SAC, part: 3/3 }
+          - { game: Hopper-v4 SAC, part: 1/3 }
+          - { game: Hopper-v4 SAC, part: 2/3 }
+          - { game: Hopper-v4 SAC, part: 3/3 }
+          - { game: Walker2d-v4 SAC, part: 1/3 }
+          - { game: Walker2d-v4 SAC, part: 2/3 }
+          - { game: Walker2d-v4 SAC, part: 3/3 }
     steps:
       - uses: actions/checkout@v6
         with:
@@ -36,7 +48,7 @@ jobs:
       - name: Get the published SDK
         run: python benchmarks/get_sdk.py sdk
       - name: Train and examine
-        run: python benchmarks/run.py --sdk sdk --games "${{ matrix.game }}" --out "result-${{ strategy.job-index }}.json"
+        run: python benchmarks/run.py --sdk sdk --games "${{ matrix.game }}" --part ${{ matrix.part }} --out "result-${{ strategy.job-index }}.json"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

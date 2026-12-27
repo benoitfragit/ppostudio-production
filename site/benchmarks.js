@@ -29,12 +29,25 @@
         "Land on the Moon (solved: 200)",
       ),
     ],
+    "Pendulum-v1 SAC": [
+      "Pendulum",
+      t("Dresser un pendule (SAC, réussi dès -200)", "Swing a pendulum up (SAC, solved: -200)"),
+    ],
     "HalfCheetah-v4": [
       "HalfCheetah",
       t("Courir à deux pattes", "Run on two legs"),
     ],
+    "HalfCheetah-v4 SAC": [
+      "HalfCheetah",
+      t("Le même, avec SAC", "The same, with SAC"),
+    ],
     "Hopper-v4": ["Hopper", t("Avancer à cloche-pied", "Hop on one leg")],
+    "Hopper-v4 SAC": ["Hopper", t("Le même, avec SAC", "The same, with SAC")],
     "Walker2d-v4": ["Walker2d", t("Marcher debout", "Walk upright")],
+    "Walker2d-v4 SAC": [
+      "Walker2d",
+      t("Le même, avec SAC", "The same, with SAC"),
+    ],
     "Simple Spread": [
       "Simple Spread",
       t("Se répartir à trois (MAPPO)", "Spread out, three agents (MAPPO)"),

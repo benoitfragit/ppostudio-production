@@ -1,8 +1,7 @@
 # The benchmark of PPOStudio
 
-Seven public games, on which other libraries have published their scores. PPOStudio trains on each of them with PPO (MAPPO for the
-team), and on two of them with DQN too, from nothing, ten
-times, with ten different seeds. [The results](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
+Eight public games, on which other libraries have published their scores. PPOStudio trains on them with PPO (MAPPO for the
+team), DQN or SAC, from nothing, ten times, with ten different seeds. [The results](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
 are on the website, with [the protocol and its limits](../site/manual/reference/benchmarks.md).
 
 ```sh
@@ -22,6 +21,13 @@ python benchmarks/run.py --sdk sdk --games CartPole-v1 Acrobot-v1 --seeds 4     
 
 [benchmarks.yml](../.github/workflows/benchmarks.yml) plays everything when a new version enters the catalog, and on a
 pull request that changes this folder. The CI of the build repository uses `run.py` too, before a version is released.
+
+The robots of SAC take two to three hours for each training: `--part 1/3` plays a third of the ten seeds, and `merge.py` puts the
+parts together. A test marked `since` in `references.json` waits for the first version that has its algorithm.
+
+What differs from the code of the references for SAC: the networks learn 256 times after each block of 256 steps, where CleanRL
+and Stable-Baselines3 alternate one and one. CleanRL published its scores on the version 2 of the robots, we play the version 4
+(the same bodies, a maintained simulator).
 
 Rules:
 
