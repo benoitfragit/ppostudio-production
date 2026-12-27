@@ -556,6 +556,7 @@ async function lesson(parent, id, number) {
     onScreen.observe(video);
     node(page, "p", local(words));
   }
+  if (step.write) snippet(page, step.write[1], step.write[0]);
   commands(page, step);
   if (step.file)
     link(

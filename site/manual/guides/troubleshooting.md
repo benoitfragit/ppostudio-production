@@ -97,6 +97,15 @@ Network page shows `<name>_visualiser: component library not found` until then.
 Same cause, when the sizes still match but names or order changed (a field renamed).
 Rebuild.
 
+**`'...::Observation::Paddle' has not been declared`**
+
+You renamed a group or a field in `task.json`. The code still uses the old name: replace it in `task.hpp`
+(`Observation::Paddle` becomes `Observation::Racket`) and in the inputs of `network.json`, then rebuild.
+
+**`string sub-command JSON failed parsing json string`** (from CMake)
+
+`task.json` has a mistake, often a missing comma, at or just before the line that the message gives.
+
 **`...: environment ABI 7, this program reads 8: rebuild it`** (network, view and
 component libraries say the same)
 

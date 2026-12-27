@@ -203,8 +203,8 @@
         [
           ["récompense", "reward"],
           [
-            "Les points donnés à chaque pas. L’agent cherche à en gagner le plus possible. Ici : +0,1 par pas en vol, +1 par tuyau, −1 en cas de choc.",
-            "The points given at each step. The agent tries to win as many as it can. Here: +0.1 for each step in flight, +1 for a pipe, −1 for a crash."
+            "Les points donnés à chaque pas. L’agent cherche à en gagner le plus possible. Ici : +0,1 par pas en vol, +1 par tuyau, −1 en cas de choc, −0,5 s’il touche le haut de l’écran.",
+            "The points given at each step. The agent tries to win as many as it can. Here: +0.1 for each step in flight, +1 for a pipe, −1 for a crash, −0.5 if it touches the top of the screen."
           ]
         ],
         [
@@ -308,8 +308,8 @@
           "Every ten updates, find a line “evaluation 'flappy_validation'”. The bird plays 16 games there, always the same ones."
         ],
         [
-          "Suivez score.mean, le nombre moyen de tuyaux franchis. Il en faut 18 sur 20 pour réussir. Il est normal qu’il reste à 0 au début.",
-          "Follow score.mean, the average number of pipes cleared. It takes 18 out of 20 to pass. It is normal for it to stay at 0 at first."
+          "Suivez score.mean, le nombre moyen de tuyaux franchis. Une partie en compte 20 au plus ; il en faut 18 en moyenne pour réussir. Il est normal qu’il reste à 0 au début.",
+          "Follow score.mean, the average number of pipes cleared. A game has 20 at most; it takes 18 on average to pass. It is normal for it to stay at 0 at first."
         ]
       ],
       "curve": true,
@@ -458,6 +458,51 @@
             "Write this project file by file, then with two birds"
           ],
           "manual.html?page=tutorials/python-games"
+        ]
+      ]
+    },
+    {
+      "title": [
+        "Changer une récompense",
+        "Change a reward"
+      ],
+      "body": [
+        "Vous choisissez ce que l’oiseau cherche à éviter ou à gagner. Ici, un choc coûte 5 points au lieu de 1 : l’oiseau devient plus prudent.",
+        "You choose what the bird tries to avoid or to win. Here a crash costs 5 points instead of 1: the bird becomes more careful."
+      ],
+      "instructions": [
+        [
+          "Ouvrez game.py avec un éditeur de texte, remplacez tout son contenu par le texte ci-dessous et enregistrez.",
+          "Open game.py in a text editor, replace all of it with the text below and save."
+        ],
+        [
+          "Lancez la commande. --fresh repart de zéro : l’oiseau précédent est rangé dans checkpoints/archive.",
+          "Run the command. --fresh starts from nothing: the former bird is kept in checkpoints/archive."
+        ],
+        [
+          "Pour votre propre règle, changez seulement les deux lignes qui suivent self.env.step, par exemple « if action == 1: » et « points -= 0.1 » pour faire payer chaque battement d’ailes.",
+          "For a rule of your own, change only the two lines after self.env.step, for example “if action == 1:” and “points -= 0.1” to make each flap cost something."
+        ]
+      ],
+      "write": [
+        "game.py",
+        "import flappy_bird_gymnasium\nimport gymnasium\n\n\nclass MyPoints(gymnasium.Wrapper):\n    def step(self, action):\n        seen, points, crashed, stopped, info = self.env.step(action)\n        if crashed:\n            points = -5\n        return seen, points, crashed, stopped, info\n\n\ndef make(render_mode=None, pipe_gap=100):\n    game = gymnasium.make(\"FlappyBird-v0\", render_mode=render_mode, pipe_gap=pipe_gap,\n                          use_lidar=False, score_limit=20)\n    return MyPoints(game)\n"
+      ],
+      "code": "ppokit-run train --project . --fresh --updates 300 --history-every 10 --until-passed flappy_validation\nppokit-run eval --project . --best --suite flappy_confirmation",
+      "check": [
+        "L’oiseau réussit encore. Chez nous, il lui a fallu 100 mises à jour au lieu de 60, et il franchit ensuite les 20 tuyaux des 64 parties inédites (score.mean 20, contre 18,4).",
+        "The bird still passes. On our computer it took 100 updates instead of 60, and then it clears the 20 pipes of all 64 new games (score.mean 20, against 18.4)."
+      ],
+      "trouble": [
+        [
+          [
+            "Les points ne se comparent plus à ceux d’avant",
+            "The points no longer compare with the former ones"
+          ],
+          [
+            "C’est normal : la règle a changé. Comparez score.mean, qui compte les tuyaux.",
+            "This is expected: the rule changed. Compare score.mean, which counts the pipes."
+          ]
         ]
       ]
     }

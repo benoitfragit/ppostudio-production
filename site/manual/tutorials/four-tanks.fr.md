@@ -208,7 +208,7 @@ Trois signes d'un mauvais entraînement :
 
 | Vous voyez | Essayez |
 |---|---|
-| la courbe monte, puis retombe et reste en bas | un taux d'apprentissage deux fois plus petit |
+| la courbe monte, puis retombe et reste en bas | un taux d'apprentissage deux fois plus petit (**Training**, puis **Settings**, « Learning rate ») |
 | la courbe reste plate dès le début | vérifiez les récompenses et ce que l'IA voit, avant les réglages |
 | elle est bonne à l'entraînement et mauvaise à l'examen | des épisodes plus variés |
 
@@ -344,5 +344,7 @@ Commencez toujours par la dernière. Si deux graines diffèrent plus que vos deu
 - **Le match n'est pas parfaitement égal.** L'IA lit les quatre niveaux. Chaque boucle du PID ne lit que le sien. Des régulateurs plus évolués, qui lisent tout eux aussi, n'ont pas été
   essayés. Ils pourraient très bien faire mieux que tous ceux-ci.
 - **Les réglages de SAC ont eu plus d'essais** que ceux de PPO. Le PPO du tableau a aussi des couches plus petites.
+
+Pour votre propre machine : [Écrire votre projet](write-your-own-game.md) (en anglais) si PPOStudio peut lancer votre simulation, [Garder votre boucle](your-own-loop.md) (en anglais) si votre programme doit garder la main. Partez de l'exemple des cuves.
 
 Pour la suite : [Project files](../reference/project-files.md) (en anglais) décrit tous les fichiers que vous avez ouverts, et [Sort parts from a video](sort-parts.md) (en anglais) montre DQN, l'algorithme des choix dans une liste.

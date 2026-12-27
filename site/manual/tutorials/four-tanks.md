@@ -206,7 +206,7 @@ Three signs of a bad training:
 
 | You see | Try |
 |---|---|
-| the curve climbs, then falls and stays down | half the learning rate |
+| the curve climbs, then falls and stays down | half the learning rate (**Training**, then **Settings**, “Learning rate”) |
 | the curve stays flat from the start | check the rewards and what the AI sees, before the settings |
 | it is good in training and bad in the exam | more varied episodes |
 
@@ -342,5 +342,7 @@ Always start with the last one. If two seeds differ more than your two settings,
 - **The match is not perfectly equal.** The AI reads the four levels. Each loop of the PID reads only its own. More advanced controllers, which also read everything, were not
   tried. They could well do better than all of these.
 - **More tries went to the settings of SAC** than to those of PPO. The PPO of the table also has smaller layers.
+
+For your own machine: [Write your own project](write-your-own-game.md) if PPOStudio can run your simulation, [Keep your own loop](your-own-loop.md) if your program must stay in charge. Start from the tanks example.
 
 Next: [Project files](../reference/project-files.md) describes every file you opened, and [Sort parts from a video](sort-parts.md) shows DQN, the algorithm for choices in a list.
