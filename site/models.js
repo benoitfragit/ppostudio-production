@@ -6,6 +6,13 @@ const root = document.querySelector("main");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Each game: its name, what it learned, and the film of the end of the training.
 const games = {
+  booster: [
+    "Booster",
+    t(
+      "Revenir se faire rattraper par la tour",
+      "Fly back and be caught by the tower",
+    ),
+  ],
   walker: ["Walker", t("Courir sans tomber", "Run without falling")],
   storm: [
     t("L’orage", "The storm"),
@@ -166,7 +173,7 @@ function gallery(data, speed) {
     };
   }
   const asked = location.hash.slice(1);
-  open(Object.hasOwn(games, asked) ? asked : "walker");
+  open(Object.hasOwn(games, asked) ? asked : "booster");
 }
 
 // A table whose first column names the row.
