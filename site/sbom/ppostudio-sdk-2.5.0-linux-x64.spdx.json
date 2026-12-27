@@ -2,23 +2,23 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "ppostudio-sdk-2.4.0-linux-x64-release",
-  "documentNamespace": "https://benoitfragit.github.io/ppostudio-production/sbom/ppostudio-sdk-2.4.0-linux-x64-release-d55e3682-8439-5ce2-b9d4-4196b8931ca9",
+  "name": "ppostudio-sdk-2.5.0-linux-x64-release",
+  "documentNamespace": "https://benoitfragit.github.io/ppostudio-production/sbom/ppostudio-sdk-2.5.0-linux-x64-release-fd7c6e7f-d0f6-567f-8a94-d736acf57f15",
   "creationInfo": {
-    "created": "2026-12-27T13:23:17Z",
+    "created": "2026-12-27T18:06:50Z",
     "creators": [
       "Person: benoitfragit",
-      "Tool: ppostudio-sbom-2.4.0"
+      "Tool: ppostudio-sbom-2.5.0"
     ]
   },
   "packages": [
     {
       "name": "PPOStudio",
       "SPDXID": "SPDXRef-PPOStudio",
-      "versionInfo": "2.4.0",
+      "versionInfo": "2.5.0",
       "supplier": "Person: benoitfragit",
       "downloadLocation": "https://benoitfragit.github.io/ppostudio-production/downloads.html",
-      "packageFileName": "ppostudio-sdk-2.4.0-linux-x64-release",
+      "packageFileName": "ppostudio-sdk-2.5.0-linux-x64-release",
       "filesAnalyzed": false,
       "licenseConcluded": "PolyForm-Noncommercial-1.0.0",
       "licenseDeclared": "PolyForm-Noncommercial-1.0.0",

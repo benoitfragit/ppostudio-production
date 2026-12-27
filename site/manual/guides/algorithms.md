@@ -212,6 +212,37 @@ with what it sees itself. After the training the coach goes home, and the team p
 
 </div>
 
+## And if someone already knows how?
+
+<div class="algorithm">
+
+### Imitation: the apprentice
+
+<figure class="diagram"><svg viewBox="0 0 340 86" role="img" aria-label="The teacher works, the agent copies it, then it does better.">
+<rect x="2" y="16" width="96" height="56" rx="10" class="on"/>
+<text x="50.0" y="40.5" text-anchor="middle">The teacher</text>
+<text x="50.0" y="56.5" text-anchor="middle">works</text>
+<path class="line" d="M98,44H112"/>
+<path class="tip" d="M120,44l-8,-5L112,49z"/>
+<rect x="122" y="16" width="96" height="56" rx="10" class="on"/>
+<text x="170.0" y="40.5" text-anchor="middle">The agent</text>
+<text x="170.0" y="56.5" text-anchor="middle">copies it</text>
+<path class="line" d="M218,44H232"/>
+<path class="tip" d="M240,44l-8,-5L232,49z"/>
+<rect x="242" y="16" width="96" height="56" rx="10" class="on"/>
+<text x="290.0" y="40.5" text-anchor="middle">Then it</text>
+<text x="290.0" y="56.5" text-anchor="middle">does better</text>
+</svg></figure>
+
+A controller, a program or another AI already does the job. The agent reads its decisions and learns to do the same, in a few seconds, without playing and without rewards.
+Then SAC or PPO can go on from this copy, with the rewards, to do better.
+
+- **Use it** when a teacher exists and tries are slow or expensive, or to put the same behaviour in a C file.
+- **Avoid it** for a team, for a network with a memory, or when the agent does not see what its teacher sees. The copy alone is at best as good as its teacher.
+- **Try it:** [Copy a controller, then do better](../tutorials/copy-a-controller.md), since version 2.5.
+
+</div>
+
 ## Side by side
 
 <div class="versus">
@@ -246,12 +277,12 @@ With the same number of decisions, SAC does better. With twenty times more, PPO 
 ## Change the algorithm in Studio
 
 1. Open your project, then the **Training** page, tab **Settings**.
-2. The first line is **Learning algorithm**. Choose PPO, DQN or SAC. An algorithm that cannot learn your project is greyed out: leave the mouse on it to read why. A team always learns with MAPPO.
+2. The first line is **Learning algorithm**. Choose PPO, DQN, SAC or Imitation. An algorithm that cannot learn your project is greyed out: leave the mouse on it to read why. A team always learns with MAPPO.
 3. With SAC, Studio lists what your project lacks. Click **Fix** beside each line. The **?** explains the reason.
 4. If Studio says that the environment must be built again, run the command it gives.
 5. Start a new training.
 
-**A trained model does not pass from one algorithm to another.** The new one starts from zero. Keep a copy of your project if you want to compare the two.
+**A trained model does not pass from one algorithm to another.** The new one starts from zero. The only exception: a copy made by imitation, which SAC or PPO can improve. Keep a copy of your project if you want to compare the two.
 
 The same choice is the `algorithm` line of [`training.json`](../reference/project-files.md#trainingjson).
 

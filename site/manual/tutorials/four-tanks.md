@@ -366,4 +366,4 @@ Always start with the last one. If two seeds differ more than your two settings,
 
 For your own machine: [Write your own project](write-your-own-game.md) if PPOStudio can run your simulation, [Keep your own loop](your-own-loop.md) if your program must stay in charge. Start from the tanks example.
 
-Next: [Project files](../reference/project-files.md) describes every file you opened, and [Sort parts from a video](sort-parts.md) shows DQN, the algorithm for choices in a list.
+Next: [Copy a controller, then do better](copy-a-controller.md) starts from the PID of this page. [Project files](../reference/project-files.md) describes every file you opened, and [Sort parts from a video](sort-parts.md) shows DQN, the algorithm for choices in a list.

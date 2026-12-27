@@ -29,6 +29,13 @@ const sections = [
         "four-tanks",
         t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
       ],
+      [
+        "copy-a-controller",
+        t(
+          "Copier un régulateur, puis faire mieux",
+          "Copy a controller, then do better",
+        ),
+      ],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
       ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
       [
@@ -80,7 +87,11 @@ const pages = sections.flatMap(([folder, , list]) =>
   list.map(([name, title]) => [folder + "/" + name, title]),
 );
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
-const translated = ["guides/algorithms", "tutorials/four-tanks"];
+const translated = [
+  "guides/algorithms",
+  "tutorials/four-tanks",
+  "tutorials/copy-a-controller",
+];
 const main = document.querySelector("main");
 const at = (page, hash = "") =>
   "manual.html?lang=" + lang + (page ? "&page=" + page : "") + hash;
