@@ -97,7 +97,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         assert page.locator(target).count() == 1, target
                 if name == 'models':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.games button').count() == 11
+                    assert page.locator('.games button').count() == 12
                     for game in page.locator('.games button').all():
                         game.click()
                         moments = page.locator('.moments button')
