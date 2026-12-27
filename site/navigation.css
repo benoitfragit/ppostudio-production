@@ -290,6 +290,25 @@ html {
   color: inherit;
   font-size: 15px;
 }
+.sitefoot .made {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #dbe4ee;
+}
+/* Three thin stripes: blue, white, red. */
+.sitefoot .made i {
+  flex: none;
+  width: 18px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    #4a72c8 33.4%,
+    #eef3f8 33.4% 66.7%,
+    #d9535f 66.7%
+  );
+}
 .sitefoot strong {
   display: block;
   margin-bottom: 8px;

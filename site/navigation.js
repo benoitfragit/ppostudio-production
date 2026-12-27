@@ -153,6 +153,9 @@
       "Train an AI in a game, a robot or a simulation, on Windows and Linux.",
     ),
   );
+  const made = add(about, "p", "", "made");
+  add(made, "i").setAttribute("aria-hidden", "true");
+  made.append(t("Conçu en France", "Made in France"));
   const issues = "https://github.com/benoitfragit/ppostudio-production/issues";
   for (const [title, entries] of [
     [
