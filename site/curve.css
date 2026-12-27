@@ -7,20 +7,20 @@
   touch-action: pan-y;
 }
 .curve text {
-  fill: #9fb3c8;
+  fill: var(--muted);
   font-size: 12px;
 }
 .curve line {
-  stroke: #1d2a39;
+  stroke: var(--line);
 }
 .curve .line {
   fill: none;
-  stroke: var(--mint);
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-linejoin: round;
 }
 .curve .area {
-  fill: var(--mint);
+  fill: var(--accent);
   opacity: 0.08;
 }
 .curve .cross,
@@ -29,10 +29,10 @@
   visibility: hidden;
 }
 .curve .cross {
-  stroke: #56708a;
+  stroke: var(--edge);
 }
 .curve .spot {
-  fill: #fff;
+  fill: var(--ink);
 }
 .curve.read .cross,
 .curve.read .spot,
@@ -40,13 +40,13 @@
   visibility: visible;
 }
 .curve .mark {
-  fill: #0f1926;
-  stroke: var(--mint);
+  fill: var(--paper);
+  stroke: var(--accent);
   stroke-width: 2;
 }
 .curve .mark.on {
-  fill: var(--mint);
-  stroke: #0f1926;
+  fill: var(--accent);
+  stroke: var(--line);
 }
 .curve .live {
   cursor: pointer;
@@ -55,9 +55,9 @@
   position: absolute;
   top: 24px;
   padding: 3px 9px;
-  border-radius: 7px;
-  background: #1c2b3b;
-  color: #fff;
+  border-radius: 2px;
+  background: var(--soft-2);
+  color: var(--ink);
   font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
@@ -68,7 +68,7 @@
   margin: 24px 0;
   padding: 22px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--panel);
 }
 .training ul {
@@ -78,10 +78,10 @@
   margin: 0 0 14px;
   padding: 0;
   list-style: none;
-  color: #9fb3c8;
+  color: var(--muted);
 }
 .training strong {
-  color: #fff;
+  color: var(--ink);
 }
 .training p {
   margin: 12px 0 0;

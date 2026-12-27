@@ -14,10 +14,10 @@
   display: block;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  color: white;
+  color: var(--ink);
 }
 .shelf a:hover {
-  color: var(--mint);
+  color: var(--accent);
 }
 main.reading {
   display: grid;
@@ -42,8 +42,8 @@ main.reading {
   padding: 6px 10px;
 }
 .reading aside a[aria-current] {
-  color: var(--mint);
-  background: #143330;
+  color: var(--accent);
+  background: var(--soft);
 }
 .reading article h1 {
   margin-top: 0;
@@ -83,7 +83,7 @@ main.reading {
 }
 .reading article blockquote {
   padding: 2px 18px;
-  border-left: 3px solid var(--mint);
+  border-left: 3px solid var(--accent);
 }
 .reading article p a,
 .reading article li a,
@@ -94,15 +94,15 @@ main.reading {
 .reading article img {
   max-width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: 2px;
 }
 .reading article strong {
-  color: white;
+  color: var(--ink);
 }
 .reading article :not(pre) > code {
   padding: 1px 5px;
-  border-radius: 5px;
-  background: #16222f;
+  border-radius: 2px;
+  background: var(--soft);
   font: 0.9em var(--mono);
   overflow-wrap: anywhere;
 }
@@ -110,7 +110,7 @@ main.reading {
   position: relative;
   margin: 0 0 18px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   overflow: hidden;
 }
 .reading .code {
@@ -131,7 +131,7 @@ main.reading {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: 2px;
 }
 @media (max-width: 900px) {
   .reading aside a,
@@ -157,7 +157,7 @@ main.reading {
 }
 .reading th {
   background: var(--panel);
-  color: white;
+  color: var(--ink);
 }
 @media (max-width: 900px) {
   main.reading {
@@ -187,32 +187,32 @@ main.reading {
   font: 13.5px var(--sans);
 }
 .diagram :is(rect, circle) {
-  fill: #0c1520;
-  stroke: #34495c;
+  fill: var(--paper);
+  stroke: var(--edge);
   stroke-width: 1.5;
 }
 .diagram text {
-  fill: #f5f8ff;
+  fill: var(--ink);
 }
 .diagram .soft {
   fill: var(--muted);
   font-size: 12.5px;
 }
 .diagram .on {
-  fill: #143330;
-  stroke: var(--mint);
+  fill: var(--paper);
+  stroke: var(--accent);
 }
 .diagram .win,
 .diagram circle:not(.agent) {
-  fill: var(--mint);
+  fill: var(--accent);
   stroke: none;
 }
 .diagram .dark {
-  fill: #08241f;
+  fill: var(--paper);
   font-weight: 700;
 }
 .diagram .bar {
-  fill: #34495c;
+  fill: var(--muted);
   stroke: none;
 }
 .diagram .old {
@@ -221,26 +221,26 @@ main.reading {
 }
 .diagram .line {
   fill: none;
-  stroke: #7f95aa;
+  stroke: var(--edge);
   stroke-width: 1.5;
 }
 .diagram .faint {
-  stroke: #34495c;
+  stroke: var(--edge);
 }
 .diagram .dash {
   stroke-dasharray: 3 4;
 }
 .diagram .tip {
-  fill: #7f95aa;
+  fill: var(--muted);
 }
 .diagram .hill {
-  fill: #6af2cd33;
+  fill: var(--accent);
 }
 .algorithm {
   margin: 0 0 20px;
   padding: 22px 24px 8px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--panel);
 }
 .reading .algorithm h3 {

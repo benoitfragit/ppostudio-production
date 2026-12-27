@@ -32,7 +32,7 @@ function misraNote(parent, text) {
   );
   link(
     note,
-    t("Voir les écarts et leurs raisons →", "See the deviations and why →"),
+    t("Voir les écarts et leurs raisons", "See the deviations and why"),
     at("manual", "&page=guides/ship-your-agent"),
   );
 }

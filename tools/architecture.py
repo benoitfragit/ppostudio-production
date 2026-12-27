@@ -9,9 +9,9 @@ from xml.sax.saxutils import escape
 
 OUTPUT = Path('site/architecture')
 WIDTH = 360
-# Mint is kept for what the user writes. Everything else is quiet.
-MINT, NAME, NOTE = '#6af2cd', '#f5f8ff', '#b0c2d4'
-OUTLINE, FILL, ARROW = '#2b3c4d', '#0f1926', '#8fa4b8'
+# The accent is kept for what the user writes. Everything else is quiet.
+ACCENT, NAME, NOTE = '#bd3008', '#14171a', '#535a61'
+OUTLINE, FILL, ARROW = '#868d94', '#ffffff', '#535a61'
 
 
 class Picture:
@@ -27,9 +27,9 @@ class Picture:
         lines = 36 + 19 * len(notes)
         height = height or lines
         top = y + (height - lines) / 2
-        self.parts.append(f'<rect x="{x + .5}" y="{y + .5}" width="{width - 1}" height="{height - 1}" rx="10" '
-                          f'fill="{FILL}" stroke="{MINT if yours else OUTLINE}" stroke-width="1"/>')
-        self.text(x + width / 2, top + 24, name, 16, MINT if yours else NAME, '600')
+        self.parts.append(f'<rect x="{x + .5}" y="{y + .5}" width="{width - 1}" height="{height - 1}" rx="2" '
+                          f'fill="{FILL}" stroke="{ACCENT if yours else OUTLINE}" stroke-width="1"/>')
+        self.text(x + width / 2, top + 24, name, 16, ACCENT if yours else NAME, '600')
         for row, note in enumerate(notes):
             self.text(x + width / 2, top + 44 + 19 * row, note)
 
@@ -44,7 +44,7 @@ class Picture:
                f'orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="{ARROW}"/></marker>')
         (OUTPUT / f'{name}.svg').write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{self.height}" '
-            f'viewBox="0 0 {WIDTH} {self.height}" font-family="\'Instrument Sans\', Arial, sans-serif" role="img">\n'
+            f'viewBox="0 0 {WIDTH} {self.height}" font-family="\'Archivo\', Arial, sans-serif" role="img">\n'
             f'<title>{escape(self.title)}</title>\n<defs>{tip}</defs>\n' + '\n'.join(self.parts) + '\n</svg>\n',
             encoding='utf-8')
 
@@ -57,7 +57,7 @@ def ways(t):
     p.box(210, 0, 150, 'ppokit-run', t('mène la boucle,', 'runs the loop,'), t('entraîne,', 'trains,'),
           t('fait passer', 'holds'), t('les examens', 'the exams'), height=145)
     p.box(0, 326, 360, t('Le moteur d’apprentissage', 'The learning engine'),
-          t('PPO, MAPPO ou DQN : le même dans les trois cas', 'PPO, MAPPO or DQN: the same in the three cases'))
+          t('PPO, DQN, SAC, MAPPO : le même dans les trois cas', 'PPO, DQN, SAC, MAPPO: the same in the three cases'))
     p.arrow((152, 27), (208, 27), both=True)
     p.arrow((152, 117), (208, 117), both=True)
     p.arrow((285, 147), (285, 324), both=True)
@@ -72,7 +72,7 @@ def whole(t):
     p.box(0, 98, 160, t('Votre projet', 'Your project'), t('des fichiers JSON', 'JSON files'), yours=True)
     p.box(200, 98, 160, t('Votre programme', 'Your program'), t('C++ ou Python', 'C++ or Python'), yours=True)
     p.box(0, 216, 360, 'ppokit-run', t('mène l’entraînement', 'runs the training'))
-    p.box(0, 334, 160, t('Le moteur', 'The engine'), t('PPO, MAPPO ou DQN', 'PPO, MAPPO or DQN'))
+    p.box(0, 334, 160, t('Le moteur', 'The engine'), t('quatre algorithmes', 'four algorithms'))
     p.box(200, 334, 160, 'ppokit-viewer', t('montre la simulation', 'shows the simulation'))
     p.box(0, 462, 172, 'checkpoints/', t('courbes, sauvegardes,', 'curves, saves,'), t('meilleur agent', 'best agent'))
     p.box(188, 462, 172, 'agent.h', t('l’agent seul, en C,', 'the agent alone, in C,'), t('sans PPOStudio', 'without PPOStudio'))
@@ -103,7 +103,7 @@ def loop(t):
         (t('2. Agir', '2. Act'), t('l’IA choisit une action,', 'the AI chooses an action,'),
          t('votre programme répond', 'your program answers')),
         (t('3. Apprendre', '3. Learn'), t('après beaucoup de pas,', 'after many steps,'),
-         t('PPO, MAPPO ou DQN corrige l’IA', 'PPO, MAPPO or DQN corrects the AI')),
+         t('l’algorithme corrige l’IA', 'the algorithm corrects the AI')),
         (t('4. Écrire', '4. Write'), t('un point sur les courbes,', 'one point on the curves,'),
          t('et parfois une sauvegarde', 'and sometimes a save')),
         (t('5. Examiner', '5. Exam'), t('parfois, sur des épisodes fixes :', 'sometimes, on fixed episodes:'),

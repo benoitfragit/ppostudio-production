@@ -330,7 +330,7 @@ demos.forEach(([file, title, desc], i) => {
     source.href =
       "example.html?lang=" + document.documentElement.lang + "&game=" + kit;
     source.textContent =
-      t("Explorer le projet ", "Explore project ") + title + " →";
+      t("Explorer le projet ", "Explore project ") + title;
     modal.showModal();
     hero.sync();
     detailed.load(i, true);

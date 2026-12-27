@@ -270,7 +270,7 @@ function courses(parent) {
       : done.size
         ? t("Reprendre à l’étape ", "Resume at step ") + step
         : t("Commencer", "Start");
-    node(desc, "b", action + "  →", featured ? "cta" : "");
+    node(desc, "b", action, featured ? "cta" : "");
     if (featured) {
       art(a, "replays/" + id + ".jpg");
       fromScratch(grid);
@@ -310,7 +310,7 @@ function fromScratch(grid) {
       "Start from an empty folder. Write the game in C++, draw the network in Studio, then train your agent.",
     ),
   );
-  node(desc, "b", t("Commencer", "Start") + "  →", "outline");
+  node(desc, "b", t("Commencer", "Start"), "outline");
   art(a, "tour/scratch-code.jpg");
 }
 // The guide on images and DQN, in manual/ too.
@@ -339,7 +339,7 @@ function sortParts(grid) {
       "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defects, and steers the sorting gate.",
     ),
   );
-  node(desc, "b", t("Commencer", "Start") + "  →");
+  node(desc, "b", t("Commencer", "Start"));
 }
 // The guide on SAC, in manual/ too.
 function fourTanks(grid) {
@@ -371,7 +371,7 @@ function fourTanks(grid) {
       "Two pumps, crossed pipes, noisy sensors. The AI sets the power of the pumps, then is compared with a PID controller.",
     ),
   );
-  node(desc, "b", t("Commencer", "Start") + "  →");
+  node(desc, "b", t("Commencer", "Start"));
 }
 function snippet(parent, code, title, source = false) {
   const block = node(parent, "div", "", "sample");
@@ -560,7 +560,7 @@ async function lesson(parent, id, number) {
   if (step.file)
     link(
       page,
-      t("Ouvrir ", "Open ") + step.file + " →",
+      t("Ouvrir ", "Open ") + step.file,
       "#example/" + id + "/" + step.file + "?step=" + n,
       "source",
     );
@@ -596,7 +596,7 @@ async function lesson(parent, id, number) {
     for (const [label, href] of step.more) {
       const url = new URL(href, location.href);
       if (url.origin === location.origin) url.searchParams.set("lang", lang);
-      link(more, local(label) + " →", url.href, "outline");
+      link(more, local(label), url.href, "outline");
     }
   }
   if (step.curve) {
@@ -636,8 +636,8 @@ async function lesson(parent, id, number) {
       n === steps.length
         ? t("Terminer", "Finish")
         : box.checked
-          ? t("Suivant →", "Next →")
-          : t("Valider et continuer →", "Complete and continue →");
+          ? t("Suivant", "Next")
+          : t("Valider et continuer", "Complete and continue");
     skip.hidden = box.checked;
     status.textContent =
       done.size +
@@ -690,8 +690,8 @@ function algorithms(parent) {
   link(
     node(parent, "div", "", "actions"),
     t(
-      "PPO, DQN, SAC, MAPPO : quel algorithme choisir ? →",
-      "PPO, DQN, SAC, MAPPO: which algorithm? →",
+      "PPO, DQN, SAC, MAPPO : quel algorithme choisir ?",
+      "PPO, DQN, SAC, MAPPO: which algorithm?",
     ),
     "manual.html?lang=" + lang + "&page=guides/algorithms",
     "outline",
@@ -701,8 +701,8 @@ function manual(parent) {
   link(
     node(parent, "div", "", "actions"),
     t(
-      "Tout lire : les guides complets →",
-      "Read it all: the complete guides →",
+      "Tout lire : les guides complets",
+      "Read it all: the complete guides",
     ),
     "manual.html?lang=" + lang,
     "outline",
@@ -742,7 +742,7 @@ async function example(parent, id, file) {
   else if (tutorials.includes(id))
     link(
       view,
-      t("Ouvrir le tutoriel →", "Open tutorial →"),
+      t("Ouvrir le tutoriel", "Open tutorial"),
       "#lesson/" + id,
       "back",
     );
@@ -825,7 +825,7 @@ async function reference(parent, focus) {
           const url = new URL(href, location.href);
           if (url.origin === location.origin)
             url.searchParams.set("lang", lang);
-          link(more, local(label) + " →", url.href);
+          link(more, local(label), url.href);
         }
       }
       if (entry.id === focus) {

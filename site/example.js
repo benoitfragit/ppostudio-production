@@ -95,7 +95,7 @@ function wall() {
       );
       onScreen.observe(moving(card, film, name));
       node(card, "small", tech);
-      node(card, "strong", name + " →");
+      node(card, "strong", name);
       node(card, "span", lead);
     }
   }
@@ -592,7 +592,7 @@ async function page(id) {
   const next = order[(order.indexOf(id) + 1) % order.length];
   const more = link(root, "", game(next), "next");
   node(more, "small", t("Exemple suivant", "Next example"));
-  node(more, "strong", examples[next].name + " →");
+  node(more, "strong", examples[next].name);
 }
 async function show() {
   root.dataset.state = "";

@@ -1,23 +1,27 @@
 .storm {
+  /* The game is played in the dark, on a dark panel. */
+  --line: #39424b;
+  --panel: #1b2229;
+  --muted: #b6bec6;
   margin: 26px 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   overflow: hidden;
-  background: #0a0f17;
+  background: #0e1216;
 }
 .storm button {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 99px;
+  border-radius: 2px;
   background: var(--panel);
-  color: #d5e1ec;
+  color: #fff;
   font: inherit;
   font-size: 15px;
   cursor: pointer;
 }
 .storm button:hover:not(:disabled) {
-  border-color: var(--mint);
+  border-color: #fff;
 }
 .storm button:disabled {
   opacity: 0.45;
@@ -31,10 +35,10 @@
   padding: 14px;
 }
 .storm-modes [aria-pressed="true"] {
-  border-color: var(--mint);
-  background: var(--mint);
-  color: #08241f;
-  font-weight: bold;
+  border-color: #fff;
+  background: #fff;
+  color: #14171a;
+  font-weight: 600;
 }
 .storm-view {
   position: relative;
@@ -95,7 +99,7 @@
   aspect-ratio: 1;
   max-height: 22px;
   width: 100%;
-  border-radius: 3px;
+  border-radius: 0;
 }
 .storm:not([data-mode="you"]) .storm-keys,
 .storm:not([data-mode="lstm"]) .storm-cells,
@@ -105,7 +109,7 @@
 .storm .storm-status {
   margin: 0;
   padding: 14px;
-  color: #b0c2d4;
+  color: var(--muted);
   font-size: 15px;
 }
 .film + p {

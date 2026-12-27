@@ -1,19 +1,18 @@
 .hop {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0 26px;
   margin: 26px 0 0;
+  border: solid var(--line);
+  border-width: 1px 0;
 }
 .hop a {
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 10px 14px;
-  font-size: 14px;
-  color: #d5e1ec;
+  padding: 12px 0;
+  font-size: 15px;
+  color: var(--ink);
 }
 .hop a:hover {
-  border-color: var(--mint);
-  color: var(--mint);
+  color: var(--accent);
 }
 .part {
   margin-top: 76px;
@@ -27,13 +26,10 @@
   scroll-margin-top: 90px;
 }
 .scene > div:first-child > b {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #153633;
-  color: var(--mint);
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
 }
 .scene ul {
   margin: 16px 0 0;
@@ -41,21 +37,15 @@
   list-style: none;
 }
 .scene li {
-  position: relative;
-  padding: 5px 0 5px 24px;
-  color: #dbe6f1;
-}
-.scene li::before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: var(--mint);
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
 }
 .next {
   margin-top: 84px;
   padding: 34px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--panel);
 }
 @media (max-width: 860px) {
@@ -83,7 +73,7 @@
 .notes > div,
 .recipe li {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--panel);
   padding: 20px 22px;
 }
@@ -111,9 +101,9 @@
   position: absolute;
   left: 22px;
   top: 20px;
-  color: var(--mint);
+  color: var(--accent);
   font-size: 24px;
-  font-weight: bold;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -135,7 +125,7 @@
   display: inline-block;
   margin-bottom: 14px;
   padding: 10px 0;
-  color: #9fb3c8;
+  color: var(--muted);
 }
 
 .sub {
