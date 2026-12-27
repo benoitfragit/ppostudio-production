@@ -105,7 +105,7 @@ The C that PPOStudio exports is checked against MISRA C:2012 with cppcheck, with
 ## SPDX: what the packages contain
 
 SPDX (ISO/IEC 5962) is the standard format for the list of the components inside a program, with their versions, origins and
-licences: [the list for the SDK 2.5.0](../../sbom/ppostudio-sdk-2.5.0-linux-x64.spdx.json). It has every minimum element that the
+licences: [the list for the SDK 2.5.1](../../sbom/ppostudio-sdk-2.5.1-linux-x64.spdx.json). It has every minimum element that the
 NTIA asks for, checked with its `ntia-conformance-checker`.
 
 ## ISO/IEC 25059: where we stand
