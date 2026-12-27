@@ -2,7 +2,6 @@
  "schema": 1,
  "version": "2.3.1",
  "date": "2026-12-27",
- "run": "https://github.com/benoitfragit/PpoStudio/actions/runs/52085638668",
  "passed": true,
  "checks": {
   "reference:Stable-Baselines3": {

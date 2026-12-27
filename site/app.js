@@ -392,6 +392,11 @@ turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.3.1",
+    "Chaque version passe désormais un audit avant d’être publiée. L’export en C refuse un modèle modifié après son entraînement, comme les autres commandes.",
+    "Each version now passes an audit before it is published. The C export refuses a model changed after its training, as the other commands do.",
+  ],
+  [
     "2.3.0",
     "Un nouveau réglage pour DQN, loss : à essayer quand les valeurs s’envolent et que l’IA n’apprend pas. Studio donne aussi de meilleurs conseils pour DQN.",
     "A new setting for DQN, loss: try it when the values run away and the AI does not learn. Studio also gives better advice for DQN.",
