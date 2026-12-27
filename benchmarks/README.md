@@ -1,6 +1,7 @@
 # The benchmark of PPOStudio
 
-Seven public games, on which other libraries have published their scores. PPOStudio trains on each of them from nothing, ten
+Seven public games, on which other libraries have published their scores. PPOStudio trains on each of them with PPO (MAPPO for the
+team), and on two of them with DQN too, from nothing, ten
 times, with ten different seeds. [The results](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
 are on the website, with [the protocol and its limits](../site/manual/reference/benchmarks.md).
 

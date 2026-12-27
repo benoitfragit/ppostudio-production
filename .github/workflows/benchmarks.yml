@@ -1,6 +1,6 @@
 # PPOStudio against the published scores of its field, with the packages that anyone can download.
 #
-# A new version in the catalog starts it: seven games, ten trainings each. The scores go on the site whatever they are, and the
+# A new version in the catalog starts it: nine tests on seven games, ten trainings each. The scores go on the site whatever they are, and the
 # run turns red when one is below its reference (benchmarks/README.md).
 # A pull request that changes the benchmark plays everything too, and publishes nothing.
 name: Benchmarks
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        game: [CartPole-v1, Acrobot-v1, LunarLander-v3, HalfCheetah-v4, Hopper-v4, Walker2d-v4, Simple Spread]
+        game: [CartPole-v1, CartPole-v1 DQN, Acrobot-v1, Acrobot-v1 DQN, LunarLander-v3, HalfCheetah-v4, Hopper-v4, Walker2d-v4, Simple Spread]
     steps:
       - uses: actions/checkout@v6
         with:

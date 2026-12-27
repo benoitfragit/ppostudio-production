@@ -52,7 +52,7 @@ for the catalog contract. The list of versions of the home page is in site/app.j
 ## Content
 
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
-Guides and lessons cover PPOStudio 2.2. They only rely on the published downloads: the build repository is private.
+Guides and lessons cover PPOStudio 2.3. They only rely on the published downloads: the build repository is private.
 See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.

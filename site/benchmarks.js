@@ -10,9 +10,17 @@
       "CartPole",
       t("Tenir un bâton en équilibre", "Balance a pole"),
     ],
+    "CartPole-v1 DQN": [
+      "CartPole",
+      t("Le même, avec DQN", "The same, with DQN"),
+    ],
     "Acrobot-v1": [
       "Acrobot",
       t("Lancer un bras vers le haut", "Swing an arm up"),
+    ],
+    "Acrobot-v1 DQN": [
+      "Acrobot",
+      t("Le même, avec DQN", "The same, with DQN"),
     ],
     "LunarLander-v3": [
       "LunarLander",
