@@ -180,6 +180,14 @@ function getApp(parent) {
     "outline",
   );
 }
+function getSdk(parent) {
+  link(
+    parent,
+    t("Télécharger le SDK", "Download the SDK"),
+    "downloads.html?lang=" + lang + "&product=sdk",
+    "outline",
+  );
+}
 function resume(id) {
   const data = files["lessons/" + id];
   const done = new Set(progress(id));
@@ -510,10 +518,11 @@ async function lesson(parent, id, number) {
       );
       getApp(hint);
     } else {
+      const appOnly = id === "flappy" || id === "apex";
       node(
         hint,
         "p",
-        id === "flappy" || id === "apex"
+        appOnly
           ? t(
               "Il vous faut l’application et cet exemple, extraits tous les deux.",
               "You need the application and this example, both extracted.",
@@ -524,7 +533,7 @@ async function lesson(parent, id, number) {
             ),
       );
       const both = node(hint, "div", "", "actions");
-      getApp(both);
+      (appOnly ? getApp : getSdk)(both);
       kit(both, id);
     }
   }
@@ -533,13 +542,7 @@ async function lesson(parent, id, number) {
     const list = node(page, "ol");
     for (const text of step.instructions) node(list, "li", local(text));
   }
-  if (step.sdk)
-    link(
-      node(page, "div", "", "actions"),
-      t("Télécharger le SDK", "Download the SDK"),
-      "downloads.html?lang=" + lang + "&product=sdk",
-      "outline",
-    );
+  if (step.sdk) getSdk(node(page, "div", "", "actions"));
   if (step.words) {
     const words = node(page, "dl", "", "words");
     for (const [word, meaning] of step.words) {

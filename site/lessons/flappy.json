@@ -480,8 +480,8 @@
           "Run the command. --fresh starts from nothing: the former bird is kept in checkpoints/archive."
         ],
         [
-          "Pour votre propre règle, changez seulement les deux lignes qui suivent self.env.step, par exemple « if action == 1: » et « points -= 0.1 » pour faire payer chaque battement d’ailes.",
-          "For a rule of your own, change only the two lines after self.env.step, for example “if action == 1:” and “points -= 0.1” to make each flap cost something."
+          "Pour votre propre règle, changez seulement les deux lignes qui suivent self.env.step, par exemple « if action == 1: » et « points -= 0.1 » pour faire payer chaque battement d’ailes. seen contient les nombres de task.json, dans l’ordre, en comptant à partir de 0 : seen[9] est la hauteur, 0 en haut de l’écran, plus grand vers le bas.",
+          "For a rule of your own, change only the two lines after self.env.step, for example “if action == 1:” and “points -= 0.1” to make each flap cost something. seen holds the numbers of task.json in order, counted from 0: seen[9] is the height, 0 at the top of the screen, larger towards the bottom."
         ]
       ],
       "write": [
