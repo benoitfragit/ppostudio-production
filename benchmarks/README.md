@@ -22,7 +22,7 @@ python benchmarks/run.py --sdk sdk --games CartPole-v1 Acrobot-v1 --seeds 4     
 [benchmarks.yml](../.github/workflows/benchmarks.yml) plays everything when a new version enters the catalog, and on a
 pull request that changes this folder. The CI of the build repository uses `run.py` too, before a version is released.
 
-The robots of SAC take two to three hours for each training: `--part 1/3` plays a third of the ten seeds, and `merge.py` puts the
+The robots of SAC take two to three hours for each training: `--part 1/5` plays two of the ten seeds, and `merge.py` puts the
 parts together. A test marked `since` in `references.json` waits for the first version that has its algorithm.
 
 What differs from the code of the references for SAC: the networks learn 256 times after each block of 256 steps, where CleanRL

@@ -1,7 +1,7 @@
 # PPOStudio against the published scores of its field, with the packages that anyone can download.
 #
 # A new version in the catalog starts it: thirteen tests on eight games, ten trainings each. The robots of SAC take hours: their
-# ten trainings are shared by three machines. The scores go on the site whatever they are, and the
+# ten trainings are shared by five machines, two each: with four, a slow machine comes near the limit of six hours. The scores go on the site whatever they are, and the
 # run turns red when one is below its reference (benchmarks/README.md).
 # A pull request that changes the benchmark plays everything too, and publishes nothing.
 name: Benchmarks
@@ -16,7 +16,8 @@ permissions:
   contents: read
 concurrency:
   group: benchmarks-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # A new version waits for the scores of the one before: two releases on the same day must not throw hours of training away.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   play:
     name: ${{ matrix.game }} ${{ matrix.part }}
@@ -28,15 +29,21 @@ jobs:
         game: [CartPole-v1, CartPole-v1 DQN, Acrobot-v1, Acrobot-v1 DQN, LunarLander-v3, Pendulum-v1 SAC, HalfCheetah-v4, Hopper-v4, Walker2d-v4, Simple Spread]
         part: [1/1]
         include:
-          - { game: HalfCheetah-v4 SAC, part: 1/3 }
-          - { game: HalfCheetah-v4 SAC, part: 2/3 }
-          - { game: HalfCheetah-v4 SAC, part: 3/3 }
-          - { game: Hopper-v4 SAC, part: 1/3 }
-          - { game: Hopper-v4 SAC, part: 2/3 }
-          - { game: Hopper-v4 SAC, part: 3/3 }
-          - { game: Walker2d-v4 SAC, part: 1/3 }
-          - { game: Walker2d-v4 SAC, part: 2/3 }
-          - { game: Walker2d-v4 SAC, part: 3/3 }
+          - { game: HalfCheetah-v4 SAC, part: 1/5 }
+          - { game: HalfCheetah-v4 SAC, part: 2/5 }
+          - { game: HalfCheetah-v4 SAC, part: 3/5 }
+          - { game: HalfCheetah-v4 SAC, part: 4/5 }
+          - { game: HalfCheetah-v4 SAC, part: 5/5 }
+          - { game: Hopper-v4 SAC, part: 1/5 }
+          - { game: Hopper-v4 SAC, part: 2/5 }
+          - { game: Hopper-v4 SAC, part: 3/5 }
+          - { game: Hopper-v4 SAC, part: 4/5 }
+          - { game: Hopper-v4 SAC, part: 5/5 }
+          - { game: Walker2d-v4 SAC, part: 1/5 }
+          - { game: Walker2d-v4 SAC, part: 2/5 }
+          - { game: Walker2d-v4 SAC, part: 3/5 }
+          - { game: Walker2d-v4 SAC, part: 4/5 }
+          - { game: Walker2d-v4 SAC, part: 5/5 }
     steps:
       - uses: actions/checkout@v6
         with:
