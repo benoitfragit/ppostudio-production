@@ -72,9 +72,10 @@ C'est pour cela qu'elle voit la somme des écarts. Un petit écart qui ne dispar
 
 ## 2. Prendre l'exemple et le compiler
 
-Copiez l'exemple hors du SDK, puis compilez-le :
+Copiez l'exemple dans votre dossier personnel, puis compilez-le :
 
 ```sh
+cd "$HOME"
 cp -r "$HOME/ppostudio/share/PPOStudio/examples/tanks" tanks
 cd tanks
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
@@ -92,7 +93,6 @@ Les dernières lignes de la compilation nomment aussi `pi_controller` : c'est l'
 ppokit-studio .
 ```
 
-Vous pouvez aussi lancer Studio par son icône, cliquer sur **Open project**, puis choisir `project.json`.
 
 Cliquez sur **Training**, puis sur **Settings**.
 
@@ -271,11 +271,21 @@ Un acteur entraîné n'est fait que de multiplications et d'additions. PPOStudio
 
 ```sh
 ppokit-run export --project . --output tanks.h
+```
+
+Compilez puis lancez son programme de test. Sous Linux :
+
+```sh
 cc -std=c99 -O2 tanks_test.c -o tanks_test -lm
 ./tanks_test
 ```
 
-Sous Windows, remplacez les deux dernières lignes par `cl /O2 tanks_test.c`, puis `.\tanks_test`.
+Sous Windows :
+
+```powershell
+cl /O2 tanks_test.c
+.\tanks_test
+```
 
 L'export écrit aussi `tanks_test.c`. Ce programme rejoue des situations enregistrées dans le code C et compare chaque décision à celle du réseau d'origine.
 

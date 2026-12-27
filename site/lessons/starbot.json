@@ -229,8 +229,8 @@
           "In the terminal, type ppokit-studio . (with the space and the dot): Studio opens on the project. Open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : tapez son nom dans « Name », puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
-          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: type its name in “Name”, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
+          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
+          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
         ],
         [
           "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",

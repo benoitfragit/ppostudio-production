@@ -225,6 +225,15 @@ async function start() {
         t("Tout faire avec PowerShell", "Do it all with PowerShell"),
       );
     }
+    add(
+      target,
+      "p",
+      t(
+        "Nouvelle version, ou passage au SDK ? Renommez d’abord l’ancien dossier ppostudio en « ppostudio-application ». Sous Windows, il peut contenir vos projets : ne le supprimez pas avant de les avoir déplacés. Fichier introuvable ? Remplacez la première ligne par cd suivi du dossier où est l’archive.",
+        "New version, or moving to the SDK? First rename the old ppostudio folder to “ppostudio-application”. On Windows it may hold your projects: do not delete it before you have moved them. File not found? Replace the first line with cd followed by the folder that holds the archive.",
+      ),
+      "hint",
+    );
     copyable(
       target,
       windows
@@ -232,26 +241,21 @@ async function start() {
             'cd "$HOME\\Downloads"',
             `Expand-Archive ${chosen.file} "$HOME"`,
             `Rename-Item "$HOME\\${folder}" ppostudio`,
-            '& "$HOME\\ppostudio\\bin\\ppokit-studio.exe"',
+            chosen.product === "sdk"
+              ? 'dir "$HOME\\ppostudio"'
+              : '& "$HOME\\ppostudio\\bin\\ppokit-studio.exe"',
           ]
         : [
             'cd "$(xdg-user-dir DOWNLOAD)"',
             'mkdir -p "$HOME/ppostudio"',
             `tar -xzf ${chosen.file} -C "$HOME/ppostudio" --strip-components=1`,
-            '"$HOME/ppostudio/bin/ppokit-studio"',
+            chosen.product === "sdk"
+              ? 'ls "$HOME/ppostudio"'
+              : '"$HOME/ppostudio/bin/ppokit-studio"',
           ],
       (windows ? "PowerShell" : "Terminal") +
         " · " +
         (chosen.product === "sdk" ? "SDK C++" : "Application"),
-    );
-    add(
-      target,
-      "p",
-      t(
-        "Nouvelle version, ou passage au SDK ? Renommez d’abord l’ancien dossier ppostudio en « ppostudio-application ». Sous Windows, il peut contenir vos projets : ne le supprimez pas avant de les avoir déplacés. Fichier introuvable ? Allez dans le dossier du téléchargement.",
-        "New version, or moving to the SDK? First rename the old ppostudio folder to “ppostudio-application”. On Windows it may hold your projects: do not delete it before you have moved them. File not found? Go to the folder of your download.",
-      ),
-      "hint",
     );
   }
 

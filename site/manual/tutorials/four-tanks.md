@@ -72,9 +72,10 @@ This is why it sees the sum of the errors. A small error that never goes away ma
 
 ## 2. Get the example and build it
 
-Copy the example out of the SDK, then build it:
+Copy the example into your home folder, then build it:
 
 ```sh
+cd "$HOME"
 cp -r "$HOME/ppostudio/share/PPOStudio/examples/tanks" tanks
 cd tanks
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
@@ -92,7 +93,6 @@ last lines of the build also name `pi_controller`: it is the opponent, for step 
 ppokit-studio .
 ```
 
-You can also start Studio from its icon, click **Open project**, then choose `project.json`.
 
 Click **Training**, then **Settings**.
 
@@ -269,11 +269,21 @@ A trained actor is only multiplications and additions. PPOStudio writes it as on
 
 ```sh
 ppokit-run export --project . --output tanks.h
+```
+
+Build its test program, then run it. On Linux:
+
+```sh
 cc -std=c99 -O2 tanks_test.c -o tanks_test -lm
 ./tanks_test
 ```
 
-On Windows, replace the last two lines by `cl /O2 tanks_test.c`, then `.\tanks_test`.
+On Windows:
+
+```powershell
+cl /O2 tanks_test.c
+.\tanks_test
+```
 
 The export also writes `tanks_test.c`. It plays recorded situations through the C code and compares each decision with the original network.
 
