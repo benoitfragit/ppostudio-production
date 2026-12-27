@@ -1,4 +1,4 @@
-# Temporary, never merged: when does SAC lose what it learned on Hopper?
+# Temporary, never merged: does a regular exam protect SAC on Hopper, on ten new seeds?
 name: Study
 on:
   pull_request:
@@ -6,8 +6,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: study-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: study-best-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
 jobs:
   hopper:
     runs-on: ubuntu-24.04
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seeds: ["1 6", "2 7", "3 8", "4 9", "5 10"]
+        seeds: ["11 16", "12 17", "13 18", "14 19", "15 20"]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,12 +28,12 @@ jobs:
       - run: |
           curl -sSfL -o sdk.tar.gz https://github.com/benoitfragit/ppostudio-production/releases/download/v2.4.0/ppostudio-sdk-2.4.0-linux-x64-release.tar.gz
           mkdir sdk && tar -xzf sdk.tar.gz -C sdk --strip-components=1
-      - run: python study/hopper.py --benchmarks benchmarks --sdk sdk --out out --seeds ${{ matrix.seeds }}
+      - run: python study/best.py --benchmarks benchmarks --sdk sdk --out out --seeds ${{ matrix.seeds }}
       - if: always()
         run: tar -cJf study.tar.xz --exclude=latest.ppokit out
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: study-${{ strategy.job-index }}
+          name: best-${{ strategy.job-index }}
           path: study.tar.xz
           retention-days: 10
