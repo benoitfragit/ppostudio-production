@@ -1,8 +1,8 @@
 # PPOStudio against the published scores of its field, with the packages that anyone can download.
 #
 # A new version in the catalog starts it: thirteen tests on eight games, ten trainings each. The robots of SAC take hours: their
-# ten trainings are shared by five machines, two each: with four, a slow machine comes near the limit of six hours. The scores go on the site whatever they are, and the
-# run turns red when one is below its reference (benchmarks/README.md).
+# ten trainings are shared by five machines, two each: with four, a slow machine comes near the limit of six hours. The scores go
+# on the site whatever they are, and the run turns red when one is below its reference (benchmarks/README.md).
 # A pull request that changes the benchmark plays everything too, and publishes nothing.
 name: Benchmarks
 on:
