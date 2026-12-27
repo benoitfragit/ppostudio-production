@@ -162,7 +162,7 @@ Dans votre propre projet, vous n'avez pas à vous en souvenir. Quand vous choisi
 
 ## 6. Entraîner
 
-Appuyez sur **Train** en haut de Studio. Ou tapez, dans le dossier du projet :
+Appuyez sur **Train** en haut de Studio : l'entraînement s'arrête seul à 100 mises à jour. Ou tapez, dans le dossier du projet :
 
 ```sh
 ppokit-run train --project . --updates 100 --history-every 10
@@ -288,7 +288,18 @@ OK: 16 decisions and 2 refusals, 0 failed, largest difference 0
 Les deux refus sont voulus : quand un capteur ne donne pas un nombre, le code doit refuser de décider. `tanks_report.md` donne la mémoire nécessaire : ici environ 74 Ko de
 constantes.
 
-[Livrer votre agent](../guides/ship-your-agent.md) (en anglais) explique comment l'appeler dans votre propre programme.
+[Livrer votre agent](../guides/ship-your-agent.md) (en anglais) explique comment l'appeler dans votre propre programme. Donnez-lui ces douze nombres, dans cet ordre,
+calculés comme dans `Observe()` de `environment.cpp` (niveaux et consignes en mètres) :
+
+| Nombres | Calcul |
+|---|---|
+| 1 à 4, niveaux des cuves 1 à 4 | (niveau - 0.15) / 0.15 |
+| 5 et 6, consignes des cuves 1 et 2 | (consigne - 0.15) / 0.15 |
+| 7 et 8, écarts | (consigne - niveau) / 0.05, entre -3 et 3 |
+| 9 et 10, sommes des écarts | à chaque décision, ajoutez (consigne - niveau) × 15 ; entre -3 et 3, départ à 0 |
+| 11 et 12, tensions actuelles | volts / 5 - 1 |
+
+En retour, chaque tension vaut 5 × (action + 1) volts.
 
 **Sur une vraie machine, gardez une sécurité qui ne dépend pas de l'IA** : par exemple un détecteur de niveau qui arrête les pompes avant qu'une cuve déborde.
 

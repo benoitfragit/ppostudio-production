@@ -15,8 +15,8 @@ const pages = {
   start: {
     title: t("Débuter", "Get started"),
     intro: t(
-      "Voyez d’abord une IA apprendre, sans écrire de code. Puis suivez la création d’un jeu et de son IA, depuis un dossier vide.",
-      "First watch an AI learn, without writing any code. Then follow a game and its AI being made from an empty folder.",
+      "Voyez d’abord une IA apprendre, sans écrire de code. Puis suivez la création d’un jeu et de son IA, étape par étape.",
+      "First watch an AI learn, without writing any code. Then follow a game and its AI being made, step by step.",
     ),
     parts: [
       {
@@ -60,7 +60,7 @@ const pages = {
         ],
       },
       {
-        name: t("Depuis un dossier vide", "From an empty folder"),
+        name: t("Avec un peu de code", "With some code"),
         title: t("Votre propre projet", "Your own project"),
         intro: t(
           "Un robot doit rejoindre une étoile en passant par une porte. Il ne connaît pas les règles : il les découvre en jouant.",

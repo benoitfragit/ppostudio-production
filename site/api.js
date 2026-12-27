@@ -97,7 +97,10 @@ const topics = [
       ),
       links(
         [t("Systèmes et compilateurs", "Systems and compilers"), "#autonomous"],
-        [t("Où l’IA exportée fonctionne", "Where the exported AI works"), "#where"],
+        [
+          t("Où l’IA exportée fonctionne", "Where the exported AI works"),
+          "#where",
+        ],
       ),
       head(t("Comment c’est construit", "How it is built")),
       say(
@@ -129,7 +132,10 @@ const topics = [
         ),
       ),
       links(
-        [t("Télécharger le SDK", "Download the SDK"), at("downloads", "&product=sdk")],
+        [
+          t("Télécharger le SDK", "Download the SDK"),
+          at("downloads", "&product=sdk"),
+        ],
         [
           t("Demander une licence", "Ask for a licence"),
           at("index", "#licence"),
@@ -575,8 +581,8 @@ const topics = [
         [
           t("Limites", "Limits"),
           t(
-            'Un agent et une simulation. Une équipe, ou "environments" au-dessus de 1, est refusée avec un message : prenez la classe Environment ci-dessous. Les canaux de points marqués "potential" sont refusés aussi : calculez-les dans votre programme.',
-            'One agent and one simulation. A team, or "environments" above 1, is refused with a message: use the Environment class below. Reward channels marked "potential" are refused too: compute them in your program.',
+            'Un agent et une simulation. Une équipe, ou "environments" au-dessus de 1, est refusée avec un message : prenez la classe Environment ci-dessous. Pour jouer avec une IA entraînée sur plusieurs simulations, mettez "environments" à 1 dans le training.json livré : l’IA ne change pas. Les canaux de points marqués "potential" sont refusés aussi : calculez-les dans votre programme.',
+            'One agent and one simulation. A team, or "environments" above 1, is refused with a message: use the Environment class below. To play with an AI trained on several simulations, set "environments" to 1 in the training.json you ship: the AI does not change. Reward channels marked "potential" are refused too: compute them in your program.',
           ),
         ],
       ]),
@@ -854,12 +860,14 @@ const topics = [
       "Python: a simulation, without C++",
     ),
     text: t(
-      "PPOStudio appelle make() et reçoit une simulation au format Gymnasium, la forme courante en Python : reset et step. Voici le même thermostat. Créez un dossier room, puis copiez-y ces deux fichiers, avec le task.json et le network.json du premier projet.",
-      "PPOStudio calls make() and gets a simulation in the Gymnasium format, the usual shape in Python: reset and step. Here is the same thermostat. Create a folder named room, then copy these two files into it, with the task.json and network.json of the first project.",
+      "PPOStudio appelle make() et reçoit une simulation au format Gymnasium, la forme courante en Python : reset et step. Voici le même thermostat. Créez un dossier room, puis copiez-y ces quatre fichiers.",
+      "PPOStudio calls make() and gets a simulation in the Gymnasium format, the usual shape in Python: reset and step. Here is the same thermostat. Create a folder named room, then copy these four files into it.",
     ),
     parts: [
       page("room-python/game.py"),
       page("room-python/project.json"),
+      page("thermostat/task.json"),
+      page("thermostat/network.json"),
       raw(
         linux,
         "python3 -m venv .venv\n.venv/bin/python -m pip install gymnasium\nppokit-run train --project . --updates 20\nppokit-run play --project . --episodes 100",
@@ -878,8 +886,8 @@ const topics = [
         [
           "make(render_mode=None)",
           t(
-            'Rend un environnement Gymnasium, ou un environnement parallèle PettingZoo pour une équipe. ppokit-run play l’appelle avec render_mode="human" : à vous d’ouvrir une fenêtre, si vous en voulez une.',
-            'Returns a Gymnasium environment, or a PettingZoo parallel environment for a team. ppokit-run play calls it with render_mode="human": open a window there if you want one.',
+            'Rend un environnement Gymnasium, ou un environnement parallèle PettingZoo pour une équipe. ppokit-run play l’appelle avec render_mode="human" : à vous d’ouvrir une fenêtre, si vous en voulez une, et d’y dessiner dans reset et step. PPOStudio n’appelle pas render().',
+            'Returns a Gymnasium environment, or a PettingZoo parallel environment for a team. ppokit-run play calls it with render_mode="human": open a window there if you want one, and draw in it inside reset and step. PPOStudio does not call render().',
           ),
         ],
         [
@@ -1123,8 +1131,8 @@ const topics = [
         [
           t("Dans tous les cas", "In every case"),
           t(
-            "task.json, network.json, training.json si vous en avez un, et checkpoints/policy.ppokit pour partir d’une IA déjà entraînée avec learn = false.",
-            "task.json, network.json, training.json if you have one, and checkpoints/policy.ppokit to start from a trained AI with learn = false.",
+            "task.json, network.json, training.json si vous en avez un, les bibliothèques nommées dans « components » de network.json, et checkpoints/policy.ppokit pour jouer avec une IA déjà entraînée (learn = false). Ce fichier est la dernière IA : pour livrer la meilleure, copiez checkpoints/best/policy.ppokit à sa place.",
+            "task.json, network.json, training.json if you have one, the libraries named in “components” of network.json, and checkpoints/policy.ppokit to play with a trained AI (learn = false). This file is the latest AI: to ship the best one, copy checkpoints/best/policy.ppokit in its place.",
           ),
         ],
         [
