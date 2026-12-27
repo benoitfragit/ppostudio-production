@@ -195,8 +195,8 @@
           "Open the download page with the button below and click the button of the “The C++ SDK” card."
         ],
         [
-          "Suivez les étapes affichées plus bas sur la même page. Sous Windows, ouvrez « Tout faire avec PowerShell » pour voir les lignes : elles extraient cette fois le SDK. Son dossier doit aussi s’appeler ppostudio et se trouver dans votre dossier personnel.",
-          "Follow the steps shown lower on the same page. On Windows, open “Do it all with PowerShell” to see the lines: this time they extract the SDK. Its folder must also be called ppostudio and be in your home folder."
+          "Suivez les étapes affichées plus bas sur la même page. Sous Windows, ouvrez « Tout faire avec PowerShell » pour voir les lignes : elles extraient cette fois le SDK, et la dernière affiche ce qu’il contient. Son dossier doit aussi s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Follow the steps shown lower on the same page. On Windows, open “Do it all with PowerShell” to see the lines: this time they extract the SDK, and the last one shows what is in it. Its folder must also be called ppostudio and be in your home folder."
         ]
       ],
       "sdk": true,
@@ -232,8 +232,8 @@
           "Wait for the build to end: it takes from a few seconds to a minute."
         ],
         [
-          "Sous Linux, laissez ce terminal ouvert tant que vous utilisez Studio : le fermer ferme aussi Studio.",
-          "On Linux, leave this terminal open while you use Studio: closing it closes Studio too."
+          "Laissez ce terminal ouvert tant que vous utilisez Studio : le fermer peut fermer aussi Studio.",
+          "Leave this terminal open while you use Studio: closing it may close Studio too."
         ]
       ],
       "code": "cd \"$HOME/agents/mypong\"\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release\n\"$HOME/ppostudio/bin/ppokit-studio\" .",
@@ -302,8 +302,8 @@
           "In Studio, open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : tapez son nom dans « Name », puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group ».",
-          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: type its name in “Name”, then press Enter. For an Input block, also choose “Group”."
+          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
+          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
         ],
         [
           "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",
@@ -377,8 +377,8 @@
       ],
       "instructions": [
         [
-          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress ». Pour voir l’agent jouer, cliquez sur « Open viewer ».",
-          "Click “Train”. Studio opens the “Training” page, “Progress” tab. To see the agent play, click “Open viewer”."
+          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress ». Une fenêtre montre l’agent qui joue ; sinon, cliquez sur « Open viewer ».",
+          "Click “Train”. Studio opens the “Training” page, “Progress” tab. A window shows the agent playing; if not, click “Open viewer”."
         ],
         [
           "Lisez « Return per episode » : c’est le nombre moyen de points par partie.",
@@ -529,8 +529,8 @@
       ],
       "instructions": [
         [
-          "Dans le lecteur, appuyez sur X : un panneau s’ouvre à droite.",
-          "In the player, press X: a panel opens on the right."
+          "Dans le lecteur, appuyez sur X : un panneau s’ouvre à droite. Ses lignes « not verified » et « no value » sont normales ici.",
+          "In the player, press X: a panel opens on the right. Its lines “not verified” and “no value” are normal here."
         ],
         [
           "Allez à la dernière copie. Depuis la première, un seul appui sur Page précédente (PageUp) suffit.",

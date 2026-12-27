@@ -25,12 +25,12 @@ write the game: its files are in the SDK, and we open them one by one. Allow 45 
 | [7](#7-watch-it-work) | | give it an exam, and watch it sort |
 | [8](#8-see-what-it-has-learned) | | look inside the network |
 | [9](#9-break-it-to-understand) | `network.json` | remove the convolutions, then the video |
-| [10](#10-put-it-behind-a-real-camera) | | export it in C |
+| [10](#10-export-it-in-c) | | export it in C |
 | [11](#11-your-own-images) | | know what to change for your own problem |
 
 **You need**, once:
 
-- **the C++ SDK of PPOStudio**, version 2.2 or later, not the application alone: [download it](../../downloads.html?product=sdk) and put it in the folder `ppostudio` of your
+- **the C++ SDK of PPOStudio**, version 2.2 or later, not the application alone: [download it](../../downloads.html?product=sdk) and follow the steps of that page: it goes in the folder `ppostudio` of your
   home folder;
 - **CMake and a C++ compiler**. On Linux: `sudo apt install cmake g++`. On Windows: Visual Studio 2022 with "Desktop development with C++".
 
@@ -65,9 +65,10 @@ A defect is a small thing: a gear with missing teeth, a screw without its head, 
 
 ## 2. Get the line running
 
-Copy the example out of the SDK, then build it:
+Copy the example into your home folder, then build it:
 
 ```sh
+cd "$HOME"
 cp -r "$HOME/ppostudio/share/PPOStudio/examples/conveyor" conveyor
 cd conveyor
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
@@ -186,7 +187,7 @@ It takes five to ten minutes on a processor with four cores, without a graphics 
 At first the gate moves at random, and one part in five falls in the right bin. Every 5 updates, an exam is played on 100 games that
 the training never sees:
 
-| Update | Parts in the right bin |
+| Update | Parts in the right bin (`sorted.mean`) |
 |---|---|
 | 0 | 20 % (chance) |
 | 5 | 82 % |
@@ -210,7 +211,8 @@ ppokit-run eval --project . --suite conveyor_confirmation --best
 ```
 
 It prints `sorted.mean`, the share of the 10,000 parts that fell in the right bin. Three trainings gave 96.7, 97.0 and 97.1 %.
-The table below is the one that gave 97.0 %:
+The share of each bin is in
+`checkpoints/evaluation_conveyor_confirmation.json`, under `aggregates`. Here is the training that gave 97.0 %:
 
 | Bin | Sorted |
 |---|---|
@@ -235,7 +237,7 @@ Look at the gate when a new part enters the picture: it often moves before the p
 
 ## 8. See what it has learned
 
-Here is the same picture after the first layer. Each small image is one filter, and bright means "my pattern is here":
+Here is what our network makes of a picture after its first layer (PPOStudio does not draw this for you). Each small image is one filter, and bright means "my pattern is here":
 
 ![Three parts, and what eight filters of the first layer answer](../images/sort-parts/filters.png)
 
@@ -289,7 +291,7 @@ Look at the defects. Without convolutions, the network must learn a missing toot
 picture, it does not know how fast the belt moves, and it judges each defect from one noisy look. Both still recognise most of the good
 parts, but let **three times more** defects through. These are one training each: the exact numbers move a little from one run to the next.
 
-## 10. Put it behind a real camera
+## 10. Export it in C
 
 A trained network is only multiplications and additions. PPOStudio writes it as one C file, without any library:
 
@@ -310,6 +312,7 @@ real line, train on pictures close to the real ones, test on many real parts, an
 
 | Your problem | What to change |
 |---|---|
+| your parts, your camera | `environment.cpp`, in C++: `Camera` makes the picture, `Step` says whether the bin was right. This is a developer's work; a simulation in [Python](../../api.html#python) is possible too |
 | another size of picture | `size` in `task.json`, then `height` and `width` of the layers |
 | colour | three groups, red, green and blue, joined by `concat`: `channels` 3 |
 | nothing moves | one picture is enough |
