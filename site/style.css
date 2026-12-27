@@ -582,36 +582,68 @@ small {
   position: absolute;
   top: 50%;
 }
-.score u {
+.score u,
+.key u {
   height: 12px;
   margin-top: -6px;
   border-radius: 2px;
   background: #71869b55;
 }
-.score em {
+.score em,
+.key em {
   width: 3px;
   height: 14px;
   margin: -7px 0 0 -1.5px;
   border-radius: 1px;
   background: #9fb3c8;
 }
-.score s {
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
-  border-radius: 50%;
+.scores s,
+.key s {
+  width: 2px;
+  height: 8px;
+  margin: -4px 0 0 -1px;
   background: var(--mint);
-  opacity: 0.6;
 }
-.score .ours u {
-  background: #6af2cd33;
+.score .ours u,
+.key u {
+  background: #6af2cd2b;
 }
-.score .ours em {
+.score .ours em,
+.key em {
   background: white;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 15px;
+}
+.key li {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.key i {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+.key i > * {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.key u {
+  left: 0;
+  width: 14px;
 }
 .measured {
   max-width: 760px;
-  margin-top: 16px;
+  margin-top: 8px;
   font-size: 15px;
 }
 .norms {
