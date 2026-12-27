@@ -18,6 +18,10 @@ training is in [benchmarks.json](../../benchmarks.json).
 | HalfCheetah-v4 | 1 | 1,000,000 | 1442.64 ± 46.03, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
 | Hopper-v4 | 1 | 1,000,000 | 2382.86 ± 271.74, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
 | Walker2d-v4 | 1 | 1,000,000 | 2287.95 ± 571.78, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) |
+| Pendulum-v1, SAC | 1 | 20,000 | -157.00, 1 training (± 88.71 between its games) | [SB3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md) |
+| HalfCheetah-v4, SAC | 1 | 1,000,000 | 9634.89 ± 1423.73, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/sac/) |
+| Hopper-v4, SAC | 1 | 1,000,000 | 2310.46 ± 342.82, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/sac/) |
+| Walker2d-v4, SAC | 1 | 1,000,000 | 3591.45 ± 911.33, 3 trainings | [CleanRL](https://docs.cleanrl.dev/rl-algorithms/sac/) |
 | Simple Spread | 3, MAPPO | 1,000,000 | -133.54 ± 3.08 (95 % interval), 5 trainings of 20,000,000 steps | [EPyMARL](https://arxiv.org/abs/2006.07869) |
 
 We copy the published scores. We do not run the other libraries ourselves.
@@ -28,11 +32,11 @@ We copy the published scores. We do not run the other libraries ourselves.
    Nothing is stopped early, and no seed is left out. One measure was corrected afterwards, for Simple Spread: see below.
 2. The score is the one its reference uses. CleanRL reports the last 100 games of the training: for its tasks, we take the last updates that hold at least 100 games.
    The agents still explore a little in those games, and so do those of EPyMARL in their exams: Simple Spread uses the same
-   rule. For LunarLander, the trained agent plays 100 games it has never seen, without exploring, as the SB3 Zoo does.
+   rule. For LunarLander and Pendulum, the trained agent plays 100 games it has never seen, without exploring, as the SB3 Zoo does.
 3. Welch's t-test at the 95 % level compares our ten scores with the published mean, deviation and number of trainings:
    **above**, **below**, or **no proven difference** when the gap is smaller than its margin. That last verdict does not
-   say that the two are equal: with three published trainings, only a large gap can be proven. With eight comparisons, one small gap can also appear by chance: read a single "above" with care. LunarLander has a reference
-   made of one training, which gives no verdict: we count the agents that reach 200, the score at which the task is solved.
+   say that the two are equal: with three published trainings, only a large gap can be proven. With eleven comparisons, one small gap can also appear by chance: read a single "above" with care. LunarLander and Pendulum
+   have a reference made of one training, which gives no verdict: we count the agents that solve the task, from 200 for LunarLander and from -200 for Pendulum.
 
 On the chart, each thin mark is one training. The white line is the mean, and the band is its 95 % interval (Student), from the
 deviation between the trainings. The scale starts at the score of random actions. Two bands can overlap a little while the gap
@@ -58,6 +62,7 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
   rewards.
 - DQN uses the squared loss (`"loss": "squared"`, since version 2.3), as CleanRL does. With `"huber"`, the default of PPOStudio, it does not learn CartPole
   with these settings: 9.6 instead of 489.
+- SAC learns 256 times after each block of 256 steps. CleanRL learns once after each step, with the same number of learning steps in the end.
 - The published scores are some years old. Today's Gymnasium and MuJoCo are newer, and LunarLander went from version 2
   to 3.
 - The published deviations come from three to five trainings, and may be computed with a formula that makes them a little
@@ -68,7 +73,7 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
   the training that the running normalization follows too slowly, and the agents learn far less. The
   reference trains twenty times longer and keeps the best moment of its training; we take the last.
 
-A benchmark on seven small tasks says that the learning works as it should. It says nothing about your project: measure
+A benchmark on eight small tasks says that the learning works as it should. It says nothing about your project: measure
 that with an [exam](cli.md).
 
 ## The audit before each version
@@ -100,7 +105,7 @@ The C that PPOStudio exports is checked against MISRA C:2012 with cppcheck, with
 ## SPDX: what the packages contain
 
 SPDX (ISO/IEC 5962) is the standard format for the list of the components inside a program, with their versions, origins and
-licences: [the list for the SDK 2.3.1](../../sbom/ppostudio-sdk-2.3.1-linux-x64.spdx.json). It has every minimum element that the
+licences: [the list for the SDK 2.4.0](../../sbom/ppostudio-sdk-2.4.0-linux-x64.spdx.json). It has every minimum element that the
 NTIA asks for, checked with its `ntia-conformance-checker`.
 
 ## ISO/IEC 25059: where we stand

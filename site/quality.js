@@ -16,8 +16,8 @@
     "reference:Stable-Baselines3": () => [
       t("Mêmes calculs que Stable-Baselines3", "Same results as Stable-Baselines3"),
       t(
-        "Une mise à jour de PPO et de DQN, comparée à la sienne : la même, aux arrondis près.",
-        "An update of PPO and DQN, compared with its own: the same, up to rounding.",
+        "Une mise à jour de PPO, de DQN et de SAC, comparée à la sienne : la même, aux arrondis près.",
+        "An update of PPO, DQN and SAC, compared with its own: the same, up to rounding.",
       ),
     ],
     "reference:PyTorch": (check) => [

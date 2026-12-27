@@ -172,8 +172,8 @@ come out of the network. To play, it takes the largest.
 | `gamma` | 0.5 | how far ahead it looks. The part drops within a few steps: no need to look far |
 | `exploration_updates` | 10 | at first every choice is random; after 10 updates only 2 in 100 are |
 
-**When to choose DQN?** One agent, one choice in a list, and a slow game or large images. For continuous actions (a steering wheel), a
-team, or an LSTM, stay with PPO.
+**When to choose DQN?** One agent, one choice in a list, and a slow game or large images. For amounts (a steering wheel) and slow
+steps, there is SAC. For a team or an LSTM, stay with PPO. [Which algorithm?](../guides/algorithms.md) compares them all.
 
 ## 6. Train
 

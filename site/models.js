@@ -202,6 +202,11 @@ function timings(speed) {
       `No graphics card. At 60 frames per second, one decision takes from ${percent(Math.min(...share))} to ${percent(Math.max(...share))} of the time of a frame. The longest is that of Conveyor, an AI that looks at pictures.`,
     ),
   );
+  // The examples of the SDK that have a tutorial, and no page of their own.
+  const others = {
+    conveyor: [t("Convoyeur", "Conveyor")],
+    tanks: [t("Quatre cuves", "Four tanks")],
+  };
   table(
     part,
     [
@@ -212,17 +217,19 @@ function timings(speed) {
       t("Pas d’entraînement", "Training steps"),
       t("Pas par seconde", "Steps per second"),
     ],
-    [...Object.keys(games), "conveyor"].map((id) => {
-      const it = speed.examples[id];
-      return [
-        id === "conveyor" ? t("Convoyeur", "Conveyor") : games[id][0],
-        duration(it.seconds),
-        micro(it.ns),
-        weight(it.bytes),
-        it.steps,
-        round(it.steps / it.seconds),
-      ];
-    }),
+    [...Object.keys(games), ...Object.keys(others)]
+      .filter((id) => id in speed.examples)
+      .map((id) => {
+        const it = speed.examples[id];
+        return [
+          (games[id] ?? others[id])[0],
+          duration(it.seconds),
+          micro(it.ns),
+          weight(it.bytes),
+          it.steps,
+          round(it.steps / it.seconds),
+        ];
+      }),
   );
   const many = speed.slow.find((it) => it.environments > 1).environments;
   const slow = (milliseconds, environments) =>
@@ -233,7 +240,8 @@ function timings(speed) {
   const loads = [...new Set(speed.slow.map((it) => it.milliseconds))];
   const gain = decimal(
     Math.floor(
-      10 * Math.min(...loads.map((added) => slow(added, many) / slow(added, 1))),
+      10 *
+        Math.min(...loads.map((added) => slow(added, many) / slow(added, 1))),
     ) / 10,
     1,
   );

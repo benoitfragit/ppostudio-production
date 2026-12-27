@@ -25,6 +25,10 @@ const sections = [
       ],
       ["storm-lstm", t("Donner une mémoire : le LSTM", "Give a memory: LSTM")],
       ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
+      [
+        "four-tanks",
+        t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
+      ],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
       ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
       [
@@ -41,6 +45,7 @@ const sections = [
     "guides",
     t("Résoudre", "Solve"),
     [
+      ["algorithms", t("Quel algorithme choisir ?", "Which algorithm?")],
       [
         "why-not-learning",
         t("Mon agent n’apprend pas", "My agent does not learn"),
@@ -74,6 +79,8 @@ const sections = [
 const pages = sections.flatMap(([folder, , list]) =>
   list.map(([name, title]) => [folder + "/" + name, title]),
 );
+// The guides that also have a French file, beside the English one: algorithms.fr.md.
+const translated = ["guides/algorithms", "tutorials/four-tanks"];
 const main = document.querySelector("main");
 const at = (page, hash = "") =>
   "manual.html?lang=" + lang + (page ? "&page=" + page : "") + hash;
@@ -111,7 +118,9 @@ function resolve(href, page) {
     return at(path.slice(7, -3), url.hash);
   const example = path.match(/^examples\/(.+)$/);
   if (example) return "learn.html?lang=" + lang + "#example/" + example[1];
-  return path.endsWith(".html") ? path + "?lang=" + lang + url.hash : path;
+  return path.endsWith(".html")
+    ? path + "?lang=" + lang + url.search.replace("?", "&") + url.hash
+    : path;
 }
 function contents() {
   describe();
@@ -121,7 +130,7 @@ function contents() {
     main,
     "p",
     t(
-      "Tout est expliqué ici, ligne par ligne. Ces pages sont en anglais. Pour commencer en français, suivez les tutoriels guidés.",
+      "Tout est expliqué ici, ligne par ligne. Ces pages sont en anglais, sauf « Quel algorithme choisir ? » et les quatre cuves. Pour commencer en français, suivez les tutoriels guidés.",
       "Everything is explained here, line by line. For a first try, follow the guided tutorials.",
     ),
     "intro",
@@ -144,9 +153,13 @@ function contents() {
 }
 async function read(page) {
   const label = pages.find(([id]) => id === page)[1];
-  const answer = await fetch("manual/" + page + ".md", { cache: "no-cache" });
+  const both = translated.includes(page);
+  const french = both && lang === "fr";
+  const file = "manual/" + page + (french ? ".fr.md" : ".md");
+  const answer = await fetch(file, { cache: "no-cache" });
   if (!answer.ok) throw new Error(page + ": " + answer.status);
-  const text = (await answer.text())
+  const source = await answer.text();
+  const text = (french ? t(source) : source)
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/^\[Documentation\]\(\.\.\/README\.md\) › .*$/m, "");
   main.className = "reading";
@@ -162,9 +175,9 @@ async function read(page) {
     }
   }
   const article = node(main, "article");
-  article.lang = "en";
+  article.lang = french ? "fr" : "en";
   article.innerHTML = marked.parse(text);
-  // The guides are in English only: one address for both languages.
+  // A guide in English only has one address for both languages.
   const lead = [...article.querySelectorAll("p")]
     .map((p) => p.textContent.replace(/\s+/g, " ").trim())
     .find((words) => words.length > 40);
@@ -172,7 +185,7 @@ async function read(page) {
     article.querySelector("h1").textContent + " · PPOStudio",
     lead.length > 160 ? lead.slice(0, 157).replace(/ \S*$/, "") + "…" : lead,
     "page=" + page,
-    "en",
+    both ? "" : "en",
   );
   const used = new Set();
   for (const title of article.querySelectorAll("h1, h2, h3, h4, h5, h6"))

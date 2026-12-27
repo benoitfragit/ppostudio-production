@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" width="640" height="620" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="25">
+<title>Deux pompes, quatre cuves et des tuyaux croisés</title>
+<rect width="640" height="620" rx="16" fill="#0f1926"/>
+<path d="M205 262v46" stroke="#6fb7ff" stroke-width="6"/><path d="M195 306h20l-10 15z" fill="#6fb7ff"/>
+<path d="M205 472v30" stroke="#6fb7ff" stroke-width="6"/><path d="M195 500h20l-10 15z" fill="#6fb7ff"/>
+<path d="M435 262v46" stroke="#6fb7ff" stroke-width="6"/><path d="M425 306h20l-10 15z" fill="#6fb7ff"/>
+<path d="M435 472v30" stroke="#6fb7ff" stroke-width="6"/><path d="M425 500h20l-10 15z" fill="#6fb7ff"/>
+<rect x="130" y="198" width="150" height="62" fill="#2f7fd6"/><path d="M130 130v130h150v-130" fill="none" stroke="#8fa3b8" stroke-width="5" stroke-linejoin="round"/><text x="205.0" y="238" text-anchor="middle" fill="#fff" font-weight="600">Cuve 3</text>
+<rect x="360" y="188" width="150" height="72" fill="#2f7fd6"/><path d="M360 130v130h150v-130" fill="none" stroke="#8fa3b8" stroke-width="5" stroke-linejoin="round"/><text x="435.0" y="238" text-anchor="middle" fill="#fff" font-weight="600">Cuve 4</text>
+<rect x="130" y="396" width="150" height="74" fill="#2f7fd6"/><path d="M130 340v130h150v-130" fill="none" stroke="#8fa3b8" stroke-width="5" stroke-linejoin="round"/><text x="205.0" y="448" text-anchor="middle" fill="#fff" font-weight="600">Cuve 1</text><path d="M118 396h174" stroke="#fff" stroke-width="4" stroke-dasharray="12 8"/>
+<rect x="360" y="404" width="150" height="66" fill="#2f7fd6"/><path d="M360 340v130h150v-130" fill="none" stroke="#8fa3b8" stroke-width="5" stroke-linejoin="round"/><text x="435.0" y="448" text-anchor="middle" fill="#fff" font-weight="600">Cuve 2</text><path d="M348 382h174" stroke="#fff" stroke-width="4" stroke-dasharray="12 8"/>
+<path d="M580 530V90H205V108" fill="none" stroke="#ffb454" stroke-width="12" stroke-linejoin="round"/><path d="M195 110h20l-10 15z" fill="#ffb454"/>
+<path d="M580 300H480V318" fill="none" stroke="#ffb454" stroke-width="5" stroke-linejoin="round"/><path d="M470 318h20l-10 15z" fill="#ffb454"/>
+<path d="M435 74v32" stroke="#0f1926" stroke-width="24"/>
+<path d="M60 530V50H435V108" fill="none" stroke="#6af2cd" stroke-width="12" stroke-linejoin="round"/><path d="M425 110h20l-10 15z" fill="#6af2cd"/>
+<path d="M60 300H160V318" fill="none" stroke="#6af2cd" stroke-width="5" stroke-linejoin="round"/><path d="M150 318h20l-10 15z" fill="#6af2cd"/>
+<circle cx="60" cy="530" r="30" fill="#0f1926" stroke="#6af2cd" stroke-width="6"/><text x="60" y="539" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+<text x="60" y="594" text-anchor="middle" fill="#6af2cd">Pompe 1</text>
+<circle cx="580" cy="530" r="30" fill="#0f1926" stroke="#ffb454" stroke-width="6"/><text x="580" y="539" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+<text x="580" y="594" text-anchor="middle" fill="#ffb454">Pompe 2</text>
+<text x="250" y="36" text-anchor="middle" fill="#6af2cd">80 %</text>
+<text x="520" y="74" text-anchor="middle" fill="#ffb454">80 %</text>
+<text x="74" y="288" fill="#6af2cd">20 %</text>
+<text x="566" y="288" text-anchor="end" fill="#ffb454">20 %</text>
+<path d="M212 560h44" stroke="#fff" stroke-width="4" stroke-dasharray="12 8"/><text x="268" y="568" fill="#fff">Niveau à tenir</text>
+</svg>

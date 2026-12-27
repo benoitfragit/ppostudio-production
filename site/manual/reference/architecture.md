@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Reference
 
-What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.3.
+What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.4.
 
 - [The whole picture](#the-whole-picture)
 - [Entry points](#entry-points)
@@ -54,7 +54,7 @@ The third way trains one agent in one simulation, without curriculum nor exams. 
 ![Prepare: read the project, load the simulation, build the network. Then again and again: act, learn, write a point on the curves and sometimes a save, and now and then hold an exam whose best agent becomes BEST.](../../architecture/loop-en.svg)
 
 - **Act.** The network receives the observations and chooses the actions; the simulation answers with the next observations and the rewards.
-- **Learn.** When enough steps are played, PPO or DQN (one agent), or MAPPO (a team) updates the network.
+- **Learn.** When enough steps are played, PPO, DQN or SAC (one agent), or MAPPO (a team) updates the network.
   [PPO step by step](../tutorials/ppo-step-by-step.md) follows one update number by number.
 - **Write.** Each update adds one line to the journal, and Studio draws it. A save replaces all its files, or none.
 - **Exam.** A suite in the folder `eval/` fixes the episodes and the marks to reach. The best agent that passes becomes BEST, even if the training
@@ -92,7 +92,7 @@ with a message. [The C++ interface](cpp-api.md) lists the headers.
 ## Good to know
 
 - **It computes on the CPU.** No graphics card is needed, nor used for the learning.
-- **Three algorithms: PPO, MAPPO and, since version 2.2, DQN.** Another one, such as SAC, needs your own learning engine.
+- **Four algorithms: PPO, MAPPO, DQN and, since version 2.4, SAC.** Another one needs your own learning engine.
 - **More threads change the speed, not the result**: see [Performance](../guides/performance.md).
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
