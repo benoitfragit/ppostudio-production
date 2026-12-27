@@ -161,8 +161,8 @@
       ],
       "instructions": [
         [
-          "Dans step(), trouvez la ligne points : 100 à partager sur toute la route, 10 de plus pour un tour fini, −10 pour une sortie de route.",
-          "In step(), find the line points: 100 shared over the whole road, 10 more for a finished lap, −10 for leaving the road."
+          "Dans step(), trouvez la ligne points : 100 à partager sur toute la route, 10 de plus pour un tour fini, −10 pour une sortie de route. Vous changez un de ces nombres ? Ajoutez --fresh à la commande d’entraînement, sinon l’ancien pilote continue.",
+          "In step(), find the line points: 100 shared over the whole road, 10 more for a finished lap, −10 for leaving the road. If you change one of these numbers, add --fresh to the training command, otherwise the former driver goes on."
         ],
         [
           "Remarquez que seule la route nouvelle rapporte : une voiture arrêtée ne gagne rien.",
@@ -391,8 +391,8 @@
       ],
       "code": "ppokit-run play --project . --best",
       "check": [
-        "La voiture ralentit avant les virages et finit ses tours, en 20 à 30 secondes environ. Le terminal affiche une ligne par course, avec un peu plus de 100 points pour un tour fini.",
-        "The car slows down before the bends and finishes its laps, in about 20 to 30 seconds. The terminal prints one line for each race, with a little more than 100 points for a finished lap."
+        "La voiture ralentit avant les virages et finit ses tours, en 20 à 30 secondes environ. Le terminal affiche une ligne par course, où return donne les points : un peu plus de 100 pour un tour fini.",
+        "The car slows down before the bends and finishes its laps, in about 20 to 30 seconds. The terminal prints one line for each race, where return gives the points: a little more than 100 for a finished lap."
       ],
       "instructions": [
         [
@@ -469,6 +469,10 @@
             "Write this project file by file"
           ],
           "manual.html?page=tutorials/car-racing"
+        ],
+        [
+          ["Brancher votre propre jeu Python", "Connect your own Python game"],
+          "api.html#python"
         ]
       ]
     }

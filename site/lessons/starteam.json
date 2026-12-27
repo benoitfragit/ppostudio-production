@@ -13,16 +13,16 @@
       ],
       "instructions": [
         [
-          "Téléchargez le SDK (carte « Le SDK C++ » de la page de téléchargement) et l’exemple avec les boutons ci-dessus. Si vous avez suivi le tutoriel Pong, le SDK est déjà en place. Sinon, le SDK extrait doit s’appeler ppostudio et se trouver dans votre dossier personnel. S’il existe déjà et vient de l’application seule, fermez Studio et renommez-le d’abord en ppostudio-application.",
-          "Download the SDK (“The C++ SDK” card of the download page) and the example with the buttons above. If you followed the Pong tutorial, the SDK is already in place. Otherwise, the extracted SDK must be called ppostudio and be in your home folder. If it exists already and comes from the application alone, close Studio and rename it to ppostudio-application first."
+          "Téléchargez le SDK (sa page donne aussi les commandes pour l’extraire) et l’exemple avec les boutons ci-dessus. Si vous avez suivi le tutoriel Pong, le SDK est déjà en place. Sinon, le SDK extrait doit s’appeler ppostudio et se trouver dans votre dossier personnel. S’il existe déjà et vient de l’application seule, fermez Studio et renommez-le d’abord en ppostudio-application.",
+          "Download the SDK (its page also gives the commands to extract it) and the example with the buttons above. If you followed the Pong tutorial, the SDK is already in place. Otherwise, the extracted SDK must be called ppostudio and be in your home folder. If it exists already and comes from the application alone, close Studio and rename it to ppostudio-application first."
         ],
         [
           "Dans votre dossier personnel, créez un dossier agents s’il n’existe pas. Extrayez starteam.zip et déplacez-y le dossier starteam, celui qui contient directement project.json. Windows crée parfois un dossier starteam dans un autre : prenez celui de l’intérieur.",
           "In your home folder, create a folder called agents if there is none. Extract starteam.zip and move into it the starteam folder, the one that directly holds project.json. Windows may create one starteam folder inside another: take the inner one."
         ],
         [
-          "Ouvrez un terminal (sous Windows, « Developer PowerShell for VS 2022 ») et lancez les commandes ci-dessous. Gardez-le ouvert pour la suite.",
-          "Open a terminal (on Windows, “Developer PowerShell for VS 2022”) and run the commands below. Keep it open for the next steps."
+          "Ouvrez un terminal (Ctrl+Alt+T sous Ubuntu ; « Developer PowerShell for VS 2022 » dans le menu Démarrer de Windows), collez les commandes ci-dessous et appuyez sur Entrée. Gardez-le ouvert pour la suite.",
+          "Open a terminal (Ctrl+Alt+T on Ubuntu; “Developer PowerShell for VS 2022” in the Start menu of Windows), paste the commands below and press Enter. Keep it open for the next steps."
         ]
       ],
       "code": "cd \"$HOME/agents/starteam\"\nls\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\ncmake --version\nppokit-run --help",
@@ -236,8 +236,8 @@
           "In the terminal, type ppokit-studio . (with the space and the dot): Studio opens on the project. Open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : tapez son nom dans « Name », puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group ». Gardez le nom features pour le Concat de l’acteur : le critique s’en sert pour voir toute l’équipe.",
-          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: type its name in “Name”, then press Enter. For an Input block, also choose “Group”. Keep the name features for the Concat of the actor: the critic uses it to see the whole team."
+          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : tapez son nom dans « Name », puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ». Gardez le nom features pour le Concat de l’acteur : le critique s’en sert pour voir toute l’équipe.",
+          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: type its name in “Name”, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”. Keep the name features for the Concat of the actor: the critic uses it to see the whole team."
         ],
         [
           "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",

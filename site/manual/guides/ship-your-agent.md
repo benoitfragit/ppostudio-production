@@ -67,7 +67,7 @@ int policy_act(policy_state* state, const float* observation, float* action);   
 
 ## In your loop
 
-Feed the observation exactly as `task.hpp` computes it during training. For the Pong
+Feed the observation exactly as the game computes it during training (`Observe()` in `task.hpp` or `environment.cpp`). The generated file keeps no global state: give each character, or each thread, its own `policy_state`. For the Pong
 template, positions are in [-1, 1] and velocities in units of the default ball speed. Create `game.c` beside `pong_policy.h`:
 
 ```c

@@ -162,7 +162,7 @@ In your own project, you do not have to remember this. When you choose SAC on th
 
 ## 6. Train
 
-Press **Train** at the top of Studio. Or type, in the folder of the project:
+Press **Train** at the top of Studio: the training stops by itself at 100 updates. Or type, in the folder of the project:
 
 ```sh
 ppokit-run train --project . --updates 100 --history-every 10
@@ -286,7 +286,18 @@ OK: 16 decisions and 2 refusals, 0 failed, largest difference 0
 The two refusals are wanted: when a sensor gives no number, the code must refuse to decide. `tanks_report.md` gives the memory it needs: here about 74 KB of
 constants.
 
-[Ship your agent](../guides/ship-your-agent.md) explains how to call it in your own program.
+[Ship your agent](../guides/ship-your-agent.md) explains how to call it in your own program. Give it these twelve numbers, in this order, computed
+as in `Observe()` of `environment.cpp` (levels and set points in meters):
+
+| Numbers | Computation |
+|---|---|
+| 1 to 4, levels of tanks 1 to 4 | (level - 0.15) / 0.15 |
+| 5 and 6, set points of tanks 1 and 2 | (set point - 0.15) / 0.15 |
+| 7 and 8, errors | (set point - level) / 0.05, between -3 and 3 |
+| 9 and 10, sums of the errors | at each decision, add (set point - level) × 15; between -3 and 3, starting at 0 |
+| 11 and 12, present voltages | volts / 5 - 1 |
+
+In return, each voltage is 5 × (action + 1) volts.
 
 **On a real machine, keep a safety that does not depend on the AI**: a level switch that stops the pumps before a tank spills, for example.
 
