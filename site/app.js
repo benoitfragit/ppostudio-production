@@ -392,6 +392,11 @@ turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.4.0",
+    "Un quatrième algorithme : SAC, pour les commandes continues comme une vanne, un moteur ou un volant. Nouvel exemple : Quatre cuves, une IA qui règle deux pompes. Les projets de la 2.3 restent valables.",
+    "A fourth algorithm: SAC, for continuous commands such as a valve, a motor or a steering wheel. New example: Four tanks, an AI that sets two pumps. The projects of 2.3 remain valid.",
+  ],
+  [
     "2.3.1",
     "Chaque version passe désormais un audit avant d’être publiée. L’export en C refuse un modèle modifié après son entraînement, comme les autres commandes.",
     "Each version now passes an audit before it is published. The C export refuses a model changed after its training, as the other commands do.",
