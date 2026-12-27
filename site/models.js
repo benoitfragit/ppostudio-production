@@ -211,7 +211,6 @@ function timings(speed) {
   );
   // The examples that are not among the games above.
   const others = {
-    booster: ["Booster"],
     conveyor: [t("Convoyeur", "Conveyor")],
     tanks: [t("Quatre cuves", "Four tanks")],
   };
