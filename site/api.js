@@ -212,8 +212,8 @@ const topics = [
       ]),
       proof(
         t(
-          "Essayé avec le SDK 2.2.0 sous Linux : les 35 en-têtes se compilent en C++17, et l’exemple Catch se compile puis apprend, réseau coupé.",
-          "Tried with SDK 2.2.0 on Linux: the 35 headers compile in C++17, and the Catch example compiles then learns with the network off.",
+          "Essayé avec le SDK 2.3.0 sous Linux : les 35 en-têtes se compilent en C++17, et l’exemple Catch se compile puis apprend, réseau coupé.",
+          "Tried with SDK 2.3.0 on Linux: the 35 headers compile in C++17, and the Catch example compiles then learns with the network off.",
         ),
       ),
       links(
@@ -284,8 +284,8 @@ const topics = [
       ),
       proof(
         t(
-          "Copié, compilé et lancé avec le SDK 2.2.0 sous Linux (GCC 13.3, CMake 3.28) : l’apprentissage prend moins d’une seconde.",
-          "Copied, compiled and run with SDK 2.2.0 on Linux (GCC 13.3, CMake 3.28): the learning takes less than a second.",
+          "Copié, compilé et lancé avec le SDK 2.3.0 sous Linux (GCC 13.3, CMake 3.28) : l’apprentissage prend moins d’une seconde.",
+          "Copied, compiled and run with SDK 2.3.0 on Linux (GCC 13.3, CMake 3.28): the learning takes less than a second.",
         ),
       ),
     ],
@@ -397,8 +397,8 @@ const topics = [
       ]),
       proof(
         t(
-          "Essayé avec le SDK 2.2.0 : avec ce training.json, l’exemple Catch apprend par DQN et rattrape 1 000 balles sur 1 000 après 100 mises à jour.",
-          "Tried with SDK 2.2.0: with this training.json, the Catch example learns by DQN and catches 1,000 balls out of 1,000 after 100 updates.",
+          "Essayé avec le SDK 2.3.0 : avec ce training.json, l’exemple Catch apprend par DQN et rattrape 1 000 balles sur 1 000 après 100 mises à jour.",
+          "Tried with SDK 2.3.0: with this training.json, the Catch example learns by DQN and catches 1,000 balls out of 1,000 after 100 updates.",
         ),
       ),
       links([
@@ -575,8 +575,8 @@ const topics = [
       ]),
       proof(
         t(
-          "Essayé avec le SDK 2.2.0 : après 100 mises à jour, Catch rattrape 1 000 balles sur 1 000. Sur notre PC Linux, Act prend environ 1 microseconde, et une correction au plus 17 ms.",
-          "Tried with SDK 2.2.0: after 100 updates, Catch catches 1,000 balls out of 1,000. On our Linux PC, Act takes about 1 microsecond, and a correction at most 17 ms.",
+          "Essayé avec le SDK 2.3.0 : après 100 mises à jour, Catch rattrape 1 000 balles sur 1 000. Sur notre PC Linux, Act prend environ 1 microseconde, et une correction au plus 22 ms.",
+          "Tried with SDK 2.3.0: after 100 updates, Catch catches 1,000 balls out of 1,000. On our Linux PC, Act takes about 1 microsecond, and a correction at most 22 ms.",
         ),
       ),
       links(
@@ -747,8 +747,8 @@ const topics = [
       ),
       proof(
         t(
-          "Essayé avec le SDK 2.2.0 sous Linux : compilation, 100 mises à jour en une seconde environ, 64 épisodes d’examen réussis sur 64. Mêmes poids du réseau avec 1 et 2 fils.",
-          "Tried with SDK 2.2.0 on Linux: build, 100 updates in about one second, 64 exam episodes passed out of 64. Same network weights with 1 and 2 threads.",
+          "Essayé avec le SDK 2.3.0 sous Linux : compilation, 100 mises à jour en une seconde environ, 64 épisodes d’examen réussis sur 64. Mêmes poids du réseau avec 1 et 2 fils.",
+          "Tried with SDK 2.3.0 on Linux: build, 100 updates in about one second, 64 exam episodes passed out of 64. Same network weights with 1 and 2 threads.",
         ),
       ),
       links(
@@ -911,8 +911,8 @@ const topics = [
       ),
       proof(
         t(
-          "Essayé avec PPOStudio 2.2.0 sous Linux, Python 3.13 : la pièce apprend en une seconde environ, et Flappy Bird s’installe et s’entraîne.",
-          "Tried with PPOStudio 2.2.0 on Linux, Python 3.13: the room learns in about one second, and Flappy Bird installs and trains.",
+          "Essayé avec PPOStudio 2.3.0 sous Linux, Python 3.13 : la pièce apprend en une seconde environ, et Flappy Bird s’installe et s’entraîne.",
+          "Tried with PPOStudio 2.3.0 on Linux, Python 3.13: the room learns in about one second, and Flappy Bird installs and trains.",
         ),
       ),
       links(
@@ -1093,16 +1093,16 @@ const topics = [
       ),
       proof(
         t(
-          "Compilé et lancé avec GCC 13.3 et le SDK 2.2.0, avec -pedantic -Wall -Wextra -Werror : le chariot s’arrête en 25 pas. Cette IA tient dans 4 744 octets de constantes et 264 octets de tableaux sur la pile.",
-          "Compiled and run with GCC 13.3 and SDK 2.2.0, with -pedantic -Wall -Wextra -Werror: the cart stops in 25 steps. This AI takes 4,744 bytes of constants and 264 bytes of arrays on the stack.",
+          "Compilé et lancé avec GCC 13.3 et le SDK 2.3.0, avec -pedantic -Wall -Wextra -Werror : le chariot s’arrête en 25 pas. Cette IA tient dans 4 744 octets de constantes et 264 octets de tableaux sur la pile.",
+          "Compiled and run with GCC 13.3 and SDK 2.3.0, with -pedantic -Wall -Wextra -Werror: the cart stops in 25 steps. This AI takes 4,744 bytes of constants and 264 bytes of arrays on the stack.",
         ),
       ),
       (s) =>
         misraNote(
           s,
           t(
-            "Code contrôlé selon MISRA C:2012 avec cppcheck : l’export des 14 modèles de ce site (SDK 2.0.1 et 2.0.2), puis celui de Cart avec le SDK 2.2.0. Aucun autre écart que les trois assumés.",
-            "Code checked against MISRA C:2012 with cppcheck: the export of the 14 models of this site (SDK 2.0.1 and 2.0.2), then that of Cart with SDK 2.2.0. No deviation other than the three accepted ones.",
+            "Code contrôlé selon MISRA C:2012 avec cppcheck : l’export des 14 modèles de ce site (SDK 2.0.1 et 2.0.2), puis celui de Cart avec le SDK 2.3.0. Aucun autre écart que les trois assumés.",
+            "Code checked against MISRA C:2012 with cppcheck: the export of the 14 models of this site (SDK 2.0.1 and 2.0.2), then that of Cart with SDK 2.3.0. No deviation other than the three accepted ones.",
           ),
         ),
       head(t("Livrer aussi l’apprentissage", "Ship the learning too")),
@@ -1141,8 +1141,8 @@ const topics = [
       ),
       proof(
         t(
-          "Essayé avec le SDK 2.2.0 sous Linux : Catch, déplacé avec ces fichiers et sans le SDK, joue comme avant.",
-          "Tried with SDK 2.2.0 on Linux: Catch, moved with these files and without the SDK, plays as before.",
+          "Essayé avec le SDK 2.3.0 sous Linux : Catch, déplacé avec ces fichiers et sans le SDK, joue comme avant.",
+          "Tried with SDK 2.3.0 on Linux: Catch, moved with these files and without the SDK, plays as before.",
         ),
       ),
       head(
@@ -1326,7 +1326,7 @@ function pictures(section) {
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  node(main, "small", "PPOStudio SDK 2.2 · C++17 · Python · C99");
+  node(main, "small", "PPOStudio SDK 2.3 · C++17 · Python · C99");
   node(main, "h1", t("Le SDK en une page", "The SDK on one page"));
   node(
     main,

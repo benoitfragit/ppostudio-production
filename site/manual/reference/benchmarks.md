@@ -63,7 +63,7 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
 - The published deviations come from three to five trainings, and may be computed with a formula that makes them a little
   smaller. Corrected for it, no verdict changes.
 - Our Simple Spread score was first compared without exploration (-123.5, "above"). EPyMARL's MAPPO still draws its actions at
-  random during its exams, in its current code, so we now compare the score with exploration: no proven difference. The run of 2.2.0 on GitHub still shows the first comparison.
+  random during its exams, in its current code, so we now compare the score with exploration: no proven difference.
 - On Simple Spread, the settings are ours, chosen on other seeds. The discount is 0.9 instead of the usual 0.99: with 0.99, the values change so much during
   the training that the running normalization follows too slowly, and the agents learn far less. The
   reference trains twenty times longer and keeps the best moment of its training; we take the last.
@@ -79,7 +79,7 @@ The C that PPOStudio exports is checked against MISRA C:2012 with cppcheck, with
 ## SPDX: what the packages contain
 
 SPDX (ISO/IEC 5962) is the standard format for the list of the components inside a program, with their versions, origins and
-licences: [the list for the SDK 2.2.0](../../sbom/ppostudio-sdk-2.2.0-linux-x64.spdx.json). It has every minimum element that the
+licences: [the list for the SDK 2.3.0](../../sbom/ppostudio-sdk-2.3.0-linux-x64.spdx.json). It has every minimum element that the
 NTIA asks for, checked with its `ntia-conformance-checker`.
 
 ## ISO/IEC 25059: where we stand
