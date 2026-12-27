@@ -118,8 +118,8 @@ const topics = [
     name: t("Installer", "Install"),
     title: t("Installer le SDK", "Install the SDK"),
     text: t(
-      "Le SDK est un dossier : rien ne s’inscrit dans le système. Téléchargez l’archive « SDK », décompressez-la et nommez le dossier ppostudio, dans votre dossier personnel.",
-      "The SDK is a folder: nothing is written in the system. Download the “SDK” archive, extract it and name the folder ppostudio, in your home folder.",
+      "Le SDK est un dossier : rien ne s’inscrit dans le système. Téléchargez l’archive « SDK », décompressez-la et nommez le dossier ppostudio, dans votre dossier personnel. La page de téléchargement donne les lignes à copier.",
+      "The SDK is a folder: nothing is written in the system. Download the “SDK” archive, extract it and name the folder ppostudio, in your home folder. The download page gives the lines to copy.",
     ),
     parts: [
       say(
@@ -331,8 +331,8 @@ const topics = [
         [
           "rewards",
           t(
-            "Les points, canal par canal, et leur poids. Studio peut changer les poids pendant l’entraînement. Un entraînement repris garde les poids enregistrés avec lui : pour appliquer ceux que vous changez dans task.json, repartez de zéro (resume = false, ou ppokit-run train --fresh).",
-            "The points, channel by channel, and their weights. Studio can change the weights during a training. A resumed training keeps the weights saved with it: to apply the ones you change in task.json, start again from nothing (resume = false, or ppokit-run train --fresh).",
+            "Les points, canal par canal, et leur poids. Studio peut changer les poids pendant l’entraînement. Un entraînement repris garde les poids enregistrés avec lui : pour appliquer ceux que vous changez dans task.json, recompilez (classe Environment), puis repartez de zéro (resume = false, ou ppokit-run train --fresh).",
+            "The points, channel by channel, and their weights. Studio can change the weights during a training. A resumed training keeps the weights saved with it: to apply the ones you change in task.json, build again (Environment class), then start from nothing (resume = false, or ppokit-run train --fresh).",
           ),
         ],
         [
@@ -1333,7 +1333,7 @@ function pictures(section) {
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  node(main, "small", "PPOStudio SDK 2.3 · C++17 · Python · C99");
+  node(main, "small", "SDK · C++17 · Python · C99");
   node(main, "h1", t("Le SDK en une page", "The SDK on one page"));
   node(
     main,

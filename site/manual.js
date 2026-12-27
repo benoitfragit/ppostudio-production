@@ -187,6 +187,11 @@ async function read(page) {
     "page=" + page,
     both ? "" : "en",
   );
+  if (lang === "fr" && !french) {
+    const notice = node(article, "p", "Cette page est en anglais.");
+    notice.lang = "fr";
+    article.querySelector("h1").after(notice);
+  }
   const used = new Set();
   for (const title of article.querySelectorAll("h1, h2, h3, h4, h5, h6"))
     title.id = name(title.textContent, used);

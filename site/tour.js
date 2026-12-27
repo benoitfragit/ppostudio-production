@@ -52,6 +52,10 @@ const pages = {
               "First, the paddle knows nothing and misses the ball. Then the same one after 150 updates: it returns them all.",
             ),
             film: "scratch-pong",
+            link: [
+              t("Suivre le tutoriel", "Follow the tutorial"),
+              at("learn", "#lesson/pong"),
+            ],
           },
         ],
       },
@@ -163,7 +167,9 @@ const pages = {
       links: [
         [
           t("Créer le robot, pas à pas", "Build the robot, step by step"),
-          at("learn", "#lesson/starbot"),
+          lang === "fr"
+            ? at("learn", "#lesson/starbot")
+            : at("manual", "&page=tutorials/from-scratch"),
         ],
         [t("Découvrir l’éditeur", "Discover the editor"), at("studio")],
         [t("Démos avancées", "Advanced demos"), at("index", "#advanced")],

@@ -472,12 +472,13 @@ line at the bottom says what is missing.
 ![In Studio, the actor is built from an empty page: three inputs, a concat, an MLP and a categorical head, wired one by one](../images/from-scratch/network-actor.gif)
 
 1. Click **+ Add block**: the list of blocks opens on the right. You can close it and open it again with the same
-   button.
+   button. On a small screen, turn the mouse wheel to zoom out first: the whole network then fits.
 2. **What it sees.** Drag **Input** onto the page. Double-click it: its settings open on the right. In **Group**,
    choose `observation.robot`. Double-click the text in **Name** to select it, type `robot`, then press Enter. Click
-   the button with an arrow, **← Blocks**, to come back to the list.
+   the button with an arrow, **← Blocks**, to come back to the list. If it names another block, click it again.
 3. Do the same twice: an input `star` with the group `observation.star`, and an input `door` with `observation.door`.
-4. **Put it together.** Drag **Concat** onto the page and name it `features`. Now the wires: press the mouse on the
+4. **Put it together.** Type `con` in the search box, drag **Concat** onto the page and name it `features`. Now the
+   wires: press the mouse on the
    dot at the right of `robot`, and release it on the dot `in1` of `features`. Then `star` to `in2`, and `door` to
    `in3`. A free dot appears each time. If the block moves instead, you missed the dot: try again.
 5. **Think.** Drag **MLP**, name it `trunk`, and set **Width** to 32. Press Enter after the number. Wire `features` to

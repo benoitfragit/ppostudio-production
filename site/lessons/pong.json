@@ -224,8 +224,8 @@
       ],
       "instructions": [
         [
-          "Copiez toutes les lignes ci-dessous dans le terminal (Developer PowerShell sous Windows) et appuyez sur Entrée.",
-          "Copy all the lines below into the terminal (Developer PowerShell on Windows) and press Enter."
+          "Fermez Studio et ouvrez un nouveau terminal (Developer PowerShell sous Windows). Copiez-y toutes les lignes ci-dessous et appuyez sur Entrée.",
+          "Close Studio and open a new terminal (Developer PowerShell on Windows). Copy all the lines below into it and press Enter."
         ],
         [
           "Attendez la fin de la compilation, qui prend quelques secondes à une minute.",
@@ -377,8 +377,8 @@
       ],
       "instructions": [
         [
-          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress », et montre l’agent à droite.",
-          "Click “Train”. Studio opens the “Training” page, “Progress” tab, and shows the agent on the right."
+          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress ». Pour voir l’agent jouer, cliquez sur « Open viewer ».",
+          "Click “Train”. Studio opens the “Training” page, “Progress” tab. To see the agent play, click “Open viewer”."
         ],
         [
           "Lisez « Return per episode » : c’est le nombre moyen de points par partie.",
