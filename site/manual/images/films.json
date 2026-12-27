@@ -1,4 +1,16 @@
 {
+ "booster/flight": [
+  384,
+  216
+ ],
+ "booster/network-actor": [
+  1050,
+  590
+ ],
+ "booster/network-critic": [
+  1050,
+  590
+ ],
  "car-racing/before-after": [
   1230,
   400

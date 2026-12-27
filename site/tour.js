@@ -508,6 +508,7 @@ if (page.eyebrow) {
 }
 node(main, "h1", page.title);
 node(main, "p", page.intro, "intro");
+page.live?.(main);
 const hop = node(main, "nav", "", "hop");
 hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
 let number = 0;

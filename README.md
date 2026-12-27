@@ -9,6 +9,7 @@
 
 The same robot, before its training and after a few minutes on a PC. Nobody showed it how to run.
 
+- [Watch an AI bring a booster back to its tower, live in 3D, then take the controls](https://benoitfragit.github.io/ppostudio-production/booster.html)
 - [Try it without code](https://benoitfragit.github.io/ppostudio-production/start.html)
 - [From scratch: a game and its AI, from an empty folder](https://benoitfragit.github.io/ppostudio-production/manual.html?page=tutorials/from-scratch)
 - [Download for Windows or Linux](https://benoitfragit.github.io/ppostudio-production/downloads.html)
@@ -39,7 +40,7 @@ Only publish verified release assets. Never add private headers, engine source a
 Run `python -m http.server 8080 --bind 127.0.0.1 --directory site` and open http://127.0.0.1:8080/.
 No build or JavaScript packages are needed for the website.
 
-Run `node tests/downloads.test.cjs`, `node tests/play.test.cjs`, `node tests/storm.test.cjs` and `python tests/examples.py`. For the browser tests install Playwright with
+Run `node tests/downloads.test.cjs`, `node tests/play.test.cjs`, `node tests/storm.test.cjs`, `node tests/booster.test.cjs` and `python tests/examples.py`. For the browser tests install Playwright with
 `python -m pip install playwright==1.56.0`, then `python -m playwright install chromium`
 and `python tests/browser.py`. Alternatively set BROWSER_BIN to the Chrome executable.
 
@@ -57,7 +58,7 @@ See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
 The thumbnails are frames from the recordings. The originals remain available as
-a fallback. The home page opens on replays/before-after: the Walker example at update 1 and at update 200, SDK 2.0.1.
+a fallback. The home page opens on replays/booster, filmed from the scene of booster.html (seed 5, 5.5 to 25 seconds), then on replays/before-after: the Walker example at update 1 and at update 200, SDK 2.0.1.
 The featured replay pauses offscreen and starts paused for visitors
 who request reduced motion. The project does not train a model in the browser.
 
@@ -83,6 +84,16 @@ again and compares every move with the recording of `ppokit-run eval`.
 site/play/storm.js is the storm example, playable, with its two trained pilots: storm-lstm.h and storm-dense.h are their
 exports, the .wasm files the same compiled with the command at the top of tools/storm_wasm.c. storm-read.json holds the
 weighted sums that read the gaps in the memory of the first one. `node tests/storm.test.cjs` plays 64 games of its exam again.
+
+booster.html flies the booster example live. booster-flight.js is the physics of its environment.cpp, booster-scene.js the 3D
+picture, booster.js the page. The three pilots are exports of one training with seed 1 and SDK 2.5.0, at updates 0, 20 and 160:
+booster-start.h, booster-early.h and booster-best.h, compiled with the command at the top of tools/booster_wasm.c.
+`node tests/booster.test.cjs` flies the 256 flights of the exam again and compares each one with tests/booster-flights.json, the
+recording of `ppokit-run eval`. If the example changes, export the pilots and record the flights again.
+
+site/vendor/three.min.js is three.js 0.188.0 (MIT) cut down to what the scene uses. To rebuild it, install `three@0.188.0` and
+`esbuild@0.28.2` outside the repository, write an `entry.js` that exports the names found after `THREE.` in booster-scene.js, and run
+`esbuild entry.js --bundle --minify --format=iife --global-name=THREE --outfile=three.min.js`.
 
 ## Downloads
 

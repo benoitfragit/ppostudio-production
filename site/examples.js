@@ -1,5 +1,5 @@
 "use strict";
-// The text of the example pages. Every result was measured with SDK 2.0.1 (storm: 2.0.2) on games kept out of the training.
+// The text of the example pages. Every result was measured with SDK 2.0.1 (storm: 2.0.2, booster: 2.5.0) on games kept out of the training.
 // code: [title, text, file, from, to, end]; without from, the whole file.
 const examples = {
   walker: {
@@ -72,6 +72,81 @@ const examples = {
         "Double the weight of “Effort”: does it still run as fast?",
       ),
     ],
+  },
+  booster: {
+    name: "Booster",
+    tech: "C++ · PPO",
+    film: "replays/booster",
+    lead: t(
+      "Un booster tombe à plat de 900 mètres, se redresse, freine, et s’arrête entre les bras d’une tour. Un seul réseau fait tout le vol.",
+      "A booster falls flat from 900 metres, turns upright, brakes, and stops between the arms of a tower. One network flies it all.",
+    ),
+    sees: t(
+      "8 nombres : sa position, sa vitesse, son inclinaison, sa poussée et son carburant. Le vent n’en fait pas partie.",
+      "8 numbers: its position, its speed, its tilt, its thrust and its fuel. The wind is not one of them.",
+    ),
+    does: t(
+      "Deux choix, cinq fois par seconde : le moteur, coupé, à moitié ou à fond, et le sens dans lequel tourner.",
+      "Two choices, five times a second: the motor, off, half or full, and which way to turn.",
+    ),
+    earns: t(
+      "+8 quand les bras le rattrapent. Sinon, une perte qui grandit avec le choc. De petits points guident l’approche.",
+      "+8 when the arms catch it. Otherwise a loss that grows with the hit. Small points guide the approach.",
+    ),
+    net: [
+      "position 2 · speed 2 · body 4",
+      "2 × 64 · relu",
+      t("moteur 3 · rotation 3", "motor 3 · turn 3"),
+    ],
+    code: [
+      [
+        t("Deux choix deviennent un mouvement", "Two choices become a move"),
+        t(
+          "Au-dessus de 550 m, le moteur est verrouillé et les volets tiennent le booster à plat. Plus bas, l’IA est seule.",
+          "Above 550 m, the motor is locked and the flaps hold the booster flat. Below, the AI is alone.",
+        ),
+        "environment.cpp",
+        "double const motor",
+        "Move(fuel_ > 0.0",
+        "\n    }\n}",
+      ],
+      [
+        t("Ce que « rattrapé » veut dire", "What “caught” means"),
+        t(
+          "Les bras sont stricts : 1,5 m d’écart, 2,5 m/s, 5 degrés. Tout est vérifié à la même ligne.",
+          "The arms are strict: 1.5 m off centre, 2.5 m/s, 5 degrees. One line checks it all.",
+        ),
+        "environment.cpp",
+        "caught_ = arrived",
+        "std::abs(tilt_)",
+      ],
+      [
+        t("Commencer par la fin", "Start with the end"),
+        t(
+          "D’abord les derniers mètres, puis se redresser, puis se retourner, et enfin la chute entière. Les exercices déjà réussis reviennent, pour ne rien oublier.",
+          "First the last metres, then standing up, then the flip, and at last the whole fall. The exercises already passed come back, so that nothing is forgotten.",
+        ),
+        "curriculum.json",
+      ],
+    ],
+    build: true,
+    run: "ppokit-run train --project . --updates 300 --history-every 10\nppokit-run eval --project . --suite booster_confirmation --best --replay\nppokit-viewer --view booster_visualiser --replay checkpoints/evaluation_booster_confirmation.ppkr",
+    proof: t(
+      "253 vols rattrapés sur 256 jamais vus, après 18 secondes d’entraînement. Huit entraînements avec huit graines : entre 98 et 100 sur 100 à chaque fois.",
+      "253 flights caught out of 256 it had never seen, after 18 seconds of training. Eight trainings with eight seeds: between 98 and 100 out of 100 each time.",
+    ),
+    ideas: [
+      t(
+        "Baissez Ignition dans environment.cpp : jusqu’où peut-elle attendre pour se redresser ?",
+        "Lower Ignition in environment.cpp: how late can it turn upright?",
+      ),
+      t(
+        "C’est un jeu : sa physique est simplifiée, et ce n’est pas la maquette d’un vrai véhicule.",
+        "This is a game: its physics is simplified, and it is not a model of a real vehicle.",
+      ),
+    ],
+    live: "booster",
+    manual: "catch-a-booster",
   },
   starbot: {
     name: "Starbot",

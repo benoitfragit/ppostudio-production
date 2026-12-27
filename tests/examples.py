@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path('site/examples')
-projects = 'pong starbot starteam flappy catch walker cart lander flappyteam apex storm'.split()
+projects = 'pong starbot starteam flappy catch walker cart lander flappyteam apex storm booster'.split()
 assert {p.stem for p in root.glob('*.json')} == set(projects)
 for name in projects:
     project = json.loads((root / (name + '.json')).read_text())

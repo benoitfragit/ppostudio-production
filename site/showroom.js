@@ -1,6 +1,131 @@
 "use strict";
 // The advanced demonstrations. Every number was measured on games kept out of the training.
 const showroom = (t, at) => ({
+  booster: {
+    title: t("Rattrapé en plein vol", "Caught in mid-air"),
+    eyebrow: "Booster · PPO",
+    intro: t(
+      "Un booster tombe à plat de 900 mètres, se redresse, freine, puis s’arrête entre les bras d’une tour. Un seul réseau de neurones fait tout le vol, et il l’a appris en moins de 20 secondes.",
+      "A booster falls flat from 900 metres, turns upright, brakes, then stops between the arms of a tower. A single neural network flies it all, and it learned in less than 20 seconds.",
+    ),
+    live: (parent) => boosterDemo(parent),
+    parts: [
+      {
+        id: "how",
+        name: t("Explications", "How it works"),
+        title: t("Comment elle a appris", "How it learned"),
+        notes: [
+          [
+            t("Ce qu’elle voit", "What it sees"),
+            t(
+              "8 nombres : sa position, sa vitesse, son inclinaison, sa poussée et son carburant. Le vent n’en fait pas partie : elle doit réagir à ses effets.",
+              "8 numbers: its position, its speed, its tilt, its thrust and its fuel. The wind is not one of them: it must react to its effects.",
+            ),
+          ],
+          [
+            t("Ce qu’elle décide", "What it decides"),
+            t(
+              "Cinq fois par seconde : le moteur, coupé, à moitié ou à fond, et le sens dans lequel tourner.",
+              "Five times a second: the motor, off, half or full, and which way to turn.",
+            ),
+          ],
+          [
+            t("Ce qui rapporte", "What it earns"),
+            t(
+              "+8 si les bras la rattrapent. Sinon, elle perd des points, et plus le choc est violent, plus elle en perd. De petits points la guident en chemin.",
+              "+8 when the arms catch it. Otherwise it loses points, and more for a harder hit. Small points guide it on the way.",
+            ),
+          ],
+          [
+            t("Dans quel ordre", "In what order"),
+            t(
+              "Elle commence par la fin : les derniers mètres, puis se redresser, puis se retourner, et enfin la chute entière. Les premiers exercices reviennent toujours.",
+              "It starts with the end: the last metres, then standing up, then the flip, and at last the whole fall. The first exercises always come back.",
+            ),
+          ],
+        ],
+        curves: [
+          [
+            "booster",
+            t(
+              "De zéro à presque tous les vols, en 18 secondes",
+              "From none to almost every flight, in 18 seconds",
+            ),
+          ],
+        ],
+        networks: [
+          [
+            "booster",
+            t(
+              "Son réseau, construit à la souris dans Studio",
+              "Its network, built with the mouse in Studio",
+            ),
+            t(
+              "C’est le vrai réseau de la démo. Touchez une étape pour aller à ce moment du film.",
+              "This is the real network of the demo. Pick a step to go to that moment of the film.",
+            ),
+          ],
+        ],
+      },
+      {
+        id: "tutorial",
+        name: t("Refaites-la", "Build it"),
+        title: t("Refaites-la chez vous", "Build it yourself"),
+        intro: t(
+          "Le jeu est fourni. Vous dessinez le réseau, vous l’entraînez, et vous finissez avec cette IA sur votre ordinateur.",
+          "The game is supplied. You draw the network, you train it, and you end with this AI on your computer.",
+        ),
+        steps: [
+          [
+            t("Prenez le jeu", "Take the game"),
+            t(
+              "Une classe en C++, expliquée : la gravité, le moteur, l’air, et ce qui rapporte des points.",
+              "One C++ class, explained: gravity, the motor, the air, and what earns points.",
+            ),
+          ],
+          [
+            t("Dessinez le réseau", "Draw the network"),
+            t(
+              "Six blocs posés et reliés à la souris dans Studio.",
+              "Six blocks placed and wired with the mouse in Studio.",
+            ),
+          ],
+          [
+            t("Entraînez, regardez", "Train, watch"),
+            t(
+              "« Train », puis le Viewer montre chaque vol en 3D.",
+              "“Train”, then the Viewer shows each flight in 3D.",
+            ),
+          ],
+          [
+            t("Emportez-la", "Take it away"),
+            t(
+              "Un seul fichier C, celui que cette page fait voler dans votre navigateur.",
+              "A single C file, the one that this page flies in your browser.",
+            ),
+          ],
+        ],
+      },
+    ],
+    next: {
+      title: t("À vous", "Your turn"),
+      text: t(
+        "C’est un jeu : sa physique est simplifiée, et ce n’est pas la maquette d’un vrai véhicule.",
+        "This is a game: its physics is simplified, and it is not a model of a real vehicle.",
+      ),
+      links: [
+        [
+          t("Suivre le tutoriel", "Follow the tutorial"),
+          at("manual", "&page=tutorials/catch-a-booster"),
+        ],
+        [
+          t("Télécharger PPOStudio", "Download PPOStudio"),
+          at("downloads"),
+        ],
+        [t("Le fichier C de l’IA", "The C file of the AI"), "play/booster-best.h"],
+      ],
+    },
+  },
   flight: {
     title: t("Apprendre à atterrir", "Learning to land"),
     eyebrow: "FlightControl3D · PPO",
