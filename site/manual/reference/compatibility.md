@@ -35,7 +35,7 @@ The [public headers](cpp-api.md#public-headers) are the only ones installed. A p
 
 ## From 2.4 to 2.5
 
-Version 2.5.1 corrects only the display of a curve in Studio: from 2.5.0, there is nothing to change and nothing to build again.
+From 2.5.0 to 2.5.1, nothing to change or build again: only a curve in Studio is corrected.
 
 Models, projects, journals and replays of 2.4 are read as before. **Build your projects again**: the learning code is in the library copied in
 each project, and an old one keeps the behaviour of 2.4.
