@@ -16,7 +16,10 @@
     ],
     "LunarLander-v3": [
       "LunarLander",
-      t("Poser un module lunaire", "Land a lunar module"),
+      t(
+        "Alunir (réussi dès 200)",
+        "Land on the Moon (solved: 200)",
+      ),
     ],
     "HalfCheetah-v4": [
       "HalfCheetah",
@@ -81,9 +84,19 @@
       line.children[2].textContent = number(value);
     }
   }
+  const key = part.querySelector(".key");
+  for (const [mark, meaning] of [
+    ["s", t("un entraînement", "one training")],
+    ["em", t("la moyenne", "the mean")],
+    ["u", t("la marge à 95\u00a0%", "the 95% margin")],
+  ]) {
+    const item = key.appendChild(document.createElement("li"));
+    item.innerHTML = `<i aria-hidden=true><${mark}></${mark}></i>`;
+    item.append(meaning);
+  }
   part.querySelector(".measured").textContent = t(
-    `PPOStudio ${data.version}. Un point : un entraînement complet, parti de zéro. Le trait vertical est la moyenne ; la bande montre où se trouve sans doute la vraie moyenne (marge à 95 %). L’échelle part du score d’une IA qui agit au hasard, et plus à droite, c’est mieux. « Pas d’écart démontré » ne veut pas dire « égal » : les deux scores sont trop proches, ou trop variables, pour conclure. Deux bandes peuvent se chevaucher un peu alors que l’écart est démontré : le test porte sur l’écart lui-même. LunarLander est réussi à partir de 200 ; son score publié vient d’un seul entraînement, sur la version précédente du jeu.`,
-    `PPOStudio ${data.version}. A dot: one complete training, from nothing. The vertical line is the mean; the band shows where the true mean probably lies (95% margin). The scale starts at the score of random actions, and further right is better. “No proven difference” does not mean “equal”: the two scores are too close, or vary too much, to conclude. Two bands can overlap slightly and the gap still be proven: the test looks at the gap itself. LunarLander is solved from 200; its published score comes from a single training, on the previous version of the game.`,
+    `PPOStudio ${data.version}. Plus à droite, c’est mieux. « Pas d’écart démontré » ne veut pas dire « égal ».`,
+    `PPOStudio ${data.version}. Further right is better. “No proven difference” does not mean “equal”.`,
   );
   if (data.run) {
     const proof = part.querySelector(".proof-run");

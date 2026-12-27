@@ -32,8 +32,9 @@ We copy the published scores. We do not run the other libraries ourselves.
    say that the two are equal: with three published trainings, only a large gap can be proven. With six comparisons, one small gap can also appear by chance: read a single "above" with care. LunarLander has a reference
    made of one training, which gives no verdict: we count the agents that reach 200, the score at which the task is solved.
 
-On the chart, each dot is one training. The line is the mean, and the band is its 95 % interval (Student), from the deviation
-between the trainings.
+On the chart, each thin mark is one training. The white line is the mean, and the band is its 95 % interval (Student), from the
+deviation between the trainings. The scale starts at the score of random actions. Two bands can overlap a little while the gap
+is proven: the test looks at the gap itself.
 
 The benchmark runs on GitHub for each new version, with the packages that you download, and publishes its scores
 whatever they are. A score below its reference turns the run red.
