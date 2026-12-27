@@ -392,6 +392,11 @@ turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.3.0",
+    "Un nouveau réglage pour DQN, loss : à essayer quand les valeurs s’envolent et que l’IA n’apprend pas. Studio donne aussi de meilleurs conseils pour DQN.",
+    "A new setting for DQN, loss: try it when the values run away and the AI does not learn. Studio also gives better advice for DQN.",
+  ],
+  [
     "2.2.0",
     "Images et vidéos sur un processeur ordinaire, calcul plus rapide pour tous les algorithmes, et un troisième algorithme : DQN. Nouvel exemple : Convoyeur, une IA qui trie des pièces filmées.",
     "Images and video on an ordinary processor, faster computation for every algorithm, and a third algorithm: DQN. New example: Conveyor, an AI that sorts filmed parts.",

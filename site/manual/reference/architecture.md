@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Reference
 
-What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.2.
+What the pieces of PPOStudio are, how they talk to each other, and where your code goes. For developers who connect a program or extend PPOStudio. It describes version 2.3.
 
 - [The whole picture](#the-whole-picture)
 - [Entry points](#entry-points)
