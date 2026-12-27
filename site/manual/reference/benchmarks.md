@@ -68,6 +68,27 @@ the networks are those that CleanRL and the SB3 Zoo publish, with these differen
 A benchmark on seven small tasks says that the learning works as it should. It says nothing about your project: measure
 that with an [exam](cli.md).
 
+## The audit before each version
+
+From version 2.3.1, each version is audited just before it is published, on the 64-bit SDK for Linux that you download. When a check fails, the
+version is not published. The results are on the [home page](../../index.html#audit), and every number is in [quality.json](../../quality.json).
+
+| Check | What must be true |
+|---|---|
+| Stable-Baselines3 | From the same weights and the same steps, PPO and DQN change the weights as the unmodified code of [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) does |
+| PyTorch | The same for the network blocks, the memories, the variants of DQN and MAPPO, against formulas written apart with PyTorch |
+| Mistakes on purpose | Four known mistakes, put in the reference, are seen. A comparison that cannot fail proves nothing |
+| Exported C | It compiles without a warning, and takes the same decisions as the network |
+| Same seed | The same model to the last bit, with any number of threads, with or without AVX |
+| Altered model | `train`, `eval`, `play` and `export` refuse a model changed after its save |
+| Killed trainings | A training killed while it saves goes on from its last save |
+| Damaged files | A damaged file is refused, without a crash or an endless run |
+| Memory | A long training does not take more and more memory |
+
+"The same" means a gap below one ten-thousandth of the update: rounding leaves about two millionths.
+
+The audit does not open the Studio, and does not run on Windows, where the packages are only tried. It is our own audit, with known references: **it is not a certification**.
+
 ## MISRA C: the exported agent
 
 The C that PPOStudio exports is checked against MISRA C:2012 with cppcheck, with three deviations, each explained in

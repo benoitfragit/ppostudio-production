@@ -47,6 +47,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     for mark in page.locator('.score i > *').evaluate_all('all => all.map(e => { const m = e.getBoundingClientRect(), i = e.parentNode.getBoundingClientRect(); return [m.left - i.left, i.right - m.right, m.width] })'):
                         assert min(mark[:2]) > -4 and mark[2] > 0, mark
                     assert page.locator('.score').first.locator('strong').first.inner_text().strip()
+                    # The audit shows when the version has passed one, and only then.
+                    for audit in (dict(schema=1, version='', passed=False, checks={}), stub.audit()):
+                        page.route('**/quality.json*', lambda route, _, audit=audit: route.fulfill(json=audit))
+                        page.reload()
+                        page.locator('#audit[data-state=ready]').wait_for(state='attached')
+                        assert page.locator('#audit').is_visible() == audit['passed']
+                        page.unroute('**/quality.json*')
+                    assert page.locator('#audit .norms > div').count() == 6
+                    assert stub.VERSION in page.locator('#audit .lead').inner_text()
+                    assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
                 if name == 'models':
                     # Every example is timed, and so is the slow simulation.
                     page.locator('main[data-state=ready]').wait_for()

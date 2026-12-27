@@ -19,4 +19,6 @@ The link is always built from the production repository, tag v plus version and 
 
 Each archive holds one folder with its own name minus the extension: the start instructions of the download page rely on it.
 
+site/quality.json holds the audit of that version (schema 1: version, passed, checks). The same workflow writes it just before the catalog, and publishes neither when a check fails. Never write it by hand. The home page shows its section only when `passed` is true.
+
 Run `node tests/downloads.test.cjs` before deployment. Review checksums independently. This catalog is not a signature. The browser comparison uses Web Crypto with a 256 MiB limit to bound memory. Test data stays in tests/stub.py, outside the published site.
