@@ -337,6 +337,19 @@ function guide(grid, page, kind, title, text) {
 function guides(grid) {
   guide(
     grid,
+    "catch-a-booster",
+    t(
+      "Booster  ·  C++ + Studio · PPO  ·  guide complet",
+      "Booster  ·  C++ + Studio · PPO  ·  complete guide",
+    ),
+    t("Rattraper un booster en plein vol", "Catch a booster in mid-air"),
+    t(
+      "Il tombe à plat, se redresse, freine, et finit entre les bras d’une tour. Dessinez son réseau à la souris et entraînez-le en moins d’une minute.",
+      "It falls flat, turns upright, brakes, and ends between the arms of a tower. Draw its network with the mouse and train it in less than a minute.",
+    ),
+  );
+  guide(
+    grid,
     "sort-parts",
     t(
       "Convoyeur  ·  C++ · DQN  ·  guide en anglais",

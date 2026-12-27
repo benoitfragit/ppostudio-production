@@ -218,7 +218,7 @@
     );
   }
   // The advanced demonstrations are examples with a page of their own.
-  const place = ["flight", "cloudbreak"].includes(page) ? "example" : page;
+  const place = ["booster", "flight", "cloudbreak"].includes(page) ? "example" : page;
   function update() {
     open(false);
     const query = new URLSearchParams(location.search);

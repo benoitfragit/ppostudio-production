@@ -55,7 +55,7 @@ function wall() {
         "Des petits projets complets, à copier puis à modifier.",
         "Small complete projects, to copy and then change.",
       ),
-      ["storm", "lander", "starbot", "starteam", "walker"],
+      ["booster", "storm", "lander", "starbot", "starteam", "walker"],
     ],
     [
       t("Brancher un jeu Python", "Plug in a Python game"),
@@ -242,8 +242,8 @@ function drawing(id, it) {
     part,
     "div",
     t(
-      `✓ Dessiné à la souris dans Studio ${id === "storm" ? "2.0.2" : "2.0.1"}, puis comparé : identique au réseau de l’exemple.`,
-      `✓ Drawn with the mouse in Studio ${id === "storm" ? "2.0.2" : "2.0.1"}, then compared: identical to the network of the example.`,
+      `✓ Dessiné à la souris dans Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, puis comparé : identique au réseau de l’exemple.`,
+      `✓ Drawn with the mouse in Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, then compared: identical to the network of the example.`,
     ),
     "proof",
   );
@@ -443,6 +443,16 @@ function atHome(id, it) {
       at("learn", "#lesson/" + id),
       "outline",
     );
+  if (it.manual)
+    link(
+      node(run, "div", "", "actions"),
+      t(
+        "Bloqué ? Le tutoriel explique chaque étape",
+        "Stuck? The tutorial explains every step",
+      ),
+      at("manual", "&page=tutorials/" + it.manual),
+      "outline",
+    );
 }
 async function page(id) {
   const it = examples[id];
@@ -493,6 +503,13 @@ async function page(id) {
   });
 
   if (id === "storm") playStorm();
+  if (it.live)
+    link(
+      node(root, "div", "", "actions"),
+      t("Pilotez-le dans votre navigateur", "Fly it in your browser"),
+      at(it.live),
+      "cta",
+    );
   drawing(id, it);
   const learns = node(root, "section", "", "topic");
   learns.id = "curve";

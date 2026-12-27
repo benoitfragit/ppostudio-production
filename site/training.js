@@ -1,7 +1,13 @@
 "use strict";
 // The learning curve of a game, with its measures, on the page of the example, in its tutorial and in the advanced demos.
-// models.json holds the eleven examples, curves-advanced.json the larger demos.
+// models.json holds the twelve examples, curves-advanced.json the larger demos.
+// The version that measured each example.
+const measuredWith = { storm: "2.0.2", booster: "2.5.0" };
 const curveNotes = {
+  booster: [
+    "Chaque point est un examen de 256 vols entiers. Elle s’entraîne d’abord sur les derniers mètres : au début, la courbe reste donc à zéro. Un creux au milieu de l’entraînement est normal, et PPOStudio garde le meilleur moment sous le nom BEST.",
+    "Each point is an exam of 256 whole flights. It trains on the last metres first, so the curve stays at zero at the beginning. A dip in the middle of a training is normal, and PPOStudio keeps the best moment as BEST.",
+  ],
   starbot: [
     "La porte rétrécit à chaque exercice réussi. La courbe redescend alors un peu, puis remonte : c’est normal.",
     "The door gets narrower after each exercise passed. The curve then goes down a little and climbs again: this is normal.",
@@ -63,8 +69,8 @@ async function trainingCurve(parent, id) {
       (advanced
         ? ""
         : curveText(
-            `Mesuré avec PPOStudio ${id === "storm" ? "2.0.2" : "2.0.1"}. Plus la courbe monte, mieux l’IA joue. `,
-            `Measured with PPOStudio ${id === "storm" ? "2.0.2" : "2.0.1"}. The higher the curve, the better the AI plays. `,
+            `Mesuré avec PPOStudio ${measuredWith[id] || "2.0.1"}. Plus la courbe monte, mieux l’IA joue. `,
+            `Measured with PPOStudio ${measuredWith[id] || "2.0.1"}. The higher the curve, the better the AI plays. `,
           )) + (note ? curveText(...note) : ""),
     );
   } catch {

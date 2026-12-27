@@ -47,6 +47,16 @@
         {
           "@context": "https://schema.org",
           "@type": "VideoObject",
+          "name": "PPOStudio: a booster caught in mid-air by an AI",
+          "description": "In a simulation, a booster falls flat, turns upright, brakes and stops between the arms of a tower. One neural network, trained in PPOStudio, flies it all.",
+          "thumbnailUrl": "https://benoitfragit.github.io/ppostudio-production/replays/booster.jpg",
+          "contentUrl": "https://benoitfragit.github.io/ppostudio-production/replays/booster.mp4",
+          "uploadDate": "2026-12-27T20:00:00+01:00",
+          "duration": "PT19S"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
           "name": "PPOStudio: a robot before and after its training",
           "description": "The same two-legged robot falls at once before its training, and runs after a few minutes of reinforcement learning in PPOStudio.",
           "thumbnailUrl": "https://benoitfragit.github.io/ppostudio-production/replays/before-after.jpg",
@@ -58,7 +68,7 @@
     </script>
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="replays/before-after.jpg" as="image" />
+    <link rel="preload" href="replays/booster.jpg" as="image" />
     <link rel="stylesheet" href="style.css" />
     <script src="fresh.js"></script>
     <script defer src="seo.js"></script>
@@ -183,10 +193,29 @@
         <button class="films" hidden></button>
         <div class="field" id="advanced">
           <h3 data-en="In aeronautics">Dans l’aéronautique</h3>
-          <p data-en="Fly an aircraft, then fly as a team.">
-            Piloter un avion, puis voler en équipe.
+          <p data-en="Catch a booster, land an aircraft, fly as a team.">
+            Rattraper un booster, poser un avion, voler en équipe.
           </p>
           <div class="showroom">
+            <a class="first" href="booster.html"
+              ><video
+                muted
+                loop
+                playsinline
+                preload="none"
+                data-poster="replays/booster.jpg"
+              >
+                <source src="replays/booster.webm" type="video/webm" />
+                <source src="replays/booster.mp4" type="video/mp4" /></video
+              ><strong data-en="It brings a booster back into the arms of a tower"
+                >Elle ramène un booster entre les bras d’une tour</strong
+              ><span
+                data-en="It learned in 18 seconds. Watch it live in 3D, take the controls, then build it yourself with the tutorial."
+                >Elle a appris en 18 secondes. Regardez-la en direct et en 3D, prenez les commandes, puis refaites-la avec le tutoriel.</span
+              ><u data-en="Fly it in your browser"
+                >Le piloter dans votre navigateur</u
+              ></a
+            >
             <a href="flight.html"
               ><video
                 muted

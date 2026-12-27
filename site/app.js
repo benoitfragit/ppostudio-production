@@ -156,14 +156,27 @@ const demos = [
     ),
   ],
 ];
-// The home page opens on the same robot, before and after its training.
+// The home page opens on the booster, then on the same robot before and after its training.
 const opening = [
-  "before-after",
-  "Walker",
-  t(
-    "Le même robot, avant et après son entraînement",
-    "The same robot, before and after its training",
-  ),
+  [
+    "booster",
+    "Booster",
+    t(
+      "Rattrapé en plein vol par une IA entraînée en 18 secondes.",
+      "Caught in mid-air by an AI trained in 18 seconds.",
+    ),
+    "booster.html",
+    t("Pilotez-le dans votre navigateur", "Fly it in your browser"),
+  ],
+  [
+    "before-after",
+    "Walker",
+    t(
+      "Le même robot, avant et après son entraînement",
+      "The same robot, before and after its training",
+    ),
+  ],
+  ...demos.slice(1),
 ];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const modal = $("#replay");
@@ -185,6 +198,7 @@ function player(target) {
     "Après quelques minutes",
     "After a few minutes",
   );
+  const list = target === "#featured" ? opening : demos;
   let index = 0,
     visible = false,
     wanted = false;
@@ -261,10 +275,9 @@ function player(target) {
     video.currentTime = +slider.value;
   };
   function load(i, autoplay) {
-    index = (i + demos.length) % demos.length;
-    const split = target === "#featured" && index === 0;
-    const [file, name, caption] = split ? opening : demos[index];
-    sides.hidden = !split;
+    index = (i + list.length) % list.length;
+    const [file, name, caption, page, invitation] = list[index];
+    sides.hidden = file !== "before-after";
     const fallback = get(".fallback");
     fallback.hidden = true;
     const type = video.canPlayType("video/webm") ? ".webm" : ".mp4";
@@ -277,8 +290,14 @@ function player(target) {
     video.src = "replays/" + file + type;
     video.setAttribute("aria-label", name + " · " + caption);
     get("strong").textContent = name;
-    get(".deckhead span").textContent = index + 1 + " / " + demos.length;
+    get(".deckhead span").textContent = index + 1 + " / " + list.length;
     get(".legend").textContent = caption;
+    if (page) {
+      const go = document.createElement("a");
+      go.href = page + "?lang=" + document.documentElement.lang;
+      go.textContent = invitation;
+      get(".legend").append(" ", go);
+    }
     wanted = autoplay;
     refresh();
     sync();

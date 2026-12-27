@@ -23,7 +23,7 @@ def head(page):
 errors = []
 with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() as pw:
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    browser = pw.chromium.launch(executable_path=os.getenv('BROWSER_BIN'))
+    browser = pw.chromium.launch(executable_path=os.getenv('BROWSER_BIN'), args=['--enable-unsafe-swiftshader'])
     page = browser.new_page()
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -32,7 +32,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'start', 'studio', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
+            for name in ('index', 'downloads', 'start', 'studio', 'booster', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -67,10 +67,17 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert 'NaN' not in page.inner_text('#timings') and 'undefined' not in page.inner_text('#timings')
                     page.goto(f'{root}models.html?lang={lang}#export')
                     page.wait_for_function('document.querySelector("#export") && Math.abs(document.querySelector("#export").getBoundingClientRect().top) < 200')
-                if name in ('flight', 'cloudbreak'):
+                if name in ('booster', 'flight', 'cloudbreak'):
                     page.locator('.training svg').first.wait_for()
                     count = 2 if name == 'cloudbreak' else 1
                     assert page.locator('.training svg').count() == page.locator('.bench video').count() == count
+                if name == 'booster':
+                    # The trained pilot flies in 3D, then the visitor.
+                    page.locator('.sky.ready').wait_for(timeout=60000)
+                    page.wait_for_function('parseInt(document.querySelector(".sky-data dd").textContent) < 900')
+                    page.locator('.sky-you').click()
+                    assert page.locator('.sky-keys').is_visible() and page.locator('.sky-you').get_attribute('aria-pressed') == 'true'
+                    page.locator('.sky-pause').click()
                 if name in ('start', 'studio', 'flight', 'cloudbreak'):
                     films = page.locator('.scene .film video')
                     assert films.count() == page.locator('.scene').count() >= 2
@@ -109,7 +116,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.wait_for_function('document.querySelector(".arcade .keys b").textContent === "1 / 1"')
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.wall a').count() == 16
+                    assert page.locator('.wall a').count() == 17
                     guides = page.locator('.wall a[href^="manual.html"]').evaluate_all('a => a.map(e => e.search.split("page=")[1])')
                     assert guides == ['tutorials/sort-parts', 'tutorials/four-tanks']
                     for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
@@ -139,6 +146,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.keyboard.up('ArrowLeft')
                 if name == 'index':
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
+                    assert page.inner_text('#featured strong') == 'Booster'
+                    assert page.locator('#featured .legend a').get_attribute('href').startswith('booster.html')
+                    page.locator('#featured .next').click()
                     assert page.locator('#featured .sides').is_visible()
                     page.locator('#featured .next').click()
                     assert not page.locator('#featured .sides').is_visible()
@@ -154,7 +164,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('.history div').count() >= 10
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
-                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [2, 3, 2, 6]
+                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 3, 2, 6]
                     for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.dataset.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name
@@ -201,7 +211,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 10
+            assert page.locator('.card').count() == 11
             assert page.locator('.card.scratch').get_attribute('href').endswith('page=tutorials/from-scratch')
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')
@@ -442,4 +452,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     browser.close()
     server.shutdown()
 assert not errors, errors
-print('Eleven pages, the fourteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')
+print('Twelve pages, the fifteen examples, the complete guides, two locales, four widths, 16 packages, empty catalog, gallery, history and file checks passed.')

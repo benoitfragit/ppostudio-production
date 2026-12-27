@@ -23,6 +23,7 @@ const sections = [
         "from-scratch-team",
         t("Partir de zéro, en équipe", "From scratch, a team"),
       ],
+      ["catch-a-booster", t("Rattraper un booster", "Catch a booster")],
       ["storm-lstm", t("Donner une mémoire : le LSTM", "Give a memory: LSTM")],
       ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
       [
@@ -91,6 +92,7 @@ const translated = [
   "guides/algorithms",
   "tutorials/four-tanks",
   "tutorials/copy-a-controller",
+  "tutorials/catch-a-booster",
 ];
 const main = document.querySelector("main");
 const at = (page, hash = "") =>
@@ -127,7 +129,7 @@ function resolve(href, page) {
   if (path === "manual/README.md") return at("");
   if (path.startsWith("manual/") && path.endsWith(".md"))
     return at(path.slice(7, -3), url.hash);
-  const example = path.match(/^examples\/(.+)$/);
+  const example = path.match(/^examples\/((?!.*\.zip$).+)$/);
   if (example) return "learn.html?lang=" + lang + "#example/" + example[1];
   return path.endsWith(".html")
     ? path + "?lang=" + lang + url.search.replace("?", "&") + url.hash
@@ -170,7 +172,15 @@ async function read(page) {
   const answer = await fetch(file, { cache: "no-cache" });
   if (!answer.ok) throw new Error(page + ": " + answer.status);
   const source = await answer.text();
-  const text = (french ? t(source) : source)
+  // The spaces of French are for its sentences, not for the code.
+  const text = (
+    french
+      ? source
+          .split(/(```[\s\S]*?```)/)
+          .map((part, i) => (i % 2 ? part : t(part)))
+          .join("")
+      : source
+  )
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/^\[Documentation\]\(\.\.\/README\.md\) › .*$/m, "");
   main.className = "reading";

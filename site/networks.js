@@ -14,6 +14,24 @@ const networks = {
       [14.1, "Value", "value", [], ["trunk → in"]],
     ],
   },
+  booster: {
+    actor: [
+      [0.4, "Input", "position", ["Group observation.position"], []],
+      [2.6, "Input", "speed", ["Group observation.speed"], []],
+      [4.8, "Input", "body", ["Group observation.body"], []],
+      [6.9, "Concat", "features", [], ["position → in1", "speed → in2", "body → in3"]],
+      [9.7, "MLP", "trunk", ["Layers 2", "Width 64", "Activation relu"], ["features → in"]],
+      [13.2, "Categorical head", "commands", [], ["trunk → in"]],
+    ],
+    critic: [
+      [15.8, "Input", "position", ["Group observation.position"], []],
+      [17.8, "Input", "speed", ["Group observation.speed"], []],
+      [19.9, "Input", "body", ["Group observation.body"], []],
+      [22.1, "Concat", "features", [], ["position → in1", "speed → in2", "body → in3"]],
+      [24.8, "MLP", "trunk", ["Layers 2", "Width 64", "Activation relu"], ["features → in"]],
+      [28.3, "Value", "value", [], ["trunk → in"]],
+    ],
+  },
   starbot: {
     actor: [
       [0.4, "Input", "robot", ["Group observation.robot"], []],

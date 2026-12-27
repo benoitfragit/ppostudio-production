@@ -275,6 +275,16 @@ small {
   color: var(--muted);
   font-size: 15px;
 }
+.legend a {
+  display: inline-block;
+  padding: 6px 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.legend a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .fallback {
   display: block;
   padding-top: 12px;
@@ -469,6 +479,12 @@ small {
 .showroom a:hover u {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.showroom .first {
+  grid-column: 1 / -1;
+}
+.showroom .first strong {
+  font-size: 22px;
 }
 @media (min-width: 761px) {
   .showroom.wide {
