@@ -118,9 +118,9 @@ def build(folder, sdk):
 
 
 def project(name, sdk, work):
-    """The files that the visitor downloads. Conveyor has no archive of its own, and Pong comes built: both are in the SDK."""
+    """The files that the visitor downloads. Conveyor and Tanks have no archive of their own, and Pong comes built: they are in the SDK."""
     folder = work / name
-    if name in ("conveyor", "pong"):
+    if name in ("conveyor", "pong", "tanks"):
         shutil.copytree(sdk / "share/PPOStudio/examples" / name, folder)
     else:
         with zipfile.ZipFile(ROOT / f"site/examples/{name}.zip") as archive:
@@ -200,7 +200,7 @@ def main():
     parser.add_argument("--out", required=True, type=pathlib.Path, help="the results, in JSON")
     # The number of updates of each example is the one of its film on the website.
     lengths = {name: row["updates"] for name, row in json.loads((ROOT / "site/models.json").read_text(encoding="utf-8")).items()}
-    lengths["conveyor"] = 60
+    lengths.update(conveyor=60, tanks=100)
     parser.add_argument("--examples", nargs="+", choices=lengths, default=list(lengths), metavar="NAME")
     parser.add_argument("--repeat", type=int, default=3, help="trainings of each example")
     parser.add_argument("--run", default="", help="the address of the run that measures")
@@ -214,8 +214,8 @@ def main():
         work = pathlib.Path(temporary)
         for name in options.examples:
             folder = project(name, sdk, work)
-            # Conveyor takes minutes, not seconds: once is enough.
-            runs = [train(name, folder, lengths[name], run) for _ in range(1 if name == "conveyor" else options.repeat)]
+            # Conveyor and Tanks take minutes, not seconds: once is enough.
+            runs = [train(name, folder, lengths[name], run) for _ in range(1 if name in ("conveyor", "tanks") else options.repeat)]
             seconds = statistics.median(seconds for seconds, _ in runs)
             result["examples"][name] = {"updates": lengths[name], "steps": runs[0][1], "seconds": round(seconds, 2),
                                         "runs": [round(seconds, 2) for seconds, _ in runs], **decision(folder, run)}
