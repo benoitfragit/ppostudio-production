@@ -91,7 +91,7 @@ hash of it: a library built from another `task.json` is refused ("rebuild the li
 | `observation` | groups, in order. A group has `fields` (names) or `size` (a count), or is a `set` with `capacity`, `fields` (or `features`) and `mask` (`"none"`, `"last"`, a field name or index). Optional `normalize` ([Training stability](../guides/training-stability.md#observation-normalization)) |
 | `critic` | groups the centralized critic of a team reads (`size` each); see [MAPPO](../tutorials/mappo-step-by-step.md) |
 | `world` | groups only the viewer and the observers read; the policy never sees them |
-| `actions` | groups with a `head`: `gaussian` (`bounds`, `map`: `clip` or `none`), `bernoulli` (`on_zero`), `categorical` (`categories`, optional `mask`: a plain observation group with one flag per category). `names` or `size`. Optional `active`: `{"brake": {"when": "rollout", "above": 0.5}}` (or `at_most`): an inactive component is not drawn and takes no part in the loss |
+| `actions` | groups with a `head`: `gaussian` (`bounds`, `map`: `clip`, `none` or, since version 2.4, `tanh`), `bernoulli` (`on_zero`), `categorical` (`categories`, optional `mask`: a plain observation group with one flag per category). `names` or `size`. Optional `active`: `{"brake": {"when": "rollout", "above": 0.5}}` (or `at_most`): an inactive component is not drawn and takes no part in the loss |
 | `rewards` | channels, in order: `label`, default `weight` (compiled into a C++ environment library: rebuild after a change, or change it on the Task page of the Studio), `potential` (shaping, see [Training stability](../guides/training-stability.md#potential-based-channel)) |
 | `metrics` | per-episode values the environment reports: `kind` `flag` (gives `<m>.rate` in evaluations) or `number` (gives `<m>.mean`); optional `label`, `unit` |
 | `scenario` | settings a curriculum may change: `type` `float`, `int` (`range`, `default`), `bool`, `enum` (`values`) |
@@ -141,7 +141,8 @@ The actor, the critic, optional `team_critic`, `components`, `observers` and
 | `minimum_log_std`, `maximum_log_std` | -5, 2 | -10 to 2, -10 to 5 | bounds of the log standard deviation |
 | `seed` | 1 | 0 to 4294967295 | seed of the run |
 
-`algorithm` chooses how the agent learns: `ppo` (the default for one agent), `mappo` (the default for a team), or `dqn` since version 2.2. DQN
+`algorithm` chooses how the agent learns: `ppo` (the default for one agent), `mappo` (the default for a team), `dqn` since version 2.2, or `sac` since version 2.4.
+[Which algorithm?](../guides/algorithms.md) helps you choose. DQN
 teaches **one agent** that makes **one choice in a list** (one `categorical` action), with a network without `gru` or `lstm` and without
 running normalisation of the observations. [Sort parts from a video](../tutorials/sort-parts.md#5-dqn-learn-from-the-past) shows it at work. Its settings are in a `dqn`
 section, and those of `ppo` are then ignored:
@@ -161,6 +162,34 @@ section, and those of `ppo` are then ignored:
 | `max_gradient_norm` | 10 | 0 to 100 | bound of the global gradient norm; 0 turns it off |
 | `initial_exploration`, `final_exploration` | 1, 0.05 | 0 to 1 | share of random actions, at the start and at the end |
 | `exploration_updates` | 20 | 1 to 1e7 | updates to go from one to the other |
+| `seed` | 1 | 0 to 4294967295 | seed of the run |
+
+SAC teaches **one agent** that sets **amounts** (`gaussian` actions only), with a network without `gru` or `lstm` and without running
+normalisation of the observations. [Hold the levels of four tanks](../tutorials/four-tanks.md) shows it at work. It asks three things of a
+project, and Studio sets them up with its **Fix** buttons:
+
+- `"map": "tanh"` for every action of `task.json`. The command is then `low + (high - low) × (tanh(value) + 1) / 2`: it reaches the bounds smoothly;
+- a critic of `network.json` that reads the action: `{ "type": "input", "from": "action" }`, or `"action.<group>"`;
+- a `gaussian_head` with `"log_std": "state"`, `"log_std_min": -20` and `"log_std_max": 2`.
+
+Its settings are in a `sac` section:
+
+| Key | Default | Range | Meaning |
+|---|---|---|---|
+| `gamma` | 0.99 | 0 to 1 | discount of future rewards |
+| `rollout_steps` | 256 | 1 to 1048576 | steps added to the replay memory before each update |
+| `environments` | 1 | 1 to 256 | environments stepped together; they share the steps equally |
+| `replay_steps` | 1000000 | 1 to 16777216 | steps kept to learn from. Not written in checkpoints: a resumed training fills it again |
+| `random_steps` | 5000 | 0 to 16777216 | steps played at random before the learning starts |
+| `minibatch` | 256 | 1 to 65536 | steps drawn at random for each gradient step |
+| `gradient_steps` | 256 | 1 to 1048576 | gradient steps per update |
+| `learning_rate` | 3e-4 | 1e-7 to 0.1 | Adam step of the actor |
+| `critic_learning_rate` | 1e-3 | 1e-7 to 0.1 | Adam step of the two critics and of the temperature |
+| `target_rate` | 0.005 | 1e-6 to 1 | share of the way the slow copies of the critics follow at each gradient step |
+| `max_gradient_norm` | 0 (off) | 0 to 100 | bound of the global gradient norm |
+| `temperature` | `automatic` | `fixed`, `automatic` | what the agent is paid for trying different actions: learned, or kept at its initial value |
+| `initial_temperature` | 0.1 | 1e-6 to 100 | its value at the start |
+| `entropy_per_action` | -1 | -10 to 2 | how random the learned temperature keeps each action; lower is more precise |
 | `seed` | 1 | 0 to 4294967295 | seed of the run |
 
 `optimizer`: `adam` is `reference` (default) or `rltools`, with an optional `epsilon`

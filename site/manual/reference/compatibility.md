@@ -33,6 +33,14 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.3 to 2.4
+
+Nothing to change. Models, projects, journals, replays and built environment libraries of 2.3 are read as before. A training gives the
+same bytes, and the C files exported from a model are the same.
+
+A project that uses the algorithm `sac`, `"map": "tanh"` in `task.json` or an input `"from": "action"` in `network.json` needs 2.4.
+Changing the `map` of an action changes its meaning: the models trained before no longer load, and the environment must be built again.
+
 ## From 2.2 to 2.3
 
 Nothing to change. Models, projects, journals, replays and built environment libraries of 2.2 are read as before, and a training gives the

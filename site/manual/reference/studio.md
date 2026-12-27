@@ -223,8 +223,9 @@ Block reference: [Network blocks](blocks.md).
 
 ![The five settings that matter most, then Find good settings and Try a change](../images/studio/studio-settings.png)
 
-This tab edits the learning settings in `training.json`. The first line chooses the **learning algorithm** of a single agent, PPO or DQN; the
-settings below it are those of this algorithm. The rest of this section describes PPO. A status line says whether the values work
+This tab edits the learning settings in `training.json`. The first line chooses the **learning algorithm** of a single agent, PPO, DQN or SAC; the
+settings below it are those of this algorithm. An algorithm that cannot learn the project is greyed out, and says why. When SAC lacks something, each
+problem has a "?" that explains it and a **Fix** button. [Which algorithm?](../guides/algorithms.md) helps you choose. The rest of this section describes PPO. A status line says whether the values work
 together. The five settings that matter most come first (learning rate, horizon, data per update,
 exploration, parallel environments), each with its state ("default", or a Reset link when
 `training.json` sets it). The **?** beside a name says what the setting does. Rates and

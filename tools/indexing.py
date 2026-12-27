@@ -30,8 +30,11 @@ def pages():
         for kit in sorted((SITE / folder).glob('*.json')):
             yield f'{folder}/{kit.name}', both('example.html', '&game=' + kit.stem)
     for guide in sorted((SITE / 'manual').glob('*/*.md')):
+        if guide.name.endswith('.fr.md'):
+            continue
         name = guide.relative_to(SITE / 'manual').with_suffix('').as_posix()
-        yield f'manual/{name}.md', {'en': f'{BASE}manual.html?lang=en&page={name}'}
+        urls = both('manual.html', '&page=' + name)
+        yield f'manual/{name}.md', urls if guide.with_suffix('.fr.md').exists() else {'en': urls['en']}
 
 
 def sitemap():

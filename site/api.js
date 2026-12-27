@@ -102,8 +102,8 @@ const topics = [
       head(t("Comment c’est construit", "How it is built")),
       say(
         t(
-          "En vert, ce que vous écrivez. Le reste est fourni. D’abord les trois façons, puis les programmes et les fichiers, puis un entraînement mené par ppokit-run. PPO, MAPPO et DQN sont les trois méthodes d’apprentissage.",
-          "Green is what you write. The rest is provided. First the three ways, then the programs and the files, then a training run by ppokit-run. PPO, MAPPO and DQN are the three learning methods.",
+          "En vert, ce que vous écrivez. Le reste est fourni. D’abord les trois façons, puis les programmes et les fichiers, puis un entraînement mené par ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre méthodes d’apprentissage.",
+          "Green is what you write. The rest is provided. First the three ways, then the programs and the files, then a training run by ppokit-run. PPO, MAPPO, DQN and SAC are the four learning methods.",
         ),
       ),
       pictures,
@@ -358,8 +358,8 @@ const topics = [
         ),
       head(
         t(
-          "Choisir la méthode : PPO, MAPPO ou DQN",
-          "Choose the method: PPO, MAPPO or DQN",
+          "Choisir la méthode : PPO, MAPPO, DQN ou SAC",
+          "Choose the method: PPO, MAPPO, DQN or SAC",
         ),
       ),
       say(
@@ -392,6 +392,13 @@ const topics = [
           t(
             'Un agent qui fait un seul choix dans une liste. Il garde les pas passés et y réapprend : utile quand un pas coûte cher à simuler. Sans mémoire (gru, lstm) ni "normalize": "running".',
             'One agent that makes a single choice in a list. It keeps past steps and learns from them again: useful when a step is slow to simulate. Without memory (gru, lstm) or "normalize": "running".',
+          ),
+        ],
+        [
+          "SAC",
+          t(
+            "Un agent qui règle des quantités : une tension, une vitesse, une vanne. Il garde aussi les pas passés : utile quand un pas est lent ou cher. Studio prépare le projet pour lui.",
+            "One agent that sets amounts: a voltage, a speed, a valve. It keeps past steps too: useful when a step is slow or dear. Studio prepares the project for it.",
           ),
         ],
       ]),
@@ -1296,8 +1303,8 @@ function pictures(section) {
       "ways",
       400,
       t(
-        "Une classe C++ ou un fichier Python échange avec ppokit-run, qui mène la boucle, entraîne et fait passer les examens. Votre propre boucle appelle directement le moteur d’apprentissage. Le moteur est le même dans les trois cas : PPO, MAPPO ou DQN.",
-        "A C++ class or a Python file talks with ppokit-run, which runs the loop, trains and holds the exams. Your own loop calls the learning engine directly. The engine is the same in the three cases: PPO, MAPPO or DQN.",
+        "Une classe C++ ou un fichier Python échange avec ppokit-run, qui mène la boucle, entraîne et fait passer les examens. Votre propre boucle appelle directement le moteur d’apprentissage. Le moteur est le même dans les trois cas : PPO, MAPPO, DQN ou SAC.",
+        "A C++ class or a Python file talks with ppokit-run, which runs the loop, trains and holds the exams. Your own loop calls the learning engine directly. The engine is the same in the three cases: PPO, MAPPO, DQN or SAC.",
       ),
     ],
     [
