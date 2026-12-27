@@ -392,8 +392,8 @@ turn();
 const versions = [
   [
     "2.5.1",
-    "Une correction dans Studio : la courbe des points par épisode s’affiche de nouveau quand une mise à jour ne termine aucun épisode. Rien à recompiler si vous venez de la 2.5.0.",
-    "A correction in Studio: the curve of the points per episode is back when an update ends no episode. Nothing to build again if you come from 2.5.0.",
+    "Studio : la courbe « Return per episode » n’est plus vide quand une mise à jour ne termine aucun épisode.",
+    "Studio: the “Return per episode” curve is no longer empty when an update ends no episode.",
   ],
   [
     "2.5.0",
