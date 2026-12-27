@@ -1,24 +1,25 @@
 {
  "schema": 1,
- "version": "2.3.1",
+ "version": "2.4.0",
  "date": "2026-12-27",
  "passed": true,
  "checks": {
   "reference:Stable-Baselines3": {
    "passed": true,
-   "comparisons": 3,
-   "largest_distance": 2.330307106036956e-06,
+   "comparisons": 4,
+   "largest_distance": 7.402143620767249e-06,
    "limit": 0.0001,
    "distances": {
-    "PPO, continuous actions": 2.330307106036956e-06,
-    "PPO, a list of choices": 2.0885751565992033e-06,
-    "DQN": 1.9397171169280056e-06
+    "PPO, continuous actions": 2.3774612056652824e-06,
+    "PPO, a list of choices": 2.1166223278319625e-06,
+    "DQN": 1.9397171169280056e-06,
+    "SAC": 7.402143620767249e-06
    }
   },
   "reference:PyTorch": {
    "passed": true,
-   "comparisons": 11,
-   "largest_distance": 2.7206561327923703e-06,
+   "comparisons": 15,
+   "largest_distance": 3.064716789354542e-06,
    "limit": 0.0001,
    "distances": {
     "PPO: mlp, three kinds of actions": 1.8479864250831167e-06,
@@ -26,22 +27,30 @@
     "PPO: dense, layer_norm": 2.7206561327923703e-06,
     "PPO: gru": 2.562248975448213e-06,
     "PPO: lstm": 1.989360710083803e-06,
-    "PPO: entity_encoder, set_attention, masked_pool": 2.0073684214153673e-06,
+    "PPO: entity_encoder, set_attention, masked_pool": 2.007368421390528e-06,
     "DQN: huber loss, simple targets": 1.506369028412915e-06,
     "DQN: huber loss, double targets": 1.4540969624497967e-06,
     "DQN: squared loss, simple targets": 1.700944450388346e-06,
     "DQN: squared loss, double targets": 1.6279392807051186e-06,
+    "SAC: learned temperature, two learning rates": 2.400201250030234e-06,
+    "SAC: fixed temperature": 2.584250767294291e-06,
+    "SAC: limited gradients": 2.3887882489951024e-06,
+    "SAC: two groups of actions, narrow deviations": 3.064716789354542e-06,
     "MAPPO: a team that loses agents": 2.418226717097703e-06
    }
   },
   "mistakes": {
    "passed": true,
-   "mistakes": 4,
-   "seen": 4,
+   "mistakes": 8,
+   "seen": 8,
    "distances": {
     "a cut episode counts as lost": 0.3210896615623377,
     "advantages flow across cut episodes": 0.7220397160250239,
     "another epsilon in Adam": 0.011335090955510168,
+    "SAC: no correction for tanh": 1.5375296045031135,
+    "SAC: one critic instead of two": 0.7035081651337475,
+    "SAC: the temperature taken after its step": 0.11198352931044772,
+    "SAC: a cut episode counts as lost": 0.4090040592104073,
     "lost agents weigh on the advantages": 0.13681020591443352
    }
   },
@@ -64,7 +73,7 @@
   "kills": {
    "passed": true,
    "kills": 120,
-   "updates": 850,
+   "updates": 1016,
    "damaged": []
   },
   "damaged_files": {
@@ -74,9 +83,9 @@
   },
   "memory": {
    "passed": true,
-   "updates": 3540,
-   "early_kilobytes": 9908,
-   "late_kilobytes": 9916
+   "updates": 4590,
+   "early_kilobytes": 10060,
+   "late_kilobytes": 10060
   }
  }
 }
