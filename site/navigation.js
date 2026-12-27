@@ -63,8 +63,14 @@
     [
       "index",
       "#benchmarks",
-      t("Mesures", "Benchmarks"),
+      "Scores",
       t("Face aux scores publiés", "Beside published scores"),
+    ],
+    [
+      "models",
+      "#timings",
+      t("Vitesse", "Speed"),
+      t("Durées d’entraînement et de décision", "Training and decision times"),
     ],
     [
       "index",
