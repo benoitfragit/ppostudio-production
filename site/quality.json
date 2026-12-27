@@ -1,1 +1,83 @@
-{"schema": 1, "version": "", "passed": false, "checks": {}}
+{
+ "schema": 1,
+ "version": "2.3.1",
+ "date": "2026-12-27",
+ "run": "https://github.com/benoitfragit/PpoStudio/actions/runs/52085638668",
+ "passed": true,
+ "checks": {
+  "reference:Stable-Baselines3": {
+   "passed": true,
+   "comparisons": 3,
+   "largest_distance": 2.330307106036956e-06,
+   "limit": 0.0001,
+   "distances": {
+    "PPO, continuous actions": 2.330307106036956e-06,
+    "PPO, a list of choices": 2.0885751565992033e-06,
+    "DQN": 1.9397171169280056e-06
+   }
+  },
+  "reference:PyTorch": {
+   "passed": true,
+   "comparisons": 11,
+   "largest_distance": 2.7206561327923703e-06,
+   "limit": 0.0001,
+   "distances": {
+    "PPO: mlp, three kinds of actions": 1.8479864250831167e-06,
+    "PPO: conv2d, pool2d, dense": 1.582821527071099e-06,
+    "PPO: dense, layer_norm": 2.7206561327923703e-06,
+    "PPO: gru": 2.562248975448213e-06,
+    "PPO: lstm": 1.989360710083803e-06,
+    "PPO: entity_encoder, set_attention, masked_pool": 2.0073684214153673e-06,
+    "DQN: huber loss, simple targets": 1.506369028412915e-06,
+    "DQN: huber loss, double targets": 1.4540969624497967e-06,
+    "DQN: squared loss, simple targets": 1.700944450388346e-06,
+    "DQN: squared loss, double targets": 1.6279392807051186e-06,
+    "MAPPO: a team that loses agents": 2.418226717097703e-06
+   }
+  },
+  "mistakes": {
+   "passed": true,
+   "mistakes": 4,
+   "seen": 4,
+   "distances": {
+    "a cut episode counts as lost": 0.3210896615623377,
+    "advantages flow across cut episodes": 0.7220397160250239,
+    "another epsilon in Adam": 0.011335090955510168,
+    "lost agents weigh on the advantages": 0.13681020591443352
+   }
+  },
+  "export": {
+   "passed": true,
+   "networks": 6,
+   "decisions": 12000,
+   "different": 0
+  },
+  "reproducibility": {
+   "passed": true,
+   "runs": 4,
+   "different": 0
+  },
+  "altered_model": {
+   "passed": true,
+   "commands": 4,
+   "accepted": []
+  },
+  "kills": {
+   "passed": true,
+   "kills": 120,
+   "updates": 850,
+   "damaged": []
+  },
+  "damaged_files": {
+   "passed": true,
+   "files": 3000,
+   "crashes": []
+  },
+  "memory": {
+   "passed": true,
+   "updates": 3540,
+   "early_kilobytes": 9908,
+   "late_kilobytes": 9916
+  }
+ }
+}
