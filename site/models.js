@@ -139,7 +139,7 @@ function gallery(data, speed) {
     pick(it.marks.length - 1);
     link(
       facts,
-      t("Voir comment elle est faite →", "See how it is made →"),
+      t("Voir comment elle est faite", "See how it is made"),
       at("example", "&game=" + id),
     );
     const list = node(card, "dl");

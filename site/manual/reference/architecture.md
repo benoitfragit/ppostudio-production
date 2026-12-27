@@ -16,7 +16,7 @@ What the pieces of PPOStudio are, how they talk to each other, and where your co
 
 ![Studio edits your project and starts ppokit-run. ppokit-run exchanges observations and actions with your program and with the learning engine, sends frames to the viewer, writes the checkpoints and exports the agent as one C file.](../../architecture/whole-en.svg)
 
-Mint is what you write; the rest is provided.
+Red is what you write; the rest is provided.
 
 Three choices explain the rest:
 

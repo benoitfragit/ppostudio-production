@@ -1,8 +1,9 @@
 /* Loaded by every page: the typefaces, the page width, the header and the footer. */
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
   font-weight: 400 700;
+  font-stretch: 100% 125%;
   font-display: swap;
 }
 @font-face {
@@ -12,9 +13,24 @@
   font-display: swap;
 }
 :root {
-  --sans: "Instrument Sans", Arial, Helvetica, sans-serif;
+  --sans: "Archivo", Arial, Helvetica, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --page: min(1200px, 100% - 48px);
+  --page: min(1240px, 100% - 48px);
+  --paper: #fff;
+  --soft: #f3f4f4;
+  --soft-2: #e7e9ea;
+  --panel: var(--paper);
+  --ink: #14171a;
+  --muted: #535a61;
+  --line: #d5d8db;
+  --edge: #868d94;
+  --accent: #bd3008;
+  --accent-deep: #96260a;
+  --good: #14703f;
+  --bad: #a3182c;
+  --code-a: #8a4b00;
+  --code-b: #0b57a4;
+  --code-c: #6d33a8;
 }
 html {
   scroll-padding-top: 88px;
@@ -28,9 +44,9 @@ html {
   position: sticky;
   top: 0;
   z-index: 12;
-  background: #080e17;
+  background: var(--paper);
   min-height: 69px;
-  border-bottom: 1px solid #1d2937;
+  border-bottom: 1px solid var(--line);
   font: 15px/1.4 var(--sans);
 }
 .topbar .nav-inner {
@@ -47,7 +63,7 @@ html {
   align-items: center;
   gap: 9px;
   margin-right: 28px;
-  color: white;
+  color: var(--ink);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -56,7 +72,6 @@ html {
 .topbar .nav-brand b,
 .sitefoot .nav-brand b {
   font-weight: inherit;
-  color: #6af2cd;
 }
 .topbar #menu {
   display: flex;
@@ -73,9 +88,9 @@ html {
   min-height: 44px;
   padding: 0 13px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 2px;
   background: none;
-  color: #c5d2df;
+  color: var(--ink);
   font: 500 15px/1.4 var(--sans);
   text-decoration: none;
   cursor: pointer;
@@ -93,12 +108,12 @@ html {
 .topbar .group > button:hover,
 .topbar .group.open > button,
 .topbar .nav-lang:hover {
-  background: #14202d;
-  color: white;
+  background: var(--soft);
+  color: var(--ink);
 }
 .topbar #menu > a[aria-current],
 .topbar .group.current > button {
-  color: #6af2cd;
+  color: var(--accent);
 }
 .topbar .group {
   position: relative;
@@ -109,38 +124,38 @@ html {
 .topbar .panel a {
   display: block;
   padding: 11px 14px;
-  border-radius: 8px;
-  color: white;
+  border-radius: 2px;
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
 }
 .topbar .panel a span {
   display: block;
-  color: #a9bacb;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 400;
 }
 .topbar .panel a:hover {
-  background: #1a2a39;
+  background: var(--soft-2);
 }
 .topbar .panel a[aria-current] {
-  color: #6af2cd;
+  color: var(--accent);
 }
 .topbar .dl {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding: 11px 17px;
-  border-radius: 8px;
-  background: #6af2cd;
-  color: #08241f;
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--paper);
   font: 600 15px/1.3 var(--sans);
   text-decoration: none;
   white-space: nowrap;
 }
 .topbar .dl:hover {
-  background: #b3ffea;
-  color: #08241f;
+  background: var(--accent-deep);
+  color: var(--paper);
 }
 .topbar .burger {
   display: none;
@@ -153,10 +168,10 @@ html {
     left: 0;
     width: 330px;
     padding: 8px;
-    border: 1px solid #2a3b4d;
-    border-radius: 12px;
-    background: #0f1926;
-    box-shadow: 0 24px 60px #010811cc;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--soft);
+    box-shadow: 0 24px 60px #14171a26;
   }
 }
 /* On a phone and a tablet, one panel shows every group open. */
@@ -180,9 +195,9 @@ html {
     height: 44px;
     margin-right: -10px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 2px;
     background: none;
-    color: #e1ebff;
+    color: var(--ink);
     cursor: pointer;
     padding: 0;
   }
@@ -200,27 +215,27 @@ html {
     padding: 10px 6px 24px;
     overflow: auto;
     overscroll-behavior: contain;
-    background: #0c1520;
-    border-bottom: 1px solid #2a3b4d;
-    box-shadow: 0 30px 50px #010811cc;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 30px 50px #14171a26;
   }
   .topbar #menu > a {
     min-height: 48px;
     padding: 0 14px;
-    color: white;
+    color: var(--ink);
     font-weight: 600;
     font-size: 16px;
   }
   .topbar .group {
     padding-bottom: 10px;
     margin-bottom: 8px;
-    border-bottom: 1px solid #1d2937;
+    border-bottom: 1px solid var(--line);
   }
   .topbar .group > button,
   .topbar .group > button:hover {
     padding: 0 14px;
     background: none;
-    color: #a9bacb;
+    color: var(--muted);
     cursor: default;
   }
   .topbar .group > button::after {
@@ -260,9 +275,9 @@ html {
 }
 .sitefoot {
   margin-top: 112px;
-  border-top: 1px solid #1d2937;
-  background: #0a121c;
-  color: #a9bacb;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
   font: 15px/1.5 var(--sans);
 }
 .sitefoot > div {
@@ -279,7 +294,7 @@ html {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: white;
+  color: var(--ink);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -294,9 +309,9 @@ html {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #dbe4ee;
+  color: var(--ink);
 }
-/* Three thin stripes: blue, white, red. */
+/* Three thin stripes: blue, var(--ink), red. */
 .sitefoot .made i {
   flex: none;
   width: 18px;
@@ -312,18 +327,18 @@ html {
 .sitefoot strong {
   display: block;
   margin-bottom: 8px;
-  color: white;
+  color: var(--ink);
   font-weight: 600;
 }
 .sitefoot a {
   display: block;
   width: fit-content;
   padding: 10px 0;
-  color: #c0cddb;
+  color: var(--ink);
   text-decoration: none;
 }
 .sitefoot a:hover {
-  color: #6af2cd;
+  color: var(--accent);
 }
 .sitefoot .legal {
   display: flex;
@@ -331,7 +346,7 @@ html {
   justify-content: space-between;
   gap: 4px 24px;
   padding: 20px 0 28px;
-  border-top: 1px solid #1d2937;
+  border-top: 1px solid var(--line);
   font-size: 14px;
 }
 @media (max-width: 760px) {
@@ -364,9 +379,9 @@ html {
   min-height: 44px;
   padding: 0 18px;
   border: 0;
-  border-radius: 8px;
-  background: white;
-  color: #08241f;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
   font: 600 15px/1.4 var(--sans);
 }
 .topbar .jump:focus {
@@ -377,6 +392,8 @@ main:focus {
 }
 /* Titles and buttons are the same on every page. */
 main :is(h1, h2, h3) {
+  color: var(--ink);
+  font-stretch: 112%;
   font-weight: 600;
 }
 main :is(.button, .outline, .cta) {
@@ -385,7 +402,7 @@ main :is(.button, .outline, .cta) {
   justify-content: center;
   min-height: 48px;
   padding: 10px 21px;
-  border-radius: 8px;
+  border-radius: 2px;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
@@ -396,13 +413,13 @@ main .big {
   font-size: 17px;
 }
 main .outline:not([aria-pressed="true"]) {
-  border: 1px solid #3a4b5c;
+  border: 1px solid var(--edge);
   background: none;
-  color: white;
+  color: var(--ink);
 }
 main .outline:not([aria-pressed="true"]):hover {
-  border-color: #7f95ab;
-  background: #14202d;
+  border-color: var(--edge);
+  background: var(--soft);
 }
 main .crumb .outline {
   min-height: 44px;

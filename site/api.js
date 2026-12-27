@@ -102,8 +102,8 @@ const topics = [
       head(t("Comment c’est construit", "How it is built")),
       say(
         t(
-          "En vert, ce que vous écrivez. Le reste est fourni. D’abord les trois façons, puis les programmes et les fichiers, puis un entraînement mené par ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre méthodes d’apprentissage.",
-          "Green is what you write. The rest is provided. First the three ways, then the programs and the files, then a training run by ppokit-run. PPO, MAPPO, DQN and SAC are the four learning methods.",
+          "En rouge, ce que vous écrivez. Le reste est fourni. D’abord les trois façons, puis les programmes et les fichiers, puis un entraînement mené par ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre méthodes d’apprentissage.",
+          "Red is what you write. The rest is provided. First the three ways, then the programs and the files, then a training run by ppokit-run. PPO, MAPPO, DQN and SAC are the four learning methods.",
         ),
       ),
       pictures,

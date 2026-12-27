@@ -33,8 +33,8 @@ const showroom = (t, at) => ({
             ],
             link: [
               t(
-                "Voir son réseau construit dans Studio →",
-                "See its network built in Studio →",
+                "Voir son réseau construit dans Studio",
+                "See its network built in Studio",
               ),
               at("example", "&game=flight#build"),
             ],
@@ -256,8 +256,8 @@ const showroom = (t, at) => ({
             ),
             link: [
               t(
-                "Voir son réseau construit dans Studio →",
-                "See its network built in Studio →",
+                "Voir son réseau construit dans Studio",
+                "See its network built in Studio",
               ),
               at("example", "&game=pilot#build"),
             ],
@@ -338,7 +338,7 @@ const showroom = (t, at) => ({
               "The copilot has 30 blocks. Here the branches meet in “features”, then come the decisions.",
             ),
             link: [
-              t("Le construire bloc par bloc →", "Build it block by block →"),
+              t("Le construire bloc par bloc", "Build it block by block"),
               at("example", "&game=copilot#build"),
             ],
             film: "cloudbreak-network",

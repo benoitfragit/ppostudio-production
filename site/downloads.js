@@ -159,9 +159,8 @@ async function start() {
     if (!chosen) return;
     const windows = chosen.os === "windows";
     const folder = chosen.file.replace(/\.(zip|tar\.gz)$/, "");
-    function step(title, html, art) {
+    function step(title, html) {
       const li = add(list, "li");
-      add(li, "div", "", "art").innerHTML = art;
       add(li, "h3", title);
       add(li, "p").innerHTML = html;
     }
@@ -176,13 +175,11 @@ async function start() {
             "Avec les lignes ci-dessous. Ubuntu 22.04, Debian 12 ou plus récent.",
             "With the lines below. Ubuntu 22.04, Debian 12 or newer.",
           ),
-      '<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40V10h15l5 6h28v24z"/><path d="M32 22v11m-5-5 5 5 5-5"/></svg>',
     );
     step(
       t("Lancer", "Launch"),
       t("Ouvrez ", "Open ") +
         `<code>${windows ? "bin\\ppokit-studio.exe" : "bin/ppokit-studio"}</code>.`,
-      '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="7" width="48" height="34" rx="4"/><path d="M8 16h48"/><path d="M28 22v13l11-6.5z"/></svg>',
     );
     step(
       t("Regarder", "Watch"),
@@ -190,7 +187,6 @@ async function start() {
         "Cliquez sur <b>Watch an AI learn Pong</b>. Elle apprend en quelques secondes.",
         "Click <b>Watch an AI learn Pong</b>. It learns in a few seconds.",
       ),
-      '<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="4" width="48" height="40" rx="4"/><path d="M26 37h14"/><circle cx="43" cy="14" r="3"/><path d="M40 21v.1M37.5 26v.1M35 31v.1"/></svg>',
     );
     add(
       terminal,

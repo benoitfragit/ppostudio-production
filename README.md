@@ -109,7 +109,8 @@ Keep any additions to the example data under review as public source material.
 Figures are from the corresponding public tutorials for the same version.
 
 navigation.js writes the header and the footer of every page. navigation.css, loaded by every page, also holds the typefaces
-(site/fonts/, SIL Open Font License) and the page width.
+(site/fonts/, SIL Open Font License), the page width and the colours: change a colour there, not in a page.
+The accent is for actions, links and our measures. Corners are square, and a list is preferred to a grid of cards.
 site/404.html is what GitHub Pages shows at an unknown address. The navigation links to `learn.html#tutorials`, `#examples` and `#reference`.
 Each lesson has bilingual instructions and an expected result. The tutorial
 list resumes at the first unchecked step. Completion and command platform
