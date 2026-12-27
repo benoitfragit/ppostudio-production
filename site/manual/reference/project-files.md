@@ -157,6 +157,7 @@ section, and those of `ppo` are then ignored:
 | `learning_rate` | 1e-3 | 1e-7 to 0.1 | Adam step |
 | `target_every` | 500 | 1 to 1e7 | gradient steps between two copies of the network that gives the targets |
 | `double_targets` | `on` | `off`, `on` | Double DQN: less optimistic values |
+| `loss` | `huber` | `huber`, `squared` | what an error costs, since version 2.3. `squared` pushes harder on errors above 1: try it when `action_value_mean` grows without limit and the return stays low |
 | `max_gradient_norm` | 10 | 0 to 100 | bound of the global gradient norm; 0 turns it off |
 | `initial_exploration`, `final_exploration` | 1, 0.05 | 0 to 1 | share of random actions, at the start and at the end |
 | `exploration_updates` | 20 | 1 to 1e7 | updates to go from one to the other |

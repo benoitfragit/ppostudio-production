@@ -14,6 +14,22 @@
         "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
       }
     },
+    "CartPole-v1 DQN": {
+      "environment": "CartPole-v1",
+      "algorithm": "dqn",
+      "observation": 4,
+      "choices": 2,
+      "steps": 500000,
+      "measure": "training",
+      "random": 22.23,
+      "reference": {
+        "name": "CleanRL",
+        "mean": 488.69,
+        "deviation": 16.11,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/dqn/"
+      }
+    },
     "Acrobot-v1": {
       "observation": 6,
       "choices": 3,
@@ -26,6 +42,22 @@
         "deviation": 1.32,
         "seeds": 3,
         "url": "https://docs.cleanrl.dev/rl-algorithms/ppo/"
+      }
+    },
+    "Acrobot-v1 DQN": {
+      "environment": "Acrobot-v1",
+      "algorithm": "dqn",
+      "observation": 6,
+      "choices": 3,
+      "steps": 500000,
+      "measure": "training",
+      "random": -499.78,
+      "reference": {
+        "name": "CleanRL",
+        "mean": -91.54,
+        "deviation": 7.2,
+        "seeds": 3,
+        "url": "https://docs.cleanrl.dev/rl-algorithms/dqn/"
       }
     },
     "LunarLander-v3": {

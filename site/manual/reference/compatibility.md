@@ -33,6 +33,11 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.2 to 2.3
+
+Nothing to change. Models, projects, journals, replays and built environment libraries of 2.2 are read as before, and a training gives the
+same bytes. The new key `loss` of the `dqn` section is optional: a project that uses it needs 2.3.
+
 ## From 2.1 to 2.2
 
 Nothing to change. Models, projects, journals, replays and built environment libraries of 2.1 are read as before. A training started from zero

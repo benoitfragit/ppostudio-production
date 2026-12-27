@@ -35,6 +35,11 @@ MUJOCO = {"rollout_steps": 2048, "environments": 1, "minibatch": 64, "epochs": 1
           "critic_learning_rate": 3e-4, "gamma": 0.99, "lambda": 0.95, "clip": 0.2, "entropy_coefficient": 0.0,
           "max_gradient_norm": 0.5, "value_normalization": "running", "initial_log_std": 0.0}
 
+# The settings of cleanrl/dqn.py: one gradient step every 10 steps, the target network copied every 500 steps, and random
+# actions that go from 100 % to 5 % during the first half of the training. rollout_steps is the smallest unit: 100 steps.
+DQN = {"rollout_steps": 100, "environments": 1, "replay_steps": 10000, "minibatch": 128, "gradient_steps": 10,
+       "learning_rate": 2.5e-4, "gamma": 0.99, "target_every": 50, "double_targets": "off", "loss": "squared",
+       "max_gradient_norm": 0, "initial_exploration": 1.0, "final_exploration": 0.05, "exploration_updates": 2500}
 
 # Three agents, one shared actor, and a critic that sees the team.
 TEAM = {"rollout_steps": 4000, "environments": 4, "minibatch": 600, "epochs": 5, "actor_learning_rate": 7e-4,
@@ -70,6 +75,18 @@ def team_network():
                   ["trunk", "value"]]}
     graph["team_critic"] = {"features": "state", "own": "critic.own", "mean": "critic.team_mean", "max": "critic.team_max",
                             "living_fraction": "critic.living", "team_fraction": "critic.team"}
+    return graph
+
+
+def value_network():
+    """The network of cleanrl/dqn.py: two hidden layers, of 120 and 84, and one value for each choice."""
+    graph = network("categorical_head")
+    graph["actor"] = {
+        "nodes": {"state": {"type": "input", "from": "observation.state"},
+                  "first": {"type": "dense", "width": 120, "activation": "relu"},
+                  "second": {"type": "dense", "width": 84, "activation": "relu"},
+                  "action": {"type": "categorical_head"}},
+        "edges": [["state", "first"], ["first", "second"], ["second", "action"]]}
     return graph
 
 
@@ -114,7 +131,11 @@ def write_project(folder, name, game, seed, network_library, episodes):
         task["agents"] = {"min": team, "max": team}
         task["critic"] = {**{key: {"size": game["observation"]} for key in ("own", "team_mean", "team_max")},
                           "living": {"size": 1}, "team": {"size": 1}}
-    settings = TEAM if team > 1 else MUJOCO if continuous else CLASSIC
+    dqn = game.get("algorithm") == "dqn"
+    settings = DQN if dqn else TEAM if team > 1 else MUJOCO if continuous else CLASSIC
+    settings = dict(settings, seed=seed, **game.get("settings", {}))
+    graph = (value_network() if dqn else team_network() if team > 1
+             else network("gaussian_head" if continuous else "categorical_head"))
     files = {
         "project.json": {
             "schema": "ppokit.project/1", "name": "benchmark",
@@ -122,9 +143,8 @@ def write_project(folder, name, game, seed, network_library, episodes):
                         "evaluate": ["eval", "--project", "{project}"], "inference": ["play", "--project", "{project}"]},
             "libraries": {"environment": "game.py", "network": str(network_library)}},
         "task.json": task,
-        "network.json": team_network() if team > 1 else network("gaussian_head" if continuous else "categorical_head"),
-        "training.json": {"schema": "ppokit.train/1",
-                          "ppo": dict(settings, seed=seed, **game.get("settings", {}))},
+        "network.json": graph,
+        "training.json": {"schema": "ppokit.train/1", **({"algorithm": "dqn", "dqn": settings} if dqn else {"ppo": settings})},
         # Games never seen in the training: the seeds of the trainings start at 1.
         "eval/exam.json": {"schema": "ppokit.eval/1", "suite": "exam", "seeds": {"first": 100001, "count": episodes},
                            "episodes": 1, "policy": "deterministic"},
@@ -137,7 +157,7 @@ def write_project(folder, name, game, seed, network_library, episodes):
         fetch_spread(folder)
         return
     (folder / "game.py").write_text(
-        f"import gymnasium\n\n\ndef make(render_mode=None):\n    return gymnasium.make({name!r}, render_mode=render_mode)\n",
+        f"import gymnasium\n\n\ndef make(render_mode=None):\n    return gymnasium.make({game.get('environment', name)!r}, render_mode=render_mode)\n",
         encoding="utf-8")
 
 
@@ -157,7 +177,7 @@ def train(options, name, game, seed):
             raise RuntimeError(f"{name}, seed {seed}: ppokit-run {arguments[0]} ended with {done.returncode}\n{tail}")
 
     steps = game["steps"]
-    rollout = json.loads((folder / "training.json").read_text(encoding="utf-8"))["ppo"]["rollout_steps"]
+    rollout = json.loads((folder / "training.json").read_text(encoding="utf-8"))[game.get("algorithm", "ppo")]["rollout_steps"]
     start = time.perf_counter()
     call("train", "--project", str(folder), "--updates", str(steps // rollout), "--save-every", "1000", "--threads", "1")
     seconds = time.perf_counter() - start
