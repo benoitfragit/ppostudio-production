@@ -391,6 +391,11 @@ turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.5.1",
+    "Studio : la courbe « Return per episode » n’est plus vide quand une mise à jour ne termine aucun épisode.",
+    "Studio: the “Return per episode” curve is no longer empty when an update ends no episode.",
+  ],
+  [
     "2.5.0",
     "L’IA peut apprendre d’un professeur : elle copie un régulateur, un programme ou une autre IA en quelques secondes, puis continue seule pour le dépasser. Après la mise à jour, recompilez vos projets.",
     "The AI can learn from a teacher: it copies a controller, a program or another AI in a few seconds, then goes on alone to do better. After the update, build your projects again.",
