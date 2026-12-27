@@ -1,195 +1,206 @@
 {
  "schema": "ppostudio.speed/1",
  "version": "2.4.0",
- "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52115955731",
- "processor": "Intel(R) Xeon(R) 6975P-C",
+ "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52121419651",
+ "processor": "AMD EPYC 9V74 80-Core Processor",
  "cores": 4,
  "examples": {
   "walker": {
    "updates": 200,
    "steps": 819200,
-   "seconds": 96.61,
+   "seconds": 111.02,
    "runs": [
-    96.63,
-    96.59,
-    96.61
+    111.02,
+    111.57,
+    110.92
    ],
    "bytes": 23895,
-   "ns": 4858,
-   "ns99": 5322
+   "ns": 6749,
+   "ns99": 8913
   },
   "catch": {
    "updates": 100,
    "steps": 51200,
-   "seconds": 0.54,
+   "seconds": 0.66,
    "runs": [
-    0.54,
-    0.54,
-    0.53
+    0.66,
+    0.71,
+    0.56
    ],
    "bytes": 18188,
-   "ns": 1502,
-   "ns99": 1986
+   "ns": 2018,
+   "ns99": 2774
   },
   "cart": {
    "updates": 100,
    "steps": 102400,
-   "seconds": 1.03,
+   "seconds": 1.25,
    "runs": [
-    1.03,
-    1.04,
-    1.03
+    1.25,
+    1.49,
+    1.24
    ],
    "bytes": 4744,
-   "ns": 1158,
-   "ns99": 1417
+   "ns": 1323,
+   "ns99": 1682
   },
   "lander": {
    "updates": 100,
    "steps": 102400,
-   "seconds": 0.95,
+   "seconds": 1.61,
    "runs": [
-    0.95,
-    0.96,
-    0.95
+    2.41,
+    1.61,
+    1.29
    ],
    "bytes": 5004,
-   "ns": 1291,
-   "ns99": 1558
+   "ns": 1481,
+   "ns99": 1773
   },
   "pong": {
    "updates": 150,
    "steps": 76800,
-   "seconds": 1.06,
+   "seconds": 1.24,
    "runs": [
-    1.07,
-    1.06,
-    1.06
+    1.5,
+    1.24,
+    1.19
    ],
    "bytes": 5392,
-   "ns": 1442,
-   "ns99": 1652
+   "ns": 1792,
+   "ns99": 2093
   },
   "starbot": {
    "updates": 270,
    "steps": 552960,
-   "seconds": 7.44,
+   "seconds": 9.07,
    "runs": [
-    7.43,
-    7.44,
-    7.46
+    9.07,
+    9.54,
+    8.65
    ],
    "bytes": 5524,
-   "ns": 1528,
-   "ns99": 1744
+   "ns": 1889,
+   "ns99": 2194
   },
   "starteam": {
    "updates": 270,
    "steps": 2211840,
-   "seconds": 48.92,
+   "seconds": 52.4,
    "runs": [
-    48.81,
-    48.92,
-    49.06
+    52.48,
+    52.4,
+    52.23
    ],
    "bytes": 6296,
-   "ns": 1670,
-   "ns99": 1914
+   "ns": 2145,
+   "ns99": 2434
   },
   "flappy": {
    "updates": 60,
    "steps": 245760,
-   "seconds": 6.4,
+   "seconds": 8.61,
    "runs": [
-    6.11,
-    6.4,
-    6.72
+    8.93,
+    8.61,
+    8.49
    ],
    "bytes": 20840,
-   "ns": 1896,
-   "ns99": 2417
+   "ns": 3112,
+   "ns99": 3926
   },
   "flappyteam": {
    "updates": 140,
    "steps": 1146880,
-   "seconds": 32.61,
+   "seconds": 43.03,
    "runs": [
-    32.61,
-    33.4,
-    31.01
+    43.17,
+    43.03,
+    42.93
    ],
    "bytes": 21410,
-   "ns": 2050,
-   "ns99": 2480
+   "ns": 3101,
+   "ns99": 3825
   },
   "apex": {
    "updates": 60,
    "steps": 245760,
-   "seconds": 90.09,
+   "seconds": 111.76,
    "runs": [
-    89.68,
-    90.25,
-    90.09
+    111.42,
+    111.76,
+    111.92
    ],
    "bytes": 12512,
-   "ns": 2615,
-   "ns99": 3061
+   "ns": 3580,
+   "ns99": 4136
   },
   "storm": {
    "updates": 40,
    "steps": 655360,
-   "seconds": 15.79,
+   "seconds": 18.97,
    "runs": [
-    15.79,
-    15.82,
-    15.76
+    18.43,
+    18.97,
+    19.07
    ],
    "bytes": 29968,
-   "ns": 5087,
-   "ns99": 6468
+   "ns": 6504,
+   "ns99": 8232
   },
   "conveyor": {
    "updates": 60,
    "steps": 245760,
-   "seconds": 283.05,
+   "seconds": 280.6,
    "runs": [
-    283.05
+    280.6
    ],
    "bytes": 550808,
-   "ns": 305487,
-   "ns99": 376603
+   "ns": 390422,
+   "ns99": 420249
+  },
+  "tanks": {
+   "updates": 100,
+   "steps": 160000,
+   "seconds": 70.38,
+   "runs": [
+    70.38
+   ],
+   "bytes": 73744,
+   "ns": 11465,
+   "ns99": 17315
   }
  },
  "slow": [
   {
    "milliseconds": 1,
    "environments": 1,
-   "per_second": 944.5
+   "per_second": 864.9
   },
   {
    "milliseconds": 1,
    "environments": 4,
-   "per_second": 1853.5
+   "per_second": 2241.1
   },
   {
    "milliseconds": 5,
    "environments": 1,
-   "per_second": 199.6
+   "per_second": 199.3
   },
   {
    "milliseconds": 5,
    "environments": 4,
-   "per_second": 374.1
+   "per_second": 460.8
   },
   {
    "milliseconds": 20,
    "environments": 1,
-   "per_second": 50.2
+   "per_second": 49.9
   },
   {
    "milliseconds": 20,
    "environments": 4,
-   "per_second": 94.0
+   "per_second": 162.8
   }
  ]
 }
