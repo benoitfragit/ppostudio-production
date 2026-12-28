@@ -346,7 +346,7 @@ it promotes keeps that stage beside the training state, and `eval --best` replay
 | Key | Meaning |
 |---|---|
 | `suite` | its name, used by `--suite` and `--until-passed` |
-| `seeds` | a list, or `{"first": 7001, "count": 32}`; keep them apart from training |
+| `seeds` | a list, or `{"first": 7001, "count": 32}`; keep them apart from training. At most 16,777,216 |
 | `episodes` | episodes per seed |
 | `policy` | `deterministic` (the only value) |
 | `gates` | conditions to pass: `">= x"` or `"<= x"` on a metric |

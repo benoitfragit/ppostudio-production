@@ -35,7 +35,8 @@ The [public headers](cpp-api.md#public-headers) are the only ones installed. A p
 
 ## From 2.4 to 2.5
 
-From 2.5.0 to 2.5.1, nothing to change or build again: only a curve in Studio is corrected.
+From 2.5.0 to 2.5.1 and 2.5.2, nothing to change or build again. Since 2.5.2, a damaged file that holds an impossible number is refused, and
+there are limits far above what is used: 1,024 layers in an `mlp` block, 1,048,576 for a width or another size of a block, 16,777,216 seeds in an evaluation.
 
 Models, projects, journals and replays of 2.4 are read as before. **Build your projects again**: the learning code is in the library copied in
 each project, and an old one keeps the behaviour of 2.4.
