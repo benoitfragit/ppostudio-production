@@ -4,7 +4,7 @@
     "Apex · Learn to drive a racing car"
   ],
   "summary": [
-    "Prenez un jeu de course existant, entraînez son pilote, puis testez-le sur 64 circuits inédits. Il faut l’application PPOStudio, l’archive apex.zip et Python, de la version 3.10 à la version 3.13. Rien à compiler, sauf pour la dernière étape, facultative.",
+    "Vous entraînez une IA dans un jeu de course existant, puis vous la testez sur 64 nouveaux circuits. Il faut l’application PPOStudio, l’archive apex.zip et Python, de la version 3.10 à la version 3.13. Seule la dernière étape, facultative, demande un compilateur.",
     "Take an existing racing game, train its driver, then test it on 64 unseen circuits. You’ll need the PPOStudio application, the archive apex.zip and Python, from version 3.10 to version 3.13. Nothing to build, except for the last step, which is optional."
   ],
   "steps": [
@@ -14,7 +14,7 @@
         "Get the terminal and the project ready"
       ],
       "body": [
-        "Un projet est un dossier qui réunit le jeu, le réseau et les réglages. Celui-ci est complet. Il reste à dire au terminal où il se trouve, et où se trouve PPOStudio.",
+        "Un projet est un dossier qui réunit le jeu, le réseau et les réglages. Celui-ci est complet. Vous devez encore indiquer au terminal l’emplacement du projet et celui de PPOStudio.",
         "A project is a folder that holds the game, the network and the settings. This one is complete. You only have to tell the terminal where it is, and where PPOStudio is."
       ],
       "code": "cd \"$HOME/apex\"\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\nppokit-run --help\npython3 --version",
@@ -72,9 +72,9 @@
       ]
     },
     {
-      "title": ["Installer le jeu à part", "Install the game on its own"],
+      "title": ["Installer le jeu", "Install the game on its own"],
       "body": [
-        "Le jeu de course vient de Gymnasium, une collection de jeux pour les IA. Il va dans un dossier .venv, à l’intérieur du projet. PPOStudio trouve ce dossier tout seul, vous n’avez rien à activer.",
+        "Le jeu de course vient de Gymnasium, une collection de jeux pour les IA. Il va dans un dossier .venv, à l’intérieur du projet. PPOStudio détecte ce dossier automatiquement, vous n’avez rien à activer.",
         "The racing game comes from Gymnasium, a collection of games for AIs. It goes in a folder .venv, inside the project. PPOStudio finds this folder by itself, you have nothing to activate."
       ],
       "code": "python3 -m venv .venv\n.venv/bin/python -m pip install \"gymnasium[box2d]==1.4.0\"",
@@ -101,7 +101,7 @@
         [
           ["environnement virtuel", "virtual environment"],
           [
-            "Un Python réservé à un dossier : ce qu’on y installe ne touche pas au reste de l’ordinateur.",
+            "Une installation de Python réservée à un dossier. Ce que vous y ajoutez ne modifie pas le reste de l’ordinateur.",
             "A Python kept for one folder: what you install in it does not touch the rest of the computer."
           ]
         ]
@@ -109,7 +109,7 @@
     },
     {
       "title": [
-        "Transformer la route en huit nombres",
+        "Décrire la route avec huit nombres",
         "Turn the road into eight numbers"
       ],
       "body": [
@@ -128,7 +128,7 @@
           "In game.py, read the list seen, at the end of the function look(). First the distance to the middle of the road (offset) and the angle between the car and the road (heading)."
         ],
         [
-          "Viennent ensuite les directions de trois points de la route, de plus en plus loin : near, middle et far. C’est ce qui permet de voir venir un virage.",
+          "Viennent ensuite les directions de trois points de la route, de plus en plus loin : near, middle et far. Le pilote peut ainsi anticiper les virages.",
           "Then come the directions of three points of the road, further and further away: near, middle and far. This is what lets it see a bend coming."
         ],
         [
@@ -147,9 +147,9 @@
       ]
     },
     {
-      "title": ["Lire ce que le pilote gagne", "Read what the driver earns"],
+      "title": ["Comprendre la récompense", "Read what the driver earns"],
       "body": [
-        "À chaque décision, la fonction step() compte les points. L’IA tient seulement le volant : une règle simple, écrite dans pedals(), accélère et freine avant les virages.",
+        "À chaque décision, la fonction step() calcule la récompense. L’IA contrôle seulement le volant : une règle simple, écrite dans pedals(), accélère et freine avant les virages.",
         "At each decision, the function step() counts the points. The AI only holds the wheel: a simple rule, written in pedals(), speeds up and brakes before the bends."
       ],
       "file": "game.py",
@@ -161,11 +161,11 @@
       ],
       "instructions": [
         [
-          "Dans step(), trouvez la ligne points : 100 à partager sur toute la route, 10 de plus pour un tour fini, −10 pour une sortie de route. Vous changez un de ces nombres ? Ajoutez --fresh à la commande d’entraînement, sinon l’ancien pilote continue.",
+          "Dans step(), trouvez la ligne points : 100 à partager sur toute la route, 10 de plus pour un tour fini, −10 pour une sortie de route. Si vous changez l’un de ces nombres, ajoutez --fresh à la commande d’entraînement pour repartir de zéro.",
           "In step(), find the line points: 100 shared over the whole road, 10 more for a finished lap, −10 for leaving the road. If you change one of these numbers, add --fresh to the training command, otherwise the former driver goes on."
         ],
         [
-          "Remarquez que seule la route nouvelle rapporte : une voiture arrêtée ne gagne rien.",
+          "Seules les nouvelles portions de route rapportent des points, donc une voiture arrêtée ne gagne rien.",
           "Notice that only new road pays: a parked car earns nothing."
         ],
         [
@@ -208,22 +208,22 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Le réseau est le « cerveau » qui s’entraîne. Celui de l’exemple est déjà prêt : cette étape est facultative et vous apprend à le dessiner vous-même. Regardez le film, puis faites pareil. Touchez une étape du film pour aller à ce moment.",
+        "L’entraînement modifie les nombres internes du réseau de neurones. L’exemple contient déjà un réseau prêt à l’emploi. Cette étape est facultative et montre comment le construire vous-même. Regardez la vidéo, puis reproduisez les étapes. Touchez une étape pour aller au moment correspondant.",
         "The network is the “brain” that is trained. The one of the example is ready: this step is optional and teaches you to draw it yourself. Watch the film, then do the same. Pick a step of the film to go to that moment."
       ],
       "network": true,
       "check": [
-        "Sous le dessin, Studio affiche « Ready to train. ». Un message orange dit au contraire ce qui manque.",
+        "Studio affiche « Ready to train. » sous le schéma. S’il manque quelque chose, un message orange l’indique.",
         "Below the drawing, Studio shows “Ready to train.”. An orange message tells you instead what is missing."
       ],
       "file": "network.json",
       "instructions": [
         [
-          "Lancez Studio avec la commande ci-dessous et ouvrez la page « Network ». Partez d’un endroit vide du dessin et tirez un cadre autour de tous les blocs, puis appuyez sur Suppr. Faites-le dans « Actor », puis dans « Critic ».",
+          "Lancez Studio avec la commande ci-dessous et ouvrez la page « Network ». Partez d’un endroit vide de la grille et tirez un cadre autour de tous les blocs, puis appuyez sur Suppr. Faites-le dans « Actor », puis dans « Critic ».",
           "Start Studio with the command below and open the page “Network”. Start from an empty place of the drawing and pull a box around all the blocks, then press Delete. Do it in “Actor”, then in “Critic”."
         ],
         [
-          "Cliquez sur « + Add block » et faites glisser chaque bloc sur le dessin. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs du film. Tirez ensuite les fils d’un point à l’autre.",
+          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs indiqués dans la vidéo. Reliez ensuite les points avec la souris.",
           "Click “+ Add block” and drag each block onto the drawing. Double-click a block to open its settings: give it the name and the values of the film. Then pull the wires from one dot to the other."
         ],
         [
@@ -240,21 +240,21 @@
         [
           ["acteur (Actor)", "actor"],
           [
-            "Le réseau qui choisit les actions. C’est lui que l’on garde à la fin.",
+            "Le réseau qui choisit les actions. C’est la partie que l’on conserve après l’entraînement.",
             "The network that chooses the actions. It is the one you keep at the end."
           ]
         ],
         [
           ["critique (Critic)", "critic"],
           [
-            "Le réseau qui estime les points encore à venir. Il conseille l’acteur, seulement pendant l’entraînement.",
+            "Le réseau qui estime les récompenses à venir. Il aide l’acteur à progresser et sert seulement pendant l’entraînement.",
             "The network that estimates the points still to come. It advises the actor, only during training."
           ]
         ]
       ],
       "trouble": [
         [
-          ["Le dessin ne ressemble plus à rien", "The drawing is a mess"],
+          ["Vous voulez revenir au réseau d’origine", "The drawing is a mess"],
           [
             "Annulez avec Ctrl+Z. Vous pouvez aussi fermer Studio sans enregistrer, ou reprendre network.json dans l’archive ZIP.",
             "Undo with Ctrl+Z. You can also close Studio without saving, or take network.json from the ZIP archive again."
@@ -262,11 +262,11 @@
         ],
         [
           [
-            "Un bloc se déplace au lieu d’être entouré",
+            "Le bloc se déplace au lieu d’être sélectionné",
             "A block moves instead of being selected"
           ],
           [
-            "Le cadre doit partir d’un endroit vide. Annulez avec Ctrl+Z et recommencez depuis un coin du dessin, en bas à droite des blocs.",
+            "Le cadre doit partir d’un endroit vide. Annulez avec Ctrl+Z et recommencez depuis un coin de la grille, en bas à droite des blocs.",
             "The box must start from an empty place. Undo with Ctrl+Z and start again from a corner of the drawing, below and to the right of the blocks."
           ]
         ]
@@ -275,13 +275,13 @@
     {
       "title": ["Entraîner le pilote", "Train the driver"],
       "body": [
-        "Le pilote roule, puis se corrige, et recommence 60 fois. Comptez une à trois minutes sur un ordinateur à quatre processeurs.",
+        "Le pilote roule, son réseau est ajusté, et ce cycle se répète 60 fois. Comptez une à trois minutes sur un ordinateur à quatre processeurs.",
         "The driver races, then corrects itself, and starts again 60 times. Allow one to three minutes on a computer with four processors."
       ],
       "file": "eval/apex_validation.json",
       "code": "ppokit-run train --project . --updates 60 --history-every 5",
       "check": [
-        "Une ligne apex_validation affiche « passed, new BEST ». Chez nous, c’est à la mise à jour 10, et tous les tours sont finis à partir de la 15.",
+        "Une ligne apex_validation affiche « passed, new BEST ». Sur notre ordinateur, c’est à la mise à jour 10, et tous les tours sont finis à partir de la 15.",
         "An apex_validation line shows “passed, new BEST”. On our computer it is at update 10, and all the laps are finished from update 15."
       ],
       "instructions": [
@@ -350,22 +350,22 @@
         "Test on 64 unknown circuits"
       ],
       "body": [
-        "Ces circuits n’ont servi ni à apprendre ni à choisir le meilleur pilote. C’est le vrai test : le pilote sait-il conduire, ou connaît-il seulement ses circuits ?",
+        "Ces circuits n’ont servi ni à l’entraînement ni au choix du meilleur pilote. Ils permettent de vérifier que le pilote sait conduire sur une route qu’il ne connaît pas.",
         "These circuits were used neither to learn nor to choose the best driver. This is the real test: can the driver drive, or does it only know its own circuits?"
       ],
       "file": "eval/apex_confirmation.json",
       "code": "ppokit-run eval --project . --suite apex_confirmation --best\nppokit-run eval --project . --suite apex_confirmation --policy checkpoints/history/00000000/policy.ppokit",
       "check": [
-        "Le premier examen affiche « passed », avec un lap.rate proche de 1. Le second affiche « not passed », avec lap.rate 0.",
+        "La première évaluation affiche « passed », avec un lap.rate proche de 1. La seconde affiche « not passed », avec lap.rate 0.",
         "The first exam shows “passed”, with a lap.rate close to 1. The second shows “not passed”, with lap.rate 0."
       ],
       "instructions": [
         [
-          "Lancez la première commande : le meilleur pilote passe l’examen.",
+          "Lancez la première commande pour évaluer le meilleur pilote.",
           "Run the first command: the best driver takes the exam."
         ],
         [
-          "Lancez la seconde : le même examen, pour le pilote d’avant l’entraînement. Il échoue, et c’est attendu : on mesure ainsi ce que l’entraînement a apporté.",
+          "Lancez la seconde pour évaluer le pilote d’avant l’entraînement. Son échec est attendu et permet de mesurer les progrès apportés par l’entraînement.",
           "Run the second one: the same exam, for the driver before the training. It fails, and this is expected: it measures what the training brought."
         ],
         [
@@ -377,16 +377,16 @@
         [
           ["« no BEST policy yet »", "“no BEST policy yet”"],
           [
-            "Aucun examen n’a encore été réussi pendant l’entraînement. Relancez la commande de l’étape précédente : elle continue là où elle s’est arrêtée.",
+            "Aucune évaluation n’a encore été réussie pendant l’entraînement. Relancez la commande de l’étape précédente : elle continue là où elle s’est arrêtée.",
             "No exam was passed during the training yet. Run the command of the previous step again: it goes on from where it stopped."
           ]
         ]
       ]
     },
     {
-      "title": ["Regarder la course", "Watch the race"],
+      "title": ["Regarder le pilote conduire", "Watch the race"],
       "body": [
-        "La vraie fenêtre du jeu s’ouvre et l’IA tient le volant. Il faut un ordinateur avec un écran.",
+        "La fenêtre du jeu s’ouvre et l’IA conduit la voiture. Cette étape demande un ordinateur avec un écran.",
         "The real window of the game opens and the AI holds the wheel. You need a computer with a screen."
       ],
       "code": "ppokit-run play --project . --best",
@@ -415,11 +415,11 @@
     },
     {
       "title": [
-        "Emporter le pilote en C (facultatif)",
-        "Take the driver away as C (optional)"
+        "Exporter le pilote en C (facultatif)",
+        "Export the driver to C (optional)"
       ],
       "body": [
-        "Le pilote entraîné peut quitter PPOStudio : la commande export l’écrit dans un seul fichier en langage C, à mettre dans votre propre programme. Ici, une petite bibliothèque le branche sur le même jeu, pour vérifier qu’il conduit pareil.",
+        "La commande export enregistre le pilote dans un fichier C, que vous pouvez ajouter à votre propre programme. Dans cette étape, vous le testez dans le même jeu pour vérifier qu’il conduit de la même façon.",
         "The trained driver can leave PPOStudio: the export command writes it as a single file in C, to put in your own program. Here, a small library plugs it into the same game, to check that it drives the same way."
       ],
       "file": "pilot.c",
@@ -471,7 +471,7 @@
           "manual.html?page=tutorials/car-racing"
         ],
         [
-          ["Brancher votre propre jeu Python", "Connect your own Python game"],
+          ["Utiliser votre propre jeu Python", "Connect your own Python game"],
           "api.html#python"
         ]
       ]

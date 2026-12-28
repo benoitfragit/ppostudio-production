@@ -1,5 +1,5 @@
 "use strict";
-// Code blocks shared by the pages of the SDK and of the examples: colours, excerpts, copy.
+// The code blocks of every page: colours, excerpts, copy.
 const language = (name) =>
   /\.(cpp|hpp|h|c)$/.test(name)
     ? "c"
@@ -13,12 +13,13 @@ const words = {
   py: "and as assert break class continue def elif else except False finally for from if import in is lambda None not or pass raise return self True try while with yield",
   json: "true false null",
   sh: "",
+  text: "",
 };
 function paint(code, text, kind) {
   const comment =
     kind === "c"
       ? "\\/\\*[\\s\\S]*?\\*\\/|\\/\\/[^\\n]*|^[ \\t]*#[a-z]+"
-      : kind === "json"
+      : kind === "json" || kind === "text"
         ? "(?!)"
         : "#[^\\n]*";
   const token = new RegExp(
@@ -59,20 +60,25 @@ function excerpt(text, from, to) {
   );
   return part.map((l) => l.slice(pad)).join("\n");
 }
-function codeBlock(parent, text, name, french) {
+// A long block opens on its first lines, and a button shows the others.
+const foldFrom = 24;
+function codeBlock(parent, text, name, french, { kind = language(name), whole = false } = {}) {
   const box = document.createElement("div");
   box.className = "codebox";
   const bar = document.createElement("div");
   const label = document.createElement("span");
   label.textContent = name;
   const copy = document.createElement("button");
+  copy.type = "button";
   copy.textContent = french ? "Copier" : "Copy";
+  copy.setAttribute("aria-live", "polite");
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      copy.textContent = french ? "Copié ✓" : "Copied ✓";
+      copy.textContent = french ? "Copié" : "Copied";
     } catch {
       getSelection().selectAllChildren(code);
+      copy.textContent = french ? "Sélectionné" : "Selected";
     }
     setTimeout(() => (copy.textContent = french ? "Copier" : "Copy"), 1600);
   };
@@ -80,12 +86,46 @@ function codeBlock(parent, text, name, french) {
   const pre = document.createElement("pre");
   pre.tabIndex = 0;
   const code = document.createElement("code");
-  paint(code, text, language(name));
+  paint(code, text, kind);
   pre.append(code);
   box.append(bar, pre);
+  const lines = text.split("\n").length;
+  if (!whole && lines > foldFrom) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "unfold";
+    const fold = (folded) => {
+      box.classList.toggle("folded", folded);
+      more.setAttribute("aria-expanded", String(!folded));
+      more.textContent = folded
+        ? french
+          ? `Afficher les ${lines} lignes`
+          : `Show all ${lines} lines`
+        : french
+          ? "Réduire"
+          : "Show less";
+    };
+    more.onclick = () => {
+      const folded = !box.classList.contains("folded");
+      fold(folded);
+      if (folded) box.scrollIntoView({ block: "nearest" });
+    };
+    fold(true);
+    box.append(more);
+  }
   parent.append(box);
   return box;
 }
+// The code written in the pages themselves: <pre data-code="main.cpp">.
+for (const pre of document.querySelectorAll("pre[data-code]"))
+  pre.replaceWith(
+    codeBlock(
+      document.createElement("div"),
+      pre.textContent.trim(),
+      pre.dataset.code,
+      document.documentElement.lang === "fr",
+    ),
+  );
 // Commands for Linux and Windows. The choice is kept, and shared with the tutorials.
 function shells(parent, linux, windows, french) {
   const tabs = document.createElement("div");
@@ -96,7 +136,8 @@ function shells(parent, linux, windows, french) {
     target.replaceChildren();
     for (const one of tabs.children)
       one.setAttribute("aria-pressed", String(one.textContent === system));
-    if (system === "Windows") codeBlock(target, windows, "PowerShell", french);
+    if (system === "Windows")
+      codeBlock(target, windows, "PowerShell", french);
     else codeBlock(target, linux, "Terminal", french);
   };
   for (const system of ["Linux", "Windows"]) {

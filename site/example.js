@@ -10,18 +10,18 @@ const guided = {
     tech: t("C++ · DQN · guide en anglais", "C++ · DQN"),
     film: "replays/conveyor",
     lead: t(
-      "Une caméra filme un convoyeur : l’IA reconnaît les pièces et oriente le tri.",
-      "A camera films a conveyor: the AI recognises the parts and steers the sorting gate.",
+      "Une caméra filme un convoyeur. L’IA reconnaît les pièces et les dirige vers le bon bac.",
+      "A camera films a conveyor. The AI recognises the parts and sends them to the right bin.",
     ),
     guide: "sort-parts",
   },
   tanks: {
-    name: t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
+    name: t("Réguler le niveau de quatre cuves", "Hold the levels of four tanks"),
     tech: "C++ · SAC",
     film: "replays/tanks",
     lead: t(
-      "L’IA règle deux pompes, puis se mesure à un régulateur PID.",
-      "The AI sets two pumps, then is compared with a PID controller.",
+      "L’IA commande deux pompes, puis ses résultats sont comparés à ceux d’un régulateur PID.",
+      "The AI controls two pumps, then its results are compared with those of a PID controller.",
     ),
     guide: "four-tanks",
   },
@@ -72,8 +72,8 @@ const tasks = {
     "Guide two birds through the same obstacles.",
   ),
   storm: t(
-    "Mémoriser le chemin après un bref éclair.",
-    "Remember the route after a brief flash of lightning.",
+    "Mémoriser le chemin montré par un bref éclair.",
+    "Remember the route shown by a brief flash of lightning.",
   ),
   lander: t(
     "Se poser avec une réserve de carburant limitée.",
@@ -83,7 +83,7 @@ const tasks = {
 const order = Object.keys(tasks);
 
 function breadcrumbs(name) {
-  const trail = node(root, "nav", "", "example-path");
+  const trail = node(root, "nav", "", "path");
   trail.setAttribute("aria-label", t("Fil d’Ariane", "Breadcrumb"));
   link(trail, t("Accueil", "Home"), at("index"));
   const label = t("Exemples", "Examples");
@@ -181,36 +181,36 @@ function wall() {
 // What each block is for, in plain words.
 const roles = {
   Input: t(
-    "Ce que l’IA voit. Un bloc par groupe de task.json.",
-    "What the AI sees. One block for each group of task.json.",
+    "Reçoit les observations. Il faut un bloc par groupe de task.json.",
+    "Receives the observations. You need one block for each group in task.json.",
   ),
   Concat: t(
-    "Réunit plusieurs blocs en une seule liste de nombres.",
-    "Joins several blocks into one list of numbers.",
+    "Rassemble les sorties de plusieurs blocs en une seule liste de nombres.",
+    "Joins the outputs of several blocks into a single list of numbers.",
   ),
   MLP: t(
-    "Le cerveau. Layers et Width règlent sa taille.",
-    "The brain. Layers and Width set its size.",
+    "Contient les couches de neurones. Layers règle leur nombre et Width leur taille.",
+    "Contains the layers of neurons. Layers sets how many there are and Width sets their size.",
   ),
   "LSTM (memory)": t(
-    "La mémoire. Il garde des nombres d’un pas à l’autre, et choisit quoi retenir et quoi oublier.",
-    "The memory. It keeps numbers from one step to the next, and chooses what to keep and what to forget.",
+    "Sert de mémoire. Ce bloc conserve des nombres d’un pas à l’autre et apprend ce qu’il faut retenir ou oublier.",
+    "Acts as a memory. This block keeps numbers from one step to the next and learns what to keep and what to forget.",
   ),
   "Categorical head": t(
-    "La décision : un choix parmi plusieurs.",
-    "The decision: one choice among several.",
+    "Choisit une action parmi plusieurs.",
+    "Chooses one action among several.",
   ),
   "Gaussian head": t(
-    "La décision : des nombres, pour doser une commande.",
-    "The decision: numbers, to measure out a control.",
+    "Produit des valeurs continues, pour régler une commande.",
+    "Produces continuous values, to adjust a control.",
   ),
   "Bernoulli head": t(
-    "La décision : un bouton, oui ou non.",
-    "The decision: a button, yes or no.",
+    "Produit une décision par oui ou par non, comme un bouton.",
+    "Produces a yes or no decision, like a button.",
   ),
   Value: t(
-    "Estime si la suite s’annonce bien. Il guide l’entraînement, puis ne sert plus.",
-    "Estimates how well things are going. It guides the training, then is no longer used.",
+    "Estime la récompense à venir. Ce bloc sert seulement pendant l’entraînement.",
+    "Estimates the reward to come. This block is only used during training.",
   ),
 };
 // How the network was drawn in Studio: a film, and steps that follow it.
@@ -221,45 +221,45 @@ function drawing(id, it) {
   node(
     part,
     "h2",
-    t("Dessinez son cerveau dans Studio", "Draw its brain in Studio"),
+    t("Construire ce réseau dans Studio", "Build this network in Studio"),
   );
   node(
     part,
     "p",
     it.advanced
       ? t(
-          "Voici le vrai réseau de la démo, construit bloc par bloc dans l’éditeur. Aucune ligne de code : la même méthode sert pour votre projet.",
-          "This is the real network of the demo, built block by block in the editor. No line of code: the same method works for your project.",
+          "Cette vidéo montre la construction du réseau de la démo dans l’éditeur, sans écrire de code. Vous pouvez suivre la même méthode pour votre projet.",
+          "This video shows how the network of the demo is built in the editor, without writing code. You can follow the same method for your project.",
         )
       : t(
-          "Tout se fait à la souris, sans une ligne de code. Le réseau est déjà dans le ZIP ; redessinez-le pour comprendre comment il est fait.",
-          "Everything is done with the mouse, without a line of code. The network is already in the ZIP; draw it again to see how it is made.",
+          "Le réseau se construit à la souris, sans écrire de code. Il est déjà fourni dans le ZIP, mais le refaire vous aidera à comprendre sa structure.",
+          "The network is built with the mouse, without writing code. It is already included in the ZIP, but building it again will help you understand its structure.",
         ),
     "intro",
   );
   networkFilm(part, id);
-  node(part, "h3", t("Trois gestes suffisent", "Three moves are enough"));
+  node(part, "h3", t("Les trois opérations de base", "The three basic operations"));
   const hands = node(part, "ul", "", "hands");
   for (const [does, how] of [
     [
-      t("Ajouter", "Add"),
+      t("Ajouter un bloc", "Add a block"),
       t(
-        "Cliquez sur « + Add block », puis glissez un bloc sur la grille.",
+        "Cliquez sur « + Add block », puis faites glisser un bloc sur la grille.",
         "Click “+ Add block”, then drag a block onto the grid.",
       ),
     ],
     [
-      t("Régler", "Set"),
+      t("Régler le bloc", "Set up the block"),
       t(
-        "Double-cliquez sur le bloc. Validez chaque valeur avec Entrée.",
-        "Double-click the block. Press Enter after each value.",
+        "Double-cliquez sur le bloc et modifiez ses valeurs. Appuyez sur Entrée après chacune.",
+        "Double-click the block and change its values. Press Enter after each one.",
       ),
     ],
     [
-      t("Relier", "Wire"),
+      t("Relier les blocs", "Connect the blocks"),
       t(
-        "Tirez un fil du point « out » jusqu’à l’entrée du bloc suivant.",
-        "Pull a wire from the “out” dot to the input of the next block.",
+        "Faites glisser la souris du point « out » d’un bloc jusqu’à l’entrée du suivant.",
+        "Drag the mouse from the “out” point of one block to the input of the next.",
       ),
     ],
   ]) {
@@ -269,7 +269,7 @@ function drawing(id, it) {
   }
   if (net) {
     const used = new Set([...net.actor, ...net.critic].map((one) => one[1]));
-    node(part, "h3", t("À quoi sert chaque bloc", "What each block is for"));
+    node(part, "h3", t("Le rôle de chaque bloc", "What each block does"));
     calls(
       part,
       [...used].map((name) => [name, roles[name]]),
@@ -280,8 +280,8 @@ function drawing(id, it) {
     notes,
     "li",
     t(
-      "En bas, Studio dit ce qui manque encore. Quand tout est relié, il affiche « Ready to train ».",
-      "At the bottom, Studio says what is still missing. When everything is wired, it shows “Ready to train”.",
+      "Studio indique en bas de la fenêtre ce qui manque encore. Quand le réseau est complet, il affiche « Ready to train ».",
+      "Studio shows at the bottom of the window what is still missing. When the network is complete, it displays “Ready to train”.",
     ),
   );
   if (!it.advanced)
@@ -289,8 +289,8 @@ function drawing(id, it) {
       notes,
       "li",
       t(
-        "Pour repartir d’une grille vide : ouvrez le dossier de l’exemple dans Studio, page « Network », entourez tous les blocs à la souris et appuyez sur Suppr, dans « Critic » puis dans « Actor ».",
-        "To start from an empty grid: open the folder of the example in Studio, page “Network”, draw a box around all the blocks with the mouse and press Delete, in “Critic” and then in “Actor”.",
+        "Pour recommencer avec une grille vide, ouvrez le dossier de l’exemple dans Studio, puis la page « Network ». Sélectionnez tous les blocs à la souris et appuyez sur Suppr, d’abord dans « Critic », puis dans « Actor ».",
+        "To start again from an empty grid, open the example folder in Studio, then the “Network” page. Select all the blocks with the mouse and press Delete, first in “Critic”, then in “Actor”.",
       ),
     );
   if (["starteam", "flappyteam", "copilot"].includes(id))
@@ -298,8 +298,8 @@ function drawing(id, it) {
       notes,
       "li",
       t(
-        "Une seule partie s’écrit à la main : « team_critic », six lignes de network.json qui montrent toute l’équipe au Critic.",
-        "Only one part is written by hand: “team_critic”, six lines of network.json that show the whole team to the Critic.",
+        "Seule la partie « team_critic » s’écrit à la main : ces six lignes de network.json donnent au Critic les observations de toute l’équipe.",
+        "Only the “team_critic” part is written by hand: these six lines of network.json give the Critic the observations of the whole team.",
       ) +
         (it.advanced
           ? ""
@@ -312,16 +312,16 @@ function drawing(id, it) {
     notes,
     "li",
     t(
-      "Gardez les mêmes noms et le même ordre si vous voulez rejouer une IA déjà entraînée : elle s’en souvient.",
-      "Keep the same names and the same order if you want to replay an AI that is already trained: it remembers them.",
+      "Conservez les noms et l’ordre des blocs si vous voulez réutiliser une IA déjà entraînée. Sinon, elle ne pourra pas être chargée.",
+      "Keep the names and the order of the blocks if you want to reuse an AI that is already trained. Otherwise, it cannot be loaded.",
     ),
   );
   node(
     part,
     "div",
     t(
-      `✓ Dessiné à la souris dans Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, puis comparé : identique au réseau de l’exemple.`,
-      `✓ Drawn with the mouse in Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, then compared: identical to the network of the example.`,
+      `Dessiné à la souris dans Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, puis comparé : identique au réseau de l’exemple.`,
+      `Drawn with the mouse in Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, then compared: identical to the network of the example.`,
     ),
     "proof",
   );
@@ -330,45 +330,45 @@ function drawing(id, it) {
 function playStorm() {
   const play = node(root, "section", "", "topic");
   play.id = "play";
-  node(play, "h2", t("Battez-la dans le noir", "Beat it in the dark"));
+  node(play, "h2", t("Essayez de faire mieux que l’IA", "Try to beat the AI"));
   node(
     play,
     "p",
     t(
-      "Voici la vraie IA, dans votre navigateur. Effacez sa mémoire en plein vol, regardez celle qui n’a pas de LSTM, puis prenez les commandes.",
-      "This is the real AI, in your browser. Erase its memory in flight, watch the one that has no LSTM, then take the controls.",
+      "L’IA entraînée tourne directement dans votre navigateur. Vous pouvez effacer sa mémoire en plein vol, la comparer à une version sans LSTM ou piloter vous-même.",
+      "The trained AI runs directly in your browser. You can erase its memory in flight, compare it with a version without an LSTM or fly the ship yourself.",
     ),
     "intro",
   );
   stormDemo(play);
   const proof = node(root, "section", "", "topic");
   proof.id = "memory";
-  node(proof, "h2", t("Ce que fait le LSTM", "What the LSTM does"));
+  node(proof, "h2", t("Le rôle du LSTM", "What the LSTM does"));
   for (const [film, title, text, height] of [
     [
       "storm-pair",
-      t("Sans lui, puis avec lui", "Without it, then with it"),
+      t("Comparaison sans et avec mémoire", "Without and with memory"),
       t(
-        "Même jeu, même entraînement. À gauche, l’IA ne connaît que l’instant présent : une fois l’éclair passé, elle ne sait plus rien.",
-        "Same game, same training. On the left, the AI only knows the present: once the flash is over, it knows nothing.",
+        "Le jeu et l’entraînement sont les mêmes. À gauche, l’IA n’a pas de mémoire : quand l’éclair est passé, elle ne sait plus où sont les passages.",
+        "The game and the training are the same. On the left, the AI has no memory: once the flash is over, it no longer knows where the gaps are.",
       ),
       300,
     ],
     [
       "storm-memory",
-      t("On peut lire sa mémoire", "Its memory can be read"),
+      t("Lire la mémoire de l’IA", "Reading the memory of the AI"),
       t(
-        "Les cadres verts sont calculés à partir des 64 nombres de sa mémoire, affichés en bas. Ils tombent sur les vrais passages.",
-        "The green frames are worked out from the 64 numbers of its memory, shown at the bottom. They fall on the real gaps.",
+        "Les cadres verts sont calculés à partir des 64 nombres de sa mémoire, affichés en bas de l’image. Ils correspondent bien à la position réelle des passages.",
+        "The green frames are computed from the 64 numbers of its memory, shown at the bottom of the picture. They match the real position of the gaps.",
       ),
       612,
     ],
     [
       "storm-transplant",
-      t("La mémoire d’un autre", "The memory of another"),
+      t("Échanger la mémoire de deux vaisseaux", "Swapping the memory of two ships"),
       t(
-        "On remplace sa mémoire par celle d’un autre vaisseau, qui a vu d’autres passages. Elle vole droit vers eux, et percute le mur.",
-        "We replace its memory with the one of another ship, which saw other gaps. It flies straight to them, and hits the wall.",
+        "Nous avons remplacé sa mémoire par celle d’un autre vaisseau, qui avait vu d’autres passages. L’IA se dirige alors vers ces passages et percute le mur.",
+        "We replaced its memory with that of another ship, which had seen different gaps. The AI then heads for those gaps and hits the wall.",
       ),
       612,
     ],
@@ -386,7 +386,7 @@ function playStorm() {
   }
   link(
     node(proof, "div", "", "actions"),
-    t("Refaire tout cela chez vous", "Do all this at home"),
+    t("Refaire ces expériences", "Repeat these experiments"),
     at("learn", "#lesson/storm"),
     "outline",
   );
@@ -395,7 +395,7 @@ function playStorm() {
 function atHome(id, it) {
   const run = node(root, "section", "", "topic");
   run.id = "run";
-  node(run, "h2", t("Lancez-le chez vous", "Run it at home"));
+  node(run, "h2", t("Lancer l’exemple sur votre ordinateur", "Run the example on your computer"));
   if (id === "pong") {
     node(run, "p", it.runText, "intro");
     shells(
@@ -411,11 +411,11 @@ function atHome(id, it) {
     "p",
     it.python
       ? t(
-          "Il vous faut l’application PPOStudio et Python 3.10 à 3.13. Le jeu s’installe dans le dossier de l’exemple seulement.",
-          "You need the PPOStudio application and Python 3.10 to 3.13. The game installs in the folder of the example only.",
+          "Vous avez besoin de l’application PPOStudio et de Python 3.10 à 3.13. Le jeu s’installe seulement dans le dossier de l’exemple.",
+          "You need the PPOStudio application and Python 3.10 to 3.13. The game is installed in the example folder only.",
         )
       : t(
-          "Il vous faut le SDK C++, CMake et un compilateur.",
+          "Vous avez besoin du SDK C++, de CMake et d’un compilateur.",
           "You need the C++ SDK, CMake and a compiler.",
         ),
     "intro",
@@ -427,8 +427,8 @@ function atHome(id, it) {
       "Install PPOStudio: the extracted folder must be called ppostudio and be in your home folder.",
     ),
     t(
-      `Extrayez ${id}.zip dans votre dossier personnel. Vous devez obtenir un dossier ${id} qui contient project.json.`,
-      `Extract ${id}.zip in your home folder. You must get a folder ${id} that holds project.json.`,
+      `Décompressez ${id}.zip dans votre dossier personnel. Le dossier ${id} doit contenir directement project.json.`,
+      `Extract ${id}.zip in your home folder. The ${id} folder must directly contain project.json.`,
     ),
     it.python
       ? t(
@@ -515,8 +515,8 @@ function atHome(id, it) {
     link(
       node(run, "div", "", "actions"),
       t(
-        "Bloqué ? Le tutoriel explique chaque étape",
-        "Stuck? The tutorial explains every step",
+        "Besoin d’aide ? Le tutoriel détaille chaque étape",
+        "Need help? The tutorial covers every step",
       ),
       at("learn", "#lesson/" + id),
       "outline",
@@ -525,8 +525,8 @@ function atHome(id, it) {
     link(
       node(run, "div", "", "actions"),
       t(
-        "Bloqué ? Le tutoriel explique chaque étape",
-        "Stuck? The tutorial explains every step",
+        "Besoin d’aide ? Le tutoriel détaille chaque étape",
+        "Need help? The tutorial covers every step",
       ),
       at("manual", "&page=tutorials/" + it.manual),
       "outline",
@@ -547,12 +547,6 @@ async function page(id) {
   const video = moving(node(media, "div", "", "film stage"), it.film, it.name);
   video.controls = true;
   onScreen.observe(video);
-  link(
-    media,
-    t("Lire la vidéo", "Watch video"),
-    it.film + ".mp4",
-    "example-link",
-  );
   if (it.live || it.demo)
     link(
       media,
@@ -577,11 +571,18 @@ async function page(id) {
     ["Observations", it.sees],
     ["Actions", it.does],
     [t("Récompense", "Reward"), it.earns],
-    [t("Réseau", "Network"), it.net.join(" → ")],
+    [t("Réseau", "Network"), null],
   ]) {
     node(details, "h2", title);
-    node(details, "p", text);
+    if (text) node(details, "p", text);
   }
+  const layers = node(details, "dl");
+  [t("Entrées", "Inputs"), t("Couches", "Layers"), t("Sorties", "Outputs")].forEach(
+    (name, i) => {
+      node(layers, "dt", name);
+      node(layers, "dd", it.net[i]);
+    },
+  );
   link(
     details,
     t("Construire le réseau", "Build the network"),
@@ -616,8 +617,8 @@ async function page(id) {
       code,
       "p",
       t(
-        "Extraits simplifiés de la démo, pour montrer l’idée. « … » remplace ce qui a été coupé.",
-        "Simplified excerpts from the demo, to show the idea. “…” stands for what was cut.",
+        "Ces extraits de la démo ont été simplifiés. Les points de suspension remplacent les parties coupées.",
+        "These excerpts from the demo have been simplified. The ellipses stand for the parts that were cut.",
       ),
       "intro",
     );
@@ -640,14 +641,14 @@ async function page(id) {
   if (it.run) atHome(id, it);
   exportedCode(root, id);
   const result = node(root, "section", "", "topic");
-  node(result, "h2", t("Le résultat mesuré", "The measured result"));
-  node(result, "div", "✓ " + it.proof, "proof");
+  node(result, "h2", t("Résultat", "Result"));
+  node(result, "p", it.proof, "intro");
   node(
     result,
     "h3",
     it.advanced
-      ? t("Et dans votre projet ?", "And in your project?")
-      : t("À vous de jouer", "Your turn"),
+      ? t("Dans votre projet", "In your project")
+      : t("Pour aller plus loin", "Going further"),
   );
   const list = node(result, "ul", "", "ideas");
   for (const idea of it.ideas) node(list, "li", idea);

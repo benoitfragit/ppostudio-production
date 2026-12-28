@@ -4,7 +4,7 @@
     "group": "cli",
     "title": ["train · Lancer un entraînement", "train · Start training"],
     "body": [
-      "Placez le terminal dans le dossier qui contient project.json : c’est ce que veut dire le point. Cette commande ajoute 50 mises à jour, c’est-à-dire 50 tours où l’agent joue puis se corrige, et enregistre toutes les 10. S’il existe déjà un entraînement, elle le continue ; ajoutez --fresh pour repartir de zéro (l’ancien est archivé). Sans --updates, elle en fait 100. Pour s’arrêter au numéro 50 au lieu d’en ajouter 50, écrivez --until-update 50 à la place de --updates 50.",
+      "Placez le terminal dans le dossier qui contient project.json : c’est ce que veut dire le point. Cette commande ajoute 50 mises à jour, c’est-à-dire 50 cycles où l’agent joue puis son réseau est ajusté. Elle enregistre l’agent toutes les 10 mises à jour. S’il existe déjà un entraînement, elle le continue ; ajoutez --fresh pour repartir de zéro (l’ancien est archivé). Sans --updates, elle en fait 100. Pour s’arrêter au numéro 50 au lieu d’en ajouter 50, écrivez --until-update 50 à la place de --updates 50.",
       "Go to the folder that holds project.json in the terminal: this is what the dot means. This command adds 50 updates, 50 rounds where the agent plays then corrects itself, and saves every 10. If there is already a training, it goes on with it; add --fresh to start from nothing (the former one is archived). Without --updates, it runs 100. To stop at number 50 instead of adding 50, write --until-update 50 in place of --updates 50."
     ],
     "code": "ppokit-run train --project . --updates 50 --save-every 10",
@@ -32,11 +32,11 @@
     "id": "eval",
     "group": "cli",
     "title": [
-      "eval · Faire passer un examen à l’agent",
+      "eval · Évaluer l’agent",
       "eval · Give the agent an exam"
     ],
     "body": [
-      "Les commandes de cette fiche utilisent un projet Pong créé par ppokit-new mypong --template pong, puis compilé et entraîné. L’agent passe l’examen mypong_confirmation, sur des parties qu’il n’a pas vues ; dans votre projet, mettez le nom d’un examen du dossier eval. La ligne affiche « passed » ou « not passed ». LATEST désigne le dernier agent enregistré, BEST le meilleur de l’entraînement. « no BEST policy yet » veut dire qu’aucun examen n’a encore été réussi pendant l’entraînement.",
+      "Les commandes de cette fiche utilisent un projet Pong créé par ppokit-new mypong --template pong, puis compilé et entraîné. La commande évalue l’agent avec mypong_confirmation, sur des parties qu’il n’a pas vues ; dans votre projet, mettez le nom d’une évaluation du dossier eval. La ligne affiche « passed » ou « not passed ». LATEST désigne le dernier agent enregistré, BEST le meilleur de l’entraînement. « no BEST policy yet » veut dire qu’aucune évaluation n’a encore été réussie pendant l’entraînement.",
       "The commands of this entry use a Pong project made with ppokit-new mypong --template pong, then built and trained. The agent takes the exam mypong_confirmation, on games it has not seen; in your project, put the name of an exam of the folder eval. The line shows “passed” or “not passed”. LATEST is the last agent saved, BEST the best one of the training. “no BEST policy yet” means that no exam was passed yet during the training."
     ],
     "code": "ppokit-run eval --project . --suite mypong_confirmation --model LATEST",
@@ -55,7 +55,7 @@
       "eval --replay · Record and watch games"
     ],
     "body": [
-      "Les commandes de cette fiche utilisent un projet Pong créé par ppokit-new mypong --template pong, puis compilé et entraîné. La première commande enregistre les parties d’un examen dans un fichier .ppkr et, avec --xray, le détail de chaque décision dans un fichier .xray. La seconde les ouvre dans le lecteur : barre d’espace pour la pause, flèches pour avancer image par image, X pour afficher les décisions. Il faut un écran. Un jeu en Python n’a pas de replay : regardez-le avec ppokit-run play --project .",
+      "Les commandes de cette fiche utilisent un projet Pong créé par ppokit-new mypong --template pong, puis compilé et entraîné. La première commande enregistre les parties d’une évaluation dans un fichier .ppkr et, avec --xray, le détail de chaque décision dans un fichier .xray. La seconde les ouvre dans le lecteur : barre d’espace pour la pause, flèches pour avancer image par image, X pour afficher les décisions. Il faut un écran. Un jeu en Python n’a pas de replay : regardez-le avec ppokit-run play --project .",
       "The commands of this entry use a Pong project made with ppokit-new mypong --template pong, then built and trained. The first command records the games of an exam in a .ppkr file and, with --xray, the details of each decision in a .xray file. The second one opens them in the player: space bar to pause, arrows to move one picture at a time, X to show the decisions. You need a screen. A game in Python has no replay: watch it with ppokit-run play --project ."
     ],
     "code": "ppokit-run eval --replay --xray --project . --suite mypong_validation\nppokit-viewer --view mypong_visualiser --replay checkpoints/evaluation_mypong_validation.ppkr"
@@ -136,7 +136,7 @@
     "id": "task",
     "group": "files",
     "title": [
-      "task.json · Ce que l’agent voit, fait et gagne",
+      "task.json · Observations, actions et récompenses",
       "task.json · What the agent sees, does and earns"
     ],
     "body": [
@@ -210,7 +210,7 @@
     "id": "curriculum",
     "group": "files",
     "title": [
-      "curriculum.json · Commencer par le plus facile",
+      "curriculum.json · Augmenter la difficulté petit à petit",
       "curriculum.json · Start with the easiest"
     ],
     "body": [
@@ -228,9 +228,9 @@
   {
     "id": "suites",
     "group": "files",
-    "title": ["eval/*.json · Les examens", "eval/*.json · The exams"],
+    "title": ["eval/*.json · Les évaluations", "eval/*.json · The exams"],
     "body": [
-      "Un fichier par examen. suite est son nom, celui qu’attend --suite. seeds choisit les parties, episodes combien de parties par graine (le numéro qui fixe le hasard). gates donne le seuil à atteindre, best les critères pour choisir le meilleur agent, during_training le rythme de l’examen pendant l’entraînement. Gardez pour l’examen final des graines que rien d’autre n’utilise.",
+      "Chaque évaluation a son fichier. suite est son nom, celui qu’attend --suite. seeds choisit les parties, episodes combien de parties par graine (le numéro qui fixe le hasard). gates donne le seuil à atteindre, best les critères pour choisir le meilleur agent, during_training la fréquence de l’évaluation pendant l’entraînement. Gardez pour l’évaluation finale des graines que rien d’autre n’utilise.",
       "One file for each exam. suite is its name, the one --suite expects. seeds chooses the games, episodes how many games for each seed (the number that fixes chance). gates gives the pass mark, best the criteria to choose the best agent, during_training how often the exam is taken during training. For the final exam, keep seeds that nothing else uses."
     ],
     "code": "{\n  \"schema\": \"ppokit.eval/1\",\n  \"suite\": \"flappy_validation\",\n  \"seeds\": { \"first\": 2001, \"count\": 16 },\n  \"episodes\": 1,\n  \"policy\": \"deterministic\",\n  \"during_training\": { \"every_updates\": 10 },\n  \"gates\": { \"score.mean\": \">= 18\" },\n  \"best\": [ { \"metric\": \"score.mean\", \"prefer\": \"higher\" } ]\n}",
@@ -341,7 +341,7 @@
     "group": "troubleshooting",
     "title": ["Codes de sortie de ppokit-run", "ppokit-run exit codes"],
     "body": [
-      "Utile dans un script : le code de sortie dit comment la commande s’est terminée. 0 : tout va bien. 1 : une erreur, expliquée par le message. 2 : commande mal écrite. 3 : la commande a fonctionné, mais l’examen n’est pas réussi (« not passed »), ou l’objectif de --until-passed n’est pas atteint. Pour lire le code de la dernière commande : echo $? sous Linux, $LASTEXITCODE dans PowerShell.",
+      "Utile dans un script : le code de sortie dit comment la commande s’est terminée. 0 : tout va bien. 1 : une erreur, expliquée par le message. 2 : commande mal écrite. 3 : la commande a fonctionné, mais l’évaluation n’est pas réussie (« not passed »), ou l’objectif de --until-passed n’est pas atteint. Pour lire le code de la dernière commande : echo $? sous Linux, $LASTEXITCODE dans PowerShell.",
       "Useful in a script: the exit code says how the command ended. 0: all is well. 1: an error, explained by the message. 2: the command is badly written. 3: the command worked, but the exam is not passed (“not passed”), or the goal of --until-passed is not reached. To read the code of the last command: echo $? on Linux, $LASTEXITCODE in PowerShell."
     ],
     "code": "ppokit-run --help\necho $?"

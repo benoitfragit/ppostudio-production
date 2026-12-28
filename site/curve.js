@@ -79,8 +79,8 @@ function learningCurve(parent, data, onmark) {
       { x: 4, y: 16 },
       curveText(
         ...(data.label || [
-          "Points gagnés par essai",
-          "Points earned per try",
+          "Récompense par essai",
+          "Reward per attempt",
         ]),
       ),
     );

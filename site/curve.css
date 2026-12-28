@@ -64,12 +64,8 @@
   transform: translateX(-50%);
 }
 .training {
-  max-width: 860px;
-  margin: 24px 0;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--panel);
+  max-width: 900px;
+  margin: 28px 0;
 }
 .training ul {
   display: flex;

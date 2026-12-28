@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="536" viewBox="0 0 360 536" font-family="'Archivo', Arial, sans-serif" role="img">
-<title>Un entraînement, étape par étape</title>
+<title>Les étapes d’un entraînement</title>
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#535a61"/></marker></defs>
 <rect x="0.5" y="0.5" width="289" height="73" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="145" y="24" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">1. Préparer</text>
@@ -8,23 +8,23 @@
 <rect x="0.5" y="115.5" width="289" height="73" rx="2" fill="#ffffff" stroke="#bd3008" stroke-width="1"/>
 <text x="145" y="139" font-size="16" fill="#bd3008" font-weight="600" text-anchor="middle">2. Agir</text>
 <text x="145" y="159" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">l’IA choisit une action,</text>
-<text x="145" y="178" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">votre programme répond</text>
+<text x="145" y="178" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">votre programme l’exécute</text>
 <polyline points="145,76 145,113" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)"/>
 <rect x="0.5" y="230.5" width="289" height="73" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="145" y="254" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">3. Apprendre</text>
-<text x="145" y="274" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">après beaucoup de pas,</text>
-<text x="145" y="293" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">l’algorithme corrige l’IA</text>
+<text x="145" y="274" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">après un grand nombre de pas,</text>
+<text x="145" y="293" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">le réseau est mis à jour</text>
 <polyline points="145,191 145,228" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)"/>
 <rect x="0.5" y="345.5" width="289" height="73" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
-<text x="145" y="369" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">4. Écrire</text>
-<text x="145" y="389" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">un point sur les courbes,</text>
-<text x="145" y="408" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">et parfois une sauvegarde</text>
+<text x="145" y="369" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">4. Enregistrer</text>
+<text x="145" y="389" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">les courbes à chaque fois,</text>
+<text x="145" y="408" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">l’IA de temps en temps</text>
 <polyline points="145,306 145,343" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)"/>
 <rect x="0.5" y="460.5" width="289" height="73" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
-<text x="145" y="484" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">5. Examiner</text>
-<text x="145" y="504" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">parfois, sur des épisodes fixes :</text>
-<text x="145" y="523" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">le meilleur agent reçu est gardé</text>
+<text x="145" y="484" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">5. Évaluer</text>
+<text x="145" y="504" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">de temps en temps, puis garder</text>
+<text x="145" y="523" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">le meilleur agent</text>
 <polyline points="145,421 145,458" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)"/>
 <polyline points="291,497 306,497 306,152 292,152" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)"/>
-<text x="313" y="329" font-size="14" fill="#535a61" font-weight="normal" text-anchor="start">encore</text>
+<text x="313" y="329" font-size="14" fill="#535a61" font-weight="normal" text-anchor="start">répéter</text>
 </svg>

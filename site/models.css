@@ -1,8 +1,3 @@
-.model-back {
-  display: inline-block;
-  margin-bottom: 22px;
-  color: var(--muted);
-}
 .model-links {
   display: flex;
   gap: 0 22px;
@@ -14,7 +9,7 @@
   color: var(--accent);
   font-weight: 600;
 }
-.model-back:hover, .model-links a:hover {
+.model-links a:hover {
   text-decoration: underline;
 }
 .games {
@@ -50,10 +45,8 @@
 .model {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--panel);
+  gap: 0 48px;
+  margin-top: 28px;
 }
 .model video,
 .pair video {
@@ -62,6 +55,7 @@
   height: auto;
   aspect-ratio: 16/9;
   object-fit: cover;
+  border-radius: 6px;
   background: var(--paper);
 }
 .moments {
@@ -69,7 +63,7 @@
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   gap: 8px;
-  padding: 14px;
+  padding: 14px 0 0;
 }
 .moments button {
   padding: 8px 6px;
@@ -94,10 +88,7 @@
 .facts {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 22px;
-  border-left: 1px solid var(--line);
+  gap: 20px;
 }
 .facts > strong {
   font-size: 21px;
@@ -110,9 +101,9 @@
   display: grid;
   grid-column: 1/-1;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px 18px;
-  margin: 0;
-  padding: 18px 22px;
+  gap: 18px;
+  margin: 32px 0 0;
+  padding: 22px 0 0;
   border-top: 1px solid var(--line);
 }
 .model dt {
@@ -126,11 +117,8 @@
   font-weight: 600;
 }
 .timings {
-  margin-top: 26px;
+  margin-top: 32px;
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--panel);
 }
 .timings + p {
   margin-top: 18px;
@@ -145,12 +133,13 @@
 }
 .timings th,
 .timings td {
-  padding: 11px 18px;
+  padding: 14px 0 14px 24px;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .timings th:first-child {
+  padding-left: 0;
   text-align: left;
 }
 .timings thead th {
@@ -159,6 +148,7 @@
 }
 .timings tbody tr {
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .timings td {
   color: var(--ink);
@@ -179,15 +169,19 @@
   max-height: 560px;
 }
 .arcade .keys {
+  position: static;
+  display: flex;
   justify-content: space-between;
-  gap: 10px 24px;
   flex-wrap: wrap;
-  padding: 12px 18px;
-  color: var(--ink);
+  gap: 10px 24px;
+  padding: 14px 20px;
+  border-radius: 0;
+  background: #101114;
+  color: #fff;
   font-size: 15px;
 }
 .arcade .keys b {
-  color: var(--accent);
+  color: var(--orange);
 }
 .pair {
   display: grid;
@@ -221,26 +215,29 @@
     order: 0;
   }
   .facts {
-    border-top: 1px solid var(--line);
-    border-left: 0;
-    padding: 18px 16px;
+    margin-top: 28px;
   }
   .model dl {
     grid-template-columns: 1fr 1fr;
-    padding: 18px 16px;
-  }
-  .timings th,
-  .timings td {
-    padding: 10px 13px;
   }
   .arcade canvas {
     aspect-ratio: 5/4;
   }
 }
-/* The name of the example stays in sight while the table slides. */
-.timings tbody th,
-.timings thead th:first-child {
-  position: sticky;
-  left: 0;
-  background: var(--panel);
+/* On a phone the table keeps the four columns that fit; the facts of each model hold the others. */
+@media (max-width: 700px) {
+  .timings table {
+    font-size: 14px;
+  }
+  .timings th,
+  .timings td {
+    padding: 13px 0 13px 10px;
+  }
+  .timings thead th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+  .timings :is(th, td):nth-child(n + 5) {
+    display: none;
+  }
 }

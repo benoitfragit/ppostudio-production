@@ -53,26 +53,26 @@
       "studio",
       "",
       t("L’éditeur", "The editor"),
-      t("Dessiner, entraîner, regarder", "Draw, train, watch"),
+      t("Créer un réseau, l’entraîner et suivre ses progrès", "Build a network, train it and follow its progress"),
     ],
     [
       "models",
       "",
       t("IA entraînées", "Trained AIs"),
-      t("Courbes et relectures", "Learning curves and replays"),
+      t("Courbes d’entraînement et vidéos", "Learning curves and videos"),
     ],
-    ["index", "#editor", t("Créer un réseau", "Build a network"), t("Du graphe au premier agent", "From graph to first agent")],
+    ["index", "#editor", t("Créer un réseau", "Build a network"), t("Assembler les blocs dans l’éditeur", "Assemble the blocks in the editor")],
     [
       "models",
       "#timings",
       t("Performances", "Performance"),
-      t("Durées d’entraînement et de décision", "Training and decision times"),
+      t("Durées d’entraînement et temps de calcul", "Training and computing times"),
     ],
     [
       "index",
       "#versions",
       "Versions",
-      t("Ce qui a changé", "What has changed"),
+      t("Les nouveautés de chaque version", "What is new in each version"),
     ],
   ];
   const learning = [
@@ -81,15 +81,15 @@
       "",
       t("Débuter", "Get started"),
       t(
-        "Premier entraînement avec Pong",
-        "First training run with Pong",
+        "Un premier entraînement avec Pong",
+        "A first training run with Pong",
       ),
     ],
     [
       "learn",
       "#tutorials",
       t("Tutoriels", "Tutorials"),
-      t("Pas à pas, à votre rythme", "Step by step, at your pace"),
+      t("Des projets complets, étape par étape", "Complete projects, step by step"),
     ],
     ["index", "#questions", t("Questions fréquentes", "FAQ"), t("Installation, export et licence", "Setup, export and licensing")],
     [
@@ -143,8 +143,8 @@
     about,
     "p",
     t(
-      "Entraîner une IA dans un jeu, un robot ou une simulation, sous Windows et Linux.",
-      "Train an AI in a game, a robot or a simulation, on Windows and Linux.",
+      "PPOStudio entraîne des IA pour les jeux, les robots et les simulations, sous Windows et Linux.",
+      "PPOStudio trains AIs for games, robots and simulations, on Windows and Linux.",
     ),
   );
   const made = add(about, "p", "", "made");
@@ -177,7 +177,7 @@
   );
   anchor(
     columns.lastChild,
-    t("Aide et questions ↗", "Help and questions ↗"),
+    t("Aide et questions", "Help and questions"),
     issues,
   );
   const legal = add(foot, "div", "", "legal");

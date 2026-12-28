@@ -29,7 +29,7 @@ main.reading {
 }
 .reading aside details {
   margin: 0;
-  padding: 14px;
+  padding: 14px 0;
 }
 .reading aside details[open] {
   overflow: visible;
@@ -49,25 +49,26 @@ main.reading {
   margin-top: 0;
 }
 .reading article h2 {
-  margin-top: 48px;
+  margin-top: 72px;
 }
 .reading article h3 {
-  margin: 30px 0 8px;
-  font-size: 20px;
+  margin: 44px 0 12px;
+  font-size: 21px;
 }
 .reading article :is(h1, h2, h3, h4) {
   scroll-margin-top: 80px;
 }
 .reading article :is(p, ul, ol, blockquote) {
-  margin: 0 0 16px;
+  margin: 0 0 20px;
+  line-height: 1.7;
 }
-.reading article :is(li, blockquote) {
-  color: var(--muted);
+.reading article :is(p, li, blockquote) {
+  color: var(--ink);
 }
 .reading article li {
   display: list-item;
   min-height: 0;
-  margin: 5px 0;
+  margin: 9px 0;
   padding: 0;
 }
 .reading article li::before {
@@ -106,26 +107,8 @@ main.reading {
   font: 0.9em var(--mono);
   overflow-wrap: anywhere;
 }
-.reading .code {
-  position: relative;
-  margin: 0 0 18px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.reading .code {
-  display: flex;
-  flex-direction: column;
-}
-.reading .code button {
-  order: -1;
-  align-self: stretch;
-  min-height: 44px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-  font-size: 14px;
-  text-align: right;
+.reading .codebox {
+  margin: 26px 0 32px;
 }
 .reading article video {
   display: block;
@@ -141,23 +124,27 @@ main.reading {
   }
 }
 .reading .wide {
-  margin: 0 0 18px;
+  margin: 24px 0 32px;
   overflow-x: auto;
 }
+.reading td code {
+  overflow-wrap: normal;
+}
 .reading table {
+  width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 15.5px;
 }
 .reading :is(th, td) {
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  color: var(--muted);
+  padding: 13px 24px 13px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   text-align: left;
   vertical-align: top;
 }
 .reading th {
-  background: var(--panel);
-  color: var(--ink);
+  color: var(--muted);
+  font-weight: 600;
 }
 @media (max-width: 900px) {
   main.reading {
@@ -237,11 +224,9 @@ main.reading {
   fill: var(--accent);
 }
 .algorithm {
-  margin: 0 0 20px;
-  padding: 22px 24px 8px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--panel);
+  margin: 0 0 28px;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--line);
 }
 .reading .algorithm h3 {
   margin-top: 0;
@@ -257,9 +242,6 @@ main.reading {
   }
 }
 @media (max-width: 600px) {
-  .algorithm {
-    padding: 18px 16px 4px;
-  }
   /* The five columns fit on a phone. */
   .versus table {
     font-size: 13px;

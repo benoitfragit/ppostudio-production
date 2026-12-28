@@ -130,13 +130,13 @@ function networkFilm(parent, id) {
   }
   if (net)
     for (const [key, title, text] of [
-      ["actor", "Actor", t("Il joue.", "It plays.")],
+      ["actor", "Actor", t("Ce réseau choisit les actions.", "This network chooses the actions.")],
       [
         "critic",
         "Critic",
         t(
-          "Il juge les essais pendant l’entraînement. Ouvrez son onglet et recommencez.",
-          "It judges the tries during training. Open its tab and do it again.",
+          "Ce réseau évalue la situation pendant l’entraînement. Il se construit de la même façon, dans l’onglet « Critic ».",
+          "This network evaluates the situation during training. Build it the same way, in the “Critic” tab.",
         ),
       ],
     ]) {
@@ -146,13 +146,12 @@ function networkFilm(parent, id) {
       for (const [time, block, name, settings, wires] of net[key])
         row(list, time, (button) => {
           node(button, "strong", block);
-          node(button, "span", t("nommé ", "named ")).append(
+          button.lastChild.append(
             Object.assign(document.createElement("code"), {
               textContent: name,
             }),
           );
-          for (const one of settings) node(button, "em", one);
-          for (const one of wires) node(button, "i", one);
+          node(button, "span", [...settings, ...wires].join(" · "));
         });
     }
   else {

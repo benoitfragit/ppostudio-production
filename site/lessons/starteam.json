@@ -8,7 +8,7 @@
     {
       "title": ["Préparer le projet", "Get the project ready"],
       "body": [
-        "Tout se passe dans le dossier du projet. On vérifie d’abord que les fichiers et les outils sont en place.",
+        "Vous allez travailler dans le dossier du projet. Vérifiez d’abord que les fichiers et les outils sont en place.",
         "Everything happens in the project folder. First, check that the files and the tools are in place."
       ],
       "instructions": [
@@ -35,7 +35,7 @@
             "“ppokit-run: command not found”, here or later"
           ],
           [
-            "La ligne qui commence par export PATH ($env:Path sous Windows) ne vaut que pour le terminal où elle est tapée. Retapez-la dans chaque nouveau terminal. Si le message reste, vérifiez que ppostudio contient bin.",
+            "La ligne qui commence par export PATH ($env:Path sous Windows) ne vaut que pour le terminal où elle est tapée. Retapez-la dans chaque nouveau terminal. Si le message persiste, vérifiez que ppostudio contient bin.",
             "The line that starts with export PATH ($env:Path on Windows) only works in the terminal where you type it. Type it again in every new terminal. If the message stays, check that ppostudio holds bin."
           ]
         ],
@@ -45,7 +45,7 @@
             "The folder agents/starteam is not found"
           ],
           [
-            "Vous venez de la page de l’exemple ? Votre projet est dans starteam, directement dans votre dossier personnel. Déplacez ce dossier dans agents, ou tapez cd \"$HOME/starteam\".",
+            "Si vous venez de la page de l’exemple, votre projet se trouve dans starteam, directement dans votre dossier personnel. Déplacez ce dossier dans agents, ou tapez cd \"$HOME/starteam\".",
             "Do you come from the example page? Your project is in starteam, directly in your home folder. Move that folder into agents, or type cd \"$HOME/starteam\"."
           ]
         ]
@@ -63,11 +63,11 @@
     },
     {
       "title": [
-        "Se placer du côté de chaque robot",
+        "Comprendre les observations de chaque robot",
         "See the room through each robot’s eyes"
       ],
       "body": [
-        "La porte ne s’ouvre que si un robot se tient sur le bouton. Chaque robot reçoit dix nombres, mesurés depuis sa propre place.",
+        "La porte s’ouvre seulement si un robot se tient sur le bouton. Chaque robot reçoit dix nombres, mesurés à partir de sa propre position.",
         "The door opens only while a robot stands on the button. Each robot gets ten numbers, measured from its own place."
       ],
       "instructions": [
@@ -112,9 +112,9 @@
       ]
     },
     {
-      "title": ["Vérifier qui gagne le point", "Check who gets the point"],
+      "title": ["Comprendre la récompense commune", "Check who gets the point"],
       "body": [
-        "Si seul le robot qui touche l’étoile gagnait un point, personne n’aurait intérêt à tenir le bouton. Les points sont donc communs.",
+        "Si seul le robot qui touche l’étoile gagnait un point, l’autre n’aurait aucune raison de rester sur le bouton. Les deux robots reçoivent donc la même récompense.",
         "If only the robot that touches the star won a point, nobody would have a reason to hold the button. So the points are shared."
       ],
       "instructions": [
@@ -142,7 +142,7 @@
         [
           ["épisode", "episode"],
           [
-            "Une partie complète, du départ à la victoire, au choc ou à la limite de 100 pas.",
+            "Une partie complète, jusqu’à la victoire, une collision ou la limite de 100 pas.",
             "One full game, from the start to the win, the crash or the limit of 100 steps."
           ]
         ]
@@ -221,7 +221,7 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Les deux robots partagent le même acteur, mais chacun lui donne ses propres nombres. Le critique, lui, voit toute l’équipe. Regardez le film, puis faites pareil, ou gardez le réseau fourni, qui est le même. Touchez une étape pour aller à ce moment.",
+        "Les deux robots utilisent le même acteur, avec leurs propres observations. Le critique reçoit celles de toute l’équipe. Regardez la vidéo, puis reproduisez les étapes, ou gardez le réseau fourni, qui est identique. Touchez une étape pour aller au moment correspondant.",
         "The two robots share the same actor, but each one feeds it its own numbers. The critic sees the whole team. Watch the film, then do the same, or keep the network provided, which is the same. Pick a step to go to that moment."
       ],
       "network": true,
@@ -232,19 +232,19 @@
       "file": "network.json",
       "instructions": [
         [
-          "Dans le terminal, tapez ppokit-studio . (avec l’espace et le point) : Studio s’ouvre sur le projet. Ouvrez la page « Network ». Dans l’onglet « Critic », entourez tous les blocs à la souris et appuyez sur Suppr. Faites pareil dans « Actor ».",
+          "Dans le terminal, tapez ppokit-studio . (avec l’espace et le point) : Studio s’ouvre sur le projet. Ouvrez la page « Network ». Dans l’onglet « Critic », sélectionnez tous les blocs à la souris et appuyez sur Suppr. Faites de même dans « Actor ».",
           "In the terminal, type ppokit-studio . (with the space and the dot): Studio opens on the project. Open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ». Gardez le nom features pour le Concat de l’acteur : le critique s’en sert pour voir toute l’équipe.",
+          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ». Gardez le nom features pour le Concat de l’acteur : le critique s’en sert pour voir toute l’équipe.",
           "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”. Keep the name features for the Concat of the actor: the critic uses it to see the whole team."
         ],
         [
-          "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",
+          "Reliez les blocs : faites glisser la souris du point situé à droite d’un bloc jusqu’au point situé à gauche du suivant.",
           "Connect the blocks: pull a wire from the dot on the right of a block to the dot on the left of the next one."
         ],
         [
-          "Enregistrez avec Ctrl+S. Une erreur ? Ctrl+Z annule la dernière action.",
+          "Enregistrez avec Ctrl+S. En cas d’erreur, Ctrl+Z annule la dernière action.",
           "Save with Ctrl+S. A mistake? Ctrl+Z undoes the last action."
         ]
       ],
@@ -265,7 +265,7 @@
             "“expected \"observation.<group>\"”"
           ],
           [
-            "Un bloc Input ne sait pas quoi lire. Double-cliquez dessus et choisissez « Group ».",
+            "Un bloc Input n’est relié à aucune observation. Double-cliquez dessus et choisissez une valeur dans « Group ».",
             "An Input block does not know what to read. Double-click it and choose “Group”."
           ]
         ]
@@ -281,7 +281,7 @@
         [
           ["réseau de neurones", "neural network"],
           [
-            "Un calcul fait de blocs reliés, dont les nombres internes changent pendant l’entraînement.",
+            "Un ensemble de calculs reliés entre eux. L’entraînement ajuste leurs nombres internes.",
             "A calculation made of connected blocks, whose inner numbers change during training."
           ]
         ],
@@ -295,7 +295,7 @@
         [
           ["critique", "critic"],
           [
-            "La partie qui estime les points à venir. Elle aide l’acteur à apprendre et ne sert plus ensuite.",
+            "La partie du réseau qui estime les récompenses à venir. Elle aide l’acteur à progresser et sert seulement pendant l’entraînement.",
             "The part that estimates the points to come. It helps the actor to learn and is not needed afterwards."
           ]
         ]
@@ -307,7 +307,7 @@
         "Read the five curriculum stages"
       ],
       "body": [
-        "Coopérer dès le départ serait trop difficile : il faudrait réussir deux choses à la fois par hasard. Les robots apprennent donc d’abord à traverser, puis à tenir le bouton.",
+        "Coopérer dès le départ serait trop difficile, car les robots devraient réussir deux actions à la fois par hasard. Les robots apprennent donc d’abord à traverser, puis à tenir le bouton.",
         "Cooperating from the start would be too hard: two things would have to succeed at once by chance. So the robots first learn to cross, then to hold the button."
       ],
       "instructions": [
@@ -324,7 +324,7 @@
           "large-button, medium-button and small-button: the button goes to 0.8, 0.4, then 0.15. One robot must now stay on it."
         ],
         [
-          "Les quatre premières étapes demandent 80 % de victoires sur 100 parties. La dernière demande l’examen starteam_validation.",
+          "Les quatre premières étapes demandent 80 % de victoires sur 100 parties. Pour la dernière, il faut réussir l’évaluation starteam_validation.",
           "The first four stages ask for 80% of wins over 100 games. The last one asks for the starteam_validation exam."
         ]
       ],
@@ -332,7 +332,7 @@
         [
           ["curriculum", "curriculum"],
           [
-            "Une suite d’étapes de plus en plus difficiles, comme les classes d’une école.",
+            "Une suite d’étapes de plus en plus difficiles.",
             "A series of harder and harder stages, like the grades of a school."
           ]
         ]
@@ -340,7 +340,7 @@
       "image": "team-stages.png",
       "file": "curriculum.json",
       "check": [
-        "Vous voyez cinq étapes. La dernière a un bouton de 0.15 et une porte de 0.4 : c’est le vrai jeu.",
+        "Vous voyez cinq étapes. La dernière correspond au jeu complet, avec un bouton de 0.15 et une porte de 0.4.",
         "You see five stages. The last one has a button of 0.15 and a door of 0.4: this is the real game."
       ]
     },
@@ -360,7 +360,7 @@
           "In the command, --updates 1500 sets the longest duration and --history-every 10 keeps a copy of the agent every ten updates. --fresh starts from zero; a former training is moved to checkpoints/archive."
         ],
         [
-          "Suivez « mean return », la moyenne des points par partie, dans le terminal ou dans « Training → Progress ». Elle baisse à chaque nouvelle étape du curriculum : le jeu vient de devenir plus difficile.",
+          "Suivez « mean return », la moyenne des points par partie, dans le terminal ou dans « Training → Progress ». Elle baisse à chaque nouvelle étape du curriculum : c’est normal, car le jeu devient plus difficile.",
           "Follow “mean return”, the average points per game, in the terminal or in “Training → Progress”. It drops at each new curriculum stage: the game has just become harder."
         ]
       ],
@@ -368,14 +368,14 @@
         [
           ["mise à jour (update)", "update"],
           [
-            "Un cycle : l’agent joue un peu, puis corrige son réseau.",
+            "Un cycle d’entraînement : l’agent joue pendant un certain nombre de pas, puis son réseau est ajusté.",
             "One cycle: the agent plays a little, then corrects its network."
           ]
         ],
         [
           ["MAPPO", "MAPPO"],
           [
-            "PPO pour une équipe : chacun décide avec ce qu’il voit, mais un critique commun juge l’équipe entière pendant l’entraînement.",
+            "Une version de PPO pour les équipes. Chaque agent décide à partir de ses propres observations, et un critique commun évalue toute l’équipe pendant l’entraînement.",
             "PPO for a team: each one decides from what it sees, but a common critic judges the whole team during training."
           ]
         ]
@@ -412,14 +412,14 @@
         ]
       ],
       "check": [
-        "L’entraînement s’arrête seul avec « The curriculum ended the training at update… ». Chez nous : mise à jour 270, environ une minute. Votre nombre peut différer. S’il va jusqu’à 1 500 sans réussir, relancez la commande sans --fresh : il continue.",
+        "L’entraînement s’arrête seul avec « The curriculum ended the training at update… ». Sur notre ordinateur : mise à jour 270, environ une minute. Votre nombre peut différer. S’il va jusqu’à 1 500 sans réussir, relancez la commande sans --fresh : il continue.",
         "Training stops by itself with “The curriculum ended the training at update…”. On our computer: update 270, about one minute. Your number may differ. If it reaches 1,500 without passing, run the command again without --fresh: it goes on."
       ]
     },
     {
-      "title": ["Mesurer la réussite collective", "Measure team success"],
+      "title": ["Évaluer l’équipe", "Measure team success"],
       "body": [
-        "Pendant l’entraînement, l’examen de validation est passé toutes les dix mises à jour. Refaites-le avec l’agent final.",
+        "Pendant l’entraînement, une évaluation de validation a lieu toutes les dix mises à jour. Refaites-la avec l’agent final.",
         "During training, the validation exam runs every ten updates. Take it again with the final agent."
       ],
       "instructions": [
@@ -432,14 +432,14 @@
           "Read the last line: caught.rate is the share of games won by the team, from 0 to 1."
         ],
         [
-          "« No curriculum stage applied » est normal : l’examen utilise le vrai jeu, avec le petit bouton.",
+          "« No curriculum stage applied » est normal : l’évaluation utilise le vrai jeu, avec le petit bouton.",
           "“No curriculum stage applied” is normal: the exam uses the real game, with the small button."
         ]
       ],
       "code": "ppokit-run eval --project . --suite starteam_validation",
       "file": "eval/starteam_validation.json",
       "check": [
-        "La ligne dit « 64 episodes, passed » et caught.rate vaut au moins 0.95, soit 61 victoires sur 64. Chez nous : 0.98.",
+        "La ligne dit « 64 episodes, passed » et caught.rate vaut au moins 0.95, soit 61 victoires sur 64. Sur notre ordinateur : 0.98.",
         "The line says “64 episodes, passed” and caught.rate is at least 0.95, that is 61 wins out of 64. On our computer: 0.98."
       ]
     },
@@ -449,7 +449,7 @@
         "Confirm on 256 unseen games"
       ],
       "body": [
-        "La validation a servi à choisir le moment d’arrêter : l’agent a pu y réussir un peu par chance. La confirmation utilise des parties qui n’ont servi à rien d’autre.",
+        "La validation a servi à choisir quand arrêter l’entraînement, son résultat peut donc être un peu trop favorable. La confirmation utilise des parties entièrement nouvelles.",
         "The validation was used to choose when to stop: the agent may have passed it with a little luck. The confirmation uses games that served for nothing else."
       ],
       "instructions": [
@@ -462,7 +462,7 @@
           "Read the last line. caught.rate is the share of games won, from 0 to 1."
         ],
         [
-          "Ne réglez pas l’agent d’après ce résultat. Si vous le faites, changez le nombre après « first » dans eval/starteam_confirmation.json, par exemple 9001 : l’examen aura d’autres parties.",
+          "Ne réglez pas l’agent d’après ce résultat. Si vous le faites, changez le nombre après « first » dans eval/starteam_confirmation.json, par exemple 9001 : l’évaluation utilisera d’autres parties.",
           "Do not tune the agent with this result. If you do, change the number after “first” in eval/starteam_confirmation.json, for example to 9001: the exam then has other games."
         ]
       ],
@@ -470,7 +470,7 @@
         [
           ["graine (seed)", "seed"],
           [
-            "Un nombre qui fixe le hasard : la même graine redonne la même partie. Ici, 32 graines à partir de 7001, huit parties chacune.",
+            "Un nombre qui initialise le tirage au hasard. La même graine donne toujours la même partie. Ici, 32 graines à partir de 7001, huit parties chacune.",
             "A number that sets the dice: the same seed gives the same game again. Here, 32 seeds from 7001, eight games each."
           ]
         ]
@@ -478,7 +478,7 @@
       "code": "ppokit-run eval --project . --suite starteam_confirmation",
       "file": "eval/starteam_confirmation.json",
       "check": [
-        "La ligne dit « 256 episodes, passed » et caught.rate vaut au moins 0.9, soit 231 parties gagnées sur 256. Chez nous : 0.96.",
+        "La ligne dit « 256 episodes, passed » et caught.rate vaut au moins 0.9, soit 231 parties gagnées sur 256. Sur notre ordinateur : 0.96.",
         "The line says “256 episodes, passed” and caught.rate is at least 0.9, that is 231 games won out of 256. On our computer: 0.96."
       ]
     },
@@ -488,7 +488,7 @@
         "Watch the robots divide the work"
       ],
       "body": [
-        "Personne n’a dit aux robots qui devait tenir le bouton. Regardez comment ils se répartissent le travail.",
+        "Le programme ne précise pas quel robot doit rester sur le bouton. Regardez comment ils se répartissent les rôles.",
         "Nobody told the robots who should hold the button. Watch how they divide the work."
       ],
       "instructions": [
@@ -511,7 +511,7 @@
         [
           ["La fenêtre du jeu reste vide", "The game window stays empty"],
           [
-            "Un autre projet joue sans doute en même temps : tous utilisent le même canal, le port 47000. Arrêtez l’autre partie ou l’autre entraînement, puis cliquez de nouveau sur « Play ».",
+            "Un autre projet est sans doute en cours d’exécution. Tous les projets utilisent le même port, 47000. Arrêtez l’autre partie ou l’autre entraînement, puis cliquez de nouveau sur « Play ».",
             "Another project is probably playing at the same time: they all use the same channel, port 47000. Stop the other game or training, then click “Play” again."
           ]
         ]

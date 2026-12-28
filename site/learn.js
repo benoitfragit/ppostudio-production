@@ -49,16 +49,16 @@ const projects = {
     "Pong",
     "Studio · PPO",
     t(
-      "Renvoyer cinq fois la balle. Configuration seule, à lire : Studio crée lui-même les fichiers du jeu.",
-      "Return the ball five times. Configuration only, to read: Studio creates the files of the game itself.",
+      "Renvoyer cinq fois la balle. Ce ZIP contient seulement la configuration, car Studio crée lui-même les fichiers du jeu.",
+      "Return the ball five times. This ZIP only contains the configuration, because Studio creates the game files itself.",
     ),
   ],
   starbot: [
     "Starbot",
     "C++ · PPO",
     t(
-      "Guider un robot dans un passage étroit avec une difficulté progressive.",
-      "Guide a robot through a narrow opening using a curriculum.",
+      "Guider un robot à travers une porte de plus en plus étroite.",
+      "Guide a robot through a door that gets narrower.",
     ),
   ],
   starteam: [
@@ -73,32 +73,32 @@ const projects = {
     "Flappy",
     "Python · PPO",
     t(
-      "Brancher un environnement Gymnasium et apprendre à franchir les obstacles.",
-      "Connect a Gymnasium environment and learn to clear obstacles.",
+      "Relier un jeu au format Gymnasium et apprendre à éviter les obstacles.",
+      "Connect a game in the Gymnasium format and learn to avoid the obstacles.",
     ),
   ],
   catch: [
     "Catch",
     "C++ · Hosted Trainer",
     t(
-      "Intercepter une balle sans céder le contrôle de la boucle du jeu.",
-      "Catch a falling ball while keeping the game loop.",
+      "Attraper des balles en gardant la boucle du jeu dans votre programme.",
+      "Catch falling balls while your program keeps the game loop.",
     ),
   ],
   walker: [
     "Walker",
     "C++ · MuJoCo",
     t(
-      "Apprendre à marcher puis à courir. La compilation télécharge MuJoCo et, avec la fenêtre, GLFW. Windows et Linux x64.",
-      "Learn to walk and run. The build downloads MuJoCo and, for the window, GLFW. Windows and Linux x64.",
+      "Apprendre à marcher, puis à courir. La compilation télécharge MuJoCo, ainsi que GLFW pour l’affichage. Fonctionne sous Windows et Linux x64.",
+      "Learn to walk, then to run. The build downloads MuJoCo, and GLFW for the display. Works on Windows and Linux x64.",
     ),
   ],
   cart: [
     "Cart",
     "C++ · PPO",
     t(
-      "Doser une force continue pour arrêter un chariot sur la cible.",
-      "Apply a continuous force to stop a cart on target.",
+      "Régler une force continue pour arrêter un chariot sur un repère.",
+      "Adjust a continuous force to stop a cart on a mark.",
     ),
   ],
   lander: [
@@ -122,16 +122,16 @@ projects.apex = [
   "Apex",
   "Python · PPO",
   t(
-    "Piloter une voiture de course sur des circuits toujours nouveaux, puis emporter le pilote en C.",
-    "Drive a racing car on circuits that are always new, then take the driver away as C.",
+    "Piloter une voiture sur un circuit différent à chaque partie, puis exporter le pilote en C.",
+    "Drive a car on a different track in every game, then export the driver to C.",
   ),
 ];
 projects.storm = [
   t("L’orage", "The storm"),
   "C++ · PPO · LSTM",
   t(
-    "Un éclair montre le chemin, puis il fait noir : le vaisseau vole de mémoire, grâce à un LSTM.",
-    "A flash shows the way, then it is dark: the ship flies from memory, thanks to an LSTM.",
+    "Mémoriser le chemin montré par un éclair, puis voler dans le noir grâce à un LSTM.",
+    "Remember the route shown by a flash, then fly in the dark using an LSTM.",
   ),
 ];
 const files = {};
@@ -149,9 +149,8 @@ const chips = {
   cpp: "C++ / CMake",
   troubleshooting: t("Dépannage", "Troubleshooting"),
 };
-function heading(parent, title, sub, eyebrow) {
+function heading(parent, title, sub) {
   document.title = title + " · PPOStudio";
-  node(parent, "small", eyebrow || "PPOStudio 2");
   node(parent, "h1", title);
   if (sub) node(parent, "p", sub, "intro");
 }
@@ -174,7 +173,7 @@ function kit(parent, id) {
     parent,
     (id === "pong"
       ? t("Configuration", "Configuration")
-      : t("Exemple", "Example")) + " ZIP ↓",
+      : t("Exemple", "Example")) + " (ZIP)",
     "examples/" + id + ".zip",
     "outline",
   );
@@ -206,45 +205,45 @@ function resume(id) {
 function courses(parent) {
   const recipes = {
     pong: [
-      t("Entraîner ma première IA", "Train my first agent"),
+      t("Entraîner une première IA", "Train your first AI"),
       t(
-        "Regardez une raquette apprendre à renvoyer la balle. Les premières étapes se font dans Studio, sans écrire de code. Ensuite, vous compilez le jeu en C++.",
-        "Watch a paddle learn to return the ball. The first steps take place in Studio, without writing code. Then you build the game in C++.",
+        "Une raquette apprend à renvoyer la balle. Vous commencez dans Studio, sans écrire de code, puis vous compilez le jeu en C++.",
+        "A paddle learns to return the ball. You start in Studio, without writing code, then you build the game in C++.",
       ),
     ],
     starbot: [
-      t("Guider un robot", "Guide a robot"),
+      t("Guider un robot vers une étoile", "Guide a robot to a star"),
       t(
-        "Apprenez à Starbot à franchir une porte de plus en plus étroite.",
-        "Teach Starbot to pass through an increasingly narrow door.",
+        "Le robot Starbot apprend à passer par une porte de plus en plus étroite.",
+        "The Starbot robot learns to go through a door that gets narrower.",
       ),
     ],
     starteam: [
       t("Faire coopérer deux robots", "Teach two robots to cooperate"),
       t(
-        "Un robot ouvre la porte, l’autre attrape l’étoile. Découvrez comment ils se partagent les rôles.",
-        "One holds the door, the other reaches the star. Explore how roles emerge.",
+        "Un robot maintient la porte ouverte pendant que l’autre va chercher l’étoile. Le tutoriel montre comment ils apprennent à se répartir les rôles.",
+        "One robot holds the door open while the other goes for the star. The tutorial shows how they learn to share the roles.",
       ),
     ],
     storm: [
       t("Donner une mémoire à une IA", "Give an AI a memory"),
       t(
-        "Entraînez un LSTM à voler dans le noir, puis effacez sa mémoire et lisez-la.",
-        "Train an LSTM to fly in the dark, then erase its memory and read it.",
+        "Vous entraînez un vaisseau à voler dans le noir avec un LSTM. Vous pourrez ensuite lire sa mémoire ou l’effacer.",
+        "You train a ship to fly in the dark with an LSTM. You can then read its memory or erase it.",
       ),
     ],
     flappy: [
-      t("Connecter un jeu Python", "Connect a Python game"),
+      t("Utiliser un jeu Python", "Use a Python game"),
       t(
-        "Branchez un jeu Gymnasium et entraînez un oiseau à éviter les tuyaux.",
-        "Connect a Gymnasium game and teach a bird to avoid the pipes.",
+        "Vous reliez un jeu Gymnasium à PPOStudio, puis vous entraînez un oiseau à éviter les tuyaux.",
+        "You connect a Gymnasium game to PPOStudio, then train a bird to avoid the pipes.",
       ),
     ],
     apex: [
       t("Piloter une voiture de course", "Drive a racing car"),
       t(
-        "Transformez une route en huit nombres et entraînez un pilote qui finit ses tours.",
-        "Turn a road into eight numbers and train a driver that finishes its laps.",
+        "Vous décrivez la route avec huit nombres, puis vous entraînez une IA capable de terminer un tour complet.",
+        "You describe the road with eight numbers, then train an AI that can finish a full lap.",
       ),
     ],
   };
@@ -321,8 +320,8 @@ function fromScratch(grid) {
     desc,
     "p",
     t(
-      "Partez d’un dossier vide. Écrivez le jeu en C++, dessinez le réseau dans Studio, puis entraînez votre agent.",
-      "Start from an empty folder. Write the game in C++, draw the network in Studio, then train your agent.",
+      "Vous partez d’un dossier vide. Vous écrivez le jeu en C++, vous construisez le réseau dans Studio, puis vous entraînez l’IA.",
+      "You start from an empty folder. You write the game in C++, build the network in Studio, then train the AI.",
     ),
   );
   node(desc, "b", t("Commencer", "Start"), "outline");
@@ -352,8 +351,8 @@ function guides(grid) {
     ),
     t("Rattraper un booster en plein vol", "Catch a booster in mid-air"),
     t(
-      "Il tombe à plat, se redresse, freine, et finit entre les bras d’une tour. Dessinez son réseau à la souris et entraînez-le en moins d’une minute.",
-      "It falls flat, turns upright, brakes, and ends between the arms of a tower. Draw its network with the mouse and train it in less than a minute.",
+      "Le booster doit se redresser, freiner et s’arrêter entre les bras d’une tour. Vous construisez son réseau dans Studio et l’entraînez en moins d’une minute.",
+      "The booster must turn upright, brake and stop between the arms of a tower. You build its network in Studio and train it in less than a minute.",
     ),
   );
   guide(
@@ -365,8 +364,8 @@ function guides(grid) {
     ),
     t("Trier des pièces en vidéo", "Sort parts from a video"),
     t(
-      "Une caméra filme un convoyeur. L’IA reconnaît vis, écrous, rondelles, engrenages et défauts, et oriente le tri.",
-      "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defects, and steers the sorting gate.",
+      "Une caméra filme un convoyeur. L’IA reconnaît les vis, les écrous, les rondelles, les engrenages et les pièces défectueuses, puis les dirige vers le bon bac.",
+      "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defective parts, then sends them to the right bin.",
     ),
   );
   guide(
@@ -376,10 +375,10 @@ function guides(grid) {
       "Quatre cuves  ·  C++ · SAC  ·  guide complet",
       "Four tanks  ·  C++ · SAC  ·  complete guide",
     ),
-    t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
+    t("Réguler le niveau de quatre cuves", "Hold the levels of four tanks"),
     t(
-      "Deux pompes, des tuyaux croisés, des capteurs imprécis. L’IA règle la puissance des pompes, puis se mesure à un régulateur PID.",
-      "Two pumps, crossed pipes, noisy sensors. The AI sets the power of the pumps, then is compared with a PID controller.",
+      "L’IA règle deux pompes pour maintenir le niveau de quatre cuves, avec des capteurs imprécis. Ses résultats sont comparés à ceux d’un régulateur PID.",
+      "The AI controls two pumps to hold the levels of four tanks, with noisy sensors. Its results are compared with those of a PID controller.",
     ),
   );
   guide(
@@ -390,45 +389,23 @@ function guides(grid) {
       "Four tanks  ·  C++ · Imitation  ·  complete guide",
     ),
     t(
-      "Copier un régulateur, puis faire mieux",
+      "Imiter un régulateur, puis le dépasser",
       "Copy a controller, then do better",
     ),
     t(
-      "L’IA copie un régulateur PID en quelques secondes, sans récompense, puis continue seule pour le dépasser.",
-      "The AI copies a PID controller in a few seconds, without rewards, then goes on alone to do better.",
+      "L’IA imite un régulateur PID en quelques secondes, sans récompense. Elle continue ensuite à s’entraîner pour le dépasser.",
+      "The AI imitates a PID controller in a few seconds, without rewards. It then keeps training to do better.",
     ),
   );
 }
-function snippet(parent, code, title, source = false) {
-  const block = node(parent, "div", "", "sample");
-  const bar = node(block, "div", "", "bar");
-  node(bar, "span", title || t("Commande", "Command"));
-  const pre = node(block, "pre");
-  node(pre, "code", code);
-  if (source) {
-    pre.classList.toggle("nowrap", !matchMedia("(max-width:760px)").matches);
-    const wrap = button(bar, "", () => {
-      pre.classList.toggle("nowrap");
-      update();
-    });
-    function update() {
-      wrap.textContent = pre.classList.contains("nowrap")
-        ? t("Retour à la ligne", "Wrap lines")
-        : t("Lignes entières", "Unwrap lines");
-    }
-    update();
-  }
-  const btn = button(bar, t("Copier", "Copy"), async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      btn.textContent = t("Copié ✓", "Copied ✓");
-    } catch {
-      window.getSelection().selectAllChildren(pre);
-      btn.textContent = t("Sélectionné", "Selected");
-    }
-  });
-  btn.setAttribute("aria-live", "polite");
-  return block;
+function snippet(parent, code, title, whole = false) {
+  return codeBlock(
+    parent,
+    code.trim(),
+    title || t("Commande", "Command"),
+    lang === "fr",
+    { whole },
+  );
 }
 function commands(parent, step) {
   if (!step.windows) {
@@ -530,7 +507,7 @@ async function lesson(parent, id, number) {
         hint,
         "p",
         t(
-          "L’application suffit pour commencer. À partir de l’étape 3, il faut le SDK, CMake 3.21 ou plus récent et un compilateur C++17.",
+          "L’application suffit pour commencer. À partir de l’étape 3, vous aurez besoin du SDK, de CMake 3.21 ou plus récent et d’un compilateur C++17.",
           "The application is enough to start. From step 3 you’ll need the SDK, CMake 3.21 or newer and a C++17 compiler.",
         ),
       );
@@ -542,12 +519,12 @@ async function lesson(parent, id, number) {
         "p",
         appOnly
           ? t(
-              "Il vous faut l’application et cet exemple, extraits tous les deux.",
-              "You need the application and this example, both extracted.",
+              "Vous avez besoin de l’application et des fichiers de cet exemple. Décompressez les deux archives.",
+              "You need the application and the files of this example. Extract both archives.",
             )
           : t(
-              "Il vous faut le SDK et cet exemple, extraits tous les deux.",
-              "You need the SDK and this example, both extracted.",
+              "Vous avez besoin du SDK et des fichiers de cet exemple. Décompressez les deux archives.",
+              "You need the SDK and the files of this example. Extract both archives.",
             ),
       );
       const both = node(hint, "div", "", "actions");
@@ -607,7 +584,7 @@ async function lesson(parent, id, number) {
   node(verify, "p", local(step.check));
   if (step.trouble) {
     const help = node(page, "details", "", "trouble");
-    node(help, "summary", t("Ça ne marche pas ?", "Does it not work?"));
+    node(help, "summary", t("En cas de problème", "If something goes wrong"));
     for (const [seen, todo] of step.trouble) {
       node(help, "strong", local(seen));
       node(help, "p", local(todo));
@@ -622,16 +599,16 @@ async function lesson(parent, id, number) {
     }
   }
   if (step.curve) {
-    node(page, "h2", t("Sa courbe chez nous", "Its curve on our computer"));
+    node(page, "h2", t("La courbe obtenue sur notre ordinateur", "The curve we obtained"));
     trainingCurve(page, id);
   }
   const buttons = node(page, "div", "", "actions pager");
-  if (n > 1) link(buttons, t("← Retour", "← Back"), url(n - 1), "outline");
+  if (n > 1) link(buttons, t("Retour", "Back"), url(n - 1), "outline");
   const save = node(buttons, "label");
   const box = node(save, "input");
   box.type = "checkbox";
   box.checked = done.has(n);
-  save.append(t("Validée", "Done"));
+  save.append(t("Terminée", "Done"));
   const note = node(
     page,
     "p",
@@ -648,8 +625,8 @@ async function lesson(parent, id, number) {
   const skip = link(
     page,
     n < steps.length
-      ? t("Passer sans valider", "Skip this step")
-      : t("Quitter sans valider", "Leave without completing"),
+      ? t("Passer cette étape", "Skip this step")
+      : t("Quitter sans terminer", "Leave without finishing"),
     forward.hash,
     "later",
   );
@@ -659,7 +636,7 @@ async function lesson(parent, id, number) {
         ? t("Terminer", "Finish")
         : box.checked
           ? t("Suivant", "Next")
-          : t("Valider et continuer", "Complete and continue");
+          : t("Étape suivante", "Next step");
     skip.hidden = box.checked;
     status.textContent =
       done.size +
@@ -722,7 +699,7 @@ function algorithms(parent) {
 function manual(parent) {
   link(
     node(parent, "div", "", "actions"),
-    t("Tout lire : les guides complets", "Read it all: the complete guides"),
+    t("Consulter le manuel technique", "Read the technical manual"),
     "manual.html?lang=" + lang,
     "outline",
   );
@@ -754,7 +731,7 @@ async function example(parent, id, file) {
   if (back)
     link(
       view,
-      t("← Revenir à l’étape ", "← Back to step ") + step,
+      t("Revenir à l’étape ", "Back to step ") + step,
       "#lesson/" + id + "/" + step,
       "back",
     );
@@ -778,8 +755,8 @@ async function example(parent, id, file) {
       view,
       "p",
       t(
-        "Lecture libre. Pour lancer ce projet, téléchargez PPOStudio : le ZIP ne contient que les fichiers de l’exemple.",
-        "Browse freely. To run the project, download PPOStudio: the ZIP holds the example files only.",
+        "Vous pouvez lire ces fichiers ici. Pour lancer le projet, téléchargez aussi PPOStudio, car le ZIP contient seulement les fichiers de l’exemple.",
+        "You can read these files here. To run the project, also download PPOStudio, because the ZIP only contains the example files.",
       ),
       "note",
     );
@@ -857,8 +834,8 @@ async function reference(parent, focus) {
         list,
         "p",
         t(
-          "Aucun résultat. Essayez un ou deux mots du message, ou lisez « Messages d’erreur » dans les guides complets, en anglais.",
-          "No results. Try one or two words of the message, or read “Error messages” in the complete guides.",
+          "Aucun résultat. Essayez avec un ou deux mots du message, ou consultez la page « Messages d’erreur » du manuel, en anglais.",
+          "No results. Try one or two words of the message, or read the “Troubleshooting” page of the manual.",
         ),
       );
   }
@@ -908,10 +885,9 @@ async function render() {
         root,
         t("Tutoriels guidés", "Guided tutorials"),
         t(
-          "Commencez par Pong pour entraîner une première politique, ou choisissez un projet C++, Python ou multi-agent. Votre progression est enregistrée sur cet appareil.",
-          "Start with Pong to train your first policy, or choose a C++, Python or multi-agent project. Your progress is saved on this device.",
+          "Commencez par Pong, ou choisissez un projet en C++, en Python ou avec plusieurs agents. Votre progression est enregistrée sur cet appareil.",
+          "Start with Pong, or choose a project in C++, in Python or with several agents. Your progress is saved on this device.",
         ),
-        t("Tutoriels", "Tutorials"),
       );
       algorithms(root);
       courses(root);

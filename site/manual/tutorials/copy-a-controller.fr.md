@@ -1,11 +1,10 @@
-# Copier un régulateur, puis faire mieux
+# Imiter un régulateur, puis le dépasser
 
 [Documentation](../README.md) › Tutorials
 
-Quelque chose fait déjà le travail : un régulateur, un programme, une règle écrite à la main. L'IA peut d'abord le **copier**, en quelques secondes et
-sans récompense. Ensuite elle continue seule, avec les récompenses, pour le dépasser. C'est l'**apprentissage par imitation**.
+Si un régulateur ou un programme sait déjà accomplir la tâche, l'IA peut commencer par l'**imiter**. Cette étape prend quelques secondes et ne demande pas de récompense. L'IA poursuit ensuite l'entraînement avec des récompenses pour obtenir un meilleur résultat. Cette méthode s'appelle l'**apprentissage par imitation**.
 
-Ici, elle copie le **PID** qui tient le niveau de [quatre cuves](four-tanks.md). Comptez 15 minutes. Vous n'avez pas besoin d'avoir suivi l'autre page.
+Dans ce tutoriel, l'IA imite le **PID** qui régule le niveau de [quatre cuves](four-tanks.md). Comptez 15 minutes. Vous n'avez pas besoin d'avoir suivi l'autre page.
 
 **Il vous faut**, une fois :
 
@@ -37,7 +36,7 @@ cmake --build build --config Release
 ppokit-studio .
 ```
 
-Vous aviez compilé cet exemple avec une version plus ancienne ? Refaites cette étape : l'ancien n'a pas de professeur.
+Si vous aviez compilé cet exemple avec une version plus ancienne, refaites cette étape, car l'ancienne version ne contient pas de professeur.
 
 ## 2. Enregistrer le professeur
 
@@ -54,14 +53,13 @@ Ces décisions sont dans `demonstrations/teacher.csv`, que vous pouvez ouvrir da
 
 ## 3. Copier
 
-Cliquez sur **Train**. C'est fini en quelques secondes : l'IA ne joue pas, elle relit les décisions du professeur.
+Cliquez sur **Train**. L'entraînement dure quelques secondes, car l'IA étudie les décisions du professeur sans lancer la simulation.
 
 ![La courbe de la copie, juste au-dessus de la ligne du professeur](../images/copy-a-controller/copy.png)
 
-**Vous devez voir** la courbe de la copie près de la ligne « teacher ». C'est l'écart de niveau en centimètres : plus il est bas, mieux c'est. Chez nous, la copie est
-derrière de 4 %.
+**Vous devez voir** la courbe de la copie près de la ligne « teacher ». C'est l'écart de niveau en centimètres : plus il est bas, mieux c'est. Dans notre essai, l'écart de la copie est supérieur de 4 % à celui du professeur.
 
-Pour l'examen final, sur 200 épisodes jamais vus, laissez Studio ouvert et tapez dans un autre terminal (avec la ligne du début) :
+Pour l'évaluation finale, sur 200 épisodes nouveaux, laissez Studio ouvert et tapez dans un autre terminal (avec la ligne du début) :
 
 ```sh
 cd "$HOME/tanks_copy"
@@ -69,11 +67,11 @@ ppokit-run eval --project . --suite tanks_confirmation --best
 ppokit-run eval --project . --suite tanks_confirmation --teacher
 ```
 
-La première commande note la copie : environ 0.97 cm. La seconde note le PID : 0.935 cm. Les deux affichent `not passed` (raté), et c'est normal : cet examen demande de battre le PID.
+La première commande évalue la copie : environ 0.97 cm. La seconde évalue le PID : 0.935 cm. Les deux affichent `not passed` (raté), et c'est normal : cette évaluation demande un meilleur résultat que celui du PID.
 
-## 4. Faire mieux que le professeur
+## 4. Dépasser le professeur
 
-Une copie vaut au mieux son professeur. Mais c'est un bon point de départ.
+Une simple copie ne peut pas dépasser son professeur, mais elle constitue un bon point de départ.
 
 1. Revenez dans **Training**, onglet **Settings**.
 2. En bas, cliquez sur **Improve the copy** (améliorer la copie). L'algorithme redevient SAC, avec ses réglages d'avant.
@@ -81,7 +79,7 @@ Une copie vaut au mieux son professeur. Mais c'est un bon point de départ.
 
 ![La courbe passe sous la ligne du professeur et y reste](../images/copy-a-controller/improve.png)
 
-**Vous devez voir** la courbe passer sous la ligne du professeur. Refaites l'examen de la copie :
+**Vous devez voir** la courbe passer sous la ligne du professeur. Évaluez de nouveau l'IA :
 
 ```sh
 ppokit-run eval --project . --suite tanks_confirmation --best
@@ -89,7 +87,7 @@ ppokit-run eval --project . --suite tanks_confirmation --best
 
 **Vous devez voir** `level_error_cm.mean` près de 0.85, et `passed` (réussi).
 
-## 5. Ce que la copie apporte, et ce qu'elle n'apporte pas
+## 5. Les avantages et les limites de l'imitation
 
 Nos mesures sur cinq entraînements de 160 000 décisions, écart de niveau en centimètres :
 
@@ -99,10 +97,10 @@ Nos mesures sur cinq entraînements de 160 000 décisions, écart de niveau en c
 | **la copie et ses enregistrements** | **32 000** | **0,846** | 0,822 à 0,862 |
 
 - **Elle apprend plus vite.** C'est l'intérêt quand chaque essai coûte cher. Les 13 200 décisions enregistrées du PID ne sont pas comptées.
-- **Rien ne prouve qu'elle finit meilleure** : 0,846 contre 0,861, c'est moins que la différence entre deux entraînements.
+- **Le résultat final n'est pas forcément meilleur.** L'écart entre 0,846 et 0,861 est plus petit que la différence entre deux entraînements.
 - Avec PPO, la copie ne donne qu'un meilleur départ. Préférez SAC quand il convient.
 
-## 6. Copier votre propre professeur
+## 6. Imiter votre propre programme
 
 | Votre professeur | Ce que vous faites |
 |---|---|
@@ -117,7 +115,7 @@ Pour un fichier, enregistrez d'abord un épisode de votre simulation et ouvrez `
 ppokit-run demonstrations --project .
 ```
 
-**L'IA doit voir ce que voit son professeur.** Un PID additionne ses écarts : une IA qui ne reçoit pas cette somme ne peut pas le copier.
+**L'IA doit recevoir les mêmes informations que son professeur.** Un PID additionne ses écarts : une IA qui ne reçoit pas cette somme ne peut pas le copier.
 L'imitation est faite pour un seul agent, sans mémoire (`gru`, `lstm`).
 
 [Quel algorithme choisir ?](../guides/algorithms.md) compare l'imitation aux autres. Tous les réglages sont dans [Fichiers du projet](../reference/project-files.md#imitation-and-improve) (en anglais).

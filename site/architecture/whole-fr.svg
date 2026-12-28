@@ -3,7 +3,7 @@
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#535a61"/></marker></defs>
 <rect x="0.5" y="0.5" width="359" height="54" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="180" y="24" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">ppokit-studio</text>
-<text x="180" y="44" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">dessine, lance et suit les entraînements</text>
+<text x="180" y="44" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">éditeur et suivi de l’entraînement</text>
 <rect x="0.5" y="98.5" width="159" height="54" rx="2" fill="#ffffff" stroke="#bd3008" stroke-width="1"/>
 <text x="80" y="122" font-size="16" fill="#bd3008" font-weight="600" text-anchor="middle">Votre projet</text>
 <text x="80" y="142" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">des fichiers JSON</text>
@@ -12,13 +12,13 @@
 <text x="280" y="142" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">C++ ou Python</text>
 <rect x="0.5" y="216.5" width="359" height="54" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="180" y="240" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">ppokit-run</text>
-<text x="180" y="260" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">mène l’entraînement</text>
+<text x="180" y="260" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">exécute l’entraînement</text>
 <rect x="0.5" y="334.5" width="159" height="54" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="80" y="358" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">Le moteur</text>
 <text x="80" y="378" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">quatre algorithmes</text>
 <rect x="200.5" y="334.5" width="159" height="54" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="280" y="358" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">ppokit-viewer</text>
-<text x="280" y="378" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">montre la simulation</text>
+<text x="280" y="378" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">affiche la simulation</text>
 <rect x="0.5" y="462.5" width="171" height="73" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="86" y="486" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">checkpoints/</text>
 <text x="86" y="506" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">courbes, sauvegardes,</text>

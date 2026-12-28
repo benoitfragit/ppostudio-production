@@ -17,7 +17,7 @@ const head = (title, id) => (s) => {
 };
 const rows = (list) => (s) => calls(s, list);
 const raw = (name, text) => (s) => codeBlock(s, text, name, french);
-const proof = (text) => (s) => node(s, "div", "✓ " + text, "proof");
+const proof = (text) => (s) => node(s, "div", text, "proof");
 const links =
   (...list) =>
   (s) => {
@@ -30,8 +30,8 @@ const kit =
   async (s) => {
     const whole = (await kitFiles(id))[name];
     const origin = t(
-      `Extrait de ${name}. Le projet complet : `,
-      `Excerpt of ${name}. The whole project: `,
+      `Extrait de ${name}. Projet complet : `,
+      `Excerpt from ${name}. Complete project: `,
     );
     // Two excerpts in a row of one file say it once.
     if (s.lastChild.textContent === origin + id + ".zip") s.lastChild.remove();
@@ -44,74 +44,74 @@ const kit =
   };
 const linux = "Linux · Terminal";
 const windows = "Windows · Developer PowerShell";
-const expected = t("Ce qui s’affiche", "What it prints");
+const expected = t("Résultat affiché", "Output");
 
 const topics = [
   {
     id: "architecture",
     name: t("Choisir", "Choose"),
     title: t(
-      "Trois façons de brancher un programme",
-      "Three ways to connect a program",
+      "Choisir le type d’intégration",
+      "Choosing how to integrate",
     ),
     text: t(
-      "Une IA qui apprend répète des essais : elle observe votre programme, agit, reçoit des points, puis se corrige. Une seule question décide de la façon : qui fait tourner la boucle, votre programme ou PPOStudio ?",
-      "An AI that learns repeats trials: it observes your program, acts, receives points, then corrects itself. One question decides the way: who runs the loop, your program or PPOStudio?",
+      "Pour apprendre, une IA recommence de nombreux essais : elle reçoit des observations, choisit une action, obtient une récompense et ajuste son réseau. Le choix de l’intégration dépend surtout d’une question : est-ce votre programme ou PPOStudio qui exécute la boucle de simulation ?",
+      "To learn, an AI repeats many trials: it receives observations, chooses an action, gets a reward and adjusts its network. The right integration mostly depends on one question: does your program or PPOStudio run the simulation loop?",
     ),
     parts: [
       rows([
         [
           "C++ · Agent",
           t(
-            "Votre programme garde sa boucle et appelle Act, puis Learn. Il faut le SDK. Une IA, une simulation à la fois : si la vôtre est lente, préférez Environment. Pas d’examen, ni de niveaux de difficulté, ni de rediffusion.",
-            "Your program keeps its loop and calls Act, then Learn. You need the SDK. One AI, one simulation at a time: if yours is slow, prefer Environment. No exam, no levels of difficulty, no replay.",
+            "Votre programme garde sa boucle et appelle Act, puis Learn. Cette solution demande le SDK et gère une IA dans une seule simulation. Elle ne propose ni évaluation automatique, ni niveaux de difficulté, ni rediffusion. Si votre simulation est lente, choisissez plutôt Environment.",
+            "Your program keeps its loop and calls Act, then Learn. This option requires the SDK and handles one AI in a single simulation. It offers no automatic evaluation, no difficulty levels and no replays. If your simulation is slow, choose Environment instead.",
           ),
         ],
         [
           "C++ · Environment",
           t(
-            "Votre simulation devient une classe avec Reset et Step. PPOStudio la fait tourner sans affichage, en plusieurs exemplaires si vous le permettez. Il faut le SDK. Équipes, examens, niveaux et rediffusions sont possibles.",
-            "Your simulation becomes a class with Reset and Step. PPOStudio runs it without a display, in several copies if you allow it. You need the SDK. Teams, exams, levels and replays are possible.",
+            "Vous écrivez votre simulation dans une classe qui contient Reset et Step. PPOStudio l’exécute sans affichage, et peut en lancer plusieurs à la fois si votre code le permet. Cette solution demande le SDK. Elle prend en charge les équipes, l’évaluation, les niveaux de difficulté et les rediffusions.",
+            "You write your simulation in a class that contains Reset and Step. PPOStudio runs it without a display, and can run several at once if your code allows it. This option requires the SDK. It supports teams, evaluation, difficulty levels and replays.",
           ),
         ],
         [
           "Python · make()",
           t(
-            "Votre fichier Python rend une simulation au format Gymnasium. L’application suffit, sans le SDK ni compilateur. Équipes, examens et niveaux sont possibles, mais pas les rediffusions.",
-            "Your Python file returns a simulation in the Gymnasium format. The application is enough, without the SDK or a compiler. Teams, exams and levels are possible, replays are not.",
+            "Votre fichier Python fournit une simulation au format Gymnasium. L’application suffit : vous n’avez besoin ni du SDK ni d’un compilateur. Les équipes, l’évaluation et les niveaux de difficulté sont pris en charge, mais pas les rediffusions.",
+            "Your Python file provides a simulation in the Gymnasium format. The application is enough: you need neither the SDK nor a compiler. Teams, evaluation and difficulty levels are supported, but not replays.",
           ),
         ],
         [
           "C99 · agent.h",
           t(
-            "Ensuite, dans les trois cas : l’IA entraînée s’exporte en un fichier C. Le programme livré n’a plus besoin de PPOStudio.",
-            "Afterwards, in the three cases: the trained AI is exported as one C file. The program you ship no longer needs PPOStudio.",
+            "Dans les trois cas, vous pouvez exporter l’IA entraînée sous forme de fichier C. Le programme que vous distribuez n’a alors plus besoin de PPOStudio.",
+            "In all three cases, you can export the trained AI as a C file. The program you distribute then no longer needs PPOStudio.",
           ),
         ],
       ]),
       say(
         t(
-          "PPOStudio n’impose pas d’horloge : un pas dure le temps que vous décidez. Gardez la même durée dans l’entraînement et dans le produit. Pour décider toutes les 4 images, appelez l’IA toutes les 4 images et gardez son action entre-temps.",
-          "PPOStudio sets no clock: a step lasts as long as you decide. Keep the same duration in the training and in the product. To decide every 4 frames, call the AI every 4 frames and keep its action in between.",
+          "Vous choisissez la durée d’un pas de simulation. Gardez la même pendant l’entraînement et dans le produit final. Par exemple, pour prendre une décision toutes les 4 images, appelez l’IA toutes les 4 images et conservez son action entre deux appels.",
+          "You choose how long a simulation step lasts. Keep the same duration during training and in the final product. For example, to make a decision every 4 frames, call the AI every 4 frames and keep its action between two calls.",
         ),
       ),
       links(
         [t("Systèmes et compilateurs", "Systems and compilers"), "#autonomous"],
         [
-          t("Où l’IA exportée fonctionne", "Where the exported AI works"),
+          t("Compatibilité de l’IA exportée", "Where the exported AI runs"),
           "#where",
         ],
       ),
-      head(t("Comment c’est construit", "How it is built")),
+      head(t("Architecture", "Architecture")),
       say(
         t(
-          "En rouge, ce que vous écrivez. Le reste est fourni. D’abord les trois façons, puis les programmes et les fichiers, puis un entraînement mené par ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre méthodes d’apprentissage.",
-          "Red is what you write. The rest is provided. First the three ways, then the programs and the files, then a training run by ppokit-run. PPO, MAPPO, DQN and SAC are the four learning methods.",
+          "Les éléments en rouge sont ceux que vous écrivez, les autres sont fournis. Le premier schéma compare les trois types d’intégration, le deuxième montre les programmes et les fichiers, et le troisième décrit un entraînement lancé avec ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre algorithmes d’apprentissage disponibles.",
+          "The parts in red are the ones you write, the others are provided. The first diagram compares the three types of integration, the second shows the programs and files, and the third describes a training run started with ppokit-run. PPO, MAPPO, DQN and SAC are the four learning algorithms available.",
         ),
       ),
       pictures,
       links([
-        t("Toute l’architecture (en anglais)", "The whole architecture"),
+        t("Documentation de l’architecture (en anglais)", "Architecture documentation"),
         at("manual", "&page=reference/architecture"),
       ]),
     ],
@@ -121,14 +121,14 @@ const topics = [
     name: t("Installer", "Install"),
     title: t("Installer le SDK", "Install the SDK"),
     text: t(
-      "Le SDK est un dossier : rien ne s’inscrit dans le système. Téléchargez l’archive « SDK », décompressez-la et nommez le dossier ppostudio, dans votre dossier personnel. La page de téléchargement donne les lignes à copier.",
-      "The SDK is a folder: nothing is written in the system. Download the “SDK” archive, extract it and name the folder ppostudio, in your home folder. The download page gives the lines to copy.",
+      "Le SDK est un simple dossier et ne modifie pas votre système. Téléchargez l’archive « SDK », décompressez-la dans votre dossier personnel et nommez le dossier obtenu ppostudio. Vous trouverez les commandes à copier sur la page de téléchargement.",
+      "The SDK is a plain folder and does not change your system. Download the “SDK” archive, extract it in your home folder and name the resulting folder ppostudio. The download page gives the commands to copy.",
     ),
     parts: [
       say(
         t(
-          "En entreprise, demandez d’abord une licence commerciale : elle est nécessaire même pour un simple essai. L’usage non commercial est gratuit.",
-          "In a company, ask for a commercial licence first: you need it even for a simple test. Noncommercial use is free.",
+          "Une entreprise doit demander une licence commerciale avant d’installer le SDK, même pour un simple essai. L’usage non commercial est gratuit.",
+          "A company must ask for a commercial licence before installing the SDK, even for a simple test. Noncommercial use is free.",
         ),
       ),
       links(
@@ -143,14 +143,14 @@ const topics = [
       ),
       say(
         t(
-          "Il faut aussi un compilateur C++17 et CMake 3.21 ou plus récent. Sous Ubuntu : sudo apt install g++ cmake. Sous Windows : Visual Studio 2022 avec « Développement Desktop en C++ », qui apporte CMake ; tapez les commandes dans le « Developer PowerShell for VS 2022 » du menu Démarrer.",
-          "You also need a C++17 compiler and CMake 3.21 or newer. On Ubuntu: sudo apt install g++ cmake. On Windows: Visual Studio 2022 with “Desktop development with C++”, which brings CMake; type the commands in the “Developer PowerShell for VS 2022” of the Start menu.",
+          "Vous avez aussi besoin d’un compilateur C++17 et de CMake 3.21 ou plus récent. Sous Ubuntu, installez-les avec sudo apt install g++ cmake. Sous Windows, installez Visual Studio 2022 avec « Développement Desktop en C++ », qui contient CMake, puis tapez les commandes dans « Developer PowerShell for VS 2022 », disponible dans le menu Démarrer.",
+          "You also need a C++17 compiler and CMake 3.21 or newer. On Ubuntu, install them with sudo apt install g++ cmake. On Windows, install Visual Studio 2022 with “Desktop development with C++”, which includes CMake, then type the commands in “Developer PowerShell for VS 2022”, found in the Start menu.",
         ),
       ),
       say(
         t(
-          "Ces deux lignes rendent les programmes de PPOStudio accessibles dans le terminal ouvert, puis vérifient qu’ils répondent. La première est à refaire dans chaque nouveau terminal.",
-          "These two lines make the programs of PPOStudio available in the open terminal, then check that they answer. Type the first one again in each new terminal.",
+          "La première ligne permet au terminal de trouver les programmes de PPOStudio. Elle est à retaper dans chaque nouveau terminal. La seconde vérifie que l’installation fonctionne.",
+          "The first line lets the terminal find the PPOStudio programs. Type it again in every new terminal. The second checks that the installation works.",
         ),
       ),
       raw(linux, 'export PATH="$HOME/ppostudio/bin:$PATH"\nppokit-run --help'),
@@ -160,80 +160,80 @@ const topics = [
       ),
       say(
         t(
-          "La liste des commandes s’affiche : train, eval, play, export… Le SDK est prêt.",
-          "The list of commands appears: train, eval, play, export… The SDK is ready.",
+          "Si tout fonctionne, la liste des commandes s’affiche : train, eval, play, export, etc.",
+          "If everything works, the list of commands appears: train, eval, play, export and so on.",
         ),
       ),
-      head(t("Ce dont il dépend", "What it depends on"), "autonomous"),
+      head(t("Configuration requise", "Requirements"), "autonomous"),
       rows([
         [
           t("Bibliothèques à installer", "Libraries to install"),
           t(
-            "Aucune : ni Python, ni PyTorch, ni CUDA. Le calcul se fait sur le processeur. Rien n’est téléchargé à la compilation.",
-            "None: no Python, no PyTorch, no CUDA. It computes on the processor. Nothing is downloaded when you compile.",
+            "Aucune. Vous n’avez pas besoin de Python, de PyTorch ni de CUDA. Les calculs se font sur le processeur et la compilation ne télécharge rien.",
+            "None. You do not need Python, PyTorch or CUDA. Everything is computed on the processor and compiling downloads nothing.",
           ),
         ],
         [
-          t("Vos fichiers incluent", "Your files include"),
+          t("En-têtes C++", "C++ headers"),
           t(
-            "35 en-têtes publics, qui ne demandent que la bibliothèque standard de C++17.",
-            "35 public headers, which ask only for the standard library of C++17.",
+            "Le SDK fournit 35 en-têtes publics, qui utilisent seulement la bibliothèque standard de C++17.",
+            "The SDK provides 35 public headers, which only use the C++17 standard library.",
           ),
         ],
         [
           t("Code tiers", "Third-party code"),
           t(
-            "nlohmann/json 3.12 (licence MIT), déjà dans l’archive. Si votre projet CMake l’a déjà, le sien est utilisé.",
-            "nlohmann/json 3.12 (MIT licence), already in the archive. If your CMake project already has it, that one is used.",
+            "La bibliothèque nlohmann/json 3.12 (licence MIT) est incluse dans l’archive. Si votre projet CMake la contient déjà, c’est votre version qui est utilisée.",
+            "The nlohmann/json 3.12 library (MIT licence) is included in the archive. If your CMake project already contains it, your version is used.",
           ),
         ],
         [
-          t("Chargé par votre programme", "Loaded by your program"),
+          t("Bibliothèques chargées", "Libraries loaded"),
           t(
-            "Une seule bibliothèque à nous : ppokit_graph_network (2,4 Mo sous Linux, 1,4 Mo sous Windows). Le reste est la bibliothèque C++ du système.",
-            "A single library of ours: ppokit_graph_network (2.4 MB on Linux, 1.4 MB on Windows). The rest is the C++ library of the system.",
+            "Votre programme charge une seule bibliothèque de PPOStudio : ppokit_graph_network (2,4 Mo sous Linux, 1,4 Mo sous Windows). Il utilise aussi la bibliothèque C++ du système.",
+            "Your program loads a single PPOStudio library: ppokit_graph_network (2.4 MB on Linux, 1.4 MB on Windows). It also uses the C++ library of the system.",
           ),
         ],
         [
           t("Systèmes", "Systems"),
           t(
-            "Windows 10 ou 11 et Linux (Ubuntu 22.04, Debian 12 ou plus récents), en 64 et 32 bits. Pas de paquet pour macOS.",
-            "Windows 10 or 11 and Linux (Ubuntu 22.04, Debian 12 or newer), 64 and 32 bits. No package for macOS.",
+            "Le SDK fonctionne sous Windows 10 ou 11 et sous Linux (Ubuntu 22.04, Debian 12 ou plus récents), en 64 et 32 bits. Il n’existe pas de version pour macOS.",
+            "The SDK runs on Windows 10 or 11 and on Linux (Ubuntu 22.04, Debian 12 or newer), in 64 and 32 bits. There is no version for macOS.",
           ),
         ],
         [
           t("Compilateurs", "Compilers"),
           t(
-            "GCC 11 ou plus récent, ou Visual Studio 2022. Sous Windows, le paquet Release va avec --config Release ; pour déboguer, prenez le paquet Debug.",
-            "GCC 11 or newer, or Visual Studio 2022. On Windows, the Release package goes with --config Release; to debug, take the Debug package.",
+            "Utilisez GCC 11 ou plus récent, ou Visual Studio 2022. Sous Windows, le paquet Release se compile avec --config Release. Pour déboguer votre programme, téléchargez le paquet Debug.",
+            "Use GCC 11 or newer, or Visual Studio 2022. On Windows, the Release package is built with --config Release. To debug your program, download the Debug package.",
           ),
         ],
         [
-          t("Versions suivantes", "Later versions"),
+          t("Compatibilité des versions", "Version compatibility"),
           t(
-            "Un programme écrit pour une version 2.x se compile avec toute version 2.x plus récente. Un en-tête public ne disparaît que dans une version majeure. Une bibliothèque Environment déjà compilée porte un numéro d’interface : si une version le change, elle est refusée avec un message, et il suffit de la recompiler. Pour exiger une version : find_package(PPOStudio 2.2 CONFIG REQUIRED).",
-            "A program written for a 2.x version compiles with every later 2.x. A public header only leaves in a major version. An Environment library already built carries an interface number: if a version changes it, the library is refused with a message, and you only need to rebuild it. To require a version: find_package(PPOStudio 2.2 CONFIG REQUIRED).",
+            "Un programme écrit pour une version 2.x se compile avec toutes les versions 2.x suivantes. Un en-tête public ne peut être supprimé que dans une nouvelle version majeure. Une bibliothèque Environment déjà compilée porte un numéro d’interface : si une nouvelle version change ce numéro, un message vous demande de la recompiler. Pour exiger une version précise, utilisez find_package(PPOStudio 2.2 CONFIG REQUIRED).",
+            "A program written for a 2.x version compiles with every later 2.x version. A public header can only be removed in a new major version. An Environment library that is already built carries an interface number: if a new version changes that number, a message asks you to rebuild it. To require a specific version, use find_package(PPOStudio 2.2 CONFIG REQUIRED).",
           ),
         ],
       ]),
       proof(
         t(
-          "Essayé avec le SDK 2.3.0 sous Linux : les 35 en-têtes se compilent en C++17, et l’exemple Catch se compile puis apprend, réseau coupé.",
-          "Tried with SDK 2.3.0 on Linux: the 35 headers compile in C++17, and the Catch example compiles then learns with the network off.",
+          "Nous avons vérifié avec le SDK 2.3.0 sous Linux que les 35 en-têtes se compilent en C++17, et que l’exemple Catch se compile et s’entraîne sans connexion internet.",
+          "We checked with SDK 2.3.0 on Linux that the 35 headers compile in C++17, and that the Catch example compiles and trains without an internet connection.",
         ),
       ),
       links(
         [
           t(
-            "Le paquet CMake en détail (en anglais)",
-            "The CMake package in detail",
+            "Documentation du paquet CMake (en anglais)",
+            "CMake package documentation",
           ),
           at("manual", "&page=reference/cmake-package"),
         ],
         [
           t(
-            "La promesse de compatibilité (en anglais)",
-            "The compatibility promise",
+            "Règles de compatibilité (en anglais)",
+            "Compatibility policy",
           ),
           at("manual", "&page=reference/compatibility"),
         ],
@@ -245,8 +245,8 @@ const topics = [
     name: t("Premier projet", "First project"),
     title: t("Un projet complet à copier", "A complete project to copy"),
     text: t(
-      "Une pièce doit rester à 20 °C. À chaque pas, l’IA allume ou coupe le chauffage. Personne ne lui dit la règle : elle la trouve avec les points. Créez un dossier thermostat, puis copiez-y ces cinq fichiers.",
-      "A room must stay at 20 °C. At every step, the AI switches the heater on or off. Nobody tells it the rule: it finds it with the points. Create a folder named thermostat, then copy these five files into it.",
+      "Dans cet exemple, une pièce doit rester à 20 °C. À chaque pas, l’IA allume ou coupe le chauffage. Elle ne connaît pas la règle à l’avance et la découvre grâce aux récompenses. Créez un dossier thermostat, puis copiez-y les cinq fichiers suivants.",
+      "In this example, a room must stay at 20 °C. At each step, the AI turns the heating on or off. It does not know the rule in advance and discovers it through the rewards. Create a folder named thermostat, then copy the following five files into it.",
     ),
     parts: [
       head(t("1. Le programme", "1. The program")),
@@ -255,8 +255,8 @@ const topics = [
       head(t("2. Le problème et le réseau", "2. The problem and the network")),
       say(
         t(
-          "task.json dit ce que l’IA voit, fait et gagne. network.json décrit deux petits réseaux : l’acteur (actor) choisit l’action, le critique (critic) estime les points à venir et ne sert qu’à apprendre. project.json donne le nom du projet à Studio et à ppokit-run.",
-          "task.json says what the AI sees, does and earns. network.json describes two small networks: the actor chooses the action, the critic estimates the points to come and is only used to learn. project.json gives the name of the project to Studio and to ppokit-run.",
+          "task.json décrit les observations, les actions et les récompenses. network.json définit deux petits réseaux : l’acteur choisit l’action, et le critique estime les récompenses à venir. Le critique sert seulement pendant l’entraînement. project.json indique le nom du projet à Studio et à ppokit-run.",
+          "task.json describes the observations, the actions and the rewards. network.json defines two small networks: the actor chooses the action, and the critic estimates future rewards. The critic is only used during training. project.json gives the name of the project to Studio and ppokit-run.",
         ),
       ),
       page("thermostat/task.json"),
@@ -278,20 +278,20 @@ const topics = [
       ),
       say(
         t(
-          "Une mise à jour (« update ») est une correction du réseau ; ici, une tous les 2 048 pas. Ensuite, la pièce part de 14 °C : l’IA chauffe, puis reste autour de 20 °C. Sur un autre ordinateur, la fin peut différer d’un demi-degré.",
-          "An update is one correction of the network; here, one every 2,048 steps. Then the room starts at 14 °C: the AI heats, then stays around 20 °C. On another computer, the end may differ by half a degree.",
+          "Une mise à jour (« update ») est une correction du réseau. Ici, il y en a une tous les 2 048 pas. Après l’entraînement, la pièce part de 14 °C : l’IA la chauffe, puis la maintient autour de 20 °C. Sur un autre ordinateur, la température finale peut varier d’un demi-degré.",
+          "An update is one correction of the network. Here, there is one every 2,048 steps. After training, the room starts at 14 °C: the AI heats it, then keeps it around 20 °C. On another computer, the final temperature may differ by half a degree.",
         ),
       ),
       say(
         t(
-          "Relancez le programme : il n’affiche plus que les températures, car l’IA est enregistrée dans checkpoints/. Pour tout réapprendre, supprimez ce dossier. Pour changer de projet, remplacez les lignes de la température par les vôtres et décrivez vos nombres dans task.json.",
-          "Run the program again: it only prints the temperatures, because the AI is saved in checkpoints/. To learn everything again, delete that folder. For a project of your own, replace the lines of the temperature with yours and describe your numbers in task.json.",
+          "Si vous relancez le programme, il affiche seulement les températures, car l’IA est enregistrée dans checkpoints/. Pour recommencer l’entraînement, supprimez ce dossier. Pour créer votre propre projet, remplacez les lignes qui concernent la température par les vôtres, puis décrivez vos données dans task.json.",
+          "If you run the program again, it only prints the temperatures, because the AI is saved in checkpoints/. To train again from the beginning, delete that folder. To create your own project, replace the lines about the temperature with yours, then describe your data in task.json.",
         ),
       ),
       proof(
         t(
-          "Copié, compilé et lancé avec le SDK 2.3.0 sous Linux (GCC 13.3, CMake 3.28) : l’apprentissage prend moins d’une seconde.",
-          "Copied, compiled and run with SDK 2.3.0 on Linux (GCC 13.3, CMake 3.28): the learning takes less than a second.",
+          "Nous avons copié, compilé et lancé ce projet avec le SDK 2.3.0 sous Linux (GCC 13.3, CMake 3.28). L’entraînement prend moins d’une seconde.",
+          "We copied, compiled and ran this project with SDK 2.3.0 on Linux (GCC 13.3, CMake 3.28). Training takes less than a second.",
         ),
       ),
     ],
@@ -299,60 +299,60 @@ const topics = [
   {
     id: "task",
     name: "task.json",
-    title: t("Décrire le problème à l’IA", "Describe the problem to the AI"),
+    title: t("Décrire le problème dans task.json", "Describing the problem in task.json"),
     text: t(
-      "task.json est le contrat entre votre programme et l’IA. Il fixe la taille et l’ordre de tous les tableaux que vous échangez.",
-      "task.json is the contract between your program and the AI. It sets the size and the order of every array you exchange.",
+      "Le fichier task.json décrit les données échangées entre votre programme et l’IA. Il fixe la taille et l’ordre de tous les tableaux.",
+      "The task.json file describes the data exchanged between your program and the AI. It sets the size and order of every array.",
     ),
     parts: [
       rows([
         [
           "observation",
           t(
-            "Les nombres (float) que l’IA voit à chaque pas. Gardez-les entre −1 et 1 environ : 800 pixels deviennent 0,8.",
-            "The numbers (float) that the AI sees at every step. Keep them roughly between −1 and 1: 800 pixels become 0.8.",
+            "Les nombres (float) transmis à l’IA à chaque pas. Ramenez-les à peu près entre −1 et 1. Par exemple, 800 pixels deviennent 0,8.",
+            "The numbers (float) sent to the AI at each step. Scale them roughly between −1 and 1. For example, 800 pixels become 0.8.",
           ),
         ],
         [
           '"head": "categorical"',
           t(
-            "Un choix dans une liste : gauche, droite, arrêt. L’action est le numéro du choix, à partir de 0.",
-            "One choice in a list: left, right, stop. The action is the number of the choice, from 0.",
+            "Un choix dans une liste, par exemple gauche, droite ou arrêt. L’action est le numéro du choix, à partir de 0.",
+            "A choice in a list, for example left, right or stop. The action is the number of the choice, starting from 0.",
           ),
         ],
         [
           '"head": "bernoulli"',
           t(
-            "Un bouton : 0 ou 1. Plusieurs boutons peuvent être pressés ensemble.",
-            "A button: 0 or 1. Several buttons can be pressed together.",
+            "Un bouton, qui vaut 0 ou 1. Plusieurs boutons peuvent être activés en même temps.",
+            "A button, equal to 0 or 1. Several buttons can be active at the same time.",
           ),
         ],
         [
           '"head": "gaussian"',
           t(
-            'Une valeur continue : un volant, une poussée. « bounds » donne ses limites. Avec un Agent, "map": "clip" y ramène l’action ; dans une classe Environment, bornez-la vous-même.',
-            'A continuous value: a wheel, a push. “bounds” gives its limits. With an Agent, "map": "clip" keeps the action inside; in an Environment class, clamp it yourself.',
+            "Une valeur continue, comme l’angle d’un volant ou une poussée. Le champ « bounds » donne ses limites. Avec un Agent, \"map\": \"clip\" limite automatiquement l’action. Dans une classe Environment, limitez-la vous-même.",
+            "A continuous value, such as a steering angle or a thrust. The “bounds” field gives its limits. With an Agent, \"map\": \"clip\" limits the action automatically. In an Environment class, limit it yourself.",
           ),
         ],
         [
           "rewards",
           t(
-            "Les points, canal par canal, et leur poids. Studio peut changer les poids pendant l’entraînement. Un entraînement repris garde les poids enregistrés avec lui : pour appliquer ceux que vous changez dans task.json, recompilez (classe Environment), puis repartez de zéro (resume = false, ou ppokit-run train --fresh).",
-            "The points, channel by channel, and their weights. Studio can change the weights during a training. A resumed training keeps the weights saved with it: to apply the ones you change in task.json, build again (Environment class), then start from nothing (resume = false, or ppokit-run train --fresh).",
+            "Les différentes récompenses et leur poids. Studio peut modifier les poids pendant l’entraînement. Quand vous reprenez un entraînement, il garde les poids enregistrés avec lui. Pour appliquer ceux que vous avez changés dans task.json, recompilez (classe Environment), puis recommencez l’entraînement avec resume = false ou ppokit-run train --fresh.",
+            "The different rewards and their weights. Studio can change the weights during training. When you resume a training run, it keeps the weights saved with it. To apply the ones you changed in task.json, rebuild (Environment class), then restart training with resume = false or ppokit-run train --fresh.",
           ),
         ],
         [
           "metrics",
           t(
-            "En option : ce qui juge un épisode, c’est-à-dire un essai complet. Réussi ou non, durée. L’examen s’en sert, pas l’apprentissage.",
-            "Optional: what judges an episode, that is one whole trial. A success or not, time taken. The exam uses it, the learning does not.",
+            "Facultatif. Les mesures qui servent à évaluer un épisode, c’est-à-dire un essai complet, comme sa réussite ou sa durée. Elles n’influencent pas l’entraînement.",
+            "Optional. The measures used to evaluate an episode, that is one complete trial, such as success or duration. They do not affect training.",
           ),
         ],
       ]),
       say(
         t(
-          "Cet autre exemple, un chariot à arrêter sur une marque, a une action continue, deux canaux de points et deux mesures :",
-          "This other example, a cart to stop on a mark, has a continuous action, two channels of points and two metrics:",
+          "Voici un autre exemple, où un chariot doit s’arrêter sur un repère. Il utilise une action continue, deux récompenses et deux mesures :",
+          "Here is another example, where a cart must stop on a mark. It uses a continuous action, two rewards and two metrics:",
         ),
       ),
       async (s) =>
@@ -364,14 +364,14 @@ const topics = [
         ),
       head(
         t(
-          "Choisir la méthode : PPO, MAPPO, DQN ou SAC",
-          "Choose the method: PPO, MAPPO, DQN or SAC",
+          "Choisir l’algorithme : PPO, MAPPO, DQN ou SAC",
+          "Choosing the algorithm: PPO, MAPPO, DQN or SAC",
         ),
       ),
       say(
         t(
-          "Sans rien écrire, vous avez PPO pour un agent et MAPPO pour une équipe : commencez ainsi. Les réglages se changent dans training.json, un fichier facultatif placé à côté de task.json. Celui-ci choisit DQN :",
-          "Write nothing, and you get PPO for one agent and MAPPO for a team: start there. The settings change in training.json, an optional file beside task.json. This one chooses DQN:",
+          "Par défaut, PPOStudio utilise PPO pour un seul agent et MAPPO pour une équipe. C’est un bon choix pour commencer. Pour changer d’algorithme ou de réglages, ajoutez un fichier training.json à côté de task.json. Celui-ci sélectionne DQN :",
+          "By default, PPOStudio uses PPO for a single agent and MAPPO for a team. This is a good choice to start with. To change the algorithm or its settings, add a training.json file next to task.json. This one selects DQN:",
         ),
       ),
       raw(
@@ -382,42 +382,42 @@ const topics = [
         [
           "PPO",
           t(
-            "Un agent, toutes les sortes d’actions. Le choix par défaut.",
-            "One agent, every kind of action. The default.",
+            "Convient à un seul agent, avec tous les types d’actions. C’est le choix par défaut.",
+            "Suits a single agent, with every type of action. This is the default choice.",
           ),
         ],
         [
           "MAPPO",
           t(
-            "Une équipe : les agents partagent un réseau, chacun avec sa vue.",
-            "A team: the agents share one network, each with its own view.",
+            "Convient à une équipe. Les agents partagent un même réseau, chacun avec ses propres observations.",
+            "Suits a team. The agents share one network, each with its own observations.",
           ),
         ],
         [
           "DQN",
           t(
-            'Un agent qui fait un seul choix dans une liste. Il garde les pas passés et y réapprend : utile quand un pas coûte cher à simuler. Sans mémoire (gru, lstm) ni "normalize": "running".',
-            'One agent that makes a single choice in a list. It keeps past steps and learns from them again: useful when a step is slow to simulate. Without memory (gru, lstm) or "normalize": "running".',
+            "Convient à un agent qui fait un seul choix dans une liste. DQN réutilise les pas déjà simulés, ce qui est utile quand la simulation est lente. Il ne fonctionne pas avec les blocs à mémoire (gru, lstm) ni avec \"normalize\": \"running\".",
+            "Suits an agent that makes a single choice in a list. DQN reuses steps that were already simulated, which helps when the simulation is slow. It does not work with memory blocks (gru, lstm) or with \"normalize\": \"running\".",
           ),
         ],
         [
           "SAC",
           t(
-            "Un agent qui règle des quantités : une tension, une vitesse, une vanne. Il garde aussi les pas passés : utile quand un pas est lent ou cher. Studio prépare le projet pour lui.",
-            "One agent that sets amounts: a voltage, a speed, a valve. It keeps past steps too: useful when a step is slow or dear. Studio prepares the project for it.",
+            "Convient à un agent qui règle des valeurs continues, comme une tension, une vitesse ou l’ouverture d’une vanne. SAC réutilise aussi les pas déjà simulés. Studio peut préparer le projet pour cet algorithme.",
+            "Suits an agent that sets continuous values, such as a voltage, a speed or a valve opening. SAC also reuses steps that were already simulated. Studio can prepare the project for this algorithm.",
           ),
         ],
       ]),
       proof(
         t(
-          "Essayé avec le SDK 2.3.0 : avec ce training.json, l’exemple Catch apprend par DQN et rattrape 1 000 balles sur 1 000 après 100 mises à jour.",
-          "Tried with SDK 2.3.0: with this training.json, the Catch example learns by DQN and catches 1,000 balls out of 1,000 after 100 updates.",
+          "Avec ce fichier training.json et le SDK 2.3.0, l’IA de l’exemple Catch attrape 1 000 balles sur 1 000 après 100 mises à jour.",
+          "With this training.json file and SDK 2.3.0, the AI of the Catch example catches 1,000 balls out of 1,000 after 100 updates.",
         ),
       ),
       links([
         t(
-          "Toutes les clés des fichiers (en anglais)",
-          "Every key of the files",
+          "Tous les réglages des fichiers (en anglais)",
+          "Every setting in the files",
         ),
         at("manual", "&page=reference/project-files"),
       ]),
@@ -428,59 +428,59 @@ const topics = [
     name: "Agent (C++)",
     pick: [
       "C++ · Agent",
-      t("Mon programme garde sa boucle", "My program keeps its loop"),
+      t("Garder la boucle de mon programme", "Keep the loop of my program"),
       t(
-        "Deux appels par pas : Act, puis Learn. Le plus simple pour un programme qui existe déjà.",
-        "Two calls per step: Act, then Learn. The simplest for a program that already exists.",
+        "Votre programme appelle Act, puis Learn, à chaque pas. C’est la solution la plus simple pour un programme existant.",
+        "Your program calls Act, then Learn, at each step. This is the simplest option for an existing program.",
       ),
     ],
-    title: t("Agent : l’IA dans votre boucle", "Agent: the AI in your loop"),
+    title: t("Utiliser la classe Agent", "Using the Agent class"),
     text: t(
-      "C’est la façon du thermostat. Votre programme reste le chef : avant chaque pas, il demande une action ; après, il dit ce qu’elle a donné. Voici ce que chaque appel reçoit, rend et refuse.",
-      "This is the way of the thermostat. Your program stays in charge: before each step, it asks for an action; after it, it says what the action gave. Here is what each call takes, returns and refuses.",
+      "L’exemple du thermostat utilise cette classe. Votre programme demande une action avant chaque pas, puis transmet le résultat à l’IA. Le tableau suivant décrit chaque appel.",
+      "The thermostat example uses this class. Your program asks for an action before each step, then gives the result to the AI. The following table describes each call.",
     ),
     parts: [
       rows([
         [
           "Agent(AgentOptions const&)",
           t(
-            "Lit les fichiers du projet et reprend l’IA enregistrée. À créer une fois, avant la boucle. Lève une exception qui dit la raison si un fichier est faux ou si un autre programme entraîne le même dossier.",
-            "Reads the files of the project and resumes the saved AI. Create it once, before the loop. Throws an exception that says why when a file is wrong or when another program trains the same folder.",
+            "Lit les fichiers du projet et charge l’IA enregistrée. Créez l’Agent une seule fois, avant la boucle. Si un fichier contient une erreur ou si un autre programme entraîne déjà ce dossier, une exception en donne la raison.",
+            "Reads the project files and loads the saved AI. Create the Agent once, before the loop. If a file contains an error or another program is already training this folder, an exception gives the reason.",
           ),
         ],
         [
           "void Act(float const* observation, float* action)",
           t(
-            "Lit ObservationSize() nombres, écrit ActionSize() nombres. Pendant l’apprentissage, l’action varie un peu pour explorer ; ensuite, c’est la meilleure connue.",
-            "Reads ObservationSize() numbers, writes ActionSize() numbers. While it learns, the action varies a little to explore; afterwards it is the best one known.",
+            "Lit ObservationSize() nombres et écrit ActionSize() nombres. Pendant l’entraînement, l’action varie un peu pour explorer d’autres possibilités. Ensuite, Act donne la meilleure action connue.",
+            "Reads ObservationSize() numbers and writes ActionSize() numbers. During training, the action varies a little to explore other options. Afterwards, Act gives the best known action.",
           ),
         ],
         [
           "bool Learn(double const* rewards, StepEnd end, float const* next)",
           t(
-            "Lit RewardCount() points bruts : l’agent les multiplie lui-même par les poids. « end » dit si l’épisode est fini. « next » est ce que montre le programme après le pas, avant de recommencer un épisode. Rend true quand le réseau vient d’être corrigé.",
-            "Reads RewardCount() raw points: the agent multiplies them by the weights itself. “end” says whether the episode is over. “next” is what the program shows after the step, before another episode starts. Returns true when the network was just corrected.",
+            "Lit RewardCount() récompenses brutes, que l’agent multiplie lui-même par leur poids. Le paramètre « end » indique si l’épisode est fini. Le paramètre « next » contient l’observation après le pas, avant le début d’un nouvel épisode. Learn renvoie true quand le réseau vient d’être mis à jour.",
+            "Reads RewardCount() raw rewards, which the agent multiplies by their weights itself. The “end” parameter says whether the episode is over. The “next” parameter holds the observation after the step, before a new episode starts. Learn returns true when the network has just been updated.",
           ),
         ],
         [
           "bool Learning()",
           t(
-            "Vrai tant que l’IA apprend. Après, Act peut être appelé seul. Un Learn placé après un Act ne fait plus rien et rend false ; sans Act avant lui, il lève encore une exception.",
-            "True while the AI learns. Afterwards Act may be called alone. A Learn after an Act does nothing and returns false; without an Act before it, it still throws.",
+            "Vaut true pendant l’entraînement. Ensuite, vous pouvez appeler Act seul. Un appel à Learn après Act n’a alors plus d’effet et renvoie false. Sans appel à Act juste avant, Learn lève toujours une exception.",
+            "Is true during training. Afterwards, you can call Act alone. A call to Learn after Act then has no effect and returns false. Without a call to Act just before, Learn still throws an exception.",
           ),
         ],
         [
           "Updates() · Paused() · RewardWeights()",
           t(
-            "Le nombre de mises à jour depuis le début, reprises comprises ; vrai pendant une pause demandée par Studio ; les poids en vigueur. En pause, votre programme continue : Act donne la meilleure action connue et Learn ignore le pas.",
-            "The number of updates since the start, resumed runs included; true during a pause asked by Studio; the weights in force. During a pause your program goes on: Act gives the best known action and Learn ignores the step.",
+            "Donnent le nombre total de mises à jour, reprises comprises, l’état de pause demandé par Studio et les poids utilisés. Pendant une pause, votre programme continue : Act donne la meilleure action connue et Learn ignore le pas.",
+            "Give the total number of updates, including resumed runs, whether Studio has requested a pause, and the weights in use. During a pause, your program keeps running: Act gives the best known action and Learn ignores the step.",
           ),
         ],
         [
           "void Save() · void Finish()",
           t(
-            "Enregistre maintenant, ou enregistre et termine l’apprentissage. Le destructeur n’enregistre rien : appelez Finish() si votre programme s’arrête avant la fin.",
-            "Saves now, or saves and ends the learning. The destructor saves nothing: call Finish() when your program stops before the end.",
+            "Save enregistre l’IA immédiatement. Finish l’enregistre et termine l’entraînement. Le destructeur n’enregistre rien : appelez Finish() si votre programme s’arrête avant la fin.",
+            "Save stores the AI immediately. Finish stores it and ends training. The destructor saves nothing: call Finish() if your program stops early.",
           ),
         ],
       ]),
@@ -496,43 +496,43 @@ const topics = [
         [
           "learn = true",
           t(
-            "false : agit avec l’IA enregistrée, sans rien apprendre ni écrire.",
-            "false: acts with the saved AI, learning and writing nothing.",
+            "Avec la valeur false, l’IA enregistrée joue sans apprendre ni modifier de fichier.",
+            "When false, the saved AI plays without learning or changing any file.",
           ),
         ],
         [
           "resume = true",
           t(
-            "false : range l’ancien entraînement dans checkpoints/archive/ et repart de zéro.",
-            "false: puts the former training in checkpoints/archive/ and starts from nothing.",
+            "Avec la valeur false, l’ancien entraînement est déplacé dans checkpoints/archive/ et un nouveau commence.",
+            "When false, the previous training run is moved to checkpoints/archive/ and a new one starts.",
           ),
         ],
         [
           "updates = 0",
           t(
-            "Le nombre de mises à jour après lequel l’apprentissage s’arrête. 0 : sans limite.",
-            "The number of updates after which the learning ends. 0: no limit.",
+            "Le nombre de mises à jour après lequel l’entraînement s’arrête. La valeur 0 supprime cette limite.",
+            "The number of updates after which training stops. The value 0 removes this limit.",
           ),
         ],
         [
           "saveEvery = 10",
           t(
-            "Les mises à jour entre deux enregistrements. 0 : seulement à la fin, ou quand vous appelez Save().",
-            "The updates between two saves. 0: only at the end, or when you call Save().",
+            "Le nombre de mises à jour entre deux enregistrements. Avec 0, l’IA est enregistrée seulement à la fin ou quand vous appelez Save().",
+            "The number of updates between two saves. With 0, the AI is only saved at the end or when you call Save().",
           ),
         ],
         [
           "control",
           t(
-            'Relie le programme à Studio : pause, arrêt et poids des points en direct. Donnez-lui ppokit::host::ControlArgument(argc, argv), et ajoutez "controlProtocol": "udp/1" à project.json. Sans elle, Studio dessine quand même les courbes.',
-            'Connects the program to Studio: pause, stop and weights of the points, live. Give it ppokit::host::ControlArgument(argc, argv), and add "controlProtocol": "udp/1" to project.json. Without it, Studio still draws the curves.',
+            "Permet à Studio de mettre l’entraînement en pause, de l’arrêter et de changer les poids des récompenses. Donnez à cette option la valeur ppokit::host::ControlArgument(argc, argv) et ajoutez \"controlProtocol\": \"udp/1\" à project.json. Sans elle, Studio affiche tout de même les courbes.",
+            "Lets Studio pause training, stop it and change the reward weights. Set this option to ppokit::host::ControlArgument(argc, argv) and add \"controlProtocol\": \"udp/1\" to project.json. Without it, Studio still shows the curves.",
           ),
         ],
       ]),
       say(
         t(
-          "Un vrai programme lit ces options dans sa ligne de commande. L’exemple Catch, où une raquette rattrape des balles, le fait ainsi :",
-          "A real program reads these options from its command line. The Catch example, where a paddle catches balls, does it this way:",
+          "En général, un programme lit ces options sur la ligne de commande. C’est ce que fait l’exemple Catch, où un panier attrape des balles :",
+          "A program usually reads these options from the command line. This is what the Catch example does, where a basket catches balls:",
         ),
       ),
       kit(
@@ -541,66 +541,66 @@ const topics = [
         "ppokit::host::AgentOptions options;",
         "ppokit::host::Agent agent(options);",
       ),
-      head(t("Mémoire, fils et durée", "Memory, threads and time")),
+      head(t("Mémoire, threads et temps de calcul", "Memory, threads and computing time")),
       rows([
         [
           t("Vos tableaux", "Your arrays"),
           t(
-            "Ils restent à vous : l’agent les lit pendant l’appel et ne garde pas les pointeurs. C++ ne vérifie pas leur taille ; comparez-la à ObservationSize(), ActionSize() et RewardCount() au démarrage.",
-            "They stay yours: the agent reads them during the call and keeps no pointer. C++ does not check their size; compare it with ObservationSize(), ActionSize() and RewardCount() when you start.",
+            "L’agent lit vos tableaux pendant l’appel et ne garde aucun pointeur. C++ ne vérifie pas leur taille : au démarrage, comparez-la à ObservationSize(), ActionSize() et RewardCount().",
+            "The agent reads your arrays during the call and keeps no pointer. C++ does not check their size: at startup, compare it with ObservationSize(), ActionSize() and RewardCount().",
           ),
         ],
         [
-          t("Ordre", "Order"),
+          t("Ordre des appels", "Order of the calls"),
           t(
-            "Act, puis Learn, toujours en alternance tant que l’IA apprend. Après une fin d’épisode, recommencez-en un.",
-            "Act, then Learn, always in turn while the AI learns. After the end of an episode, start another one.",
+            "Pendant l’entraînement, appelez toujours Act, puis Learn. Quand un épisode est fini, commencez-en un nouveau.",
+            "During training, always call Act, then Learn. When an episode is over, start a new one.",
           ),
         ],
         [
-          t("Fils d’exécution", "Threads"),
+          t("Threads", "Threads"),
           t(
-            "La classe n’est pas protégée : appelez un même Agent depuis un seul fil à la fois. Pour piloter plusieurs personnages avec une IA déjà entraînée, créez un Agent par personnage avec learn = false. Un seul Agent à la fois peut apprendre dans un dossier.",
-            "The class is not thread-safe: call an Agent from one thread at a time. To drive several characters with a trained AI, create one Agent per character with learn = false. Only one Agent at a time can learn in a folder.",
+            "Appelez un même Agent depuis un seul thread à la fois. Pour contrôler plusieurs personnages avec une IA déjà entraînée, créez un Agent par personnage avec learn = false. Un seul Agent à la fois peut s’entraîner dans un dossier.",
+            "Call an Agent from one thread at a time. To control several characters with a trained AI, create one Agent per character with learn = false. Only one Agent at a time can train in a folder.",
           ),
         ],
         [
-          t("Durée", "Time"),
+          t("Temps de calcul", "Computing time"),
           t(
-            "Act est très court. Le Learn qui corrige le réseau rend la main après son calcul : quelques dizaines de millisecondes pour un petit réseau, plus pour un grand. Sur une machine réelle, entraînez l’IA d’abord en simulation, puis passez learn à false.",
-            "Act is very short. The Learn that corrects the network returns after its computation: some tens of milliseconds for a small network, more for a large one. On a real machine, train in simulation first, then set learn to false.",
+            "Act est très rapide. Quand Learn met à jour le réseau, le calcul dure quelques dizaines de millisecondes pour un petit réseau, et davantage pour un grand. Pour une machine réelle, entraînez d’abord l’IA en simulation, puis réglez learn sur false.",
+            "Act is very fast. When Learn updates the network, the computation takes some tens of milliseconds for a small network, and more for a large one. For a real machine, train the AI in simulation first, then set learn to false.",
           ),
         ],
         [
-          t("Même résultat", "Same result"),
+          t("Reproductibilité", "Reproducibility"),
           t(
-            'Sur une même machine et avec le même SDK, un entraînement repris de zéro redonne la même IA si votre simulation est elle aussi reproductible. La graine se règle dans training.json : "ppo": { "seed": 1 }. Un autre compilateur ou processeur peut changer le résultat.',
-            'On one machine with the same SDK, a training started from nothing gives the same AI again if your simulation is reproducible too. Set the seed in training.json: "ppo": { "seed": 1 }. Another compiler or processor may change the result.',
+            "Sur la même machine et avec le même SDK, un nouvel entraînement donne exactement la même IA, à condition que votre simulation soit elle aussi reproductible. La graine aléatoire se règle dans training.json : \"ppo\": { \"seed\": 1 }. Un autre compilateur ou un autre processeur peut changer le résultat.",
+            "On the same machine with the same SDK, a new training run gives exactly the same AI, provided that your simulation is reproducible too. Set the random seed in training.json: \"ppo\": { \"seed\": 1 }. Another compiler or processor may change the result.",
           ),
         ],
         [
           t("Limites", "Limits"),
           t(
-            'Un agent et une simulation. Une équipe, ou "environments" au-dessus de 1, est refusée avec un message : prenez la classe Environment ci-dessous. Pour jouer avec une IA entraînée sur plusieurs simulations, mettez "environments" à 1 dans le training.json livré : l’IA ne change pas. Les canaux de points marqués "potential" sont refusés aussi : calculez-les dans votre programme.',
-            'One agent and one simulation. A team, or "environments" above 1, is refused with a message: use the Environment class below. To play with an AI trained on several simulations, set "environments" to 1 in the training.json you ship: the AI does not change. Reward channels marked "potential" are refused too: compute them in your program.',
+            "La classe Agent gère un seul agent et une seule simulation. Si le projet décrit une équipe ou si \"environments\" est supérieur à 1, un message signale l’erreur : utilisez alors la classe Environment. Pour utiliser une IA entraînée sur plusieurs simulations, réglez \"environments\" sur 1 dans le fichier training.json que vous distribuez, ce qui ne change pas l’IA. Les récompenses de type \"potential\" ne sont pas acceptées non plus : calculez-les dans votre programme.",
+            "The Agent class handles a single agent and a single simulation. If the project describes a team or if \"environments\" is above 1, a message reports the error: use the Environment class instead. To use an AI trained on several simulations, set \"environments\" to 1 in the training.json file you distribute, which does not change the AI. Rewards of type \"potential\" are not accepted either: compute them in your program.",
           ),
         ],
       ]),
       proof(
         t(
-          "Essayé avec le SDK 2.3.0 : après 100 mises à jour, Catch rattrape 1 000 balles sur 1 000. Sur notre PC Linux, Act prend environ 1 microseconde, et une correction au plus 22 ms.",
-          "Tried with SDK 2.3.0: after 100 updates, Catch catches 1,000 balls out of 1,000. On our Linux PC, Act takes about 1 microsecond, and a correction at most 22 ms.",
+          "Avec le SDK 2.3.0, l’IA de Catch attrape 1 000 balles sur 1 000 après 100 mises à jour. Sur notre PC Linux, un appel à Act dure environ 1 microseconde et une mise à jour prend au maximum 22 ms.",
+          "With SDK 2.3.0, the Catch AI catches 1,000 balls out of 1,000 after 100 updates. On our Linux PC, a call to Act takes about 1 microsecond and an update takes 22 ms at most.",
         ),
       ),
       links(
         [
-          t("L’exemple Catch expliqué", "The Catch example explained"),
+          t("Voir l’exemple Catch", "See the Catch example"),
           at("example", "&game=catch"),
         ],
         [
           t(
-            "Le tutoriel : garder sa boucle (en anglais)",
-            "The tutorial: keep your loop",
+            "Tutoriel sur la classe Agent (en anglais)",
+            "Tutorial on the Agent class",
           ),
           at("manual", "&page=tutorials/your-own-loop"),
         ],
@@ -612,19 +612,19 @@ const topics = [
     name: "Environment (C++)",
     pick: [
       "C++ · Environment",
-      t("PPOStudio lance ma simulation", "PPOStudio runs my simulation"),
+      t("Confier la simulation à PPOStudio", "Let PPOStudio run my simulation"),
       t(
-        "Une classe avec Reset et Step. Le plus rapide : des milliers d’épisodes, sans affichage.",
-        "One class with Reset and Step. The fastest: thousands of episodes, without a display.",
+        "Vous écrivez une classe avec Reset et Step. C’est la solution la plus rapide, car PPOStudio enchaîne des milliers d’épisodes sans affichage.",
+        "You write a class with Reset and Step. This is the fastest option, because PPOStudio runs thousands of episodes without a display.",
       ),
     ],
     title: t(
-      "Environment : la simulation dans une classe",
-      "Environment: the simulation in one class",
+      "Utiliser la classe Environment",
+      "Using the Environment class",
     ),
     text: t(
-      "Écrivez les règles dans une classe ; une ligne l’exporte dans une bibliothèque. ppokit-run la charge, la fait tourner à pleine vitesse et lui fait passer des examens. Voici le pas du chariot, puis la ligne d’export.",
-      "Write the rules in one class; one line exports it in a library. ppokit-run loads it, runs it at full speed and holds exams. Here is the step of the cart, then the line that exports it.",
+      "Vous écrivez les règles de la simulation dans une classe, puis une ligne l’exporte sous forme de bibliothèque. ppokit-run charge cette bibliothèque, lance l’entraînement et évalue l’IA. Voici la fonction Step du chariot, suivie de la ligne d’export.",
+      "You write the rules of the simulation in a class, then one line exports it as a library. ppokit-run loads this library, runs the training and evaluates the AI. Here is the Step function of the cart, followed by the export line.",
     ),
     parts: [
       kit(
@@ -642,20 +642,20 @@ const topics = [
       ),
       say(
         t(
-          "Layout et cart_layout.hpp ne s’écrivent pas à la main : la fonction CMake ppokit_bind_task_contract les produit depuis task.json. Les tailles viennent donc toujours du contrat.",
-          "Layout and cart_layout.hpp are not written by hand: the CMake function ppokit_bind_task_contract makes them from task.json. The sizes therefore always come from the contract.",
+          "Vous n’avez pas à écrire Layout ni cart_layout.hpp. La fonction CMake ppokit_bind_task_contract les génère à partir de task.json, donc les tailles correspondent toujours.",
+          "You do not have to write Layout or cart_layout.hpp. The CMake function ppokit_bind_task_contract generates them from task.json, so the sizes always match.",
         ),
       ),
       head(
         t(
-          "Compiler, entraîner, faire passer l’examen",
-          "Build, train, hold the exam",
+          "Compiler, entraîner et évaluer",
+          "Build, train and evaluate",
         ),
       ),
       say(
         t(
-          "Téléchargez cart.zip, décompressez-le et ouvrez un terminal dans le dossier cart. Les commandes sont les mêmes sous Linux et Windows, une fois le PATH réglé comme plus haut :",
-          "Download cart.zip, extract it and open a terminal in the cart folder. The commands are the same on Linux and Windows, once the PATH is set as above:",
+          "Téléchargez cart.zip, décompressez-le et ouvrez un terminal dans le dossier cart. Réglez le PATH comme indiqué plus haut. Les commandes sont les mêmes sous Linux et Windows :",
+          "Download cart.zip, extract it and open a terminal in the cart folder. Set the PATH as explained above. The commands are the same on Linux and Windows:",
         ),
       ),
       raw(
@@ -668,111 +668,111 @@ const topics = [
       ),
       say(
         t(
-          "stopped.rate vaut 1 : le chariot s’est arrêté sur la marque dans les 64 épisodes de l’examen. steps.mean est le nombre moyen de pas ; il peut changer un peu d’un ordinateur à l’autre. Si l’examen est raté, la ligne dit « not passed » et la commande rend le code 3 : pratique dans un test automatique.",
-          "stopped.rate is 1: the cart stopped on the mark in the 64 episodes of the exam. steps.mean is the mean number of steps; it may change a little from one computer to another. When the exam is failed, the line says “not passed” and the command returns code 3: handy in an automatic test.",
+          "La valeur stopped.rate = 1 signifie que le chariot s’est arrêté sur le repère dans les 64 épisodes d’évaluation. steps.mean donne le nombre moyen de pas et peut varier légèrement selon l’ordinateur. En cas d’échec, la ligne affiche « not passed » et la commande renvoie le code 3, ce qui permet de l’utiliser dans un test automatique.",
+          "The value stopped.rate = 1 means that the cart stopped on the mark in all 64 evaluation episodes. steps.mean gives the average number of steps and may vary slightly between computers. If the evaluation fails, the line shows “not passed” and the command returns code 3, so you can use it in an automated test.",
         ),
       ),
-      head(t("Ce que la classe doit avoir", "What the class must have")),
+      head(t("Les fonctions obligatoires", "Required functions")),
       rows([
         [
           "Class(std::filesystem::path const& project, std::uint64_t seed)",
           t(
-            "Reçoit le dossier du projet et une graine, le nombre qui fixe le hasard : même graine, mêmes épisodes. N’utilisez pas d’autre source de hasard.",
-            "Receives the project folder and a seed, the number that fixes chance: same seed, same episodes. Use no other source of chance.",
+            "Reçoit le dossier du projet et une graine aléatoire. La même graine doit toujours donner les mêmes épisodes : n’utilisez donc aucune autre source de hasard.",
+            "Receives the project folder and a random seed. The same seed must always give the same episodes, so do not use any other source of randomness.",
           ),
         ],
         [
           "void Reset(float* observation, float* world)",
           t(
-            "Commence un épisode et écrit la première observation. « world » sert à l’image ; il peut être nul.",
-            "Starts an episode and writes the first observation. “world” is for the picture; it may be null.",
+            "Commence un épisode et écrit la première observation. Le paramètre « world » sert à l’affichage et peut être nul.",
+            "Starts an episode and writes the first observation. The “world” parameter is used for display and may be null.",
           ),
         ],
         [
           "StepEnd Step(float const* action, float* observation, float* world, double* rewards)",
           t(
-            "Avance d’un pas. Écrit l’observation, puis un nombre par canal de points, déjà multiplié par son poids. C’est l’inverse d’Agent, qui veut des points bruts.",
-            "Runs one step. Writes the observation, then one number per channel of points, already multiplied by its weight. This is the opposite of Agent, which wants raw points.",
+            "Fait avancer la simulation d’un pas. Step écrit l’observation, puis chaque récompense déjà multipliée par son poids. Avec la classe Agent, au contraire, les récompenses doivent rester brutes.",
+            "Moves the simulation forward one step. Step writes the observation, then each reward already multiplied by its weight. With the Agent class, on the other hand, rewards must stay raw.",
           ),
         ],
         [
           "void SetWeights(double const*) · void Weights(double*) const",
           t(
-            "Reçoit et rend les poids, un par canal, dans l’ordre de task.json.",
-            "Receives and returns the weights, one per channel, in the order of task.json.",
+            "Reçoivent et renvoient les poids des récompenses, dans l’ordre de task.json.",
+            "Receive and return the reward weights, in the order of task.json.",
           ),
         ],
       ]),
-      head(t("Comment finit un pas", "How a step ends")),
+      head(t("Les résultats possibles d’un pas", "Possible results of a step")),
       rows([
         ["StepEnd::Running", t("L’épisode continue.", "The episode goes on.")],
         [
           "StepEnd::Terminated",
           t(
-            "Vraiment fini : réussi, raté, tombé. Plus rien à gagner ensuite.",
-            "Really over: a success, a failure, a fall. Nothing left to earn.",
+            "L’épisode est terminé par une réussite ou un échec. Aucune récompense ne peut suivre.",
+            "The episode has ended in a success or a failure. No reward can follow.",
           ),
         ],
         [
           "StepEnd::Truncated",
           t(
-            "Arrêté par le temps. Ne le confondez pas avec un échec : l’IA apprendrait à tort que sa position était mauvaise.",
-            "Stopped by the clock. Do not mix it up with a failure: the AI would wrongly learn that its position was bad.",
+            "L’épisode est interrompu parce que la durée maximale est atteinte. Ne le signalez pas comme un échec, sinon l’IA en conclurait que sa position était mauvaise.",
+            "The episode is interrupted because it reached the time limit. Do not report it as a failure, or the AI would conclude that its position was bad.",
           ),
         ],
       ]),
-      head(t("En option", "Optional")),
+      head(t("Les fonctions facultatives", "Optional functions")),
       rows([
         [
           "static constexpr std::size_t MetricCount · void EpisodeMetrics(double*) const",
           t(
-            "Les mesures de l’examen, dans l’ordre de « metrics ».",
-            "The measures of the exam, in the order of “metrics”.",
+            "Donne les mesures d’évaluation, dans l’ordre de « metrics ».",
+            "Gives the evaluation measures, in the order of “metrics”.",
           ),
         ],
         [
           "void ApplyCurriculumStage(std::string const& name, std::string const& payload)",
           t(
-            "Règle la difficulté du niveau en cours. « payload » est le texte JSON que vous avez écrit dans curriculum.json.",
-            "Sets the difficulty of the current level. “payload” is the JSON text you wrote in curriculum.json.",
+            "Règle la difficulté du niveau actuel. Le paramètre « payload » contient le texte JSON que vous avez écrit dans curriculum.json.",
+            "Sets the difficulty of the current level. The “payload” parameter holds the JSON text you wrote in curriculum.json.",
           ),
         ],
         [
           "static constexpr bool ParallelInstances = true",
           t(
-            "Autorise plusieurs exemplaires sur plusieurs fils, si vos objets ne partagent rien qui change : ni variable globale, ni bibliothèque non protégée. Sans cette ligne, ils avancent l’un après l’autre. Leur nombre est « environments » dans training.json, de 1 à 256.",
-            "Allows several copies on several threads, if your objects share nothing that changes: no global variable, no library that is not thread-safe. Without this line, they step one after the other. Their number is “environments” in training.json, from 1 to 256.",
+            "Autorise PPOStudio à lancer plusieurs simulations sur plusieurs threads. Vos objets ne doivent alors partager aucune donnée modifiable, comme une variable globale. Sans cette ligne, les simulations avancent l’une après l’autre. Leur nombre se règle avec « environments » dans training.json, de 1 à 256.",
+            "Allows PPOStudio to run several simulations on several threads. Your objects must then share no data that can change, such as a global variable. Without this line, the simulations run one after the other. Their number is set by “environments” in training.json, from 1 to 256.",
           ),
         ],
         [
           "void ResetEvaluation(seed, episode, episodes, observation, world)",
           t(
-            "Choisit le départ de chaque épisode d’examen. Les trois premiers sont des std::uint32_t. Pour une équipe, ajoutez std::uint8_t* available entre observation et world : sans lui, le code se compile, mais seul le premier agent est déclaré présent.",
-            "Chooses the start of each episode of an exam. The first three are std::uint32_t. For a team, add std::uint8_t* available between observation and world: without it the code compiles, but only the first agent is declared present.",
+            "Choisit la situation de départ de chaque épisode d’évaluation. Les trois premiers paramètres sont de type std::uint32_t. Pour une équipe, ajoutez std::uint8_t* available entre observation et world. Sans ce paramètre, le code se compile, mais seul le premier agent est considéré comme présent.",
+            "Chooses the starting situation of each evaluation episode. The first three parameters are of type std::uint32_t. For a team, add std::uint8_t* available between observation and world. Without this parameter the code compiles, but only the first agent is considered present.",
           ),
         ],
       ]),
       say(
         t(
-          "Si une de ces fonctions lève une exception, l’entraînement s’arrête et son message s’affiche. Le nombre de fils change la vitesse, pas le résultat.",
-          "When one of these functions throws an exception, the training stops and its message is printed. The number of threads changes the speed, not the result.",
+          "Si l’une de ces fonctions lève une exception, l’entraînement s’arrête et affiche son message. Le nombre de threads change la vitesse, mais pas le résultat.",
+          "If one of these functions throws an exception, training stops and prints its message. The number of threads changes the speed, but not the result.",
         ),
       ),
       proof(
         t(
-          "Essayé avec le SDK 2.3.0 sous Linux : compilation, 100 mises à jour en une seconde environ, 64 épisodes d’examen réussis sur 64. Mêmes poids du réseau avec 1 et 2 fils.",
-          "Tried with SDK 2.3.0 on Linux: build, 100 updates in about one second, 64 exam episodes passed out of 64. Same network weights with 1 and 2 threads.",
+          "Nous avons compilé et entraîné cet exemple avec le SDK 2.3.0 sous Linux. Les 100 mises à jour prennent environ une seconde et l’IA réussit les 64 épisodes d’évaluation. Les poids du réseau sont identiques avec 1 et 2 threads.",
+          "We built and trained this example with SDK 2.3.0 on Linux. The 100 updates take about one second and the AI passes all 64 evaluation episodes. The network weights are identical with 1 and 2 threads.",
         ),
       ),
       links(
         [
-          t("L’exemple Cart expliqué", "The Cart example explained"),
+          t("Voir l’exemple Cart", "See the Cart example"),
           at("example", "&game=cart"),
         ],
         [
           t(
-            "Écrire son projet pas à pas (en anglais)",
-            "Write your own project, step by step",
+            "Créer un projet étape par étape (en anglais)",
+            "Create a project step by step",
           ),
           at("manual", "&page=tutorials/write-your-own-game"),
         ],
@@ -783,12 +783,12 @@ const topics = [
     id: "team",
     name: t("Une équipe", "A team"),
     title: t(
-      "Une équipe : plusieurs agents, un seul réseau",
-      "A team: several agents, one network",
+      "Entraîner une équipe d’agents",
+      "Training a team of agents",
     ),
     text: t(
-      "La même classe, avec le nombre d’agents. Chaque tableau reçoit une ligne par agent : l’agent i commence à i × la taille d’une ligne. Le même réseau les pilote tous, chacun avec sa vue (MAPPO).",
-      "The same class, with the number of agents. Every array gets one row per agent: agent i starts at i × the size of a row. The same network drives them all, each with its own view (MAPPO).",
+      "La classe reste la même, avec le nombre d’agents en plus. Chaque tableau contient une ligne par agent : celle de l’agent i commence à i × la taille d’une ligne. Un seul réseau contrôle tous les agents à partir de leurs observations respectives (MAPPO).",
+      "The class stays the same, with the number of agents added. Each array has one row per agent: the row of agent i starts at i × the size of a row. A single network controls all the agents from their own observations (MAPPO).",
     ),
     parts: [
       kit(
@@ -815,19 +815,19 @@ const topics = [
         [
           "std::uint8_t* available",
           t(
-            "Une case par agent, à remplir dans Reset et Step : 1 s’il est présent, 0 sinon. Un agent absent n’agit pas et n’apprend pas.",
-            "One cell per agent, to fill in Reset and Step: 1 when it is there, 0 otherwise. An absent agent neither acts nor learns.",
+            "Contient une valeur par agent, à écrire dans Reset et Step : 1 si l’agent est présent, 0 sinon. Un agent absent n’agit pas et n’apprend pas.",
+            "Holds one value per agent, to write in Reset and Step: 1 if the agent is present, 0 otherwise. An absent agent neither acts nor learns.",
           ),
         ],
         [
           "double* rewards",
-          t("Le total de chaque agent.", "The total of each agent."),
+          t("Contient la récompense totale de chaque agent.", "Holds the total reward of each agent."),
         ],
         [
           "double* channels",
           t(
-            "Le détail, canal par canal, pour les courbes de Studio. Son total doit être celui de « rewards ».",
-            "The detail, channel by channel, for the curves of Studio. Its sum must be that of “rewards”.",
+            "Contient le détail des récompenses pour les courbes de Studio. Leur somme doit être égale à celle de « rewards ».",
+            "Holds the detail of the rewards for the Studio curves. Their sum must equal that of “rewards”.",
           ),
         ],
         [
@@ -839,7 +839,7 @@ const topics = [
         ],
       ]),
       links([
-        t("L’exemple Starteam expliqué", "The Starteam example explained"),
+        t("Voir l’exemple Starteam", "See the Starteam example"),
         at("example", "&game=starteam"),
       ]),
     ],
@@ -849,19 +849,19 @@ const topics = [
     name: "Python",
     pick: [
       "Python · Gymnasium",
-      t("Mon programme est en Python", "My program is in Python"),
+      t("Utiliser un programme Python", "Use a Python program"),
       t(
-        "Une fonction make() qui rend la simulation. Aucune compilation.",
-        "One make() function that returns the simulation. Nothing to compile.",
+        "Votre fichier contient une fonction make() qui crée la simulation. Vous n’avez rien à compiler.",
+        "Your file contains a make() function that creates the simulation. There is nothing to compile.",
       ),
     ],
     title: t(
-      "Python : une simulation, sans C++",
-      "Python: a simulation, without C++",
+      "Utiliser une simulation Python",
+      "Using a Python simulation",
     ),
     text: t(
-      "PPOStudio appelle make() et reçoit une simulation au format Gymnasium, la forme courante en Python : reset et step. Voici le même thermostat. Créez un dossier room, puis copiez-y ces quatre fichiers.",
-      "PPOStudio calls make() and gets a simulation in the Gymnasium format, the usual shape in Python: reset and step. Here is the same thermostat. Create a folder named room, then copy these four files into it.",
+      "PPOStudio appelle make() pour créer une simulation au format Gymnasium, avec les fonctions reset et step. Voici le thermostat précédent écrit en Python. Créez un dossier room, puis copiez-y les quatre fichiers suivants.",
+      "PPOStudio calls make() to create a simulation in the Gymnasium format, with the reset and step functions. Here is the previous thermostat written in Python. Create a folder named room, then copy the following four files into it.",
     ),
     parts: [
       page("room-python/game.py"),
@@ -878,44 +878,44 @@ const topics = [
       ),
       say(
         t(
-          "« mean return » est le total moyen des points d’un épisode. Il monte d’environ −36 à la première mise à jour à environ −6 à la dernière : 0 serait une pièce toujours à 20 °C, ce que le départ interdit.",
-          "“mean return” is the mean total of points of an episode. It rises from about −36 at the first update to about −6 at the last: 0 would be a room always at 20 °C, which its start does not allow.",
+          "La valeur « mean return » est la récompense totale moyenne par épisode. Elle passe d’environ −36 à la première mise à jour à environ −6 à la dernière. Le score de 0 correspondrait à une pièce toujours à 20 °C, ce qui est impossible puisqu’elle part d’une autre température.",
+          "The “mean return” value is the average total reward per episode. It goes from about −36 at the first update to about −6 at the last. A score of 0 would mean a room always at 20 °C, which is impossible because it starts at another temperature.",
         ),
       ),
       rows([
         [
           "make(render_mode=None)",
           t(
-            'Rend un environnement Gymnasium, ou un environnement parallèle PettingZoo pour une équipe. ppokit-run play l’appelle avec render_mode="human" : à vous d’ouvrir une fenêtre, si vous en voulez une, et d’y dessiner dans reset et step. PPOStudio n’appelle pas render().',
-            'Returns a Gymnasium environment, or a PettingZoo parallel environment for a team. ppokit-run play calls it with render_mode="human": open a window there if you want one, and draw in it inside reset and step. PPOStudio does not call render().',
+            "Renvoie un environnement Gymnasium, ou un environnement PettingZoo parallèle pour une équipe. La commande ppokit-run play l’appelle avec render_mode=\"human\". Si vous voulez un affichage, ouvrez alors une fenêtre et dessinez dans reset et step. PPOStudio n’appelle pas render().",
+            "Returns a Gymnasium environment, or a PettingZoo parallel environment for a team. The ppokit-run play command calls it with render_mode=\"human\". If you want a display, open a window at that point and draw in reset and step. PPOStudio does not call render().",
           ),
         ],
         [
           "step → (observation, reward, terminated, truncated, info)",
           t(
-            'Un seul canal de points : reward. Plusieurs : info["rewards"] les donne par nom. Les mesures se lisent dans le dernier info. Les points sont bruts.',
-            'One channel of points: reward. Several: info["rewards"] gives them by name. The metrics are read in the last info. The points are raw.',
+            "Si vous n’avez qu’une récompense, renvoyez-la dans reward. Si vous en avez plusieurs, info[\"rewards\"] les donne par nom. Les mesures sont lues dans le dernier info de l’épisode. Toutes les récompenses doivent être brutes.",
+            "If you have a single reward, return it in reward. If you have several, info[\"rewards\"] gives them by name. The metrics are read from the last info of the episode. All rewards must be raw.",
           ),
         ],
         [
           ".venv",
           t(
-            "L’environnement Python du dossier est trouvé tout seul. Sans lui, c’est le Python du PATH, ou celui de la variable PPOSTUDIO_PYTHON.",
-            "The Python environment of the folder is found by itself. Without it, the Python of the PATH is used, or that of the variable PPOSTUDIO_PYTHON.",
+            "PPOStudio détecte l’environnement Python du dossier. S’il n’y en a pas, il utilise le Python du PATH ou celui indiqué par la variable PPOSTUDIO_PYTHON.",
+            "PPOStudio detects the Python environment in the folder. If there is none, it uses the Python in the PATH or the one given by the PPOSTUDIO_PYTHON variable.",
           ),
         ],
         [
           '"ppo": { "environments": 4 }',
           t(
-            'Dans training.json, à l’intérieur de "ppo" : le nombre de simulations menées ensemble. Chacune est un processus Python à part.',
-            'In training.json, inside "ppo": the number of simulations run together. Each one is a Python process of its own.',
+            "Dans training.json, à l’intérieur de \"ppo\", cette valeur fixe le nombre de simulations lancées en parallèle. Chacune utilise son propre processus Python.",
+            "In training.json, inside \"ppo\", this value sets the number of simulations run in parallel. Each one uses its own Python process.",
           ),
         ],
       ]),
       say(
         t(
-          "Un jeu qui existe déjà tient en quelques lignes. Ici Flappy Bird, installé par pip :",
-          "A game that already exists takes a few lines. Here Flappy Bird, installed by pip:",
+          "Quelques lignes suffisent pour utiliser un jeu existant. Voici Flappy Bird, installé avec pip :",
+          "A few lines are enough to use an existing game. Here is Flappy Bird, installed with pip:",
         ),
       ),
       kit(
@@ -926,13 +926,13 @@ const topics = [
       ),
       proof(
         t(
-          "Essayé avec PPOStudio 2.3.0 sous Linux, Python 3.13 : la pièce apprend en une seconde environ, et Flappy Bird s’installe et s’entraîne.",
-          "Tried with PPOStudio 2.3.0 on Linux, Python 3.13: the room learns in about one second, and Flappy Bird installs and trains.",
+          "Nous avons testé ces exemples avec PPOStudio 2.3.0 sous Linux et Python 3.13. L’entraînement du thermostat prend environ une seconde. Flappy Bird s’installe et s’entraîne aussi correctement.",
+          "We tested these examples with PPOStudio 2.3.0 on Linux and Python 3.13. Training the thermostat takes about one second. Flappy Bird also installs and trains correctly.",
         ),
       ),
       links(
         [
-          t("L’exemple Flappy expliqué", "The Flappy example explained"),
+          t("Voir l’exemple Flappy", "See the Flappy example"),
           at("example", "&game=flappy"),
         ],
         [
@@ -947,11 +947,11 @@ const topics = [
   },
   {
     id: "view",
-    name: t("L’image", "The picture"),
-    title: t("Montrer ce qui se passe", "Show what happens"),
+    name: t("Affichage", "Display"),
+    title: t("Afficher la simulation", "Displaying the simulation"),
     text: t(
-      "En option, pour une classe Environment. Reset et Step remplissent « world » ; une petite bibliothèque l’envoie à ppokit-viewer, qui le dessine. L’entraînement n’attend jamais l’image, et une rediffusion s’ouvre avec le même code.",
-      "Optional, for an Environment class. Reset and Step fill “world”; a small library sends it to ppokit-viewer, which draws it. The training never waits for the picture, and a replay opens with the same code.",
+      "L’affichage est facultatif et fonctionne avec la classe Environment. Reset et Step remplissent « world », puis une petite bibliothèque l’envoie à ppokit-viewer, qui le dessine. L’affichage ne ralentit pas l’entraînement, et le même code sert pour les rediffusions.",
+      "Display is optional and works with the Environment class. Reset and Step fill “world”, then a small library sends it to ppokit-viewer, which draws it. The display does not slow down training, and the same code is used for replays.",
     ),
     parts: [
       kit(
@@ -972,33 +972,33 @@ const topics = [
         [
           "Render(Canvas const&)",
           t(
-            "Dessine : Clear, Line, Rectangle, Circle, Triangle, Text. Les positions sont en pixels, depuis le coin en haut à gauche.",
-            "Draws: Clear, Line, Rectangle, Circle, Triangle, Text. Positions are in pixels, from the top left corner.",
+            "Dessine l’image avec Clear, Line, Rectangle, Circle, Triangle et Text. Les positions sont en pixels, à partir du coin supérieur gauche.",
+            "Draws the picture with Clear, Line, Rectangle, Circle, Triangle and Text. Positions are in pixels, from the top left corner.",
           ),
         ],
         [
           "static char const* Name() · LanderView(std::string const& config) · void Input(PpokitViewInput const&)",
           t(
-            "Obligatoires aussi : le nom de la vue, son constructeur, et la souris et le clavier. Input peut rester vide.",
-            "Required too: the name of the view, its constructor, and the mouse and keyboard. Input may stay empty.",
+            "Le nom de la vue, son constructeur et la fonction Input, qui gère la souris et le clavier, sont aussi obligatoires. Input peut rester vide.",
+            "The name of the view, its constructor and the Input function, which handles the mouse and keyboard, are also required. Input may stay empty.",
           ),
         ],
         [
           "PPOKIT_COMPONENTS(LanderWatch)",
           t(
-            "Exporte le bloc qui envoie « world ». Il est branché sous « observers » dans network.json.",
-            "Exports the block that sends “world”. It is wired under “observers” in network.json.",
+            "Exporte le bloc qui envoie « world ». Il se déclare dans la partie « observers » de network.json.",
+            "Exports the block that sends “world”. It is declared in the “observers” part of network.json.",
           ),
         ],
         [
           "PPOKIT_VIEWS(LanderView)",
-          t("Exporte la vue, en une ligne.", "Exports the view, in one line."),
+          t("Exporte la vue.", "Exports the view."),
         ],
       ]),
       say(
         t(
-          "Dans le projet lander compilé et entraîné comme cart, ces deux lignes enregistrent un examen, puis l’ouvrent. La barre d’espace met en pause, les flèches avancent pas à pas.",
-          "In the lander project, built and trained like cart, these two lines record an exam, then open it. The space bar pauses, the arrows go step by step.",
+          "Compilez et entraînez le projet lander comme le projet cart. Ces deux commandes enregistrent ensuite une évaluation, puis ouvrent la rediffusion. La barre d’espace la met en pause et les flèches permettent d’avancer pas à pas.",
+          "Build and train the lander project as you did for cart. These two commands then record an evaluation and open the replay. The space bar pauses it and the arrow keys move step by step.",
         ),
       ),
       raw(
@@ -1007,8 +1007,8 @@ const topics = [
       ),
       say(
         t(
-          "Pour regarder en direct, ouvrez la vue dans un premier terminal, puis jouez dans un second :",
-          "To watch live, open the view in one terminal, then play in a second one:",
+          "Pour voir la simulation en direct, ouvrez la vue dans un premier terminal, puis lancez l’IA dans un second :",
+          "To watch the simulation live, open the view in a first terminal, then start the AI in a second one:",
         ),
       ),
       raw(
@@ -1016,26 +1016,26 @@ const topics = [
         "ppokit-viewer --view lander_visualiser\nppokit-run play --project . --realtime",
       ),
       links([
-        t("L’exemple Lander expliqué", "The Lander example explained"),
+        t("Voir l’exemple Lander", "See the Lander example"),
         at("example", "&game=lander"),
       ]),
     ],
   },
   {
     id: "export",
-    name: t("Livrer", "Ship"),
+    name: t("Exporter", "Export"),
     pick: [
       "C99 · Export",
-      t("Je livre l’IA dans mon produit", "I ship the AI in my product"),
+      t("Intégrer l’IA à mon produit", "Ship the AI in my product"),
       t(
-        "Un seul fichier .h, en C99, sans dépendance ni allocation de mémoire.",
-        "A single .h file, in C99, with no dependency and no memory allocation.",
+        "L’IA est exportée dans un fichier .h en C99, sans dépendance ni allocation de mémoire.",
+        "The AI is exported to a C99 .h file, with no dependency and no memory allocation.",
       ),
     ],
-    title: t("Livrer l’IA : un seul fichier", "Ship the AI: a single file"),
+    title: t("Exporter l’IA dans un fichier C", "Exporting the AI to a C file"),
     text: t(
-      "Une commande transforme l’IA entraînée en un fichier C. Le programme livré n’a plus besoin de PPOStudio. L’IA n’apprend plus : elle applique ce qu’elle sait.",
-      "One command turns the trained AI into a C file. The program you ship no longer needs PPOStudio. The AI no longer learns: it applies what it knows.",
+      "Une seule commande convertit l’IA entraînée en fichier C. Le programme que vous distribuez n’a plus besoin de PPOStudio. L’IA exportée n’apprend plus : elle applique ce qu’elle a appris.",
+      "A single command converts the trained AI into a C file. The program you distribute no longer needs PPOStudio. The exported AI no longer learns: it applies what it has learned.",
     ),
     parts: [
       links([t("Préparer et entraîner Cart", "Set up and train Cart"), "#environment"]),
@@ -1043,14 +1043,14 @@ const topics = [
       raw("Terminal", "ppokit-run export --project . --output agent.h"),
       say(
         t(
-          "L’IA exportée est la meilleure qui a réussi l’examen, sinon la dernière. Pour choisir : --model BEST ou --model LATEST. La même commande marche dans le dossier d’un projet Agent, comme thermostat ; ppokit-run train, eval et play n’y marchent pas, car c’est votre programme qui mène la boucle.",
-          "The exported AI is the best one that passed the exam, otherwise the latest. To choose: --model BEST or --model LATEST. The same command works in the folder of an Agent project, such as thermostat; ppokit-run train, eval and play do not, because your program runs the loop there.",
+          "PPOStudio exporte la meilleure IA qui a réussi l’évaluation. S’il n’y en a pas, il exporte la plus récente. Vous pouvez aussi choisir avec --model BEST ou --model LATEST. Cette commande fonctionne également pour un projet Agent, comme thermostat. En revanche, ppokit-run train, eval et play n’y fonctionnent pas, car c’est votre programme qui exécute la boucle.",
+          "PPOStudio exports the best AI that passed the evaluation. If there is none, it exports the latest one. You can also choose with --model BEST or --model LATEST. This command also works for an Agent project such as thermostat. However, ppokit-run train, eval and play do not work there, because your program runs the loop.",
         ),
       ),
       say(
         t(
-          "Trois fichiers sont écrits : agent.h, l’IA ; agent_test.c, son test ; agent_report.md, sa mémoire et ses calculs. Copiez ce programme à côté, sous le nom export.c :",
-          "Three files are written: agent.h, the AI; agent_test.c, its test; agent_report.md, its memory and its computations. Copy this program beside them, as export.c:",
+          "La commande crée trois fichiers : agent.h contient l’IA, agent_test.c permet de la tester et agent_report.md indique la mémoire et les calculs nécessaires. Copiez le programme suivant dans le même dossier, sous le nom export.c :",
+          "The command creates three files: agent.h contains the AI, agent_test.c lets you test it and agent_report.md lists the memory and computation it needs. Copy the following program into the same folder, as export.c:",
         ),
       ),
       page("export.c"),
@@ -1070,79 +1070,79 @@ const topics = [
         [
           "void policy_reset(policy_state* state)",
           t(
-            "Au début de chaque épisode. Gardez un policy_state par agent : c’est toute sa mémoire.",
-            "At the start of every episode. Keep one policy_state per agent: it is all its memory.",
+            "À appeler au début de chaque épisode. Gardez un policy_state par agent, car il contient toute sa mémoire.",
+            "Call it at the start of each episode. Keep one policy_state per agent, because it holds all its memory.",
           ),
         ],
         [
           "int policy_act(policy_state* state, const float* observation, float* action)",
           t(
-            "Une fois par pas. Lit POLICY_OBSERVATION_SIZE nombres, écrit POLICY_ACTION_SIZE nombres : la meilleure action connue, jamais tirée au hasard.",
-            "Once per step. Reads POLICY_OBSERVATION_SIZE numbers, writes POLICY_ACTION_SIZE numbers: the best action known, never drawn at random.",
+            "À appeler une fois par pas. La fonction lit POLICY_OBSERVATION_SIZE nombres et en écrit POLICY_ACTION_SIZE. Elle donne toujours la meilleure action connue, sans tirage au hasard.",
+            "Call it once per step. The function reads POLICY_OBSERVATION_SIZE numbers and writes POLICY_ACTION_SIZE. It always gives the best known action, with no random draw.",
           ),
         ],
         [
           "POLICY_OK · POLICY_BAD_INPUT · POLICY_BAD_OUTPUT",
           t(
-            "La réponse de policy_act. En cas de refus (nombre infini, calcul débordé), l’action est neutre. Neutre ne veut pas dire sans danger : décidez vous-même quoi faire.",
-            "The answer of policy_act. After a refusal (an infinite number, an overflow), the action is neutral. Neutral does not mean safe: decide yourself what to do.",
+            "Indique si policy_act a réussi. Si le calcul échoue, par exemple à cause d’un nombre infini, l’action renvoyée est neutre. Une action neutre n’est pas forcément sans danger : prévoyez vous-même la réaction de votre programme.",
+            "Says whether policy_act succeeded. If the computation fails, for example because of an infinite number, the returned action is neutral. A neutral action is not necessarily safe: decide how your program should react.",
           ),
         ],
       ]),
-      head(t("Où cela fonctionne", "Where it works"), "where"),
+      head(t("Compatibilité", "Compatibility"), "where"),
       say(
         t(
-          "Le fichier ne demande qu’un compilateur C99 et sa bibliothèque mathématique. Nous l’avons fait tourner sur PC et dans un navigateur. Nous ne l’avons pas essayé sur une carte embarquée ni sur une console : lancez-y agent_test.c, qui rejoue 16 décisions et compare. Il n’y a pas de module pour Unreal ou Unity. Évitez -ffast-math, qui peut supprimer les contrôles.",
-          "The file only needs a C99 compiler and its math library. We have run it on a PC and in a browser. We have not tried it on an embedded board nor on a console: run agent_test.c there, which replays 16 decisions and compares. There is no plugin for Unreal or Unity. Avoid -ffast-math, which can remove the checks.",
+          "Le fichier demande seulement un compilateur C99 et sa bibliothèque mathématique. Nous l’avons testé sur PC et dans un navigateur, mais pas sur une carte embarquée ni sur une console. Dans ce cas, lancez agent_test.c sur votre appareil : il rejoue 16 décisions et compare les résultats. Il n’existe pas de module pour Unreal ou Unity. Évitez l’option -ffast-math, qui peut supprimer des contrôles.",
+          "The file only needs a C99 compiler and its math library. We have tested it on a PC and in a browser, but not on an embedded board or a console. In that case, run agent_test.c on your device: it replays 16 decisions and compares the results. There is no plugin for Unreal or Unity. Avoid the -ffast-math option, which can remove some checks.",
         ),
       ),
       say(
         t(
-          "Tous les blocs de réseau fournis s’exportent : couches denses, LSTM, GRU, convolutions pour les images, attention. Un bloc que vous écrivez vous-même ne s’exporte pas : la commande le refuse en le nommant.",
-          "Every network block provided can be exported: dense layers, LSTM, GRU, convolutions for images, attention. A block that you write yourself cannot: the command refuses it by name.",
+          "Tous les blocs fournis peuvent être exportés : couches denses, LSTM, GRU, convolutions pour les images et attention. Si le réseau contient un bloc écrit par vous, la commande refuse l’export et indique son nom.",
+          "All the provided blocks can be exported: dense layers, LSTM, GRU, convolutions for images and attention. If the network contains a block you wrote yourself, the command refuses to export it and gives its name.",
         ),
       ),
       proof(
         t(
-          "Compilé et lancé avec GCC 13.3 et le SDK 2.3.0, avec -pedantic -Wall -Wextra -Werror : le chariot s’arrête en 25 pas. Cette IA tient dans 4 744 octets de constantes et 264 octets de tableaux sur la pile.",
-          "Compiled and run with GCC 13.3 and SDK 2.3.0, with -pedantic -Wall -Wextra -Werror: the cart stops in 25 steps. This AI takes 4,744 bytes of constants and 264 bytes of arrays on the stack.",
+          "Nous avons compilé ce programme avec GCC 13.3 et le SDK 2.3.0, avec les options -pedantic -Wall -Wextra -Werror. Le chariot s’arrête en 25 pas. L’IA occupe 4 744 octets de constantes et 264 octets de tableaux sur la pile.",
+          "We compiled this program with GCC 13.3 and SDK 2.3.0, with the options -pedantic -Wall -Wextra -Werror. The cart stops in 25 steps. The AI takes 4,744 bytes of constants and 264 bytes of arrays on the stack.",
         ),
       ),
       (s) =>
         misraNote(
           s,
           t(
-            "Code contrôlé selon MISRA C:2012 avec cppcheck : l’export des 14 modèles de ce site (SDK 2.0.1 et 2.0.2), puis celui de Cart avec le SDK 2.3.0. Aucun autre écart que les trois assumés.",
-            "Code checked against MISRA C:2012 with cppcheck: the export of the 14 models of this site (SDK 2.0.1 and 2.0.2), then that of Cart with SDK 2.3.0. No deviation other than the three accepted ones.",
+            "Nous avons contrôlé le code avec cppcheck selon les règles MISRA C:2012 : d’abord l’export des 14 modèles du site (SDK 2.0.1 et 2.0.2), puis celui de Cart avec le SDK 2.3.0. Il ne s’écarte que de trois règles.",
+            "We checked the code with cppcheck against the MISRA C:2012 rules: first the export of the 14 models of this site (SDK 2.0.1 and 2.0.2), then that of Cart with SDK 2.3.0. It departs from only three rules.",
           ),
         ),
-      head(t("Livrer aussi l’apprentissage", "Ship the learning too")),
+      head(t("Distribuer un programme qui continue d’apprendre", "Shipping a program that keeps learning")),
       say(
         t(
-          "Si votre programme doit garder la classe Agent chez l’utilisateur, livrez à côté de lui :",
-          "When your program must keep the Agent class at the user’s, ship beside it:",
+          "Si votre programme utilise encore la classe Agent chez l’utilisateur, ajoutez ces fichiers à côté de lui :",
+          "If your program still uses the Agent class on the user’s computer, add these files next to it:",
         ),
       ),
       rows([
         [
           t("Dans tous les cas", "In every case"),
           t(
-            "task.json, network.json, training.json si vous en avez un, les bibliothèques nommées dans « components » de network.json, et checkpoints/policy.ppokit pour jouer avec une IA déjà entraînée (learn = false). Ce fichier est la dernière IA : pour livrer la meilleure, copiez checkpoints/best/policy.ppokit à sa place.",
-            "task.json, network.json, training.json if you have one, the libraries named in “components” of network.json, and checkpoints/policy.ppokit to play with a trained AI (learn = false). This file is the latest AI: to ship the best one, copy checkpoints/best/policy.ppokit in its place.",
+            "Ajoutez task.json, network.json, votre fichier training.json s’il existe et les bibliothèques citées dans « components » de network.json. Pour utiliser une IA déjà entraînée (learn = false), ajoutez aussi checkpoints/policy.ppokit. Ce fichier contient la dernière version de l’IA. Pour distribuer la meilleure, remplacez-le par une copie de checkpoints/best/policy.ppokit.",
+            "Add task.json, network.json, your training.json file if there is one, and the libraries listed in “components” of network.json. To use a trained AI (learn = false), also add checkpoints/policy.ppokit. This file holds the latest version of the AI. To distribute the best one, replace it with a copy of checkpoints/best/policy.ppokit.",
           ),
         ],
         [
           "Windows",
           t(
-            "ppokit_graph_network.dll, que CMake copie déjà, et les DLL de Visual C++ du dossier bin du paquet Release (msvcp140*.dll, vcruntime140*.dll).",
-            "ppokit_graph_network.dll, which CMake already copies, and the Visual C++ DLLs of the bin folder of the Release package (msvcp140*.dll, vcruntime140*.dll).",
+            "Ajoutez ppokit_graph_network.dll, déjà copiée par CMake, et les DLL de Visual C++ situées dans le dossier bin du paquet Release (msvcp140*.dll, vcruntime140*.dll).",
+            "Add ppokit_graph_network.dll, already copied by CMake, and the Visual C++ DLLs found in the bin folder of the Release package (msvcp140*.dll, vcruntime140*.dll).",
           ),
         ],
         [
           "Linux",
           t(
-            "ppokit_graph_network.so. Pour que le programme la cherche à côté de lui, ajoutez cette ligne au CMakeLists.txt :",
-            "ppokit_graph_network.so. To make the program look for it beside itself, add this line to CMakeLists.txt:",
+            "Ajoutez ppokit_graph_network.so. Pour que le programme la trouve dans son propre dossier, ajoutez cette ligne à CMakeLists.txt :",
+            "Add ppokit_graph_network.so. To let the program find it in its own folder, add this line to CMakeLists.txt:",
           ),
         ],
       ]),
@@ -1152,30 +1152,30 @@ const topics = [
       ),
       proof(
         t(
-          "Essayé avec le SDK 2.3.0 sous Linux : Catch, déplacé avec ces fichiers et sans le SDK, joue comme avant.",
-          "Tried with SDK 2.3.0 on Linux: Catch, moved with these files and without the SDK, plays as before.",
+          "Avec le SDK 2.3.0 sous Linux, nous avons déplacé Catch avec ces fichiers. Il fonctionne sans le SDK.",
+          "With SDK 2.3.0 on Linux, we moved Catch together with these files. It runs without the SDK.",
         ),
       ),
       head(
         t(
-          "Ce que vous avez le droit de livrer",
-          "What you are allowed to ship",
+          "Licence et distribution",
+          "Licence and distribution",
         ),
         "rights",
       ),
       rows([
         [
-          t("Sans but commercial", "Noncommercial"),
+          t("Usage non commercial", "Noncommercial use"),
           t(
-            "Projet personnel, études, recherche publique, association : c’est gratuit, et vous pouvez partager. Joignez le fichier LICENSE du SDK à toute partie de PPOStudio que vous donnez.",
-            "Personal project, studies, public research, charity: it is free, and you may share. Give the LICENSE file of the SDK with any part of PPOStudio you hand over.",
+            "PPOStudio est gratuit pour les projets personnels, les études, la recherche publique et les associations. Vous pouvez le partager, à condition de joindre le fichier LICENSE du SDK.",
+            "PPOStudio is free for personal projects, studies, public research and charities. You may share it, provided that you include the LICENSE file of the SDK.",
           ),
         ],
         [
-          t("En entreprise, ou pour vendre", "In a company, or to sell"),
+          t("Usage en entreprise ou vente", "Business use or sale"),
           t(
-            "Il faut une licence commerciale, même pour un essai interne et même si vous ne livrez que le fichier C exporté. Demandez-la avant d’installer.",
-            "You need a commercial licence, even for an internal test and even when you only ship the exported C file. Ask for it before you install.",
+            "Vous avez besoin d’une licence commerciale, même pour un essai interne ou si vous distribuez seulement le fichier C exporté. Demandez-la avant l’installation.",
+            "You need a commercial licence, even for an internal test or if you only distribute the exported C file. Ask for it before installing.",
           ),
         ],
       ]),
@@ -1186,7 +1186,7 @@ const topics = [
         ],
         [t("Lire la licence", "Read the licence"), "LICENSE.txt"],
         [
-          t("Tout sur l’export (en anglais)", "All about the export"),
+          t("Documentation de l’export (en anglais)", "Export documentation"),
           at("manual", "&page=guides/ship-your-agent"),
         ],
       ),
@@ -1195,10 +1195,10 @@ const topics = [
   {
     id: "errors",
     name: t("Erreurs", "Errors"),
-    title: t("Quand ça bloque", "When it does not work"),
+    title: t("Résoudre les erreurs", "Fixing errors"),
     text: t(
-      "Le SDK refuse avec une phrase, en anglais, plutôt que d’apprendre de travers. En C++, elle arrive dans une exception dérivée de std::exception ; ppokit-run l’affiche et rend un code différent de 0.",
-      "The SDK refuses with a sentence rather than learning the wrong thing. In C++, it comes in an exception derived from std::exception; ppokit-run prints it and returns a code other than 0.",
+      "Quand le SDK détecte un problème, il affiche un message d’erreur en anglais. En C++, ce message se trouve dans une exception dérivée de std::exception. ppokit-run l’affiche et renvoie un code différent de 0.",
+      "When the SDK detects a problem, it gives an error message. In C++, the message is in an exception derived from std::exception. ppokit-run prints it and returns a code other than 0.",
     ),
     parts: [
       head(t("À la compilation et au lancement", "At build and start")),
@@ -1206,22 +1206,22 @@ const topics = [
         [
           'Could not find a package configuration file provided by "PPOStudio"',
           t(
-            "CMAKE_PREFIX_PATH ne mène pas au SDK. Il doit désigner le dossier qui contient bin, include et lib. L’application seule ne suffit pas.",
-            "CMAKE_PREFIX_PATH does not lead to the SDK. It must name the folder that holds bin, include and lib. The application alone is not enough.",
+            "CMAKE_PREFIX_PATH n’indique pas le bon dossier. Il doit désigner celui qui contient bin, include et lib. Vérifiez aussi que vous avez téléchargé le SDK, car l’application seule ne suffit pas.",
+            "CMAKE_PREFIX_PATH does not point to the right folder. It must name the one that contains bin, include and lib. Also check that you downloaded the SDK, because the application alone is not enough.",
           ),
         ],
         [
           "ppokit_graph_network.so: cannot open shared object file",
           t(
-            "Le SDK a été déplacé depuis la compilation. Recompilez, ou livrez la bibliothèque à côté du programme. Sous Windows, c’est ppokit_graph_network.dll qui manque.",
-            "The SDK was moved after the build. Build again, or ship the library beside the program. On Windows, ppokit_graph_network.dll is missing.",
+            "Le SDK a été déplacé après la compilation. Recompilez votre programme ou placez la bibliothèque dans son dossier. Sous Windows, le fichier manquant est ppokit_graph_network.dll.",
+            "The SDK was moved after the build. Rebuild your program or put the library in its folder. On Windows, the missing file is ppokit_graph_network.dll.",
           ),
         ],
         [
           "task.json: cannot open the file",
           t(
-            "Le programme est lancé depuis un autre dossier. Placez-vous dans celui du projet, ou donnez son chemin à options.project.",
-            "The program was started from another folder. Go to that of the project, or give its path to options.project.",
+            "Le programme a été lancé depuis un autre dossier. Placez-vous dans celui du projet ou indiquez son chemin dans options.project.",
+            "The program was started from another folder. Go to the project folder or set its path in options.project.",
           ),
         ],
         [
@@ -1234,15 +1234,15 @@ const topics = [
         [
           "latest.ppokit: cannot be loaded: task.json changed its shapes or names",
           t(
-            "L’IA enregistrée a appris un autre problème. Déplacez le dossier checkpoints/, puis entraînez-en une nouvelle.",
-            "The saved AI learned another problem. Move the checkpoints/ folder away, then train a new one.",
+            "L’IA enregistrée correspond à un autre problème. Déplacez le dossier checkpoints/, puis relancez l’entraînement.",
+            "The saved AI belongs to another problem. Move the checkpoints/ folder, then train again.",
           ),
         ],
         [
           "the task has no Gaussian action",
           t(
-            "network.json finit par un autre bloc que l’action de task.json : gaussian_head pour gaussian, categorical_head pour categorical, bernoulli_head pour bernoulli.",
-            "network.json ends with another block than the action of task.json: gaussian_head for gaussian, categorical_head for categorical, bernoulli_head for bernoulli.",
+            "Le dernier bloc de network.json ne correspond pas au type d’action de task.json. Utilisez gaussian_head pour gaussian, categorical_head pour categorical et bernoulli_head pour bernoulli.",
+            "The last block in network.json does not match the action type in task.json. Use gaussian_head for gaussian, categorical_head for categorical and bernoulli_head for bernoulli.",
           ),
         ],
       ]),
@@ -1251,44 +1251,44 @@ const topics = [
         [
           "std::logic_error",
           t(
-            "Act et Learn doivent alterner : un appel manque, souvent le Learn du dernier pas d’un épisode.",
-            "Act and Learn must alternate: one call is missing, often the Learn of the last step of an episode.",
+            "Act et Learn doivent être appelés tour à tour. Il manque un appel, souvent celui de Learn au dernier pas d’un épisode.",
+            "Act and Learn must be called in turn. One call is missing, often the Learn call at the last step of an episode.",
           ),
         ],
         [
           "std::invalid_argument · not finite, non-finite",
           t(
-            "Une observation ou un point n’est pas un nombre fini. Cherchez une division par zéro. Le pas n’est pas compté : corrigez la valeur et refaites le même appel. Ce type dérive de std::logic_error : écrivez son catch en premier.",
-            "An observation or a reward is not a finite number. Look for a division by zero. The step is not counted: correct the value and make the same call again. This type derives from std::logic_error: write its catch first.",
+            "Une observation ou une récompense n’est pas un nombre fini, par exemple à cause d’une division par zéro. Le pas n’est pas pris en compte : corrigez la valeur, puis refaites le même appel. Cette erreur dérive de std::logic_error, son catch doit donc être placé en premier.",
+            "An observation or a reward is not a finite number, for example because of a division by zero. The step is not counted: correct the value, then make the same call again. This error derives from std::logic_error, so its catch must come first.",
           ),
         ],
         [
           "std::runtime_error",
           t(
-            "Aucune IA enregistrée avec learn = false, un enregistrement impossible, ou une correction du réseau qui a échoué. Dans ce dernier cas, la dernière bonne IA est enregistrée, l’apprentissage est fini et Act continue avec elle.",
-            "No saved AI with learn = false, a save that failed, or a correction of the network that failed. In that last case the last good AI is saved, the learning is over and Act goes on with it.",
+            "Il y a trois causes possibles : aucune IA n’est enregistrée alors que learn vaut false, l’enregistrement est impossible, ou la mise à jour du réseau a échoué. Dans ce dernier cas, PPOStudio enregistre la dernière version valide, termine l’entraînement et continue de l’utiliser.",
+            "There are three possible causes: no AI is saved while learn is false, saving is impossible, or the network update failed. In the last case, PPOStudio saves the last valid version, ends training and keeps using it.",
           ),
         ],
         [
           "cannot acquire training writer lock",
           t(
-            "Un autre programme entraîne déjà ce dossier. Arrêtez-le, ou travaillez dans une copie.",
-            "Another program already trains this folder. Stop it, or work in a copy.",
+            "Un autre programme entraîne déjà une IA dans ce dossier. Arrêtez-le ou travaillez dans une copie du projet.",
+            "Another program is already training an AI in this folder. Stop it or work in a copy of the project.",
           ),
         ],
         [
           t("La courbe ne monte pas", "The curve does not rise"),
           t(
-            "Rien n’est faux, mais l’IA n’apprend pas. Vérifiez d’abord l’ordre de vos tableaux, qu’aucun message ne peut contrôler. Puis « ppokit-run report --project . » écrit une page qui dit où regarder.",
-            "Nothing is wrong, but the AI does not learn. First check the order of your arrays, which no message can control. Then “ppokit-run report --project .” writes a page that says where to look.",
+            "Aucune erreur ne s’affiche, mais l’IA ne progresse pas. Vérifiez d’abord l’ordre des valeurs dans vos tableaux, car PPOStudio ne peut pas le contrôler. Lancez ensuite « ppokit-run report --project . » pour créer une page qui analyse l’entraînement.",
+            "No error is shown, but the AI does not improve. First check the order of the values in your arrays, because PPOStudio cannot verify it. Then run “ppokit-run report --project .” to create a page that analyses the training.",
           ),
         ],
       ]),
       links(
         [
           t(
-            "Pourquoi elle n’apprend pas (en anglais)",
-            "Why it does not learn",
+            "Pourquoi mon agent n’apprend pas (en anglais)",
+            "Why my agent does not learn",
           ),
           at("manual", "&page=guides/why-not-learning"),
         ],
@@ -1307,24 +1307,24 @@ function pictures(section) {
       "ways",
       400,
       t(
-        "Une classe C++ ou un fichier Python échange avec ppokit-run, qui mène la boucle, entraîne et fait passer les examens. Votre propre boucle appelle directement le moteur d’apprentissage. Le moteur est le même dans les trois cas : PPO, MAPPO, DQN ou SAC.",
-        "A C++ class or a Python file talks with ppokit-run, which runs the loop, trains and holds the exams. Your own loop calls the learning engine directly. The engine is the same in the three cases: PPO, MAPPO, DQN or SAC.",
+        "Une classe C++ ou un fichier Python communique avec ppokit-run, qui exécute la boucle, entraîne l’IA et l’évalue. Avec votre propre boucle, votre programme appelle directement le moteur d’apprentissage. Les trois intégrations utilisent le même moteur : PPO, MAPPO, DQN ou SAC.",
+        "A C++ class or a Python file communicates with ppokit-run, which runs the loop, trains the AI and evaluates it. With your own loop, your program calls the learning engine directly. All three integrations use the same engine: PPO, MAPPO, DQN or SAC.",
       ),
     ],
     [
       "whole",
       536,
       t(
-        "Studio modifie votre projet et lance ppokit-run. ppokit-run échange observations, points et actions avec votre programme, apprend avec le moteur, envoie des images à ppokit-viewer, écrit checkpoints et exporte l’agent en C.",
-        "Studio edits your project and starts ppokit-run. ppokit-run exchanges observations, points and actions with your program, learns with the engine, sends frames to ppokit-viewer, writes checkpoints and exports the agent in C.",
+        "Studio modifie votre projet et lance ppokit-run. Ce programme échange les observations, les récompenses et les actions avec le vôtre, entraîne l’IA, envoie les images à ppokit-viewer, enregistre les fichiers dans checkpoints et exporte l’agent en C.",
+        "Studio edits your project and starts ppokit-run. That program exchanges observations, rewards and actions with yours, trains the AI, sends frames to ppokit-viewer, saves files in checkpoints and exports the agent to C.",
       ),
     ],
     [
       "loop",
       536,
       t(
-        "Préparer, puis en boucle : agir, apprendre, écrire et parfois examiner. Le meilleur agent qui réussit l’examen est gardé.",
-        "Prepare, then again and again: act, learn, write and sometimes exam. The best agent that passes the exam is kept.",
+        "Après la préparation, la boucle répète quatre étapes : agir, apprendre, enregistrer et, de temps en temps, évaluer. PPOStudio conserve le meilleur agent qui réussit l’évaluation.",
+        "After the setup, the loop repeats four steps: act, learn, save and, from time to time, evaluate. PPOStudio keeps the best agent that passes the evaluation.",
       ),
     ],
   ]) {
@@ -1337,14 +1337,13 @@ function pictures(section) {
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  node(main, "small", "SDK · C++17 · Python · C99");
   node(main, "h1", t("Intégrer le SDK C++17", "Integrate the C++17 SDK"));
   node(
     main,
     "p",
     t(
-      "Conservez votre boucle de simulation avec Agent, ou confiez son exécution à PPOStudio avec Environment. Chaque parcours présente le code, la compilation et les étapes de vérification.",
-      "Keep your simulation loop with Agent, or let PPOStudio run it with Environment. Each integration path includes code, build commands and verification steps.",
+      "Le SDK permet d’entraîner une IA dans un programme existant. Vous pouvez garder votre boucle de simulation avec la classe Agent, ou laisser PPOStudio l’exécuter avec la classe Environment.",
+      "The SDK lets you train an AI in an existing program. You can keep your simulation loop with the Agent class, or let PPOStudio run it with the Environment class.",
     ),
     "intro",
   );

@@ -378,9 +378,9 @@ async function stormDemo(parent) {
   const rest = 1500;
 
   const names = {
-    lstm: t("Avec LSTM", "With an LSTM"),
-    dense: t("Sans LSTM", "Without an LSTM"),
-    you: t("À vous de piloter", "Your turn to fly"),
+    lstm: t("Avec mémoire (LSTM)", "With memory (LSTM)"),
+    dense: t("Sans mémoire", "Without memory"),
+    you: t("Piloter vous-même", "Fly it yourself"),
   };
   const buttons = {};
   for (const [id, name] of Object.entries(names)) {
@@ -515,13 +515,13 @@ async function stormDemo(parent) {
       paused ? t("Lire", "Play") : t("Mettre en pause", "Pause"),
     );
     reveal.textContent = show
-      ? t("Cacher ce dont il se souvient", "Hide what it remembers")
-      : t("Montrer ce dont il se souvient", "Show what it remembers");
+      ? t("Masquer les passages mémorisés", "Hide the remembered gaps")
+      : t("Afficher les passages mémorisés", "Show the remembered gaps");
     erase.disabled = Boolean(flight.over) || erased >= 0;
     word.className = "storm-word " + flight.over;
     word.textContent =
       flight.over === "crashed"
-        ? t("Percuté !", "Crash!")
+        ? t("Collision !", "Collision!")
         : flight.over === "arrived"
           ? t("Arrivé !", "Arrived!")
           : !started
@@ -532,24 +532,24 @@ async function stormDemo(parent) {
       lstm:
         erased >= 0
           ? t(
-              "Mémoire effacée. Il est aveugle jusqu’au prochain éclair.",
-              "Memory erased. It is blind until the next flash.",
+              "La mémoire est effacée. L’IA ne connaît plus les passages jusqu’au prochain éclair.",
+              "The memory is erased. The AI no longer knows where the gaps are until the next flash.",
             )
           : show
             ? t(
-                "En vert, les passages qu’il a retenus, lus dans sa mémoire.",
-                "In green, the gaps it has kept, read in its memory.",
+                "Les cadres verts montrent les passages que l’IA a mémorisés.",
+                "The green frames show the gaps the AI has remembered.",
               )
             : t(
-                "Il vole dans le noir, grâce à sa mémoire.",
-                "It flies in the dark, thanks to its memory.",
+                "L’IA vole dans le noir grâce à sa mémoire.",
+                "The AI flies in the dark using its memory.",
               ),
       dense: t(
-        "Le même entraînement, sans mémoire. Dans le noir, il ne sait plus rien.",
-        "The same training, without a memory. In the dark, it knows nothing any more.",
+        "Cette IA a suivi le même entraînement, mais sans mémoire. Dans le noir, elle ne sait plus où aller.",
+        "This AI had the same training, but no memory. In the dark, it no longer knows where to go.",
       ),
       you: t(
-        "Vous voyez comme l’IA : les passages n’apparaissent que pendant l’éclair.",
+        "Vous voyez la même chose que l’IA : les passages apparaissent seulement pendant l’éclair.",
         "You see what the AI sees: the gaps only appear during the flash.",
       ),
     }[mode];

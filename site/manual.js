@@ -18,23 +18,23 @@ const sections = [
     [
       ["quickstart", t("Démarrage rapide", "Quickstart")],
       ["first-agent", t("Votre premier agent", "Your first agent")],
-      ["from-scratch", t("Partir de zéro", "From scratch")],
+      ["from-scratch", t("Créer un jeu et son IA", "Create a game and its AI")],
       [
         "from-scratch-team",
-        t("Partir de zéro, en équipe", "From scratch, a team"),
+        t("Créer un jeu en équipe", "Create a team game"),
       ],
       ["catch-a-booster", t("Rattraper un booster", "Catch a booster")],
-      ["storm-lstm", t("Donner une mémoire : le LSTM", "Give a memory: LSTM")],
+      ["storm-lstm", t("Donner une mémoire à l’IA avec un LSTM", "Give the AI a memory with an LSTM")],
       ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
       [
         "four-tanks",
-        t("Tenir le niveau de quatre cuves", "Hold the levels of four tanks"),
+        t("Réguler le niveau de quatre cuves", "Hold the levels of four tanks"),
       ],
       [
         "copy-a-controller",
         t(
-          "Copier un régulateur, puis faire mieux",
-          "Copy a controller, then do better",
+          "Imiter un régulateur, puis le dépasser",
+          "Imitate a controller, then do better",
         ),
       ],
       ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
@@ -43,7 +43,7 @@ const sections = [
         "write-your-own-game",
         t("Écrire votre projet", "Write your own project"),
       ],
-      ["your-own-loop", t("Garder votre boucle", "Bring your own loop")],
+      ["your-own-loop", t("Utiliser votre propre boucle", "Use your own loop")],
       ["walking-robot", t("Le robot qui marche", "The robot that walks")],
       ["ppo-step-by-step", t("PPO pas à pas", "PPO step by step")],
       ["mappo-step-by-step", t("MAPPO pas à pas", "MAPPO step by step")],
@@ -51,7 +51,7 @@ const sections = [
   ],
   [
     "guides",
-    t("Résoudre", "Solve"),
+    t("Résoudre un problème", "Solve a problem"),
     [
       ["algorithms", t("Quel algorithme choisir ?", "Which algorithm?")],
       [
@@ -62,8 +62,8 @@ const sections = [
         "training-stability",
         t("Stabiliser l’entraînement", "Training stability"),
       ],
-      ["performance", t("Aller plus vite", "Performance")],
-      ["ship-your-agent", t("Livrer votre agent", "Ship your agent")],
+      ["performance", t("Accélérer l’entraînement", "Speed up training")],
+      ["ship-your-agent", t("Exporter et distribuer votre agent", "Export and ship your agent")],
       ["troubleshooting", t("Messages d’erreur", "Troubleshooting")],
     ],
   ],
@@ -80,7 +80,7 @@ const sections = [
       ["cmake-package", t("Paquet CMake", "CMake package")],
       ["cpp-api", t("Interface C++", "C++ interface")],
       ["compatibility", t("Compatibilité", "Compatibility")],
-      ["benchmarks", t("Bancs d’essai et normes", "Benchmarks and standards")],
+      ["benchmarks", t("Résultats de référence et normes", "Benchmarks and standards")],
     ],
   ],
 ];
@@ -139,10 +139,10 @@ function contents() {
   const help = new URLSearchParams(location.search).get("section") === "help";
   const heading = help ? t("Dépannage", "Troubleshooting") : t("Manuel technique", "Technical manual");
   const intro = help
-    ? t("Choisissez le symptôme observé pour retrouver les vérifications à effectuer.",
-        "Choose the symptom you observed to find the checks to run.")
-    : t("Retrouvez un chapitre par son titre, son sujet ou son nom de fichier. La langue indiquée est celle du chapitre.",
-        "Find a chapter by title, topic or filename. Each entry shows the language of the chapter.");
+    ? t("Choisissez le problème rencontré pour voir ce qu’il faut vérifier.",
+        "Choose the problem you have to see what to check.")
+    : t("Cherchez un chapitre par titre, par sujet ou par nom de fichier. La liste indique la langue de chaque chapitre.",
+        "Search for a chapter by title, topic or filename. The list shows the language of each chapter.");
   if (help) describe(heading + " · PPOStudio", intro, "section=help");
   else describe();
   node(main, "h1", heading);
@@ -163,7 +163,7 @@ function contents() {
     ["performance", t("La simulation ou l’entraînement est trop lent", "Simulation or training is too slow")],
   ];
   const shelves = node(main, "div", "", "shelves");
-  const entries = help ? [["guides", t("Symptômes", "Symptoms"), symptoms]] : sections;
+  const entries = help ? [["guides", t("Problèmes fréquents", "Common problems"), symptoms]] : sections;
   const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const aliases = {
     "first-agent": "pong",
@@ -201,6 +201,17 @@ function contents() {
   search.addEventListener("input", filter);
   filter();
 }
+// The languages of the code of the guides: their name, and how code.js colours them.
+const kinds = {
+  cpp: ["C++", "c"],
+  c: ["C", "c"],
+  python: ["Python", "py"],
+  json: ["JSON", "json"],
+  cmake: ["CMake", "sh"],
+  sh: ["Terminal", "sh"],
+  bash: ["Terminal", "sh"],
+  powershell: ["PowerShell", "sh"],
+};
 async function read(page) {
   const label = pages.find(([id]) => id === page)[1];
   const both = translated.includes(page);
@@ -292,16 +303,17 @@ async function read(page) {
     box.append(table);
   }
   for (const pre of article.querySelectorAll("pre")) {
-    const box = document.createElement("div");
-    box.className = "code";
-    pre.replaceWith(box);
-    box.append(pre);
-    const copy = node(box, "button", t("Copier", "Copy"));
-    copy.onclick = async () => {
-      await navigator.clipboard.writeText(pre.textContent);
-      copy.textContent = t("Copié", "Copied");
-      setTimeout(() => (copy.textContent = t("Copier", "Copy")), 1500);
-    };
+    const tag = pre.firstChild.className.replace("language-", "");
+    const [title, kind] = kinds[tag] || [t("Texte", "Text"), "text"];
+    pre.replaceWith(
+      codeBlock(
+        document.createElement("div"),
+        pre.textContent.trimEnd(),
+        title,
+        lang === "fr",
+        { kind },
+      ),
+    );
   }
   const goal = document.getElementById(
     decodeURIComponent(location.hash.slice(1)),

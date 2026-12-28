@@ -21,40 +21,40 @@ const exported = {
 };
 /** What was checked on the C99 file, with a link to the deviations. The page brings t, at, node and link. */
 function misraNote(parent, text) {
-  node(parent, "div", "✓ " + text, "proof");
+  node(parent, "div", text, "proof");
   const note = node(
     parent,
     "p",
     t(
-      "Trois écarts sont assumés et expliqués : règles 2.5, 8.9 et 21.6. cppcheck ne couvre pas toutes les règles MISRA, et ce contrôle n’est pas une certification. ",
-      "Three deviations are accepted and explained: rules 2.5, 8.9 and 21.6. cppcheck does not cover every MISRA rule, and this check is not a certification. ",
+      "Les trois écarts concernent les règles 2.5, 8.9 et 21.6. L’outil cppcheck ne couvre pas toutes les règles MISRA et ce contrôle n’est pas une certification. ",
+      "The three deviations concern rules 2.5, 8.9 and 21.6. The cppcheck tool does not cover every MISRA rule and this check is not a certification. ",
     ),
     "misra",
   );
   link(
     note,
-    t("Voir les écarts et leurs raisons", "See the deviations and why"),
+    t("Lire l’explication des écarts", "Read why we deviate"),
     at("manual", "&page=guides/ship-your-agent"),
   );
 }
 function exportedCode(parent, id) {
   const part = node(parent, "section", "", "topic");
   part.id = "c99";
-  node(part, "h2", t("Emportez-la en C99", "Take it away as C99"));
+  node(part, "h2", t("Exporter l’IA en C99", "Export the AI to C99"));
   node(
     part,
     "p",
     t(
-      `Une commande transforme l’IA entraînée en un seul fichier C, sans PPOStudio. Celle-ci tient dans ${exported[id].toLocaleString(lang)} octets de constantes.`,
-      `One command turns the trained AI into a single C file, without PPOStudio. This one fits in ${exported[id].toLocaleString(lang)} bytes of constants.`,
+      `Une seule commande convertit l’IA entraînée en un fichier C, utilisable sans PPOStudio. Celui de cet exemple contient ${exported[id].toLocaleString(lang)} octets de constantes.`,
+      `A single command converts the trained AI into a C file that works without PPOStudio. The one for this example holds ${exported[id].toLocaleString(lang)} bytes of constants.`,
     ),
     "intro",
   );
   misraNote(
     part,
     t(
-      "Code contrôlé selon MISRA C:2012 avec cppcheck : aucun autre écart que les trois assumés. 16 décisions rejouées en C, identiques au bit près.",
-      "Code checked against MISRA C:2012 with cppcheck: no deviation other than the three accepted ones. 16 decisions replayed in C, identical to the last bit.",
+      "Le code a été contrôlé avec cppcheck selon les règles MISRA C:2012 et ne s’en écarte que sur trois points. Nous avons aussi rejoué 16 décisions en C : elles sont identiques au bit près.",
+      "The code was checked with cppcheck against the MISRA C:2012 rules and departs from them on only three points. We also replayed 16 decisions in C: they are identical to the last bit.",
     ),
   );
 }

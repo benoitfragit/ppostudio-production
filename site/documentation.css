@@ -28,7 +28,7 @@
 .doc-nav select {display: none;}
 .doc-nav .doc-group {
   display: block;
-  margin: 23px 0 5px;
+  margin: 28px 0 6px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
@@ -45,30 +45,27 @@
   color: var(--accent);
 }
 .doc-nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
-.doc-layout main > h1 { margin-top: 0; font-size: clamp(32px, 3.4vw, 49px); }
+.doc-layout main > h1 { margin-top: 0; font-size: clamp(32px, 3.8vw, 48px); }
 .doc-layout main > .intro { max-width: 70ch; }
 .doc-layout main > .hop { gap: 0 20px; }
-.doc-layout .part {margin-top: 42px;}
-.doc-layout .scene {gap: 24px; margin-top: 26px;}
-.doc-layout .scene + .scene {border-top: 1px solid var(--line); padding-top: 26px;}
+.doc-layout .part {margin-top: 88px;}
+.doc-layout .scene {gap: 40px; margin-top: 48px;}
+.doc-layout .scene + .scene {border-top: 1px solid var(--line); padding-top: 48px;}
 .doc-layout .scene h3 {margin-top: 8px;}
-.doc-layout .topic {border-top: 1px solid var(--line); padding-top: 28px; margin-top: 48px;}
-.doc-layout .pick {grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 28px;}
-.doc-layout .pick a {background: none; border: 0; border-top: 1px solid var(--line); padding: 15px 0;}
-.doc-layout .pick a:hover strong {color: var(--accent);}
+.doc-layout .topic {border-top: 1px solid var(--line); padding-top: 48px; margin-top: 80px;}
+.doc-layout .pick {grid-template-columns: repeat(2, minmax(0,1fr));}
 .doc-layout .doc-search {max-width: 34rem; margin-top: 23px;}
 .doc-layout .doc-search label {font-weight: 600;}
 .doc-layout .doc-search input {background: var(--paper); margin-top: 6px;}
 .doc-layout .doc-count {margin-top: 8px; color: var(--muted); font-size: 14px;}
 .doc-layout .shelves {grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 22px;}
 .doc-layout .shelf a {display:flex; align-items: baseline; justify-content: space-between; gap: 10px;}
-.doc-layout .shelf span {font: 12px var(--mono); color: var(--muted);}
+.doc-layout .shelf span {font-size: 14px; color: var(--muted);}
 .doc-layout [hidden] {display: none!important;}
 .doc-layout .guide-intro {padding: 0 0 20px;}
-.doc-layout .guide-intro h1 {font-size: clamp(32px, 3.4vw, 49px);}
+.doc-layout .guide-intro h1 {font-size: clamp(32px, 3.8vw, 48px);}
 .doc-layout .guide-grid {display: block;}
-.doc-layout .guide-nav {position: static; display:flex; flex-wrap:wrap; gap: 14px; margin-bottom: 14px;}
-.doc-layout .guide-nav a {flex: 1; min-width: 125px;}
+.doc-layout .guide-nav {position: static; display:flex; flex-wrap:wrap; gap: 0 28px; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line);}
 .doc-layout .shelves:has(> div:only-child) {grid-template-columns:minmax(0, 720px);}
 .doc-reader {display:block;padding-top:12px;}
 .doc-reader .doc-nav {position:static;}

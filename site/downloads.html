@@ -24,6 +24,7 @@
     <script src="fresh.js"></script>
     <script defer src="seo.js"></script>
     <script defer src="catalog.js"></script>
+    <script defer src="code.js"></script>
     <script defer src="downloads.js"></script>
     <script defer src="navigation.js"></script>
   </head>
@@ -52,7 +53,7 @@
 
       <nav class="download-nav filled">
         <a href="#start" data-en="Installation">Installation</a>
-        <a href="#all" data-en="All builds">Toutes les configurations</a>
+        <a href="#all" data-en="All builds">Toutes les versions</a>
         <a href="#verify" data-en="Verify a file">Vérifier un fichier</a>
         <a href="index.html#versions" data-local data-en="Release notes">Notes de version</a>
       </nav>
@@ -60,14 +61,14 @@
         <section class="card" aria-labelledby="app-title">
           <div>
             <h2 id="app-title" data-en="Application">Application</h2>
-            <p data-en="Use the visual editor, launch the demos and train your agents without compiling the Studio.">Utilisez l’éditeur visuel, lancez les démos et entraînez vos agents sans compiler le Studio.</p>
+            <p data-en="The application contains the Studio editor, the demos and the training tools. There is nothing to compile.">L’application contient l’éditeur Studio, les démos et les outils d’entraînement. Vous n’avez rien à compiler.</p>
           </div>
           <div class="get" data-product="runtime"></div>
         </section>
         <section class="card" aria-labelledby="sdk-title">
           <div>
             <h2 id="sdk-title" data-en="C++ SDK">SDK C++</h2>
-            <p data-en="Integrate your simulation. Includes the application, headers, libraries and C++ examples.">Intégrez votre simulation. Le SDK inclut l’application, les en-têtes, les bibliothèques et les exemples C++.</p>
+            <p data-en="The SDK lets you add an AI to your own simulation. It also contains the application and the C++ examples.">Le SDK permet d’ajouter une IA à votre propre simulation. Il contient aussi l’application et les exemples en C++.</p>
             <p class="needs" id="needs"></p>
           </div>
           <div class="get" data-product="sdk"></div>
@@ -75,14 +76,13 @@
       </div>
       <p class="licence">
         <span
-          data-en="Free for noncommercial use. In a company, even for a test, ask for a licence first."
-          >Gratuit pour un usage non commercial. En entreprise, même pour un
-          test, demandez d’abord une licence.</span
+          data-en="PPOStudio is free for noncommercial use. A company must ask for a licence, even for a trial."
+          >PPOStudio est gratuit pour un usage non commercial. Une entreprise doit demander une licence, même pour un essai.</span
         >
-        <a href="index.html#licence" data-local data-en="Which licence do I need?"
-          >Quelle licence me faut-il ?</a
+        <a href="index.html#licence" data-local data-en="Choose your licence"
+          >Choisir sa licence</a
         >
-        <a href="LICENSE.txt" data-en="Licence">Licence</a>
+        <a href="LICENSE.txt" data-en="Licence text">Texte de la licence</a>
       </p>
 
       <section class="waiting" aria-labelledby="waiting-title">
@@ -111,9 +111,7 @@
 
       <section class="filled" id="start" aria-labelledby="start-title">
         <div class="title">
-          <h2 id="start-title" data-en="Start in 3 steps">
-            Démarrer en 3 étapes
-          </h2>
+          <h2 id="start-title" data-en="Install PPOStudio">Installer PPOStudio</h2>
           <div
             class="os"
             id="guide"
@@ -127,19 +125,18 @@
           class="next"
           href="learn.html#lesson/pong/2"
           data-local
-          data-en="Next: your first agent, step by step"
-          >Ensuite : votre premier agent, pas à pas</a
+          data-en="Follow the first tutorial"
+          >Suivre le premier tutoriel</a
         >
       </section>
 
       <section class="filled" id="all" aria-labelledby="all-title">
-        <h2 id="all-title" data-en="All builds">Toutes les configurations</h2>
+        <h2 id="all-title" data-en="All builds">Toutes les versions</h2>
         <div class="matrix"></div>
         <p class="hint">
           <span
-            data-en="<b>Release</b>: for everybody. <b>Debug</b>: slower, to debug a C++ program. On Windows, it needs Visual Studio."
-            ><b>Release</b> : pour tout le monde. <b>Debug</b> : plus lent, pour
-            déboguer un programme C++. Sous Windows, il demande Visual Studio.</span
+            data-en="Choose <b>Release</b> in most cases. The <b>Debug</b> build is slower and is meant for debugging a C++ program. On Windows, it requires Visual Studio."
+            >Choisissez <b>Release</b> dans la plupart des cas. La version <b>Debug</b> est plus lente et sert à déboguer un programme C++. Sous Windows, elle nécessite Visual Studio.</span
           >
         </p>
       </section>
@@ -150,8 +147,8 @@
         </summary>
         <form>
           <label
-            ><span data-en="The archive, before you extract it"
-              >L’archive, avant de l’extraire</span
+            ><span data-en="Downloaded archive, before extraction"
+              >Archive téléchargée, avant extraction</span
             >
             <input id="file" type="file" required
           /></label>
@@ -171,12 +168,8 @@
         </form>
         <p
           class="hint"
-          data-en="The comparison runs on your device. It tests that the file is intact, not who made it. <a href=&quot;manual.html?page=reference/benchmarks#spdx-what-the-packages-contain&quot;>What the Linux SDK contains (SPDX)</a>"
-        >
-          La comparaison se fait sur votre appareil. Elle vérifie que le fichier
-          est intact, pas qui l’a produit.
-          <a href="manual.html?page=reference/benchmarks#spdx-what-the-packages-contain">Ce que contient le SDK Linux (SPDX, en anglais)</a>
-        </p>
+          data-en="The comparison runs on your device. It checks that the file is complete, not who created it. <a href=&quot;manual.html?page=reference/benchmarks#spdx-what-the-packages-contain&quot;>See the contents of the Linux SDK (SPDX)</a>"
+        >La comparaison se fait sur votre appareil. Elle vérifie que le fichier est complet, mais pas qui l’a créé. <a href="manual.html?page=reference/benchmarks#spdx-what-the-packages-contain">Voir le contenu du SDK Linux (SPDX)</a></p>
       </details>
     </main>
   </body>

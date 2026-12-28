@@ -14,12 +14,12 @@
         "Watch a first training run"
       ],
       "body": [
-        "Studio est la fenêtre de PPOStudio. Sa démo est prête à l’emploi : au départ, le programme ne sait pas jouer, puis il apprend sous vos yeux.",
+        "Studio est l’application principale de PPOStudio. Elle contient une démo prête à l’emploi : l’IA commence sans savoir jouer, puis elle progresse en quelques secondes.",
         "Studio is the window of PPOStudio. Its demo is ready to use: at first the program cannot play, then it learns while you watch."
       ],
       "instructions": [
         [
-          "Téléchargez l’application avec le bouton ci-dessus. Suivez les trois étapes de la page de téléchargement : le dossier doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Téléchargez l’application avec le bouton ci-dessus. Suivez les étapes de la page de téléchargement : le dossier doit s’appeler ppostudio et se trouver dans votre dossier personnel.",
           "Download the application with the button above. Follow the three steps of the download page: the folder must be called ppostudio and be in your home folder."
         ],
         [
@@ -27,7 +27,7 @@
           "Start Studio: double-click ppokit-studio.exe in ppostudio\\bin on Windows; on Linux, open a terminal (Ctrl+Alt+T on Ubuntu), paste the command below with Ctrl+Shift+V and press Enter."
         ],
         [
-          "Cliquez sur « Watch an AI learn Pong ». L’entraînement commence tout seul.",
+          "Cliquez sur « Watch an AI learn Pong ». L’entraînement commence aussitôt.",
           "Click “Watch an AI learn Pong”. The training starts by itself."
         ],
         [
@@ -46,7 +46,7 @@
         [
           ["entraînement", "training"],
           [
-            "L’agent joue un grand nombre de parties et se corrige d’après les points obtenus.",
+            "L’agent joue un grand nombre de parties. Son réseau est ajusté en fonction des récompenses obtenues.",
             "The agent plays many games and corrects itself from the points it gets."
           ]
         ],
@@ -69,7 +69,7 @@
     {
       "title": ["Créer votre propre projet", "Create your own project"],
       "body": [
-        "La démo montre un agent déjà réglé. Pour changer le jeu, le réseau ou les réglages, il vous faut votre propre projet.",
+        "La démo utilise un projet déjà configuré. Pour modifier le jeu, le réseau ou les réglages, créez votre propre projet.",
         "The demo shows an agent that is already set up. To change the game, the network or the settings, you need a project of your own."
       ],
       "instructions": [
@@ -107,7 +107,7 @@
             "You kept the suggested PPOStudio folder"
           ],
           [
-            "Recommencez avec agents. Sous Windows, PPOStudio et ppostudio désignent le même dossier : votre projet se retrouverait au milieu du programme, qui sera remplacé plus loin.",
+            "Recommencez avec agents. Sous Windows, PPOStudio et ppostudio désignent le même dossier : votre projet se retrouverait dans le dossier du programme, que vous allez remplacer dans une étape suivante.",
             "Start again with agents. On Windows, PPOStudio and ppostudio are the same folder: your project would sit inside the program, which is replaced later on."
           ]
         ]
@@ -123,7 +123,7 @@
         "Install CMake and a compiler"
       ],
       "body": [
-        "Le jeu Pong est écrit en C++. L’ordinateur ne peut pas exécuter ce texte directement : un compilateur le traduit en programme. Cela s’installe une seule fois.",
+        "Le jeu Pong est écrit en C++. Un compilateur doit traduire ce code en programme pour que l’ordinateur puisse l’exécuter. Vous n’avez à l’installer qu’une seule fois.",
         "The Pong game is written in C++. The computer cannot run this text directly: a compiler translates it into a program. You install this only once."
       ],
       "instructions": [
@@ -155,7 +155,7 @@
         [
           ["CMake", "CMake"],
           [
-            "L’outil qui lit la recette du projet, CMakeLists.txt, et appelle le compilateur avec les bons réglages.",
+            "L’outil qui lit la configuration du projet, CMakeLists.txt, puis lance le compilateur avec les bons réglages.",
             "The tool that reads the recipe of the project, CMakeLists.txt, and calls the compiler with the right settings."
           ]
         ]
@@ -191,12 +191,12 @@
           "Close Studio, then rename the old folder with the command below. On Windows it may hold your projects, including the demo pong_demo: move the ones you want to keep into agents before you ever delete it."
         ],
         [
-          "Ouvrez la page de téléchargement avec le bouton ci-dessous et cliquez sur le bouton de la carte « Le SDK C++ ».",
+          "Ouvrez la page de téléchargement avec le bouton ci-dessous et cliquez sur le bouton de la partie « SDK C++ ».",
           "Open the download page with the button below and click the button of the “The C++ SDK” card."
         ],
         [
-          "Suivez les étapes affichées plus bas sur la même page. Sous Windows, ouvrez « Tout faire avec PowerShell » pour voir les lignes : elles extraient cette fois le SDK, et la dernière affiche ce qu’il contient. Son dossier doit aussi s’appeler ppostudio et se trouver dans votre dossier personnel.",
-          "Follow the steps shown lower on the same page. On Windows, open “Do it all with PowerShell” to see the lines: this time they extract the SDK, and the last one shows what is in it. Its folder must also be called ppostudio and be in your home folder."
+          "Suivez les étapes affichées plus bas sur la même page. Sous Windows, ouvrez « Installer avec PowerShell » pour afficher les commandes. Elles extraient le SDK, puis affichent son contenu. Son dossier doit aussi s’appeler ppostudio et se trouver dans votre dossier personnel.",
+          "Follow the steps shown lower on the same page. On Windows, open “Install with PowerShell” to see the lines: this time they extract the SDK, and the last one shows what is in it. Its folder must also be called ppostudio and be in your home folder."
         ]
       ],
       "sdk": true,
@@ -287,7 +287,7 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Le réseau transforme ce que l’agent observe en décision. Regardez le film, puis faites pareil. Touchez une étape pour aller à ce moment. Vous pouvez aussi garder le réseau fourni, qui est le même, et passer à la suite ; si vous avez déjà effacé des blocs, Ctrl+Z les ramène.",
+        "Le réseau de neurones choisit une action à partir des observations de l’agent. Regardez la vidéo, puis reproduisez les étapes. Touchez une étape pour aller au moment correspondant. Vous pouvez aussi garder le réseau fourni, qui est le même, et passer à la suite ; si vous avez déjà effacé des blocs, Ctrl+Z les ramène.",
         "The network turns what the agent observes into a decision. Watch the film, then do the same. Pick a step to go to that moment. You can also keep the network provided, which is the same, and go on; if you already deleted blocks, Ctrl+Z brings them back."
       ],
       "network": true,
@@ -298,19 +298,19 @@
       "file": "network.json",
       "instructions": [
         [
-          "Dans Studio, ouvrez la page « Network ». Dans l’onglet « Critic », entourez tous les blocs à la souris et appuyez sur Suppr. Faites pareil dans « Actor ».",
+          "Dans Studio, ouvrez la page « Network ». Dans l’onglet « Critic », sélectionnez tous les blocs à la souris et appuyez sur Suppr. Faites de même dans « Actor ».",
           "In Studio, open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et tirez chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
+          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
           "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
         ],
         [
-          "Reliez les blocs : tirez un fil du point à droite d’un bloc vers le point à gauche du suivant.",
+          "Reliez les blocs : faites glisser la souris du point situé à droite d’un bloc jusqu’au point situé à gauche du suivant.",
           "Connect the blocks: pull a wire from the dot on the right of a block to the dot on the left of the next one."
         ],
         [
-          "Enregistrez avec Ctrl+S. Une erreur ? Ctrl+Z annule la dernière action.",
+          "Enregistrez avec Ctrl+S. En cas d’erreur, Ctrl+Z annule la dernière action.",
           "Save with Ctrl+S. A mistake? Ctrl+Z undoes the last action."
         ]
       ],
@@ -331,7 +331,7 @@
             "“expected \"observation.<group>\"”"
           ],
           [
-            "Un bloc Input ne sait pas quoi lire. Double-cliquez dessus et choisissez « Group ».",
+            "Un bloc Input n’est relié à aucune observation. Double-cliquez dessus et choisissez une valeur dans « Group ».",
             "An Input block does not know what to read. Double-click it and choose “Group”."
           ]
         ]
@@ -346,7 +346,7 @@
         [
           ["réseau de neurones", "neural network"],
           [
-            "Un calcul fait de blocs reliés, dont les nombres internes changent pendant l’entraînement.",
+            "Un ensemble de calculs reliés entre eux. L’entraînement ajuste leurs nombres internes.",
             "A calculation made of connected blocks, whose inner numbers change during training."
           ]
         ],
@@ -360,7 +360,7 @@
         [
           ["critique", "critic"],
           [
-            "La partie qui estime les points à venir. Elle aide l’acteur à apprendre et ne sert plus ensuite.",
+            "La partie du réseau qui estime les récompenses à venir. Elle aide l’acteur à progresser et sert seulement pendant l’entraînement.",
             "The part that estimates the points to come. It helps the actor to learn and is not needed afterwards."
           ]
         ]
@@ -372,12 +372,12 @@
         "Train and follow the progress"
       ],
       "body": [
-        "L’agent joue, compare ses points à ce que le critique attendait, puis corrige son réseau. Il recommence des centaines de fois. Un renvoi rapporte un point et un échec en coûte un.",
+        "L’agent joue, puis PPOStudio compare la récompense obtenue à celle que le critique avait prévue et ajuste le réseau. Ce cycle se répète des centaines de fois. L’agent gagne un point par balle renvoyée et en perd un par balle manquée.",
         "The agent plays, compares its points with what the critic expected, then corrects its network. It does so hundreds of times. A return earns one point and a miss costs one."
       ],
       "instructions": [
         [
-          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress ». Une fenêtre montre l’agent qui joue ; sinon, cliquez sur « Open viewer ».",
+          "Cliquez sur « Train ». Studio ouvre la page « Training », onglet « Progress ». Une fenêtre montre l’agent en train de jouer. Si elle ne s’ouvre pas, cliquez sur « Open viewer ».",
           "Click “Train”. Studio opens the “Training” page, “Progress” tab. A window shows the agent playing; if not, click “Open viewer”."
         ],
         [
@@ -400,7 +400,7 @@
         [
           ["mise à jour (update)", "update"],
           [
-            "Un cycle : l’agent joue un peu, puis corrige son réseau.",
+            "Un cycle d’entraînement : l’agent joue pendant un certain nombre de pas, puis son réseau est ajusté.",
             "One cycle: the agent plays a little, then corrects its network."
           ]
         ],
@@ -428,7 +428,7 @@
         [
           ["La fenêtre du jeu reste vide", "The game window stays empty"],
           [
-            "Un autre projet joue sans doute en même temps : tous utilisent le même canal, le port 47000. Arrêtez l’autre partie ou l’autre entraînement, puis cliquez de nouveau sur « Play ».",
+            "Un autre projet est sans doute en cours d’exécution. Tous les projets utilisent le même port, 47000. Arrêtez l’autre partie ou l’autre entraînement, puis cliquez de nouveau sur « Play ».",
             "Another project is probably playing at the same time: they all use the same channel, port 47000. Stop the other game or training, then click “Play” again."
           ]
         ]
@@ -440,14 +440,14 @@
         ]
       ],
       "check": [
-        "La courbe part de moins de 0 et finit le plus souvent à 5, soit cinq renvois. Elle saute beaucoup, et c’est normal : pendant l’entraînement, l’agent essaie parfois un geste au hasard pour découvrir mieux.",
+        "La courbe part de moins de 0 et finit le plus souvent à 5, soit cinq renvois. Ses fortes variations sont normales : pendant l’entraînement, l’agent essaie parfois des actions au hasard pour trouver de meilleures solutions.",
         "The curve starts below 0 and is mostly at 5 at the end, that is five returns. It jumps a lot, and this is normal: during training, the agent sometimes tries a random move to discover something better."
       ]
     },
     {
-      "title": ["Mesurer les victoires", "Measure the win rate"],
+      "title": ["Évaluer l’agent", "Measure the win rate"],
       "body": [
-        "La courbe mélange le niveau de l’agent et ses essais au hasard. L’évaluation est un examen : des parties nouvelles, sans aucun geste au hasard.",
+        "Pendant l’entraînement, les actions choisies au hasard faussent un peu le score. L’évaluation mesure le vrai niveau de l’agent sur de nouvelles parties, sans action au hasard.",
         "The curve mixes the level of the agent with its random tries. The evaluation is an exam: new games, without any random move."
       ],
       "instructions": [
@@ -468,7 +468,7 @@
         [
           ["graine (seed)", "seed"],
           [
-            "Un nombre qui fixe le hasard : la même graine redonne la même partie. L’examen utilise des graines réservées.",
+            "Un nombre qui initialise le tirage au hasard. La même graine donne toujours la même partie. L’évaluation utilise des graines qui ne servent pas à l’entraînement.",
             "A number that sets the dice: the same seed gives the same game again. The exam uses seeds of its own."
           ]
         ],
@@ -482,14 +482,14 @@
       ],
       "image": "best.png",
       "check": [
-        "Les deux examens affichent « passed ». success.rate est la part de parties gagnées : 1 signifie toutes, et il faut au moins 0.95 à la validation. BEST vient souvent d’une mise à jour bien avant la 800e : l’agent jouait déjà sans faute.",
+        "Les deux évaluations affichent « passed ». success.rate est la part de parties gagnées : 1 signifie toutes, et il faut au moins 0.95 à la validation. BEST vient souvent d’une mise à jour bien avant la 800e : l’agent gagnait déjà toutes les parties.",
         "Both exams show “passed”. success.rate is the share of games won: 1 means all of them, and validation needs at least 0.95. BEST often comes from an update well before the 800th: the agent already played without a mistake."
       ]
     },
     {
       "title": ["Rejouer les mêmes parties", "Replay the same games"],
       "body": [
-        "Pendant l’entraînement, Studio a gardé des copies de l’agent à différents moments. Il les fait toutes jouer sur les mêmes parties : vous voyez l’agent progresser.",
+        "Pendant l’entraînement, Studio a gardé des copies de l’agent à différents moments. En les faisant jouer sur les mêmes parties, vous pouvez voir les progrès de l’agent.",
         "During training, Studio kept copies of the agent at different moments. It makes them all play the same games: you see the agent improve."
       ],
       "instructions": [
@@ -511,18 +511,18 @@
         [
           ["Les touches ne font rien", "The keys do nothing"],
           [
-            "Cliquez d’abord dans la fenêtre du lecteur : c’est elle qui doit recevoir les touches.",
+            "Cliquez d’abord dans la fenêtre du lecteur pour qu’elle reçoive les touches du clavier.",
             "Click inside the player window first: it must be the one that receives the keys."
           ]
         ]
       ],
       "check": [
-        "À la copie 0, la raquette dérive pendant que la balle tombe à côté. Sur la dernière, elle attend sous la balle. Studio écrit aussi à quel moment l’agent a réussi l’examen : « It clicked at update… ».",
+        "À la copie 0, la raquette se déplace au hasard et manque la balle. À la dernière, elle se place sous la balle avant son arrivée. Studio écrit aussi à quel moment l’agent a réussi l’évaluation : « It clicked at update… ».",
         "At copy 0, the paddle drifts while the ball falls beside it. On the last one, it waits under the ball. Studio also writes when the agent passed the exam: “It clicked at update…”."
       ]
     },
     {
-      "title": ["Lire une décision", "Inspect a decision"],
+      "title": ["Comprendre une décision", "Inspect a decision"],
       "body": [
         "Le lecteur peut montrer ce que l’agent voit et à quel point il est sûr de lui. C’est utile pour comprendre une erreur.",
         "The player can show what the agent sees and how sure it is. This helps to understand a mistake."
@@ -556,21 +556,21 @@
         [
           ["probabilité", "probability"],
           [
-            "La chance donnée à chaque geste, en pour cent. Le total fait 100 %.",
+            "La chance que l’agent choisisse chaque action, en pourcentage. Le total est de 100 %.",
             "The chance given to each move, in per cent. The total is 100%."
           ]
         ]
       ],
       "image": "xray.png",
       "check": [
-        "La ligne verte est le geste choisi. Sur la première copie, les trois barres se ressemblent : l’agent hésite. Sur la dernière, une barre dépasse souvent nettement les autres.",
+        "La ligne verte indique l’action choisie. Sur la première copie, les trois barres se ressemblent : l’agent hésite. Sur la dernière, une barre est souvent nettement plus grande que les autres.",
         "The green line is the chosen move. On the first copy, the three bars look alike: the agent hesitates. On the last one, one bar is often much longer than the others."
       ]
     },
     {
-      "title": ["Emporter l’agent en langage C", "Take the agent away in C"],
+      "title": ["Exporter l’agent en langage C", "Take the agent away in C"],
       "body": [
-        "L’export écrit l’agent dans un seul fichier C, pong_policy.h. Votre programme peut l’utiliser sans PPOStudio ni autre bibliothèque.",
+        "L’export enregistre l’agent dans un seul fichier C, pong_policy.h. Votre programme peut l’utiliser sans PPOStudio ni autre bibliothèque.",
         "The export writes the agent into a single C file, pong_policy.h. Your program can use it without PPOStudio or any other library."
       ],
       "instructions": [
@@ -583,7 +583,7 @@
           "Read the first line: best/policy.ppokit means that the export took the BEST agent. It does so by default as soon as an evaluation passed during training."
         ],
         [
-          "Dans votre programme, donnez à l’agent les cinq mêmes nombres, dans le même ordre et à la même échelle que la fonction Observe() de task.hpp. Une erreur ici ne s’affiche pas : l’agent joue mal, c’est tout.",
+          "Dans votre programme, donnez à l’agent les cinq mêmes nombres, dans le même ordre et à la même échelle que la fonction Observe() de task.hpp. PPOStudio ne peut pas détecter une erreur dans cet ordre : l’agent jouerait simplement mal.",
           "In your program, give the agent the same five numbers, in the same order and on the same scale as the Observe() function of task.hpp. A mistake here shows no message: the agent just plays badly."
         ]
       ],
@@ -612,7 +612,7 @@
         ]
       ],
       "check": [
-        "Trois fichiers sont apparus dans mypong : pong_policy.h, l’agent ; pong_policy_test.c, un test à lancer sur la machine cible ; pong_policy_report.md, la mémoire utilisée et les règles de codage MISRA C:2012 contrôlées.",
+        "Le dossier mypong contient trois nouveaux fichiers : pong_policy.h, l’agent ; pong_policy_test.c, un test à lancer sur la machine cible ; pong_policy_report.md, la mémoire utilisée et les règles de codage MISRA C:2012 contrôlées.",
         "Three files appeared in mypong: pong_policy.h, the agent; pong_policy_test.c, a test to run on the target machine; pong_policy_report.md, the memory used and the MISRA C:2012 coding rules that were checked."
       ]
     }
