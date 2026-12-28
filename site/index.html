@@ -239,7 +239,7 @@ agent.Learn(game.Rewards().data(),
           </div>
           <div class="field" id="industry">
             <h3 data-en="Industry">Industrie</h3>
-            <p data-en="AIs sort parts and control a plant.">Des IA trient des pièces et règlent une installation.</p>
+            <p data-en="AIs sort parts, control a plant and position a cart.">Des IA trient des pièces, règlent une installation et positionnent un wagonnet.</p>
             <div class="showroom">
               <a href="manual.html?page=tutorials/sort-parts"
                 ><video
@@ -274,6 +274,23 @@ agent.Learn(game.Rewards().data(),
                   data-en="In this simulated plant, the AI sets the power of two pumps. It holds the levels slightly more accurately than a well-tuned PID controller."
                   >Dans cette installation simulée, l’IA règle la puissance de deux pompes. Elle maintient les niveaux un peu plus précisément qu’un régulateur PID bien réglé.</span
                 ><u data-en="Follow the tutorial">Suivre le tutoriel</u></a
+              >
+              <a href="example.html?game=cart"
+                ><video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-poster="replays/cart.jpg"
+                >
+                  <source src="replays/cart.webm" type="video/webm" />
+                  <source src="replays/cart.mp4" type="video/mp4" /></video
+                ><strong data-en="Stopping a cart on a mark"
+                  >Arrêter un wagonnet sur un repère</strong
+                ><span
+                  data-en="The AI sets the push to accelerate, then to brake in time. Exported to C, it takes 4,744 bytes."
+                  >L’IA règle la poussée pour accélérer, puis pour freiner à temps. Exportée en C, elle occupe 4 744 octets.</span
+                ><u data-en="See the example">Voir l’exemple</u></a
               >
             </div>
           </div>

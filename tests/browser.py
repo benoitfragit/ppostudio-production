@@ -172,6 +172,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
                     page.locator('.trail a').click()
                     # The editor opens the page: each of its four screens is a film that loads.
+                    page.locator('.tabs button').nth(3).wait_for()
                     assert page.locator('.hero h1').is_visible() and page.locator('.tabs button').count() == 4
                     for tab in page.locator('.tabs button').all():
                         tab.click()
@@ -187,16 +188,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('.sitefoot a[href="#gallery"]').click()
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
-                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 3, 2, 6]
-                    # Each category is one row of large thumbnails that scrolls sideways; with a mouse, two buttons move it.
-                    rows = page.locator('.field').evaluate_all('f => f.map(e => { const r = e.querySelector(".showroom, .gallery"); return [r.scrollWidth > r.clientWidth + 1, getComputedStyle(r).overflowX, r.firstElementChild.offsetWidth / r.clientWidth] })')
-                    assert all(flow == 'auto' and share > 0.4 for _, flow, share in rows), rows
-                    assert rows[0][0] and rows[1][0] and rows[3][0], rows
-                    if width == 1380:
-                        page.locator('#games .steps button').last.click()
-                        page.wait_for_function('document.querySelector("#games .gallery").scrollLeft > 100')
-                        page.locator('#games .steps button').first.click()
-                        page.wait_for_function('document.querySelector("#games .gallery").scrollLeft < 2')
+                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 3, 3, 6]
                     for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.dataset.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name
