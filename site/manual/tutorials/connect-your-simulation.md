@@ -489,9 +489,13 @@ This function is optional. Without it, print a few steps with `std::printf` and 
 
 ### On the command line
 
+In step 1, you ran this command:
+
 ```sh
 ppokit-run train --project . --updates 100
 ```
+
+This is what it prints, shortened:
 
 ```text
 update 1/100  episodes 110  mean return -1.47159  explained variance -0.701357
@@ -512,6 +516,8 @@ update 100/100  episodes 21  mean return 9.58919  explained variance 0.930372
 
 Your numbers may differ a little. What matters is that `mean return` goes up and that the evaluation ends up printing `passed`.
 
+Run again as it is, this command continues the training for 100 more updates. To start from zero, add `--fresh`: the former training is kept in `checkpoints/archive`.
+
 To see all the curves, create the report, then open `checkpoints/report.html` in your browser:
 
 ```sh
@@ -526,7 +532,7 @@ Studio does the same with buttons. Open the project from the folder `drone`:
 ppokit-studio .
 ```
 
-Click **Train**. The curve goes up while the drone flies beside it: it is the same picture as in [step 9](#9-watch-the-drone-fly).
+Click **Train**. The training resumes where it stopped, and the drone flies beside the curve: it is the same picture as in [step 9](#9-watch-the-drone-fly). The screenshot below shows a training started from zero.
 
 ![Studio during training: on the left the curve of the points per flight and the three rewards, on the right the drone flying to the target](../images/connect/studio-train.png)
 
@@ -814,7 +820,7 @@ Not always, and this drone shows it. Trained directly in the strong wind, withou
 
 Every field of `curriculum.json` is described in [Project files](../reference/project-files.md#curriculumjson).
 
-For the rest of the tutorial, put `false` back in `project.json` and run the training of step 1 again:
+For the rest of the tutorial, put `false` back in `project.json`, or untick **Use a curriculum** in Studio, and run the training of step 1 again:
 
 ```sh
 ppokit-run train --project . --fresh --updates 100

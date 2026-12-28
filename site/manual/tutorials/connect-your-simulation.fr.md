@@ -489,9 +489,13 @@ Cette fonction est facultative. Sans elle, affichez quelques pas avec `std::prin
 
 ### En ligne de commande
 
+À l'étape 1, vous avez lancé cette commande :
+
 ```sh
 ppokit-run train --project . --updates 100
 ```
+
+Voici ce qu'elle affiche, en abrégé :
 
 ```text
 update 1/100  episodes 110  mean return -1.47159  explained variance -0.701357
@@ -512,6 +516,8 @@ update 100/100  episodes 21  mean return 9.58919  explained variance 0.930372
 
 Vos nombres peuvent être un peu différents. L'important est que `mean return` monte et que l'évaluation finisse par afficher `passed`.
 
+Relancée telle quelle, cette commande continue l'entraînement pendant 100 mises à jour de plus. Pour repartir de zéro, ajoutez `--fresh` : l'entraînement précédent est gardé dans `checkpoints/archive`.
+
 Pour voir toutes les courbes, créez le rapport puis ouvrez `checkpoints/report.html` dans votre navigateur :
 
 ```sh
@@ -526,7 +532,7 @@ Studio fait la même chose avec des boutons. Ouvrez le projet depuis le dossier 
 ppokit-studio .
 ```
 
-Cliquez sur **Train**. La courbe monte pendant que le drone vole à côté : c'est la même image qu'à l'[étape 9](#9-voir-le-drone-voler).
+Cliquez sur **Train**. L'entraînement reprend là où il s'était arrêté, et le drone vole à côté de la courbe : c'est la même image qu'à l'[étape 9](#9-voir-le-drone-voler). La capture ci-dessous montre un entraînement parti de zéro.
 
 ![Studio pendant l'entraînement : à gauche la courbe des points par vol et les trois récompenses, à droite le drone qui vole vers la cible](../images/connect/studio-train.png)
 
@@ -814,7 +820,7 @@ Pas toujours, et ce drone le montre. Entraîné directement dans le vent fort, s
 
 Tous les champs de `curriculum.json` sont décrits dans [Les fichiers d'un projet](../reference/project-files.md#curriculumjson).
 
-Pour la suite du tutoriel, remettez `false` dans `project.json` et refaites l'entraînement de l'étape 1 :
+Pour la suite du tutoriel, remettez `false` dans `project.json`, ou décochez **Use a curriculum** dans Studio, et refaites l'entraînement de l'étape 1 :
 
 ```sh
 ppokit-run train --project . --fresh --updates 100
