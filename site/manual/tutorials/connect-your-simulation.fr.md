@@ -460,7 +460,11 @@ Toutes les 10 mises à jour, l'IA fait 64 vols (32 graines, 2 épisodes chacune)
 
 ## 7. Vérifier avant d'entraîner
 
-Un entraînement ne vous dira pas que deux cases sont inversées : il échouera sans explication. Vérifiez donc votre code avec un pilote que vous comprenez. La fonction `Teacher` contient ici une règle simple, qui pousse le drone vers la cible et freine quand il va trop vite :
+Un entraînement ne vous dira pas ce qui est mal relié : il échouera sans explication. Faites donc trois vérifications avant de le lancer, une pour les actions, une pour les récompenses et une pour les observations.
+
+### Les actions
+
+Faites voler le drone par un pilote que vous comprenez. La fonction `Teacher` contient ici une règle simple, qui pousse le drone vers la cible et freine quand il va trop vite :
 
 ```cpp
 void Teacher(float* action)
@@ -481,9 +485,64 @@ ppokit-run eval --teacher --project . --suite drone_confirmation
 evaluation 'drone_confirmation': 128 episodes, passed  [held.rate 1 ok]
 ```
 
-Si une règle évidente réussit, l'action, les récompenses et la fin de vol sont bien reliées. Si elle échoue, corrigez votre code avant d'entraîner. Dans ce petit exemple, la règle suffit à piloter le drone. Dans un vrai projet, elle peut être mauvaise : il suffit qu'elle fasse mieux que le hasard.
+Si une règle évidente réussit, les actions, la fin du vol et la mesure `held` sont bien reliées. Si elle échoue, corrigez votre code avant d'entraîner. Dans ce petit exemple, la règle suffit à piloter le drone. Dans un vrai projet, elle peut être mauvaise : il suffit qu'elle fasse mieux que le hasard.
 
-Cette fonction est facultative. Sans elle, affichez quelques pas avec `std::printf` et vérifiez à la main que les nombres sont ceux que vous attendez.
+Cette fonction est facultative. Sans elle, passez directement à la vérification des observations, avec la commande `train` à la place de `play --teacher`.
+
+### Les récompenses
+
+**Le test précédent ne vérifie pas les récompenses.** Il regarde seulement `held`, qui vient de `EpisodeMetrics` : il réussirait même si `Step` donnait toujours 0. Affichez donc le total des récompenses de quelques vols de la règle :
+
+```sh
+ppokit-run play --teacher --project . --episodes 3
+```
+
+```text
+episode 1: return 9.09327, 200 steps, truncated
+episode 2: return 8.65061, 200 steps, truncated
+episode 3: return 8.40465, 200 steps, truncated
+mean return over 3 episodes: 8.71618
+```
+
+`return` est ce total. Un vol réussi rapporte ici environ 8 à 10 points, car chaque pas passé sur la cible en rapporte 0,05 et un vol compte 200 pas. Si vous lisez 0, les récompenses ne sont pas reliées. Si un vol réussi donne un nombre négatif, le signe de l'une d'elles est sans doute inversé.
+
+Après un entraînement, même court, la commande suivante montre chaque récompense séparément :
+
+```sh
+ppokit-run rewards --project .
+```
+
+```text
+  channel                 weight   step mean      |step|   share    active     episode  discounted     corr
+  OnTarget                     1     0.03694     0.03694     85%       74%       6.195       2.335    0.680
+  Closer                       1    0.001836    0.005302     12%      100%      0.3076      0.2965    0.067
+  Crash                        1   -0.001335    0.001335    3.1%      0.1%     -0.2243     -0.1349    0.083
+```
+
+La colonne `active` indique à quelle fréquence chaque récompense a été donnée. Une récompense suivie de `never active` n'a jamais compté : sa condition n'est jamais remplie, ou son poids vaut 0.
+
+### Les observations
+
+La règle lit directement la simulation, et non le tableau `observation`. Elle ne peut donc pas voir que deux cases sont inversées. Pour le vérifier, ajoutez `#include <cstdio>` en haut de `environment.cpp`, puis cette ligne à la fin de `Observe` :
+
+```cpp
+std::printf("x %5.2f  z %5.2f  vx %5.2f  vz %5.2f\n", observation[0], observation[1], observation[2], observation[3]);
+```
+
+```sh
+cmake --build build --config Release
+ppokit-run play --teacher --project . --episodes 1
+```
+
+```text
+x -0.08  z  0.61  vx  0.00  vz  0.00
+x -0.08  z  0.61  vx  0.03  vz -0.10
+x -0.08  z  0.60  vx  0.06  vz -0.19
+...
+x  0.02  z  0.01  vx  0.00  vz -0.00
+```
+
+Vérifiez que ces nombres racontent bien le vol. Ici, le drone part au-dessus de la cible (`z` vaut 0,61), il descend (`vz` est négatif), puis tout revient près de 0 quand il l'atteint. Retirez cette ligne avant d'entraîner : elle écrit une ligne à chaque pas de la simulation.
 
 ## 8. Entraîner et évaluer
 
@@ -882,7 +941,7 @@ Trois points sont à respecter :
 `CMakeLists.txt` compile ce programme dès que `agent.h` existe. Relancez donc les deux commandes CMake, puis le programme :
 
 ```sh
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
 cmake --build build --config Release
 ./fly
 ```
@@ -904,7 +963,7 @@ Copiez le dossier `drone` et supprimez-y `build`, `checkpoints` et `agent.h`. Av
 3. Écrivez vos observations, actions, récompenses et mesures dans `task.json`.
 4. Adaptez `Reset`, `Step`, `Observe` et `EpisodeMetrics`. Mettez à jour les nombres de la ligne `static_assert` : la compilation s'arrête si une taille ne correspond pas à `task.json`.
 5. Mettez le nom de votre groupe d'observations dans `network.json` et votre mesure dans les deux fichiers de `eval`.
-6. Compilez, puis lancez `ppokit-run eval --teacher` ou affichez quelques pas.
+6. Compilez, puis refaites les trois vérifications de l'[étape 7](#7-vérifier-avant-dentraîner) : `ppokit-run eval --teacher --project .` pour les actions, `ppokit-run play --teacher --project . --episodes 3` pour les récompenses et quelques pas affichés pour les observations.
 7. Entraînez 20 mises à jour. Si `mean return` monte, continuez.
 8. Adaptez ensuite `world`, `Show` et `Render` pour voir votre simulation.
 

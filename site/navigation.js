@@ -246,6 +246,67 @@
           "\u00a0$1",
         );
     }
+  // The other language opens at the same place: the title above the top of the window, and how far the reader is below it.
+  const marks = () => [
+    ...document.querySelectorAll(":is(main, footer) :is(h1, h2, h3, h4), footer"),
+  ];
+  const top = (e) => e.getBoundingClientRect().top + scrollY;
+  const seen = (e) => e.getClientRects().length > 0;
+  const folds = () => [...main.querySelectorAll("details")];
+  locale.addEventListener("click", () => {
+    update();
+    const all = marks();
+    const shown = all.filter(seen);
+    const above = shown.filter((e) => top(e) <= scrollY + 80).pop();
+    const below = shown[shown.indexOf(above) + 1];
+    const start = above ? top(above) : 0;
+    const end = below ? top(below) : document.documentElement.scrollHeight;
+    try {
+      sessionStorage.setItem(
+        "place",
+        JSON.stringify({
+          page: new URL(locale.href).href,
+          count: all.length,
+          above: all.indexOf(above),
+          below: all.indexOf(below),
+          part: (scrollY - start) / Math.max(1, end - start),
+          open: folds().map((e) => e.open),
+        }),
+      );
+    } catch {} // Without storage, the page opens at its top.
+  });
+  (() => {
+    let place;
+    try {
+      place = JSON.parse(sessionStorage.getItem("place"));
+      sessionStorage.removeItem("place");
+    } catch {}
+    if (place?.page !== location.href) return;
+    // The page is drawn in several times: the place is set again until it stays still, or the reader moves.
+    let folded = false;
+    let [last, still] = [-1, 0];
+    const settle = () => {
+      const all = marks();
+      if (all.length !== place.count) return;
+      const list = folds();
+      if (!folded && list.length === place.open.length) {
+        list.forEach((e, i) => (e.open = place.open[i]));
+        folded = true;
+      }
+      const start = place.above < 0 ? 0 : top(all[place.above]);
+      const end = place.below < 0 ? document.documentElement.scrollHeight : top(all[place.below]);
+      const goal = Math.round(start + place.part * (end - start));
+      scrollTo({ top: goal, behavior: "instant" });
+      still = goal === last ? still + 1 : 0;
+      last = goal;
+      if (still === 15) stop();
+    };
+    const timer = setInterval(settle, 100);
+    const stop = () => clearInterval(timer);
+    setTimeout(stop, 8000);
+    for (const event of ["wheel", "touchstart", "keydown", "pointerdown"])
+      addEventListener(event, stop, { once: true, passive: true });
+  })();
   toggle.onclick = () => open(!bar.classList.contains("open"));
   menu.addEventListener("click", (e) => {
     if (e.target.closest("a")) open(false);

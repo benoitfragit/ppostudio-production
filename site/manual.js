@@ -170,6 +170,26 @@ function name(title, used) {
   used.add(id);
   return id;
 }
+// A Markdown file cut at its titles, for the search.
+function passages(id, page, source) {
+  const plain = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const used = new Set();
+  const list = [{ id, page, title: page, anchor: "", head: plain(page), body: "" }];
+  // A line that starts with # is a comment inside a block of code.
+  let code = false;
+  for (const line of source.replace(/<!--[\s\S]*?-->/g, "").split("\n")) {
+    if (line.startsWith("```")) code = !code;
+    const [, title] = (!code && line.match(/^#{1,6} (.+)$/)) || [];
+    if (!title) list.at(-1).body += plain(line) + "\n";
+    else {
+      const text = title.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "").trim();
+      const anchor = "#" + name(text, used);
+      if (line.startsWith("# ")) list[0].anchor = "";
+      else list.push({ id, page, title: text, anchor, head: plain(text), body: "" });
+    }
+  }
+  return list;
+}
 // A link of a Markdown file, seen from the site.
 function resolve(href, page) {
   if (/^(#|[a-z][a-z0-9+.-]*:)/i.test(href)) return href;
@@ -190,8 +210,8 @@ function contents() {
   const intro = help
     ? t("Choisissez le problème rencontré pour voir ce qu’il faut vérifier.",
         "Choose the problem you have to see what to check.")
-    : t("Partez d’une question fréquente, ou cherchez une page par titre, par sujet ou par nom de fichier.",
-        "Start from a common question, or search for a page by title, topic or filename.");
+    : t("Partez d’une question fréquente, ou cherchez un mot dans toutes les pages.",
+        "Start from a common question, or search for a word in all the pages.");
   if (help) describe(heading + " · PPOStudio", intro, "section=help");
   else describe();
   node(main, "h1", heading);
@@ -216,6 +236,17 @@ function contents() {
   const asked = help ? [] : questions;
   const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const aliases = {
+    algorithms: "ppo mappo dqn sac imitation",
+    blocks: "dense lstm gru conv2d conv1d convolution attention",
+    cli: "ppokit-run ppokit-studio ppokit-viewer train eval play export report",
+    "sort-parts": "dqn conv2d image images",
+    "four-tanks": "sac",
+    "storm-lstm": "gru memoire",
+    "ship-your-agent": "agent.h ppokit-run policy_act",
+    "ppo-step-by-step": "algorithme",
+    "mappo-step-by-step": "algorithme equipe",
+    "walking-robot": "walker marche",
+    "car-racing": "gymnasium car",
     "first-agent": "pong",
     "connect-your-simulation": "drone task.json environment.cpp sdk c++ reset step teacher agent.h viewer visualiser curriculum niveaux levels studio",
     quickstart: "pong",
@@ -246,19 +277,67 @@ function contents() {
       chapters.push([anchor, normalize([title, id, aliases[file] || ""].join(" "))]);
     }
   }
-  function filter() {
+  // The text of the pages, loaded at the first search: each title with what stands under it.
+  const found = node(shelves, "div", "", "found");
+  node(found, "h2", t("Dans le texte des pages", "In the text of the pages"));
+  const lines = node(found, "div");
+  let texts;
+  const load = () =>
+    (texts ??= Promise.all(
+      entries.flatMap(([folder, , list]) =>
+        list.map(async ([file, title]) => {
+          const id = folder + "/" + file;
+          const french = lang === "fr" && translated.includes(id);
+          const answer = await fetch("manual/" + id + (french ? ".fr.md" : ".md"), { cache: "no-cache" });
+          return answer.ok ? passages(id, title, french ? t(await answer.text()) : await answer.text()) : [];
+        }),
+      ),
+    ).then((all) => all.flat()));
+  let latest = 0;
+  // The best passages: the word in the title first, then where it comes back most.
+  async function look(words) {
+    const turn = ++latest;
+    if (!words[0] || words.join("").length < 2) return [];
+    const all = await load().catch(() => ((texts = null), []));
+    if (turn !== latest) return;
+    const score = ({ head, body }) =>
+      words.reduce((sum, word) => sum + (head.includes(word) ? 20 : 0) + Math.min(9, body.split(word).length - 1), 0);
+    // A page already found by its title is not named twice.
+    const listed = new Set(chapters.filter(([a]) => !a.hidden).map(([a]) => a.href));
+    return all
+      .filter(({ id, anchor }) => anchor || !listed.has(new URL(at(id), location.href).href))
+      .filter(({ head, body }) => words.every((word) => (head + " " + body).includes(word)))
+      .map((one) => [score(one), one])
+      .sort(([a], [b]) => b - a)
+      .slice(0, 12)
+      .map(([, one]) => one);
+  }
+  function tell(count) {
+    status.textContent = count
+      ? count + " " + (count === 1 ? t("résultat", "result") : t("résultats", "results"))
+      : t("Aucun résultat. Essayez un autre mot.", "No results. Try another word.");
+  }
+  async function filter() {
     const words = normalize(search.value).trim().split(/\s+/);
     let count = 0;
     for (const [anchor, terms] of chapters) {
       anchor.hidden = !words.every((word) => terms.includes(word));
       if (!anchor.hidden) count++;
     }
-    for (const part of shelves.children) part.hidden = !part.querySelector("a:not([hidden])");
-    status.textContent = count
-      ? count + " " + (count === 1 ? t("résultat", "result") : t("résultats", "results"))
-      : t("Aucun résultat. Essayez un autre mot.", "No results. Try another word.");
+    for (const part of shelves.children) part.hidden = part !== found && !part.querySelector("a:not([hidden])");
+    tell(count);
+    const hits = await look(words);
+    if (!hits) return;
+    lines.replaceChildren();
+    for (const { id, page, title, anchor } of hits) {
+      const a = link(lines, title, at(id, anchor));
+      if (page !== title) node(a, "span", page);
+    }
+    found.hidden = !hits.length;
+    tell(count + hits.length);
   }
   search.addEventListener("input", filter);
+  search.value = new URLSearchParams(location.search).get("q") || "";
   filter();
 }
 // The languages of the code of the guides: their name, and how code.js colours them.

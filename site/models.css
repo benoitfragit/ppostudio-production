@@ -224,20 +224,34 @@
     aspect-ratio: 5/4;
   }
 }
-/* On a phone the table keeps the four columns that fit; the facts of each model hold the others. */
+/* On a phone each row becomes a short list: every column stays, its title beside the value. */
 @media (max-width: 700px) {
-  .timings table {
-    font-size: 14px;
+  .timings thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  .timings th,
+  .timings :is(table, tbody, tr, tbody th) {
+    display: block;
+  }
+  .timings tbody tr {
+    padding: 14px 0;
+  }
+  .timings tbody th {
+    padding: 0 0 4px;
+  }
   .timings td {
-    padding: 13px 0 13px 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 4px 0;
   }
-  .timings thead th {
+  .timings td::before {
+    content: attr(data-title);
+    color: var(--muted);
+    text-align: left;
     white-space: normal;
-    vertical-align: bottom;
-  }
-  .timings :is(th, td):nth-child(n + 5) {
-    display: none;
   }
 }

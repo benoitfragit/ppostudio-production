@@ -825,7 +825,8 @@ function referenceIndex(section) {
   const field = node(label, "input");
   field.type = "search";
   field.placeholder = t("Act, Reset, Canvas, policy_act…", "Act, Reset, Canvas, policy_act…");
-  const none = node(section, "p", t("Aucun nom ne correspond.", "No name matches."), "none");
+  const none = node(section, "p", t("Aucun nom de l’API ne correspond. ", "No name of the API matches. "), "none");
+  const wider = link(none, t("Chercher dans toute la documentation", "Search all the documentation"), at("manual"));
   none.hidden = true;
   const groups = [];
   for (const entry of reference) {
@@ -854,5 +855,6 @@ function referenceIndex(section) {
       left += here;
     }
     none.hidden = left > 0;
+    wider.href = at("manual", "&q=" + encodeURIComponent(field.value.trim()));
   };
 }

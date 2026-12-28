@@ -258,6 +258,12 @@ function player(target) {
     video.setAttribute("aria-label", name + " · " + caption);
     get("strong").textContent = name;
     get(".deckhead span").textContent = index + 1 + " / " + list.length;
+    // The link under the video always leads to the project of the video.
+    const project = $("#replay .project");
+    const kit = { flappy: "flappyteam" }[file] || file;
+    project.href =
+      "example.html?lang=" + document.documentElement.lang + "&game=" + kit;
+    project.textContent = t("Explorer le projet ", "Explore project ") + name;
     get(".legend").textContent = caption;
     if (page) {
       const go = document.createElement("a");
@@ -304,11 +310,6 @@ demos.forEach(([file, title, desc], i) => {
   caption.textContent = desc;
   b.append(preview, label, caption);
   b.onclick = () => {
-    const kit = { flappy: "flappyteam" }[file] || file;
-    const source = $("#replay .project");
-    source.href =
-      "example.html?lang=" + document.documentElement.lang + "&game=" + kit;
-    source.textContent = t("Explorer le projet ", "Explore project ") + title;
     modal.showModal();
     detailed.load(i, true);
   };
@@ -564,18 +565,33 @@ $("#older").onclick = () => {
       Catalog.pick(packages, "runtime", os);
     if (!app) return;
     $("#get").href = app.href;
-    // The file downloads, then the page shows what to do with it.
-    $("#get").onclick = () =>
-      setTimeout(() => (location.href = page + "#start"), 1500);
+    // The installation steps, for this very archive.
+    const guide = new URL(page);
+    guide.searchParams.set("file", app.file);
+    guide.hash = "start";
+    // The visitor stays on this page: leaving it would cancel a download that has not started yet.
+    $("#get").onclick = () => {
+      const next = document.createElement("a");
+      next.href = guide.href;
+      next.target = "_blank";
+      next.textContent = t("Voir les étapes d’installation", "See the installation steps");
+      const note = document.createElement("span");
+      note.textContent = t(
+        "Le téléchargement démarre. Extrayez ensuite l’archive, puis ouvrez ppokit-studio dans le dossier bin.",
+        "The download is starting. Then extract the archive and open ppokit-studio in the bin folder.",
+      );
+      line.setAttribute("role", "status");
+      line.replaceChildren(note, next);
+    };
     button.textContent =
       t("Télécharger pour ", "Download for ") + Catalog.names[os];
     line.textContent = `v${app.version} · ${app.arch === "x64" ? 64 : 32} bits · ${Catalog.size(app.size, document.documentElement.lang)}`;
-    for (const [hash, text] of [
-      ["#start", t("Comment démarrer", "How to start")],
-      ["#all", t("Autres configurations", "Other builds")],
+    for (const [href, text] of [
+      [guide.href, t("Comment démarrer", "How to start")],
+      [page + "#all", t("Autres configurations", "Other builds")],
     ]) {
       const a = document.createElement("a");
-      a.href = page + hash;
+      a.href = href;
       a.textContent = text;
       line.append(a);
     }

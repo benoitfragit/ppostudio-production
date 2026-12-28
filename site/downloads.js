@@ -45,6 +45,13 @@ async function start() {
   let detected = {}; // what the browser says
   let os = ""; // the system shown; empty when it is unknown
   let chosen; // the archive the three steps are about
+  // The address keeps the archive that was chosen: a reload or the other language shows the same steps.
+  function keep(p) {
+    chosen = p;
+    const url = new URL(location.href);
+    url.searchParams.set("file", p.file);
+    history.replaceState(history.state, "", url);
+  }
   // downloads.html?product=sdk: the steps are those of the SDK, on both systems.
   const wanted = () =>
     chosen?.product ||
@@ -56,11 +63,20 @@ async function start() {
     Catalog.pick(packages, product, system, arch) ||
     Catalog.pick(packages, product, system);
 
+  // The archive like the chosen one, for this system.
+  const like = (system) =>
+    chosen?.os === system
+      ? chosen
+      : (chosen &&
+          Catalog.pick(packages, chosen.product, system, chosen.arch, chosen.config)) ||
+        pick(wanted(), system, system === detected.os ? detected.arch : "") ||
+        packages.find((p) => p.os === system);
+
   function choose(system) {
     os = system;
-    chosen =
-      pick(wanted(), os, os === detected.os ? detected.arch : "") ||
-      packages.find((p) => p.os === os);
+    const p = like(system);
+    if (chosen && p) keep(p);
+    else chosen = p;
     render();
   }
 
@@ -70,7 +86,7 @@ async function start() {
     a.innerHTML = icons[p.os];
     add(a, "span", text);
     a.onclick = () => {
-      chosen = p;
+      keep(p);
       steps();
       // The download goes on: show what to do with the file.
       byId("start").scrollIntoView({ behavior: "smooth" });
@@ -137,7 +153,8 @@ async function start() {
           b.onclick = () => {
             if (os) return choose(system);
             // Both systems stay in the cards: only the steps change.
-            chosen = pick(wanted(), system) || chosen;
+            const p = like(system);
+            if (p) keep(p);
             steps();
           };
         }
@@ -156,7 +173,15 @@ async function start() {
     const terminal = byId("terminal");
     list.replaceChildren();
     terminal.replaceChildren();
+    const about = byId("about");
+    about.replaceChildren();
     if (!chosen) return;
+    // The reader checks that these steps are those of the file on the computer.
+    about.append(t("Étapes pour l’archive ", "Steps for the archive "));
+    add(about, "b", chosen.file);
+    about.append(
+      ` (${titles[chosen.product]}, ${names[chosen.os]}, ${bits(chosen)}, ${chosen.config === "debug" ? "Debug" : "Release"})`,
+    );
     const windows = chosen.os === "windows";
     const folder = chosen.file.replace(/\.(zip|tar\.gz)$/, "");
     function step(title, html) {
@@ -300,7 +325,7 @@ async function start() {
               ].join(", "),
             );
             a.onclick = () => {
-              chosen = p;
+              keep(p);
               steps();
             };
           }
@@ -411,7 +436,13 @@ async function start() {
     return;
   }
   matrix();
-  if (detected.os) choose(detected.os);
+  chosen = packages.find(
+    (p) => p.file === new URLSearchParams(location.search).get("file"),
+  );
+  if (chosen) {
+    os = detected.os && chosen.os;
+    render();
+  } else if (detected.os) choose(detected.os);
   else {
     chosen = pick(wanted(), "windows") || packages.find((p) => p.product === wanted()) || packages[0];
     render();
