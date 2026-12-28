@@ -258,40 +258,7 @@ body[data-page="api"] .topic > p.origin {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* The path of a developer, then the reference in folded parts. */
-.journey {
-  margin: 36px 0 0;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-  list-style: none;
-  counter-reset: journey;
-}
-.journey a {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 260px) minmax(0, 1fr);
-  gap: 4px 16px;
-  align-items: baseline;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1.55;
-  counter-increment: journey;
-}
-.journey a::before {
-  color: var(--accent);
-  content: counter(journey);
-  font-weight: 600;
-}
-.journey strong {
-  font-size: 18px;
-}
-.journey a:hover strong {
-  color: var(--accent);
-}
-.journey span {
-  color: var(--muted);
-}
+/* The reference of the SDK, in folded parts. */
 .entry {
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
@@ -324,14 +291,6 @@ body[data-page="api"] .topic > p.origin {
 .entry > p.origin {
   margin-top: 8px;
   font-size: 14px;
-}
-@media (max-width: 700px) {
-  .journey a {
-    grid-template-columns: 32px minmax(0, 1fr);
-  }
-  .journey span {
-    grid-column: 2;
-  }
 }
 .capture {
   display: block;

@@ -1502,26 +1502,17 @@ async function draw() {
     main,
     "p",
     t(
-      "Cette page vous accompagne de l’installation du SDK jusqu’à une IA qui fonctionne dans votre programme. Suivez les étapes dans l’ordre.",
-      "This page takes you from installing the SDK to an AI running in your program. Follow the steps in order.",
+      "Cette page contient les étapes 2, 3 et 5 du parcours, avec un résumé de l’étape 4. La référence complète du SDK se trouve en bas.",
+      "This page holds steps 2, 3 and 5 of the path, with a summary of step 4. The full SDK reference is at the bottom.",
     ),
     "intro",
   );
-  const steps = node(main, "ol", "", "journey");
-  for (const [href, title, about] of [
-    ["#install", t("Installer le SDK", "Install the SDK"), t("Un dossier à décompresser et un compilateur C++.", "A folder to extract and a C++ compiler.")],
-    ["#start", t("Entraîner une première IA", "Train a first AI"), t("Un projet prêt à compiler, avec le résultat attendu à chaque commande.", "A project ready to build, with the expected result of each command.")],
-    [at("manual", "&page=tutorials/connect-your-simulation"), t("Brancher votre simulation", "Connect your simulation"), t("Le tutoriel complet : observations, actions, récompenses, affichage, niveaux de difficulté.", "The complete tutorial: observations, actions, rewards, display, difficulty levels.")],
-    ["#export", t("Mettre l’IA dans votre produit", "Put the AI in your product"), t("Un seul fichier C, sans PPOStudio ni autre bibliothèque.", "A single C file, without PPOStudio or any other library.")],
-  ]) {
-    const a = link(node(steps, "li"), "", href);
-    node(a, "strong", title);
-    node(a, "span", about);
-  }
+  Journey.list(main);
   let folded;
   for (const topic of topics) {
     const open = path.includes(topic.id);
     if (!open && !folded) {
+      Journey.next(main, "connect");
       folded = node(main, "section", "", "topic lookup");
       folded.id = "reference";
       node(folded, "h2", t("Référence du SDK", "SDK reference"));
@@ -1530,10 +1521,12 @@ async function draw() {
     const section = node(open ? main : folded, open ? "section" : "details", "", open ? "topic" : "entry");
     section.id = topic.id;
     const top = open ? section : node(section, "summary");
+    if (open) Journey.label(top, topic.id);
     node(top, open ? "h2" : "h3", topic.title);
     if (open) node(section, "p", topic.text, "intro");
     else node(section, "p", topic.text);
     for (const part of topic.parts) await part(section);
+    if (topic.id === "export") Journey.next(section, topic.id);
   }
   main.dataset.state = "ready";
   show();

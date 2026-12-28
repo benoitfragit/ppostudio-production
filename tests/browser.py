@@ -97,7 +97,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 if name == 'api':
                     page.locator('main[data-state=ready]').wait_for()
                     # The path of a developer is open; the reference is folded under it.
-                    assert page.locator('.journey a').count() == 4
+                    assert page.locator('.journey a').count() == 5
                     assert page.locator('section.topic').count() == 5
                     assert page.locator('#reference details.entry').count() == 11
                     assert page.locator('#reference details[open]').count() == 0

@@ -251,100 +251,93 @@ function courses(parent) {
   try {
     last = localStorage.getItem("last-course");
   } catch {}
-  const current =
-    tutorials.find(
-      (id) => id === last && resume(id).done.size && !resume(id).complete,
-    ) ||
-    tutorials.find((id) => resume(id).done.size && !resume(id).complete) ||
-    "pong";
+  const started = (id) => resume(id).done.size && !resume(id).complete;
+  const current = tutorials.find((id) => id === last && started(id)) || tutorials.find(started);
   if (temporary.size) node(parent, "p", temporaryWarning, "note");
-  const grid = node(parent, "div", "", "cards courses");
-  for (const id of [current, ...tutorials.filter((i) => i !== current)]) {
+  const row = (grid, href, kind, title, text, image, cls = "") => {
+    const a = link(grid, "", href, "card " + cls);
+    art(a, image);
+    const desc = node(a, "div", "", "details");
+    node(desc, "small", kind);
+    node(desc, "h3", title);
+    node(desc, "p", text);
+    return desc;
+  };
+  // A lesson of lessons/, with the progress of the reader, or a complete guide of manual/.
+  const card = (grid, id) => {
+    if (guides[id]) {
+      row(grid, "manual.html?lang=" + lang + "&page=tutorials/" + id, ...guides[id], id === "from-scratch" ? "scratch" : "");
+      return;
+    }
     const [name, tech] = projects[id];
     const { done, step, complete } = resume(id);
-    const featured = id === current;
-    const url = "#lesson/" + id + (step > 1 ? "/" + step : "");
-    const a = link(grid, "", url, "card " + (featured ? "featured" : ""));
-    const desc = node(a, "div", "", "details");
     const total = files["lessons/" + id].steps.length;
-    node(
-      desc,
-      "small",
+    const desc = row(
+      grid,
+      "#lesson/" + id + (step > 1 ? "/" + step : ""),
       name + "  ·  " + tech + "  ·  " + total + t(" étapes", " steps"),
+      ...recipes[id],
+      "replays/" + id + ".jpg",
+      id === current ? "featured" : "",
     );
-    node(desc, "h2", recipes[id][0]);
-    node(desc, "p", recipes[id][1]);
-    if (done.size) {
-      const meter = node(desc, "progress");
-      meter.max = total;
-      meter.value = done.size;
-      meter.setAttribute("aria-label", name);
-    }
-    const action = complete
-      ? t("Revoir le cours", "Review tutorial")
-      : done.size
-        ? t("Reprendre à l’étape ", "Resume at step ") + step
-        : t("Commencer", "Start");
-    node(desc, "b", action, featured ? "cta" : "");
-    if (featured) {
-      art(a, "replays/" + id + ".jpg");
-      fromScratch(grid);
-      guides(grid);
-    }
-  }
+    if (!done.size) return;
+    const meter = node(desc, "progress");
+    meter.max = total;
+    meter.value = done.size;
+    meter.setAttribute("aria-label", name);
+    node(desc, "b", complete ? t("Revoir le cours", "Review tutorial") : t("Reprendre à l’étape ", "Resume at step ") + step);
+  };
+  const shelf = (title, text, ids) => {
+    const section = node(parent, "section", "", "goal");
+    node(section, "h2", title);
+    if (text) node(section, "p", text);
+    const grid = node(section, "div", "", "cards courses");
+    for (const id of ids) card(grid, id);
+  };
+  if (current) shelf(t("Reprendre", "Resume"), "", [current]);
+  for (const [title, text, ids] of goals) shelf(title, text, ids.filter((id) => id !== current));
 }
+// The tutorials, by what the reader wants to do.
+const goals = [
+  [
+    t("Faire ses premiers pas", "Take your first steps"),
+    t("Pong commence dans l’éditeur, sans code. Starbot montre ensuite un projet complet en C++.", "Pong starts in the editor, without code. Starbot then shows a complete C++ project."),
+    ["pong", "starbot", "from-scratch"],
+  ],
+  [
+    t("Brancher votre programme", "Connect your program"),
+    t("Choisissez selon le langage de votre simulation : C++ ou Python.", "Choose by the language of your simulation: C++ or Python."),
+    ["connect-your-simulation", "flappy"],
+  ],
+  [
+    t("Donner une nouvelle capacité à l’IA", "Give the AI a new ability"),
+    t("Se souvenir, coopérer, reconnaître des images ou imiter un régulateur.", "Remember, cooperate, recognise pictures or imitate a controller."),
+    ["storm", "starteam", "sort-parts", "copy-a-controller"],
+  ],
+  [
+    t("Réaliser un projet complet", "Make a complete project"),
+    t("Une fusée, une installation industrielle et une voiture de course.", "A rocket, an industrial plant and a racing car."),
+    ["catch-a-booster", "four-tanks", "apex"],
+  ],
+];
 function art(card, src) {
   const img = node(node(card, "div", "", "feature-art"), "img");
   img.src = src;
   img.alt = "";
+  img.loading = "lazy";
 }
-// The complete guide that starts from an empty folder: it is in manual/, not in lessons/.
-function fromScratch(grid) {
-  const a = link(
-    grid,
-    "",
-    "manual.html?lang=" + lang + "&page=tutorials/from-scratch",
-    "card featured scratch",
-  );
-  const desc = node(a, "div", "", "details");
-  node(
-    desc,
-    "small",
-    t(
-      "Partir de zéro  ·  C++ + Studio  ·  guide en anglais",
-      "From scratch  ·  C++ + Studio  ·  complete guide",
-    ),
-  );
-  node(desc, "h2", t("Créer un jeu et son IA", "Make a game and its AI"));
-  node(
-    desc,
-    "p",
+// The complete guides of manual/, listed with the lessons: kind, title, text, picture.
+const guides = {
+  "from-scratch": [
+    t("Partir de zéro  ·  C++ + Studio  ·  guide en anglais", "From scratch  ·  C++ + Studio  ·  complete guide"),
+    t("Créer un jeu et son IA", "Make a game and its AI"),
     t(
       "Vous partez d’un dossier vide. Vous écrivez le jeu en C++, vous construisez le réseau dans Studio, puis vous entraînez l’IA.",
       "You start from an empty folder. You write the game in C++, build the network in Studio, then train the AI.",
     ),
-  );
-  node(desc, "b", t("Commencer", "Start"), "outline");
-  art(a, "tour/scratch-code.jpg");
-}
-// A complete guide of manual/, listed with the lessons.
-function guide(grid, page, kind, title, text) {
-  const a = link(
-    grid,
-    "",
-    "manual.html?lang=" + lang + "&page=tutorials/" + page,
-    "card",
-  );
-  const desc = node(a, "div", "", "details");
-  node(desc, "small", kind);
-  node(desc, "h2", title);
-  node(desc, "p", text);
-  node(desc, "b", t("Commencer", "Start"));
-}
-function guides(grid) {
-  guide(
-    grid,
-    "connect-your-simulation",
+    "tour/scratch-code.jpg",
+  ],
+  "connect-your-simulation": [
     t(
       "Drone  ·  C++ + Studio · PPO  ·  guide complet",
       "Drone  ·  C++ + Studio · PPO  ·  complete guide",
@@ -354,10 +347,9 @@ function guides(grid) {
       "Vous partez d’une simulation C++ qui ne connaît pas PPOStudio. Vous la reliez, vous entraînez l’IA, vous la regardez voler, puis vous l’exportez dans votre programme.",
       "You start from a C++ simulation that knows nothing about PPOStudio. You connect it, train the AI, watch it fly, then export it to your program.",
     ),
-  );
-  guide(
-    grid,
-    "catch-a-booster",
+    "manual/images/connect/studio-train.png",
+  ],
+  "catch-a-booster": [
     t(
       "Booster  ·  C++ + Studio · PPO  ·  guide complet",
       "Booster  ·  C++ + Studio · PPO  ·  complete guide",
@@ -367,10 +359,9 @@ function guides(grid) {
       "Le booster doit se redresser, freiner et s’arrêter entre les bras d’une tour. Vous construisez son réseau dans Studio et l’entraînez en moins d’une minute.",
       "The booster must turn upright, brake and stop between the arms of a tower. You build its network in Studio and train it in less than a minute.",
     ),
-  );
-  guide(
-    grid,
-    "sort-parts",
+    "replays/booster.jpg",
+  ],
+  "sort-parts": [
     t(
       "Convoyeur  ·  C++ · DQN  ·  guide en anglais",
       "Conveyor  ·  C++ · DQN  ·  complete guide",
@@ -380,10 +371,9 @@ function guides(grid) {
       "Une caméra filme un convoyeur. L’IA reconnaît les vis, les écrous, les rondelles, les engrenages et les pièces défectueuses, puis les dirige vers le bon bac.",
       "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defective parts, then sends them to the right bin.",
     ),
-  );
-  guide(
-    grid,
-    "four-tanks",
+    "replays/conveyor.jpg",
+  ],
+  "four-tanks": [
     t(
       "Quatre cuves  ·  C++ · SAC  ·  guide complet",
       "Four tanks  ·  C++ · SAC  ·  complete guide",
@@ -393,10 +383,9 @@ function guides(grid) {
       "L’IA règle deux pompes pour maintenir le niveau de quatre cuves, avec des capteurs imprécis. Ses résultats sont comparés à ceux d’un régulateur PID.",
       "The AI controls two pumps to hold the levels of four tanks, with noisy sensors. Its results are compared with those of a PID controller.",
     ),
-  );
-  guide(
-    grid,
-    "copy-a-controller",
+    "replays/tanks.jpg",
+  ],
+  "copy-a-controller": [
     t(
       "Quatre cuves  ·  C++ · Imitation  ·  guide complet",
       "Four tanks  ·  C++ · Imitation  ·  complete guide",
@@ -409,8 +398,9 @@ function guides(grid) {
       "L’IA imite un régulateur PID en quelques secondes, sans récompense. Elle continue ensuite à s’entraîner pour le dépasser.",
       "The AI imitates a PID controller in a few seconds, without rewards. It then keeps training to do better.",
     ),
-  );
-}
+    "replays/tanks.jpg",
+  ],
+};
 function snippet(parent, code, title, whole = false) {
   return codeBlock(
     parent,
@@ -896,14 +886,19 @@ async function render() {
       await Promise.all(tutorials.map((id) => json("lessons/" + id)));
       heading(
         root,
-        t("Tutoriels guidés", "Guided tutorials"),
+        t("Tutoriels", "Tutorials"),
         t(
-          "Commencez par Pong, ou choisissez un projet en C++, en Python ou avec plusieurs agents. Votre progression est enregistrée sur cet appareil.",
-          "Start with Pong, or choose a project in C++, in Python or with several agents. Your progress is saved on this device.",
+          "Les tutoriels sont rangés selon ce que vous voulez faire. Votre progression est enregistrée sur cet appareil.",
+          "The tutorials are sorted by what you want to do. Your progress is saved on this device.",
         ),
       );
-      algorithms(root);
+      link(
+        node(root, "p", t("Vous découvrez PPOStudio ? ", "New to PPOStudio? "), "either"),
+        t("Suivez d’abord le parcours en cinq étapes", "Follow the five-step path first"),
+        "start.html?lang=" + lang,
+      );
       courses(root);
+      algorithms(root);
       manual(root);
     }
   } catch (error) {

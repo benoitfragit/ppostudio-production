@@ -5,20 +5,18 @@
   const label = (fr, en) => lang === "fr" ? fr : en;
   const url = (file, suffix = "") => file + ".html?lang=" + lang + suffix;
   const groups = [
-    [label("Prise en main", "Getting started"), [
-      ["start", label("Premier entraînement", "First training run"), url("start")],
-      ["learn", label("Tutoriels", "Tutorials"), url("learn", "#tutorials")],
-      ["guides", label("Guides pratiques", "Practical guides"), url("guides", "&view=guides")],
-    ]],
-    [label("Connecter votre simulation", "Connect your simulation"), [
+    [label("Débuter, étape par étape", "Get started, step by step"),
+      Journey.steps.map(([key, href, title], i) => [key, i + 1 + ". " + title, href])],
+    [label("Approfondir", "Go further"), [
+      ["learn", label("Tutoriels par objectif", "Tutorials by goal"), url("learn", "#tutorials")],
+      ["algorithms", label("Choisir un algorithme", "Choose an algorithm"), url("manual", "&page=guides/algorithms")],
       ["library", label("Ce que votre DLL doit fournir", "What your DLL must provide"), url("manual", "&page=reference/your-library")],
-      ["api", "SDK C++", url("api")],
-      ["export", label("Export C99", "C99 export"), url("api", "#export")],
+      ["help", label("Dépannage", "Troubleshooting"), url("manual", "&section=help")],
     ]],
-    [label("Référence", "Reference"), [
+    [label("Consulter", "Look up"), [
+      ["sdk", label("Référence du SDK", "SDK reference"), url("api", "#reference")],
       ["reference", label("Commandes et fichiers", "Commands and files"), url("learn", "#reference")],
       ["manual", label("Toute la documentation", "All the documentation"), url("manual")],
-      ["help", label("Dépannage", "Troubleshooting"), url("manual", "&section=help")],
     ]],
   ];
   const layout = document.createElement("div");
@@ -61,10 +59,15 @@
   layout.append(nav, main);
   function update() {
     const params = new URLSearchParams(location.search);
-    let active = page;
+    let active = page === "start" ? "demo" : page;
+    if (page === "api") {
+      const part = location.hash.slice(1);
+      active = !part ? "install" : links.has(part) ? part : "sdk";
+    }
+    if (page === "manual" && params.has("page"))
+      active = { "connect-your-simulation": "connect", algorithms: "algorithms", "your-library": "library" }[params.get("page").split("/")[1]];
     if (page === "manual" && params.get("section") === "help") active = "help";
     if (page === "learn" && location.hash.split("/")[0] === "#reference") active = "reference";
-    if (page === "api" && location.hash === "#export") active = "export";
     for (const [key, a] of links) {
       if (key === active) {
         a.setAttribute("aria-current", "page");
@@ -75,7 +78,7 @@
     const reader = (page === "manual" && params.has("page")) ||
       (page === "learn" && /^#(lesson|example)\//.test(location.hash));
     layout.classList.toggle("doc-reader", reader);
-    if (reader) select.value = "";
+    if (reader && !links.has(active) || page === "learn" && reader) select.value = "";
   }
   update();
   addEventListener("hashchange", update);
