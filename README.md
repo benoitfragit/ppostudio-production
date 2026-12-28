@@ -66,8 +66,11 @@ See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
 The thumbnails are frames from the recordings. The originals remain available as
-a fallback. The home page opens on replays/booster, filmed from the scene of booster.html (seed 5, 5.5 to 25 seconds), then on replays/before-after: the Walker example at update 1 and at update 200, SDK 2.0.1.
-The featured replay pauses offscreen and starts paused for visitors
+a fallback. The home page opens on the product: the editor, shown by four films of site/tour (studio-network, studio-train,
+studio-evaluation and studio-timemachine, one for each tab), then the SDK, then the models by category, each category being one row
+of large thumbnails that scrolls sideways. replays/booster is filmed from the scene of booster.html (seed 5, 5.5 to 25 seconds);
+replays/before-after is the Walker example at update 1 and at update 200, SDK 2.0.1.
+The films pause offscreen and start paused for visitors
 who request reduced motion. The project does not train a model in the browser.
 
 The pictures of site/architecture/ come from `python tools/architecture.py`, in both languages: change the script, not the pictures.

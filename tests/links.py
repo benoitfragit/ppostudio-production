@@ -329,9 +329,11 @@ class Audit:
                     button.evaluate("(b) => b.click()")
                     self.snapshot(page, source)
                     page.locator("#replay").evaluate("(d) => d.close()")
-                for control in ("#featured .next", "#replay .next"):
-                    if control == "#replay .next":
-                        page.locator(".gallery button").first.evaluate("(b) => b.click()")
+                for tab in page.locator(".tabs button").all():
+                    tab.evaluate("(b) => b.click()")
+                    self.snapshot(page, source)
+                for control in ("#replay .next",):
+                    page.locator(".gallery button").first.evaluate("(b) => b.click()")
                     count = page.locator(control).evaluate(
                         "(b) => +b.closest('.deck').querySelector('.deckhead span').textContent.split('/')[1]"
                     )

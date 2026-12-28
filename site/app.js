@@ -26,17 +26,18 @@ function make(parent, tag, txt) {
   $(parent).append(node);
   return node;
 }
+// The opening screen shows the editor at work: one film for each of its main screens.
 const views = [
   [
     "studio-network",
     t("Réseau", "Network"),
     t(
-      "Affichez les couches du réseau de neurones et la façon dont elles sont reliées.",
-      "See the layers of the neural network and how they are connected.",
+      "Vous placez les blocs et vous les reliez à la souris. L’éditeur vous signale ce qui manque.",
+      "You place the blocks and connect them with the mouse. The editor tells you what is missing.",
     ),
   ],
   [
-    "demo",
+    "studio-train",
     t("Entraînement", "Training"),
     t(
       "La courbe des récompenses et la simulation s’affichent côte à côte pendant l’entraînement.",
@@ -44,36 +45,43 @@ const views = [
     ),
   ],
   [
-    "studio-time-machine",
-    "Time Machine",
+    "studio-evaluation",
+    t("Évaluation", "Evaluation"),
     t(
-      "Revenez à une sauvegarde faite pendant l’entraînement et regardez comment l’agent se comportait à ce moment-là.",
-      "Go back to a snapshot saved during training and watch how the agent behaved at that point.",
+      "Une série d’essais compare le score de l’IA à l’objectif que vous avez fixé.",
+      "A series of trials compares the score of the AI with the goal you set.",
     ),
   ],
   [
-    "studio-overview",
-    t("Bilan", "Overview"),
+    "studio-timemachine",
+    "Time Machine",
     t(
-      "Comparez le meilleur score obtenu à celui de la dernière validation.",
-      "Compare the best score so far with the latest validation score.",
+      "Vous revenez à une sauvegarde faite pendant l’entraînement et vous regardez comment l’IA se comportait à ce moment-là.",
+      "You go back to a snapshot saved during training and watch how the AI behaved at that point.",
     ),
   ],
 ];
+const editorFilm = $(".screen video");
 for (const [file, title, desc] of views) {
-  const b = make(".tabs", "button", title);
+  const b = make(".tabs", "button", "");
+  const name = document.createElement("strong");
+  name.textContent = title;
+  const text = document.createElement("span");
+  text.textContent = desc;
+  b.append(name, text);
   b.onclick = () => {
     for (const tab of $(".tabs").children)
       tab.setAttribute("aria-pressed", String(tab === b));
-    Object.assign($(".shot img"), {
-      src: "media/" + file + ".png",
-      alt: title,
-    });
-    $(".caption").textContent = desc;
+    editorFilm.poster = "tour/" + file + ".jpg";
+    editorFilm.src =
+      "tour/" + file + (editorFilm.canPlayType("video/webm") ? ".webm" : ".mp4");
+    editorFilm.setAttribute(
+      "aria-label",
+      t("L’éditeur, écran ", "The editor, screen ") + title,
+    );
+    if (!still) editorFilm.play().catch(() => {});
   };
 }
-$(".tabs button").click();
-const zoom = $("#zoom");
 for (const modal of document.querySelectorAll("dialog")) {
   const close = modal.querySelector("button");
   close.setAttribute("aria-label", t("Fermer", "Close"));
@@ -82,12 +90,6 @@ for (const modal of document.querySelectorAll("dialog")) {
     if (e.target === modal) modal.close();
   };
 }
-$(".shot").onclick = () => {
-  const img = $(".shot img");
-  Object.assign($("#zoom img"), { src: img.src, alt: img.alt });
-  $("#zoom p").textContent = $(".caption").textContent;
-  zoom.showModal();
-};
 const demos = [
   [
     "walker",
@@ -156,35 +158,12 @@ const demos = [
     ),
   ],
 ];
-// The home page opens on the booster, then on the same robot before and after its training.
-const opening = [
-  [
-    "booster",
-    "Booster",
-    t(
-      "Ce booster est guidé jusqu’à la tour par une IA entraînée en 18 secondes.",
-      "This booster is guided back to its tower by an AI trained in 18 seconds.",
-    ),
-    "booster.html",
-    t("L’essayer dans le navigateur", "Try it in your browser"),
-  ],
-  [
-    "before-after",
-    "Walker",
-    t(
-      "Le même robot, avant et après son entraînement",
-      "The same robot, before and after its training",
-    ),
-  ],
-  ...demos.slice(1),
-];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const modal = $("#replay");
 function player(target) {
   const el = $(target);
   el.innerHTML = `<div class="deck"><div class="deckhead"><strong></strong><span></span></div>
  <video muted playsinline loop preload="metadata"></video><a class="fallback" hidden></a>
- <div class="sides" hidden><span></span><span></span></div>
  <div class="transport"><button class="play"></button><input type="range" min="0" max="1" step="0.01" value="0">
  <output>0:00</output><button class="prev">←</button><button class="next">→</button></div>
  </div><div class="legend" aria-live="polite"></div>`;
@@ -192,13 +171,7 @@ function player(target) {
   const video = get("video"),
     play = get(".play"),
     slider = get("input");
-  const sides = get(".sides");
-  sides.children[0].textContent = t("Avant", "Before");
-  sides.children[1].textContent = t(
-    "Après quelques minutes",
-    "After a few minutes",
-  );
-  const list = target === "#featured" ? opening : demos;
+  const list = demos;
   let index = 0,
     visible = false,
     wanted = false;
@@ -216,12 +189,7 @@ function player(target) {
     );
   }
   function sync() {
-    if (
-      visible &&
-      !document.hidden &&
-      wanted &&
-      (target === "#featured" ? !modal.open && !zoom.open : modal.open)
-    ) {
+    if (visible && !document.hidden && wanted && modal.open) {
       video.play().catch(refresh);
     } else video.pause();
   }
@@ -277,10 +245,6 @@ function player(target) {
   function load(i, autoplay) {
     index = (i + list.length) % list.length;
     const [file, name, caption, page, invitation] = list[index];
-    if (target === "#featured")
-      for (const button of $(".recordings").children)
-        button.setAttribute("aria-pressed", String(file === button.value));
-    sides.hidden = file !== "before-after";
     const fallback = get(".fallback");
     fallback.hidden = true;
     const type = video.canPlayType("video/webm") ? ".webm" : ".mp4";
@@ -313,33 +277,8 @@ function player(target) {
   };
   return { load, sync, run };
 }
-const hero = player("#featured"),
-  detailed = player("#replay .mount");
-for (const [file, field] of [
-  ["booster", t("Aérospatial", "Aerospace")],
-  ["before-after", t("Robotique", "Robotics")],
-  ["apex", t("Jeu vidéo", "Video games")],
-]) {
-  const index = opening.findIndex(([id]) => id === file);
-  const button = make(".recordings", "button", "");
-  button.value = file;
-  const image = new Image();
-  image.src = "replays/" + file + ".jpg";
-  image.alt = "";
-  const label = document.createElement("span");
-  const category = document.createElement("small");
-  category.textContent = field;
-  label.append(category, opening[index][1]);
-  button.append(image, label);
-  button.onclick = () => hero.load(index, true);
-}
-hero.load(0, !reduced.matches);
-modal.onclose = () => {
-  detailed.sync();
-  hero.sync();
-};
-zoom.onclose = hero.sync;
-$(".shot").addEventListener("click", hero.sync);
+const detailed = player("#replay .mount");
+modal.onclose = () => detailed.sync();
 // The home page sorts the AIs by field; those of industry and aeronautics are written in index.html.
 const robots = ["walker", "starbot", "starteam"];
 demos.forEach(([file, title, desc], i) => {
@@ -371,7 +310,6 @@ demos.forEach(([file, title, desc], i) => {
       "example.html?lang=" + document.documentElement.lang + "&game=" + kit;
     source.textContent = t("Explorer le projet ", "Explore project ") + title;
     modal.showModal();
-    hero.sync();
     detailed.load(i, true);
   };
 });
@@ -407,7 +345,7 @@ const films = new IntersectionObserver(
   { threshold: 0.4 },
 );
 const looping = document.querySelectorAll(
-  ".showroom video, .gallery video, .drawn video",
+  ".screen video, .showroom video, .gallery video, .drawn video",
 );
 const pause = $(".films");
 let still = reduced.matches;
@@ -425,9 +363,41 @@ pause.hidden = false;
 pause.onclick = () => {
   still = !still;
   turn();
-  hero.run(!still);
 };
 turn();
+$(".tabs button").click();
+// Each category is one row of large thumbnails that scrolls sideways; two buttons move it for the mouse.
+for (const field of document.querySelectorAll(".field")) {
+  const row = field.querySelector(".showroom, .gallery");
+  const steps = document.createElement("div");
+  steps.className = "steps";
+  const [back, forth] = [-1, 1].map((way) => {
+    const b = document.createElement("button");
+    b.textContent = way < 0 ? "←" : "→";
+    b.setAttribute(
+      "aria-label",
+      way < 0
+        ? t("Modèles précédents", "Previous models")
+        : t("Modèles suivants", "Next models"),
+    );
+    b.onclick = () =>
+      row.scrollBy({
+        left: way * (row.firstElementChild.offsetWidth + 22),
+        behavior: reduced.matches ? "auto" : "smooth",
+      });
+    steps.append(b);
+    return b;
+  });
+  field.insertBefore(steps, row);
+  const room = () => {
+    const left = row.scrollWidth - row.clientWidth;
+    steps.hidden = left < 2;
+    back.disabled = row.scrollLeft < 2;
+    forth.disabled = row.scrollLeft > left - 2;
+  };
+  row.addEventListener("scroll", room, { passive: true });
+  new ResizeObserver(room).observe(row);
+}
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [

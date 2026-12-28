@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-english="PPOStudio · Train an AI for your project (PPO, MAPPO)"
-      >PPOStudio · Entraînez l’IA de votre projet (PPO, MAPPO)</title
+    <title data-english="PPOStudio · Develop and train your AIs (PPO, MAPPO)"
+      >PPOStudio · Développez et entraînez vos IA (PPO, MAPPO)</title
     >
     <meta
       name="description"
@@ -53,22 +53,12 @@
           "contentUrl": "https://benoitfragit.github.io/ppostudio-production/replays/booster.mp4",
           "uploadDate": "2026-12-27T20:00:00+01:00",
           "duration": "PT19S"
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "VideoObject",
-          "name": "PPOStudio: a robot before and after its training",
-          "description": "The same two-legged robot falls at once before its training, and runs after a few minutes of reinforcement learning in PPOStudio.",
-          "thumbnailUrl": "https://benoitfragit.github.io/ppostudio-production/replays/before-after.jpg",
-          "contentUrl": "https://benoitfragit.github.io/ppostudio-production/replays/before-after.mp4",
-          "uploadDate": "2026-12-25T18:00:00+01:00",
-          "duration": "PT8S"
         }
       ]
     </script>
     <link rel="icon" href="mark.svg" />
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="replays/booster.jpg" as="image" />
+    <link rel="preload" href="tour/studio-network.jpg" as="image" />
     <link rel="stylesheet" href="style.css" />
     <script src="fresh.js"></script>
     <script defer src="seo.js"></script>
@@ -90,18 +80,15 @@
         <section class="hero">
           <div class="wrap">
             <div class="intro">
-              <h1 data-en="Train AIs<br>in simulation.">Entraînez vos IA<br>en simulation.</h1>
-              <p data-en="PPOStudio trains AIs in a game, a simulated robot or your own simulation. You build the network with the mouse, follow the training, then export the AI as C code.">PPOStudio entraîne des IA dans un jeu, un robot simulé ou votre propre simulation. Vous construisez le réseau à la souris, vous suivez l’entraînement, puis vous exportez l’IA en langage C.</p>
+              <h1 data-en="Develop<br>and train<br>your AIs.">Développez<br>et entraînez<br>vos IA.</h1>
+              <p data-en="PPOStudio is an editor and an SDK. You build the network with the mouse, follow the training live, then export the AI as C code.">PPOStudio, c’est un éditeur et un SDK. Vous construisez le réseau à la souris, vous suivez l’entraînement en direct, puis vous exportez l’IA en langage C.</p>
               <div class="actions">
                 <a class="button big" id="get" href="downloads.html"
                   ><svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg
                   ><span data-en="Download">Télécharger</span></a
-                ><a
-                  class="outline big"
-                  href="start.html#open"
-                  data-en="Try it with Pong"
-                  >Essayer avec Pong</a
+                ><a class="outline big" href="api.html" data-en="Use the SDK"
+                  >Utiliser le SDK</a
                 >
               </div>
               <div class="release" id="release">
@@ -110,78 +97,89 @@
                 >
               </div>
             </div>
-            <div id="featured"></div>
-            <div class="recordings"></div>
-          </div>
-        </section>
-        <section class="wrap block" id="studio">
-          <div>
-            <h2 data-en="The editor">L’éditeur</h2>
-            <div class="tabs"></div>
-            <p class="caption" aria-live="polite"></p>
-            <a class="more" href="studio.html" data-en="Discover Studio">Découvrir Studio</a>
-          </div>
-          <button class="shot" aria-label="Zoom">
-            <img src="media/studio-network.png" width="1280" height="710" alt="PPOStudio" /><span>⤢</span>
-          </button>
-        </section>
-        <div class="wrap routes">
-          <a href="example.html" data-en="See the examples">Voir les exemples</a>
-          <a href="#benchmarks" data-en="See the benchmarks">Voir les benchmarks</a>
-          <a href="api.html" data-en="Use the SDK">Utiliser le SDK</a>
-        </div>
-      </div>
-      <div data-view>
-        <section class="block split drawn wrap" id="editor">
-          <div>
-            <h2 data-en="Build a network">
-              Construire un réseau
-            </h2>
-            <p
-              class="lead"
-              data-en="Add blocks, connect them, then start training. The editor tells you what is missing, and there is no code to write."
-            >Ajoutez des blocs, reliez-les, puis lancez l’entraînement. L’éditeur vous signale ce qui manque et vous n’avez pas de code à écrire.</p>
-            <div class="actions">
-              <a
-                class="outline"
-                href="example.html?game=pong#build"
-                data-en="Build your first network"
-                >Construire un premier réseau</a
-              ><a
-                class="more"
-                href="studio.html"
-                data-en="See the editor on video"
-                >Voir l’éditeur en vidéo</a
-              >
+            <div class="screen">
+              <video
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                width="1120"
+                height="630"
+                poster="tour/studio-network.jpg"
+              ></video>
             </div>
+            <div class="product" id="studio">
+              <h2 data-en="The editor">L’éditeur</h2>
+              <a class="more" href="studio.html" data-en="Discover the editor">Découvrir l’éditeur</a>
+              <a class="more" href="start.html#open" data-en="Try it with Pong">Essayer avec Pong</a>
+            </div>
+            <div class="tabs"></div>
+            <button class="films" hidden></button>
           </div>
-          <video
-            muted
-            loop
-            playsinline
-            preload="none"
-            width="1050"
-            height="590"
-            data-poster="replays/net-starteam.jpg"
-          >
-            <source src="replays/net-starteam.webm" type="video/webm" />
-            <source src="replays/net-starteam.mp4" type="video/mp4" />
-          </video>
         </section>
-      </div>
-      <div data-view>
+        <section class="wrap block" id="autonomous">
+          <div class="split" id="hosted">
+            <div>
+              <h2 data-en="The C++17 SDK, with no dependency to install">Le SDK C++17, sans dépendance à installer</h2>
+              <p
+                class="lead"
+                data-en="Add an AI to an existing program without changing its main loop. Your program calls Act to get an action, then Learn to pass on the result. You can follow the training live in Studio."
+              >Ajoutez une IA à un programme existant, sans changer sa boucle principale. Votre programme appelle Act pour obtenir une action, puis Learn pour transmettre le résultat. Vous pouvez suivre l’entraînement en direct dans Studio.</p>
+              <div class="actions">
+                <a class="outline" href="api.html" data-en="Read the SDK documentation"
+                  >Lire la documentation du SDK</a
+                ><a
+                  class="more"
+                  href="manual.html?page=tutorials/connect-your-simulation"
+                  data-en="Connect your simulation, step by step"
+                  >Brancher votre simulation, pas à pas</a
+                ><a
+                  class="more"
+                  href="example.html?game=catch"
+                  data-en="See a complete example"
+                  >Voir un exemple complet</a
+                >
+              </div>
+            </div>
+            <pre data-code="main.cpp"><code>using End = ppokit::host::StepEnd;
+
+agent.Act(game.Look().data(), &amp;key);
+game.Step(static_cast&lt;int&gt;(key));
+agent.Learn(game.Rewards().data(),
+    game.Over() ? End::Terminated
+                : End::Running,
+    game.Look().data());</code></pre>
+          </div>
+          <dl class="loads">
+            <div>
+              <dt data-en="Library to ship on Windows">Bibliothèque à distribuer sous Windows</dt>
+              <dd data-en="1.4 MB">1,4 Mo</dd>
+            </div>
+            <div>
+              <dt data-en="Library to ship on Linux">Bibliothèque à distribuer sous Linux</dt>
+              <dd data-en="2.4 MB">2,4 Mo</dd>
+            </div>
+            <div>
+              <dt data-en="Tools needed">Outils nécessaires</dt>
+              <dd data-en="CMake and a compiler">CMake et un compilateur</dd>
+            </div>
+            <div>
+              <dt data-en="Python, PyTorch, CUDA">Python, PyTorch, CUDA</dt>
+              <dd data-en="Not needed">Non nécessaires</dd>
+            </div>
+          </dl>
+        </section>
         <section class="wrap block" id="gallery">
-          <h2 data-en="Simulations">Simulations</h2>
+          <h2 data-en="Create your models">Créez vos modèles</h2>
           <p
             class="lead"
-            data-en="All these AIs learned by trial and error, in a simulator."
-          >Toutes ces IA ont appris par essais et erreurs, dans un simulateur.</p>
-          <button class="films" hidden></button>
+            data-en="Here are models trained with PPOStudio, sorted by category. All of them learned by trial and error, in a simulator."
+          >Voici des modèles entraînés avec PPOStudio, classés par catégorie. Tous ont appris par essais et erreurs, dans un simulateur.</p>
           <div class="field" id="advanced">
             <h3 data-en="Spaceflight and aviation">Vol spatial et aviation</h3>
             <p data-en="AIs control a rocket booster, a training aircraft and a team of jets.">Des IA pilotent un booster de fusée, un avion d’école et une équipe de jets.</p>
             <div class="showroom">
-              <a class="first" href="booster.html"
+              <a href="booster.html"
                 ><video
                   muted
                   loop
@@ -242,7 +240,7 @@
           <div class="field" id="industry">
             <h3 data-en="Industry">Industrie</h3>
             <p data-en="AIs sort parts and control a plant.">Des IA trient des pièces et règlent une installation.</p>
-            <div class="showroom wide">
+            <div class="showroom">
               <a href="manual.html?page=tutorials/sort-parts"
                 ><video
                   muted
@@ -302,6 +300,49 @@
               >Suivre un tutoriel</a
             >
           </div>
+        </section>
+        <div class="wrap routes">
+          <a href="example.html" data-en="See all the examples">Voir tous les exemples</a>
+          <a href="#benchmarks" data-en="See the benchmarks">Voir les benchmarks</a>
+          <a href="manual.html" data-en="Read the documentation">Lire la documentation</a>
+        </div>
+      </div>
+      <div data-view>
+        <section class="block split drawn wrap" id="editor">
+          <div>
+            <h2 data-en="Build a network">
+              Construire un réseau
+            </h2>
+            <p
+              class="lead"
+              data-en="Add blocks, connect them, then start training. The editor tells you what is missing, and there is no code to write."
+            >Ajoutez des blocs, reliez-les, puis lancez l’entraînement. L’éditeur vous signale ce qui manque et vous n’avez pas de code à écrire.</p>
+            <div class="actions">
+              <a
+                class="outline"
+                href="example.html?game=pong#build"
+                data-en="Build your first network"
+                >Construire un premier réseau</a
+              ><a
+                class="more"
+                href="studio.html"
+                data-en="See the editor on video"
+                >Voir l’éditeur en vidéo</a
+              >
+            </div>
+          </div>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            width="1050"
+            height="590"
+            data-poster="replays/net-starteam.jpg"
+          >
+            <source src="replays/net-starteam.webm" type="video/webm" />
+            <source src="replays/net-starteam.mp4" type="video/mp4" />
+          </video>
         </section>
       </div>
       <div data-view>
@@ -369,55 +410,6 @@
               >Lire le détail et les limites de ces contrôles</a
             >
           </div>
-        </section>
-      </div>
-      <div data-view>
-        <section class="wrap block" id="autonomous">
-          <div class="split" id="hosted">
-            <div>
-              <h2 data-en="A C++17 SDK with no dependency to install">Un SDK C++17 sans dépendance à installer</h2>
-              <p
-                class="lead"
-                data-en="Add an AI to an existing program without changing its main loop. Your program calls Act to get an action, then Learn to pass on the result. You can follow the training live in Studio."
-              >Ajoutez une IA à un programme existant, sans changer sa boucle principale. Votre programme appelle Act pour obtenir une action, puis Learn pour transmettre le résultat. Vous pouvez suivre l’entraînement en direct dans Studio.</p>
-              <div class="actions">
-                <a class="outline" href="api.html" data-en="Read the SDK documentation"
-                  >Lire la documentation du SDK</a
-                ><a
-                  class="more"
-                  href="example.html?game=catch"
-                  data-en="See a complete example"
-                  >Voir un exemple complet</a
-                >
-              </div>
-            </div>
-            <pre data-code="main.cpp"><code>using End = ppokit::host::StepEnd;
-
-agent.Act(game.Look().data(), &amp;key);
-game.Step(static_cast&lt;int&gt;(key));
-agent.Learn(game.Rewards().data(),
-    game.Over() ? End::Terminated
-                : End::Running,
-    game.Look().data());</code></pre>
-          </div>
-          <dl class="loads">
-            <div>
-              <dt data-en="Library to ship on Windows">Bibliothèque à distribuer sous Windows</dt>
-              <dd data-en="1.4 MB">1,4 Mo</dd>
-            </div>
-            <div>
-              <dt data-en="Library to ship on Linux">Bibliothèque à distribuer sous Linux</dt>
-              <dd data-en="2.4 MB">2,4 Mo</dd>
-            </div>
-            <div>
-              <dt data-en="Tools needed">Outils nécessaires</dt>
-              <dd data-en="CMake and a compiler">CMake et un compilateur</dd>
-            </div>
-            <div>
-              <dt data-en="Python, PyTorch, CUDA">Python, PyTorch, CUDA</dt>
-              <dd data-en="Not needed">Non nécessaires</dd>
-            </div>
-          </dl>
         </section>
       </div>
       <div data-view>
@@ -542,10 +534,6 @@ agent.Learn(game.Rewards().data(),
         </section>
       </div>
     </main>
-    <dialog id="zoom" aria-label="Studio">
-      <button aria-label="Close">×</button><img alt="" />
-      <p></p>
-    </dialog>
     <dialog id="replay" aria-label="Film">
       <div class="mount"></div>
       <a class="project"></a>
