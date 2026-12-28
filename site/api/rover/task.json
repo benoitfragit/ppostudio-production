@@ -1,0 +1,27 @@
+{
+  "schema": "ppokit.task/1",
+  "name": "rover",
+  "namespace": "rover",
+  "observation": {
+    "rover": { "fields": ["x", "y", "battery"] },
+    "nearest": { "fields": ["nearest_dx", "nearest_dy", "nearest_blue"] },
+    "crystals": {
+      "set": { "capacity": 3, "fields": ["dx", "dy", "blue", "present"], "mask": "present" }
+    }
+  },
+  "actions": {
+    "drive": { "head": "gaussian", "names": ["right", "up"], "bounds": [-1, 1], "map": "clip" },
+    "turbo": { "head": "bernoulli", "names": ["turbo"] },
+    "tool": { "head": "categorical", "names": ["tool"], "categories": 3 }
+  },
+  "rewards": {
+    "Collected": { "label": "Crystal collected", "weight": 1.0 },
+    "Mistake": { "label": "Wrong tool on a crystal", "weight": 1.0 },
+    "Closer": { "label": "Closer to the nearest crystal", "weight": 1.0 },
+    "Time": { "label": "Time passing", "weight": 1.0 }
+  },
+  "metrics": {
+    "all_collected": { "kind": "flag", "label": "Every crystal collected" },
+    "mistakes": { "kind": "number", "label": "Wrong tools used" }
+  }
+}

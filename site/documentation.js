@@ -10,13 +10,14 @@
       ["learn", label("Tutoriels", "Tutorials"), url("learn", "#tutorials")],
       ["guides", label("Guides pratiques", "Practical guides"), url("guides", "&view=guides")],
     ]],
-    [label("Intégration", "Integration"), [
+    [label("Connecter votre simulation", "Connect your simulation"), [
+      ["library", label("Ce que votre DLL doit fournir", "What your DLL must provide"), url("manual", "&page=reference/your-library")],
       ["api", "SDK C++", url("api")],
       ["export", label("Export C99", "C99 export"), url("api", "#export")],
     ]],
     [label("Référence", "Reference"), [
-      ["reference", label("Référence technique", "Technical reference"), url("learn", "#reference")],
-      ["manual", label("Manuel technique", "Technical manual"), url("manual")],
+      ["reference", label("Commandes et fichiers", "Commands and files"), url("learn", "#reference")],
+      ["manual", label("Toute la documentation", "All the documentation"), url("manual")],
       ["help", label("Dépannage", "Troubleshooting"), url("manual", "&section=help")],
     ]],
   ];

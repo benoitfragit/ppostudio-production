@@ -110,3 +110,21 @@ assert set(sizes) == set(curves)
 for name, data in curves.items():
     assert data.get('bytes', sizes[name]) == sizes[name], name
 print('The C99 file of the', len(sizes), 'models has its size')
+
+# The page on the library prints files of the rover, whole or in part, the same in both languages.
+rover = Path('site/api/rover')
+kit = {f.relative_to(rover).as_posix(): f.read_text(encoding='utf-8') for f in sorted(rover.rglob('*')) if f.is_file()}
+kit['LICENSE.txt'] = Path('site/LICENSE.txt').read_text()
+with ZipFile('site/api/rover.zip', 'w') as z:
+    for path, content in kit.items():
+        z.writestr(ZipInfo('rover/' + path), content.encode(), compress_type=ZIP_DEFLATED)
+pages = [Path('site/manual/reference', 'your-library' + end).read_text(encoding='utf-8') for end in ('.md', '.fr.md')]
+blocks, french = (re.findall(r'```(cpp|json|cmake|sh)\n(.*?)\n```', text, re.S) for text in pages)
+assert blocks == french
+flat = {name: ' '.join(text.split()) for name, text in kit.items()}
+for name in ('environment.cpp', 'task.json', 'CMakeLists.txt'):
+    assert flat[name] in {' '.join(text.split()) for _, text in blocks}, name
+# Four examples are not in the rover: writing by name, a level, a teacher, the functions of a team.
+own = [text for kind, text in blocks if kind != 'sh' and not any(' '.join(text.split()) in whole for whole in flat.values())]
+assert len(own) == 4, own
+print('The page on the library holds the files of the rover')
