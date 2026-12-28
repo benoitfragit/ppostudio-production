@@ -188,7 +188,10 @@ function table(parent, titles, lines) {
   for (const [name, ...values] of lines) {
     const row = node(body, "tr");
     node(row, "th", name).scope = "row";
-    for (const value of values) node(row, "td", value.toLocaleString(lang));
+    // A phone shows the title of the column beside the value.
+    values.forEach((value, i) => {
+      node(row, "td", value.toLocaleString(lang)).dataset.title = titles[i + 1];
+    });
   }
 }
 // Two significant digits: another run on the same kind of machine changes the others.
@@ -360,18 +363,30 @@ async function independent() {
   link(links, t("Exporter votre IA", "Export your AI"), at("api", "#export"));
   codeBlock(
     pair,
-    `#define POLICY_IMPLEMENTATION
+    `/* gcc robot.c -o robot -lm */
+#include <stdio.h>
+#define POLICY_IMPLEMENTATION
 #include "agent.h"
 
-policy_state state;
-policy_reset(&state); // ${t("au début de chaque épisode", "at the start of each episode")}
+int main(void)
+{
+    static const char *const names[] = {"left", "right", "down", "up"};
+    /* ${t("Vos valeurs, entre -1 et 1", "Your values, between -1 and 1")} */
+    float robot_x = -0.8f, robot_y = 0.5f;
+    float star_x = 0.6f, star_y = -0.5f, door_y = 0.1f;
 
-float seen[5] = {robot_x, robot_y,
-                 star_x - robot_x,
-                 star_y - robot_y,
-                 door_y - robot_y};
-float move[1];
-policy_act(&state, seen, move);`,
+    policy_state state;
+    policy_reset(&state); /* ${t("au début de chaque épisode", "at the start of each episode")} */
+
+    float seen[POLICY_OBSERVATION_SIZE] = {
+        robot_x, robot_y,
+        star_x - robot_x, star_y - robot_y,
+        door_y - robot_y};
+    float move[POLICY_ACTION_SIZE];
+    if (policy_act(&state, seen, move) != POLICY_OK) return 1;
+    printf("The robot goes %s\\n", names[(int)move[0]]);
+    return 0;
+}`,
     "robot.c",
     lang === "fr",
   );

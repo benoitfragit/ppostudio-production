@@ -136,10 +136,11 @@ own = [text for kind, text in blocks if kind in ('cpp', 'json', 'cmake') and not
 assert len(own) == 4, own
 print('The page on the library holds the files of the rover')
 
-# The tutorial prints the files of the drone, and nothing else.
+# The tutorial prints the files of the drone, and one line of its own: the reader adds it for a check, then removes it.
 flat, blocks = bundle('drone'), printed('tutorials/connect-your-simulation')
 code = {' '.join(text.split()) for kind, text in blocks if kind in ('cpp', 'json')}
 for name in ('drone.hpp', 'task.json', 'environment.cpp', 'network.json', 'eval/validation.json', 'visualiser.cpp', 'curriculum.json', 'fly.cpp'):
     assert flat[name] in code, name
-assert all(any(text in whole for whole in flat.values()) for text in code)
+own = [text for text in code if not any(text in whole for whole in flat.values())]
+assert len(own) == 1 and own[0].startswith('std::printf('), own
 print('The tutorial on a simulation holds the files of the drone')

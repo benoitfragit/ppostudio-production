@@ -460,7 +460,11 @@ Every 10 updates, the AI makes 64 flights (32 seeds, 2 episodes each). The evalu
 
 ## 7. Check before you train
 
-Training will not tell you that two cells are swapped: it will fail without explanation. So check your code with a pilot you understand. Here the `Teacher` function holds a simple rule, which pushes the drone towards the target and brakes when it goes too fast:
+Training will not tell you what is badly connected: it will fail without explanation. So make three checks before you start it, one for the actions, one for the rewards and one for the observations.
+
+### The actions
+
+Let a pilot you understand fly the drone. Here the `Teacher` function holds a simple rule, which pushes the drone towards the target and brakes when it goes too fast:
 
 ```cpp
 void Teacher(float* action)
@@ -481,9 +485,64 @@ ppokit-run eval --teacher --project . --suite drone_confirmation
 evaluation 'drone_confirmation': 128 episodes, passed  [held.rate 1 ok]
 ```
 
-If an obvious rule passes, the action, the rewards and the end of the flight are connected correctly. If it fails, fix your code before you train. In this small example, the rule is enough to fly the drone. In a real project it may be poor: it only has to do better than chance.
+If an obvious rule passes, the actions, the end of the flight and the `held` metric are connected correctly. If it fails, fix your code before you train. In this small example, the rule is enough to fly the drone. In a real project it may be poor: it only has to do better than chance.
 
-This function is optional. Without it, print a few steps with `std::printf` and check by hand that the numbers are the ones you expect.
+This function is optional. Without it, go straight to the check of the observations, with the `train` command in place of `play --teacher`.
+
+### The rewards
+
+**The previous test does not check the rewards.** It only looks at `held`, which comes from `EpisodeMetrics`: it would pass even if `Step` always gave 0. So print the total of the rewards for a few flights of the rule:
+
+```sh
+ppokit-run play --teacher --project . --episodes 3
+```
+
+```text
+episode 1: return 9.09327, 200 steps, truncated
+episode 2: return 8.65061, 200 steps, truncated
+episode 3: return 8.40465, 200 steps, truncated
+mean return over 3 episodes: 8.71618
+```
+
+`return` is that total. A successful flight brings about 8 to 10 points here, because each step spent on the target brings 0.05 and a flight has 200 steps. If you read 0, the rewards are not connected. If a successful flight gives a negative number, the sign of one of them is probably reversed.
+
+After a training run, even a short one, the next command shows each reward separately:
+
+```sh
+ppokit-run rewards --project .
+```
+
+```text
+  channel                 weight   step mean      |step|   share    active     episode  discounted     corr
+  OnTarget                     1     0.03694     0.03694     85%       74%       6.195       2.335    0.680
+  Closer                       1    0.001836    0.005302     12%      100%      0.3076      0.2965    0.067
+  Crash                        1   -0.001335    0.001335    3.1%      0.1%     -0.2243     -0.1349    0.083
+```
+
+The `active` column says how often each reward was given. A reward followed by `never active` never counted: its condition never holds, or its weight is 0.
+
+### The observations
+
+The rule reads the simulation directly, not the `observation` array. So it cannot see that two cells are swapped. To check this, add `#include <cstdio>` at the top of `environment.cpp`, then this line at the end of `Observe`:
+
+```cpp
+std::printf("x %5.2f  z %5.2f  vx %5.2f  vz %5.2f\n", observation[0], observation[1], observation[2], observation[3]);
+```
+
+```sh
+cmake --build build --config Release
+ppokit-run play --teacher --project . --episodes 1
+```
+
+```text
+x -0.08  z  0.61  vx  0.00  vz  0.00
+x -0.08  z  0.61  vx  0.03  vz -0.10
+x -0.08  z  0.60  vx  0.06  vz -0.19
+...
+x  0.02  z  0.01  vx  0.00  vz -0.00
+```
+
+Check that these numbers tell the story of the flight. Here the drone starts above the target (`z` is 0.61), it goes down (`vz` is negative), then everything comes back close to 0 when it gets there. Remove this line before you train: it writes a line at every step of the simulation.
 
 ## 8. Train and evaluate
 
@@ -882,7 +941,7 @@ Three rules to follow:
 `CMakeLists.txt` builds this program as soon as `agent.h` exists. So run the two CMake commands again, then the program:
 
 ```sh
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
 cmake --build build --config Release
 ./fly
 ```
@@ -904,7 +963,7 @@ Copy the folder `drone` and delete `build`, `checkpoints` and `agent.h` from the
 3. Write your observations, actions, rewards and metrics in `task.json`.
 4. Adapt `Reset`, `Step`, `Observe` and `EpisodeMetrics`. Update the numbers of the `static_assert` line: the build stops if a size does not match `task.json`.
 5. Put the name of your observation group in `network.json` and your measure in the two files of `eval`.
-6. Build, then run `ppokit-run eval --teacher` or print a few steps.
+6. Build, then make the three checks of [step 7](#7-check-before-you-train) again: `ppokit-run eval --teacher --project .` for the actions, `ppokit-run play --teacher --project . --episodes 3` for the rewards and a few printed steps for the observations.
 7. Train for 20 updates. If `mean return` goes up, continue.
 8. Then adapt `world`, `Show` and `Render` to see your simulation.
 

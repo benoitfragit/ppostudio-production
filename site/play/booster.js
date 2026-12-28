@@ -160,8 +160,14 @@ async function boosterDemo(parent) {
   pause.type = "button";
   pause.onclick = () => {
     paused = !paused;
+    release();
     tell();
   };
+  // Every control goes back up: a pause or another window hides the moment when a key is released.
+  function release() {
+    for (const id of Object.keys(held)) held[id] = false;
+    for (const key of keys.querySelectorAll(".held")) key.classList.remove("held");
+  }
   const line = node(bar, "p");
   for (const [id, sign, name] of [
     ["left", "◀", t("Incliner à gauche", "Tilt left")],
@@ -183,6 +189,7 @@ async function boosterDemo(parent) {
   const board = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "motor", " ": "motor" };
   const typed = (down) => (event) => {
     const key = board[event.key];
+    if (key && !down) held[key] = false;
     if (!key || mode !== "you" || !visible || paused || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === " " && event.target.closest?.("a, summary, input, textarea")) return;
     event.preventDefault();
@@ -191,7 +198,7 @@ async function boosterDemo(parent) {
   };
   addEventListener("keydown", typed(true));
   addEventListener("keyup", typed(false));
-  addEventListener("blur", () => Object.keys(held).forEach((key) => (held[key] = false)));
+  addEventListener("blur", release);
 
   function tell() {
     for (const [id, button] of Object.entries(buttons)) button.setAttribute("aria-pressed", String(id === mode));

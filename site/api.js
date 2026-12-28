@@ -209,7 +209,7 @@ const topics = [
       ),
       raw(
         "Terminal",
-        "ppokit-run export --project . --output agent.h\ncmake -S . -B build\ncmake --build build --config Release\n./fly",
+        'ppokit-run export --project . --output agent.h\ncmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"\ncmake --build build --config Release\n./fly',
       ),
       raw(expected, "On the target at the end: 1000 flights out of 1000"),
       head(t("Les outils que vous venez d’utiliser", "The tools you have just used")),
@@ -1093,9 +1093,40 @@ const topics = [
       "A single command converts the trained AI into a C file. The program you distribute no longer needs PPOStudio. The exported AI no longer learns: it applies what it has learned.",
     ),
     parts: [
-      links([t("Préparer et entraîner Cart", "Set up and train Cart"), "#environment"]),
-      say(t("Après l’entraînement, exécutez cette commande depuis le dossier cart.", "After training, run this command from the cart folder.")),
+      head(t("Avec le drone des étapes précédentes", "With the drone of the previous steps")),
+      say(
+        t(
+          "Revenez dans le dossier drone, que vous avez entraîné aux étapes 3 et 4, puis exportez l’IA :",
+          "Go back to the drone folder, which you trained in steps 3 and 4, then export the AI:",
+        ),
+      ),
       raw("Terminal", "ppokit-run export --project . --output agent.h"),
+      say(
+        t(
+          "Voici fly.cpp, déjà présent dans ce dossier. C’est un programme ordinaire : il inclut agent.h, lit la simulation, demande une action à l’IA et l’applique. Il calcule les observations comme pendant l’entraînement et convertit les actions de la même façon.",
+          "This is fly.cpp, already in that folder. It is an ordinary program: it includes agent.h, reads the simulation, asks the AI for an action and applies it. It computes the observations as during training and converts the actions in the same way.",
+        ),
+      ),
+      page("drone/fly.cpp"),
+      say(
+        t(
+          "CMake compile ce programme dès que agent.h existe. Sous Windows, la dernière ligne est .\\fly.exe.",
+          "CMake builds this program as soon as agent.h exists. On Windows, the last line is .\\fly.exe.",
+        ),
+      ),
+      raw(
+        "Terminal",
+        'cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"\ncmake --build build --config Release\n./fly',
+      ),
+      raw(expected, "On the target at the end: 1000 flights out of 1000"),
+      links(
+        [t("Revoir l’étape 3 : entraîner le drone", "Back to step 3: train the drone"), "#start"],
+        [
+          t("Revoir l’étape 4 : brancher votre simulation", "Back to step 4: connect your simulation"),
+          at("manual", "&page=tutorials/connect-your-simulation"),
+        ],
+      ),
+      head(t("Quelle IA est exportée", "Which AI is exported")),
       say(
         t(
           "PPOStudio exporte la meilleure IA qui a réussi l’évaluation. S’il n’y en a pas, il exporte la plus récente. Vous pouvez aussi choisir avec --model BEST ou --model LATEST. Cette commande fonctionne également pour un projet Agent, comme thermostat. En revanche, ppokit-run train, eval et play n’y fonctionnent pas, car c’est votre programme qui exécute la boucle.",
@@ -1104,10 +1135,18 @@ const topics = [
       ),
       say(
         t(
-          "La commande crée trois fichiers : agent.h contient l’IA, agent_test.c permet de la tester et agent_report.md indique la mémoire et les calculs nécessaires. Copiez le programme suivant dans le même dossier, sous le nom export.c :",
-          "The command creates three files: agent.h contains the AI, agent_test.c lets you test it and agent_report.md lists the memory and computation it needs. Copy the following program into the same folder, as export.c:",
+          "La commande crée trois fichiers : agent.h contient l’IA, agent_test.c permet de la tester et agent_report.md indique la mémoire et les calculs nécessaires.",
+          "The command creates three files: agent.h contains the AI, agent_test.c lets you test it and agent_report.md lists the memory and computation it needs.",
         ),
       ),
+      head(t("Le même travail dans un programme en C", "The same work in a C program")),
+      say(
+        t(
+          "Le drone est écrit en C++, mais agent.h convient aussi à un programme en C pur. L’exemple Cart le montre : une IA pousse un chariot et l’arrête sur un repère. Entraînez-le, exportez son IA de la même façon depuis le dossier cart, puis copiez ce programme à côté de agent.h, sous le nom export.c :",
+          "The drone is written in C++, but agent.h also suits a program in plain C. The Cart example shows it: an AI pushes a cart and stops it on a mark. Train it, export its AI in the same way from the cart folder, then copy this program next to agent.h, as export.c:",
+        ),
+      ),
+      links([t("Préparer et entraîner Cart", "Set up and train Cart"), "#environment"]),
       page("export.c"),
       raw(
         linux,
@@ -1159,8 +1198,8 @@ const topics = [
       ),
       proof(
         t(
-          "Nous avons compilé ce programme avec GCC 13.3 et le SDK 2.3.0, avec les options -pedantic -Wall -Wextra -Werror. Le chariot s’arrête en 25 pas. L’IA occupe 4 744 octets de constantes et 264 octets de tableaux sur la pile.",
-          "We compiled this program with GCC 13.3 and SDK 2.3.0, with the options -pedantic -Wall -Wextra -Werror. The cart stops in 25 steps. The AI takes 4,744 bytes of constants and 264 bytes of arrays on the stack.",
+          "Nous avons compilé le programme de Cart avec GCC 13.3 et le SDK 2.3.0, avec les options -pedantic -Wall -Wextra -Werror. Le chariot s’arrête en 25 pas. L’IA occupe 4 744 octets de constantes et 264 octets de tableaux sur la pile.",
+          "We compiled the Cart program with GCC 13.3 and SDK 2.3.0, with the options -pedantic -Wall -Wextra -Werror. The cart stops in 25 steps. The AI takes 4,744 bytes of constants and 264 bytes of arrays on the stack.",
         ),
       ),
       (s) =>
