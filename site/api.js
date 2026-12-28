@@ -1785,7 +1785,7 @@ async function draw() {
       }
     }
     main.replaceChildren(section);
-if (id)
+    if (id)
       describe((entry ? entry.name : view.title) + " · SDK PPOStudio", view.text);
     else describe();
     main.dataset.state = "ready";
