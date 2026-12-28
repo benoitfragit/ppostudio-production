@@ -131,7 +131,7 @@ small {
   align-items: center;
 }
 
-/* Opening film and project shortcuts */
+/* The opening screen: the product, and the editor at work */
 .hero {
   --ink: white;
   --accent: var(--orange);
@@ -146,9 +146,9 @@ small {
 .hero .wrap {
   display: grid;
   align-items: center;
-  grid-template-columns: 41% minmax(0, 1fr);
-  gap: 30px 4%;
-  padding: clamp(36px, 4vw, 60px) 0 24px;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 28px 5%;
+  padding: clamp(36px, 4vw, 60px) 0 26px;
 }
 .hero h1 {
   margin: 0 0 24px;
@@ -202,32 +202,64 @@ small {
 .release a:hover {
   color: var(--accent);
 }
-#featured .deck {
-  border: none;
-  border-radius: 6px;
-}
-#featured .deckhead {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+.screen video {
+  width: 100%;
   height: auto;
-  padding: 5px 10px;
-  gap: 12px;
-  background: #101114df;
-  border-radius: 3px;
-  font-size: 14px;
-  pointer-events: none;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--screen);
 }
-#featured .transport {
-  border-bottom: 1px solid var(--line);
-  padding: 0;
+.product {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 28px;
+  margin-top: 10px;
 }
-#featured .legend {
-  line-height: 1.4;
-  min-height: 3.6em;
+.product h2 {
+  margin-right: auto;
+  font-size: 26px;
 }
-#featured .sides span + span {
-  color: var(--night);
+.product .more {
+  padding: 8px 0;
+}
+.tabs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-self: start;
+}
+.tabs button {
+  align-self: start;
+  padding: 16px 0 0;
+  text-align: left;
+  border-top: 2px solid var(--line);
+}
+.tabs button:hover,
+.tabs button[aria-pressed="true"] {
+  border-color: var(--orange);
+}
+.tabs strong,
+.tabs span {
+  display: block;
+}
+.tabs strong {
+  font-weight: 600;
+}
+.tabs span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.hero .films {
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: var(--muted);
 }
 .trail {
   padding: 26px 0 18px;
@@ -354,101 +386,11 @@ small {
   color: var(--accent);
   text-align: center;
 }
-/* The labels of the film that shows the same game before and after the training. */
-.sides {
-  position: absolute;
-  top: 58px;
-  left: 0;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  pointer-events: none;
-}
-.sides span {
-  justify-self: start;
-  margin-left: 10px;
-  padding: 4px 10px;
-  border-radius: 2px;
-  background: #080e17e6;
-  color: var(--paper);
-  font-size: 14px;
-  font-weight: 600;
-}
-.sides span + span {
-  background: var(--accent);
-  color: var(--paper);
-}
-
-/* Shortcuts to selected recordings, in addition to the complete playlist. */
-.recordings {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-.recordings button {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 18px 0 0;
-  text-align: left;
-  border-top: 2px solid var(--line);
-}
-.recordings button[aria-pressed=true],
-.recordings button:hover {
-  border-color: var(--orange);
-}
-.recordings img {
-  width: 85px;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  border-radius: 4px;
-}
-.recordings small {
-  display: block;
-  margin-bottom: 2px;
-  font-size: 14px;
-}
-@media (max-width: 850px) {
-  .recordings { gap: 12px; }
-  .recordings button {
-    display: block;
-    font-size: 15px;
-    padding-top: 10px;
-  }
-  .recordings small { display: none; }
-  .recordings img { width: 100%; margin-bottom: 6px; }
-}
-/* Studio preview */
-#studio {
-  display: grid;
-  grid-template-columns: 36% minmax(0, 1fr);
-  gap: 7%;
-  align-items: center;
-  padding: clamp(44px, 6vw, 88px) 0;
-}
-.tabs {
-  display: grid;
-  margin-top: 24px;
-}
-.tabs button {
-  text-align: left;
-  border-top: 1px solid var(--line);
-  min-height: 48px;
-  font-weight: 600;
-}
-.tabs button:hover,
-.tabs button[aria-pressed="true"] {
-  color: var(--accent);
-}
-#studio .more {
-  display: inline-block;
-  margin-top: 10px;
-}
 .routes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  margin-top: clamp(56px, 7vw, 96px);
   border-top: 1px solid var(--line);
 }
 .routes a {
@@ -478,77 +420,75 @@ small {
   color: var(--accent);
   border-color: currentColor;
 }
-.shot {
-  position: relative;
-  display: block;
-  width: 100%;
-  cursor: zoom-in;
-}
-.shot img,
 .drawn video {
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
   border-radius: 2px;
 }
-.shot span {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 2px;
-  background: var(--soft-2);
-  color: var(--ink);
-  font-size: 21px;
-}
-/* The pictures of the tabs have several heights: the page does not move. */
-.shot img {
-  aspect-ratio: 1280/674;
-  object-fit: cover;
-  object-position: top;
-}
-.shot:hover span {
-  background: var(--soft-2);
-}
-.caption {
-  margin-top: 16px;
-  font-size: 16px;
-}
-
-/* The trained AIs, by field */
+/* The models, by category: each one is a row of large thumbnails that scrolls sideways */
 .field {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  gap: 8px 40px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 24px;
   margin-top: 44px;
   padding-top: 28px;
   border-top: 1px solid var(--line);
   scroll-margin-top: 90px;
 }
+.field > h3,
+.field > p {
+  grid-column: 1;
+}
 .field > p {
   font-size: 16px;
 }
+.steps {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
+  display: flex;
+  gap: 8px;
+}
+.steps button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  font-size: 19px;
+}
+.steps button:hover {
+  background: var(--soft);
+}
+.steps button:disabled {
+  border-color: var(--line);
+  color: var(--edge);
+  background: none;
+  cursor: default;
+}
 .showroom,
 .gallery {
-  grid-area: 1/2/3/3;
-  display: grid;
-  gap: 32px 22px;
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 22px;
+  margin: 12px -6px 0;
+  padding: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 6px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
-.showroom {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.gallery {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.showroom::-webkit-scrollbar,
+.gallery::-webkit-scrollbar {
+  display: none;
 }
 .showroom a,
 .gallery button {
+  flex: 0 0 calc((100% - 22px) / 2.15);
   display: flex;
   flex-direction: column;
   text-align: left;
+  scroll-snap-align: start;
 }
 .showroom video,
 .gallery video {
@@ -566,7 +506,7 @@ small {
 .showroom strong,
 .gallery span {
   margin-top: 14px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -587,33 +527,6 @@ small {
 .showroom a:hover u {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.showroom .first {
-  grid-column: 1 / -1;
-}
-.showroom .first strong {
-  font-size: 22px;
-}
-@media (min-width: 761px) {
-  .showroom.wide {
-    grid-template-columns: 1fr;
-  }
-  .showroom.wide a {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 22px;
-  }
-  .showroom.wide video {
-    grid-row: 1 / -1;
-  }
-  .showroom.wide strong {
-    align-self: end;
-    font-size: 22px;
-  }
-  .showroom.wide :is(strong, span, u) {
-    grid-column: 2;
-  }
 }
 
 #gallery > .actions {
@@ -938,18 +851,7 @@ dialog {
 dialog::backdrop {
   background: #14171acc;
 }
-dialog img {
-  width: 100%;
-  min-width: min(680px, 80vw);
-  max-height: 78vh;
-  object-fit: contain;
-}
-dialog p {
-  margin: 10px;
-  text-align: center;
-}
-dialog .close,
-#zoom button {
+dialog .close {
   position: absolute;
   top: 16px;
   right: 16px;
@@ -959,19 +861,6 @@ dialog .close,
   background: var(--soft-2);
   color: var(--ink);
   font-size: 24px;
-}
-#zoom {
-  padding: 64px 12px 12px;
-}
-@media (max-width: 760px) {
-  /* The picture keeps its size and slides, to be read. */
-  #zoom img {
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    height: 62vh;
-    max-height: none;
-  }
 }
 #replay {
   width: min(850px, 96%);
@@ -1012,15 +901,6 @@ dialog .close,
 }
 
 @media (max-width: 1000px) {
-  .field {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-  }
-  .showroom,
-  .gallery {
-    grid-area: auto;
-    margin-top: 16px;
-  }
   .score {
     grid-template-columns: 190px minmax(0, 1fr) 112px;
     gap: 4px 22px;
@@ -1037,7 +917,7 @@ dialog .close,
   }
 }
 @media (max-width: 850px) {
-  .hero .wrap, #studio, .routes, .split, .ask, #versions {
+  .hero .wrap, .routes, .split, .ask, #versions {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
@@ -1063,11 +943,28 @@ dialog .close,
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
+  .product {
+    margin-top: 0;
+  }
+  .product h2 {
+    flex-basis: 100%;
+  }
   .tabs {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   .tabs button {
-    font-size: 15px;
+    padding: 12px 0;
+    border-top-width: 1px;
+  }
+  .tabs button[aria-pressed="true"] strong {
+    color: var(--orange);
+  }
+  .tabs button:not([aria-pressed="true"]) span {
+    display: none;
+  }
+  .steps {
+    display: none;
   }
 }
 @media (max-width: 760px) {
@@ -1078,11 +975,14 @@ dialog .close,
   .intro > p {
     font-size: 17px;
   }
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 14px;
-  }
   .showroom,
+  .gallery {
+    gap: 14px;
+  }
+  .showroom a,
+  .gallery button {
+    flex-basis: 84%;
+  }
   .plans {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1113,15 +1013,6 @@ dialog .close,
   .loads div:nth-child(even) {
     padding-left: 16px;
   }
-}
-@media (max-width: 480px) {
-  .sides span {
-    margin-left: 6px;
-    padding: 4px 7px;
-    font-size: 14px;
-    white-space: nowrap;
-  }
-
 }
 @media (prefers-reduced-motion: reduce) {
   html {

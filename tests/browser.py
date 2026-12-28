@@ -171,29 +171,24 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('#ask').is_visible()
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
                     page.locator('.trail a').click()
-                    assert page.inner_text('#featured strong') == 'Booster'
-                    assert page.locator('#featured .legend a').get_attribute('href').startswith('booster.html')
-                    page.locator('#featured .next').click()
-                    assert page.locator('#featured .sides').is_visible()
-                    page.locator('#featured .next').click()
-                    assert not page.locator('#featured .sides').is_visible()
-                    assert page.inner_text('#featured strong') in ('Flappy en équipe', 'Flappy team')
-                    page.locator('#featured .prev').click()
-                    assert page.inner_text('#featured strong') == 'Walker'
-                    page.locator('.recordings button[value=apex]').click()
-                    assert page.inner_text('#featured strong') == 'Apex'
+                    # The editor opens the page: each of its four screens is a film that loads.
+                    page.locator('.tabs button').nth(3).wait_for()
+                    assert page.locator('.hero h1').is_visible() and page.locator('.tabs button').count() == 4
                     for tab in page.locator('.tabs button').all():
                         tab.click()
-                        page.locator('.shot img').evaluate('img => img.decode()')
-                    page.locator('.shot').click()
-                    page.keyboard.press('Escape')
+                        assert tab.get_attribute('aria-pressed') == 'true' and tab.locator('span').inner_text().strip()
+                        page.wait_for_function('document.querySelector(".screen video").readyState > 0')
+                        film = page.locator('.screen video').evaluate('v => new URL(v.currentSrc).pathname.split("/site/")[1]')
+                        assert os.path.isfile('site/' + film) and os.path.isfile('site/' + film.rsplit('.', 1)[0] + '.jpg'), film
+                    # The SDK, then the models by category, follow on the same page.
+                    assert page.locator('#autonomous h2').is_visible() and page.locator('#gallery h2').is_visible()
                     page.locator('.sitefoot a[href="#versions"]').click()
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
                     page.locator('.sitefoot a[href="#gallery"]').click()
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
-                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 3, 2, 6]
+                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 3, 3, 6]
                     for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.dataset.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name
