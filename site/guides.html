@@ -10,43 +10,41 @@
     <title>Guides · PPOStudio</title>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="guides.css" />
+    <script src="fresh.js"></script>
     <script>
-      // The page stays for readers without JavaScript; the others go to the newer pages.
-      const to = {
-        "#team": ["example", "#starteam"],
-        "#loop": ["api", "#agent"],
-        "#export": ["api", "#export"],
-      }[location.hash] || ["start", ""];
-      const lang = new URLSearchParams(location.search).get("lang");
-      location.replace(
-        to[0] +
-          ".html" +
-          (lang ? "?lang=" + encodeURIComponent(lang) : "") +
-          to[1],
-      );
+      const params = new URLSearchParams(location.search);
+      const lang = params.get("lang");
+      document.documentElement.lang = (lang || navigator.language).startsWith("fr") ? "fr" : "en";
+      // Historical bookmarks retain their destinations, including links without a hash.
+      if (params.get("view") !== "guides") {
+        const [page, hash] = {
+          "#team": ["example", "#starteam"],
+          "#loop": ["api", "#agent"],
+          "#export": ["api", "#export"],
+        }[location.hash] || ["start", ""];
+        location.replace(page + ".html" + (lang ? "?lang=" + encodeURIComponent(lang) : "") + hash);
+      }
     </script>
     <link rel="stylesheet" href="navigation.css" />
-    <script src="fresh.js"></script>
     <script src="navigation.js" defer></script>
+    <link rel="stylesheet" href="documentation.css" />
+    <script defer src="documentation.js"></script>
   </head>
   <body>
     <div class="topbar" role="banner" data-page="guides"></div>
     <main class="guide-main">
       <div class="guide-intro" id="start">
-        <a href="./learn.html">← Documentation</a><br /><br /><small
-          >PPOStudio 2 &nbsp; / &nbsp; Guides</small
-        >
         <h1>
-          <span lang="en">Choose your starting point</span
-          ><span lang="fr">Par où commencer ?</span>
+          <span lang="en">Practical guides</span
+          ><span lang="fr">Guides pratiques</span>
         </h1>
         <p lang="en">
-          <a href="./downloads.html">Download PPOStudio</a> and try the Pong
+          <a href="downloads.html?lang=en">Download PPOStudio</a> and try the Pong
           demo, without writing code. Already have a simulation? Go straight to
           the C++ guide.
         </p>
         <p lang="fr">
-          <a href="./downloads.html">Téléchargez PPOStudio</a> et lancez la démo
+          <a href="downloads.html?lang=fr">Téléchargez PPOStudio</a> et lancez la démo
           Pong, sans écrire de code. Vous avez déjà une simulation ? Passez
           directement au guide C++.
         </p>
@@ -96,13 +94,13 @@
 
               <p lang="en">
                 You need the
-                <a href="./downloads.html">PPOStudio SDK</a> extracted in
+                <a href="downloads.html?lang=en&amp;product=sdk">PPOStudio SDK</a> extracted in
                 <code>$HOME/ppostudio</code>, its <code>bin</code> folder on
                 your PATH, CMake 3.21+ and a C++17 compiler. Run these commands
                 in a new directory.
               </p>
               <p lang="fr">
-                Il faut le <a href="./downloads.html">SDK PPOStudio</a> extrait
+                Il faut le <a href="downloads.html?lang=fr&amp;product=sdk">SDK PPOStudio</a> extrait
                 dans <code>$HOME/ppostudio</code>, son dossier
                 <code>bin</code> dans le PATH, CMake 3.21 ou plus récent et un
                 compilateur C++17. Lancez ces commandes dans un dossier vide.
@@ -160,7 +158,7 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               récompense partagée valorise les deux rôles.
             </p>
             <p lang="en">
-              Open a built Starteam project in Studio. Inspect the five stages
+              <a href="learn.html?lang=en#lesson/starteam">Build Starteam</a> and open the project in Studio. Inspect the five stages
               under <strong>Environment → Curriculum</strong>, then click
               <strong>Train</strong>. A drop in return can coincide with a
               harder stage. Check the trained team from the Starteam folder and
@@ -168,7 +166,7 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               reached the star.
             </p>
             <p lang="fr">
-              Ouvrez un projet Starteam compilé dans Studio. Examinez les cinq
+              <a href="learn.html?lang=fr#lesson/starteam">Compilez Starteam</a> et ouvrez le projet dans le Studio. Examinez les cinq
               étapes dans <strong>Environment → Curriculum</strong>, puis
               cliquez sur <strong>Train</strong>. Une baisse du score peut
               coïncider avec une difficulté accrue. Depuis le dossier Starteam,
@@ -304,7 +302,8 @@ if (game.Over()) game.Restart();</code></pre>
               ><span lang="en">All guides ↑</span></a
             >
           </section>
-          <a href="./index.html">← PPOStudio</a>
+          <a lang="fr" href="index.html?lang=fr">← PPOStudio</a>
+          <a lang="en" href="index.html?lang=en">← PPOStudio</a>
         </div>
       </div>
     </main>

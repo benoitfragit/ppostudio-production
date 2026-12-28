@@ -922,7 +922,7 @@ const examples = {
   },
   pilot: {
     name: t("Cloudbreak, le pilote", "Cloudbreak, the pilot"),
-    tech: t("Démo avancée · PPO", "Advanced demo · PPO"),
+    tech: t("Démo C++ · PPO", "C++ demo · PPO"),
     film: "tour/cloudbreak-pilot",
     lead: t(
       "Un réseau tient les commandes d’un jet de jeu d’arcade. On lui donne une direction, il y va et il y reste. Les anneaux orange montrent la route demandée.",
@@ -990,7 +990,7 @@ const examples = {
   },
   copilot: {
     name: t("Cloudbreak, le copilote", "Cloudbreak, the copilot"),
-    tech: t("Démo avancée · MAPPO", "Advanced demo · MAPPO"),
+    tech: t("Démo C++ · MAPPO", "C++ demo · MAPPO"),
     film: "tour/cloudbreak-3v3",
     lead: t(
       "Le second réseau ne touche pas aux commandes. Pour chaque avion bleu, il décide où aller, et le pilote exécute. Tous les Bleus partagent ce même cerveau.",
@@ -1069,7 +1069,7 @@ const examples = {
   },
   flight: {
     name: "FlightControl3D",
-    tech: t("Démo avancée · PPO", "Advanced demo · PPO"),
+    tech: t("Démo C++ · PPO", "C++ demo · PPO"),
     film: "tour/flight-landing",
     lead: t(
       "De l’approche à l’arrêt complet, un réseau de neurones pose un avion d’école, le T-6. Personne ne lui a écrit de règle d’atterrissage.",

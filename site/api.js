@@ -1038,12 +1038,8 @@ const topics = [
       "One command turns the trained AI into a C file. The program you ship no longer needs PPOStudio. The AI no longer learns: it applies what it knows.",
     ),
     parts: [
-      say(
-        t(
-          "Dans le dossier cart, après l’entraînement ci-dessus :",
-          "In the cart folder, after the training above:",
-        ),
-      ),
+      links([t("Préparer et entraîner Cart", "Set up and train Cart"), "#environment"]),
+      say(t("Après l’entraînement, exécutez cette commande depuis le dossier cart.", "After training, run this command from the cart folder.")),
       raw("Terminal", "ppokit-run export --project . --output agent.h"),
       say(
         t(
@@ -1342,13 +1338,13 @@ async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
   node(main, "small", "SDK · C++17 · Python · C99");
-  node(main, "h1", t("Le SDK en une page", "The SDK on one page"));
+  node(main, "h1", t("Intégrer le SDK C++17", "Integrate the C++17 SDK"));
   node(
     main,
     "p",
     t(
-      "Votre programme reste le vôtre : machine, simulation ou jeu. PPOStudio lui ajoute une IA qui apprend par essais. Aucune connaissance de l’apprentissage automatique n’est demandée. Quel est votre cas ?",
-      "Your program stays yours: a machine, a simulation or a game. PPOStudio adds an AI that learns by trial. You need no knowledge of machine learning. Which case is yours?",
+      "Conservez votre boucle de simulation avec Agent, ou confiez son exécution à PPOStudio avec Environment. Chaque parcours présente le code, la compilation et les étapes de vérification.",
+      "Keep your simulation loop with Agent, or let PPOStudio run it with Environment. Each integration path includes code, build commands and verification steps.",
     ),
     "intro",
   );

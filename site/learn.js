@@ -37,6 +37,14 @@ const names = {
 };
 const tutorials = ["pong", "starbot", "storm", "starteam", "flappy", "apex"];
 const projects = {
+  booster: [
+    "Booster",
+    "C++ · PPO",
+    t(
+      "Piloter la descente du booster pour le stabiliser entre les bras de la tour.",
+      "Control the descent of the booster and stop it between the tower arms.",
+    ),
+  ],
   pong: [
     "Pong",
     "Studio · PPO",
@@ -898,10 +906,10 @@ async function render() {
       await Promise.all(tutorials.map((id) => json("lessons/" + id)));
       heading(
         root,
-        t("Que voulez‑vous apprendre ?", "What would you like to learn?"),
+        t("Tutoriels guidés", "Guided tutorials"),
         t(
-          "Choisissez un projet. Vous pourrez reprendre à la première étape non validée sur cet appareil.",
-          "Choose a project. You can pick up at the first unfinished step on this device.",
+          "Commencez par Pong pour entraîner une première politique, ou choisissez un projet C++, Python ou multi-agent. Votre progression est enregistrée sur cet appareil.",
+          "Start with Pong to train your first policy, or choose a C++, Python or multi-agent project. Your progress is saved on this device.",
         ),
         t("Tutoriels", "Tutorials"),
       );

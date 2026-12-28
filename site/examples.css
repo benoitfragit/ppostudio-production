@@ -1,0 +1,219 @@
+main {
+  max-width: 1180px;
+}
+.example-path {
+  display: flex;
+  align-items: baseline;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.example-path a {
+  color: inherit;
+  white-space: nowrap;
+}
+.example-path a::after {
+  content: "/";
+  margin: 0 12px;
+  color: var(--edge);
+}
+.example-path a:hover,
+.example-link:hover {
+  color: var(--accent-deep);
+  text-decoration: underline;
+}
+main h1 {
+  margin: 26px 0 16px;
+  font-size: clamp(35px, 4vw, 55px);
+  letter-spacing: -0.05em;
+  font-stretch: 100%;
+  font-weight: 700;
+}
+main > .intro {
+  margin-bottom: 20px;
+}
+.example-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.example-header input {
+  width: min(100%, 360px);
+  margin: 0;
+  padding: 11px 12px;
+  line-height: 1.25;
+  border: 1px solid var(--edge);
+  background: white;
+  border-radius: 4px;
+}
+.example-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.example-filters button {
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+}
+.example-filters button:hover,
+.example-filters button[aria-pressed="true"] {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+}
+.wall {
+  display: block;
+  margin: 0;
+}
+.wall a {
+  display: grid;
+  grid-template-columns: 175px 1fr 150px 20px;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 0;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+.wall a[hidden] {
+  display: none;
+}
+.wall a::after {
+  content: "→";
+  font-size: 22px;
+}
+.wall a:hover,
+.wall a:hover strong {
+  color: var(--accent-deep);
+}
+.wall video {
+  height: 95px;
+  border-radius: 4px;
+}
+.wall a > :not(video),
+.wall a strong {
+  margin: 0;
+}
+.wall a strong {
+  display: block;
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.wall a p {
+  margin-top: 4px;
+}
+.wall a small {
+  color: var(--muted);
+  font-weight: 400;
+}
+.example-empty:not(:empty) {
+  margin: 24px 0;
+}
+.example-link {
+  display: inline-block;
+  padding: 12px 0;
+  margin-right: 24px;
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+/* Place the specifications beside the film and the measured learning curve. */
+.example-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 28px 6%;
+  margin-top: 30px;
+}
+.example-media .stage {
+  border: none;
+  border-radius: 4px;
+  margin: 0;
+}
+.example-specs {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+.example-overview h2 {
+  margin: 32px 0 14px;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-stretch: 100%;
+}
+.example-overview h2:first-child {
+  margin-top: 0;
+}
+.example-specs p {
+  font-size: 17px;
+}
+.example-specs .example-link {
+  margin-top: 16px;
+}
+.example-curve .training {
+  background: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  main {
+    padding-top: 22px;
+  }
+  .example-header h1 {
+    margin: 6px 0;
+  }
+  .example-header input {
+    width: 100%;
+  }
+  .example-filters {
+    gap: 0 15px;
+    margin-top: 12px;
+  }
+  .example-filters button {
+    font-size: 14px;
+  }
+  .wall a {
+    grid-template-columns: 28% minmax(0, 1fr);
+    gap: 6px 13px;
+  }
+  .wall video {
+    align-self: start;
+    grid-row: 1 / 3;
+    height: auto;
+    min-height: 65px;
+  }
+  .wall a strong {
+    font-size: 18px;
+  }
+  .wall a p {
+    margin-top: 2px;
+    font-size: 14px;
+  }
+  .wall a small {
+    grid-column: 2;
+  }
+  .wall a::after {
+    display: none;
+  }
+  .example-overview {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+  .example-specs {
+    grid-area: auto;
+  }
+}

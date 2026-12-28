@@ -12,7 +12,7 @@
     ],
     "CartPole-v1 DQN": [
       "CartPole",
-      t("Le même, avec DQN", "The same, with DQN"),
+      t("Tenir un bâton en équilibre", "Balance a pole"),
     ],
     "Acrobot-v1": [
       "Acrobot",
@@ -20,7 +20,7 @@
     ],
     "Acrobot-v1 DQN": [
       "Acrobot",
-      t("Le même, avec DQN", "The same, with DQN"),
+      t("Lancer un bras vers le haut", "Swing an arm up"),
     ],
     "LunarLander-v3": [
       "LunarLander",
@@ -39,14 +39,14 @@
     ],
     "HalfCheetah-v4 SAC": [
       "HalfCheetah",
-      t("Le même, avec SAC", "The same, with SAC"),
+      t("Courir à deux pattes", "Run on two legs"),
     ],
     "Hopper-v4": ["Hopper", t("Avancer à cloche-pied", "Hop on one leg")],
-    "Hopper-v4 SAC": ["Hopper", t("Le même, avec SAC", "The same, with SAC")],
+    "Hopper-v4 SAC": ["Hopper", t("Avancer à cloche-pied", "Hop on one leg")],
     "Walker2d-v4": ["Walker2d", t("Marcher debout", "Walk upright")],
     "Walker2d-v4 SAC": [
       "Walker2d",
-      t("Le même, avec SAC", "The same, with SAC"),
+      t("Marcher debout", "Walk upright"),
     ],
     "Simple Spread": [
       "Simple Spread",
@@ -75,7 +75,9 @@
     card.className = "score " + row.verdict.replace(" ", "-");
     const head = card.appendChild(document.createElement("div"));
     head.innerHTML = "<h3></h3><p></p><b></b>";
-    head.children[0].textContent = title;
+    const algo = row.game === "Simple Spread" ? "MAPPO" : row.game.split(" ")[1] || "PPO";
+    card.dataset.algorithm = algo;
+    head.children[0].textContent = title + " · " + algo;
     head.children[1].textContent = goal;
     head.children[2].textContent =
       verdicts[row.verdict] ||
@@ -104,6 +106,18 @@
       put("em", value);
       line.children[2].textContent = number(value);
     }
+  }
+  const cards = [...part.querySelectorAll(".score")];
+  const algorithms = new Set(cards.map((card) => card.dataset.algorithm));
+  for (const name of ["", ...algorithms]) {
+    const button = make(".algorithms", "button", name || t("Tous", "All"));
+    button.setAttribute("aria-pressed", String(!name));
+    button.onclick = () => {
+      for (const item of button.parentElement.children)
+        item.setAttribute("aria-pressed", String(button === item));
+      for (const card of cards)
+        card.hidden = Boolean(name && name !== card.dataset.algorithm);
+    };
   }
   const key = part.querySelector(".key");
   for (const [mark, meaning] of [

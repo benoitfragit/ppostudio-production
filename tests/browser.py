@@ -39,6 +39,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 assert head(page) == (f'{root}{"" if name == "index" else name + ".html"}?lang={lang}', 3), page.url
                 assert (page.title() == page.locator('title').get_attribute('data-english')) == (lang == 'en'), page.url
                 if name == 'index':
+                    page.locator('.routes a[href="#benchmarks"]').click()
+                    page.locator('.hero').wait_for(state='hidden')
                     page.locator('#benchmarks[data-state=ready]').wait_for()
                     games = json.loads(pathlib.Path('site/benchmarks.json').read_text(encoding='utf-8'))['games']
                     assert page.locator('.score').count() == len(games)
@@ -47,6 +49,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     for mark in page.locator('.score i > *').evaluate_all('all => all.map(e => { const m = e.getBoundingClientRect(), i = e.parentNode.getBoundingClientRect(); return [m.left - i.left, i.right - m.right, m.width] })'):
                         assert min(mark[:2]) > -4 and mark[2] > 0, mark
                     assert page.locator('.score').first.locator('strong').first.inner_text().strip()
+                    page.locator('.algorithms button', has_text='MAPPO').click()
+                    assert page.locator('.score:visible').count() == 1
+                    page.locator('.algorithms button').first.click()
+                    assert page.locator('.score:visible').count() == len(games)
                     # The audit shows when the version has passed one, and only then.
                     for audit in (dict(schema=1, version='', passed=False, checks={}), stub.audit()):
                         page.route('**/quality.json*', lambda route, _, audit=audit: route.fulfill(json=audit))
@@ -117,6 +123,13 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
                     assert page.locator('.wall a').count() == 17
+                    page.locator('.example-header input').fill('MAPPO')
+                    assert page.locator('.wall a:visible').count() == 3
+                    page.locator('.example-header input').fill('')
+                    page.locator('.example-filters button').nth(1).click()
+                    assert page.locator('.wall a:visible').count() == 1
+                    assert 'game=pong' in page.locator('.wall a:visible').get_attribute('href')
+                    page.locator('.example-filters button').first.click()
                     guides = page.locator('.wall a[href^="manual.html"]').evaluate_all('a => a.map(e => e.search.split("page=")[1])')
                     assert guides == ['tutorials/sort-parts', 'tutorials/four-tanks']
                     for name in page.locator('.wall video').evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
@@ -145,7 +158,10 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.wait_for_function('document.querySelector(".storm-word.crashed")')
                     page.keyboard.up('ArrowLeft')
                 if name == 'index':
+                    page.goto(f'{root}index.html?lang={lang}#licence')
+                    assert page.locator('#ask').is_visible()
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
+                    page.locator('.trail a').click()
                     assert page.inner_text('#featured strong') == 'Booster'
                     assert page.locator('#featured .legend a').get_attribute('href').startswith('booster.html')
                     page.locator('#featured .next').click()
@@ -155,13 +171,17 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.inner_text('#featured strong') in ('Flappy en équipe', 'Flappy team')
                     page.locator('#featured .prev').click()
                     assert page.inner_text('#featured strong') == 'Walker'
+                    page.locator('.recordings button[value=apex]').click()
+                    assert page.inner_text('#featured strong') == 'Apex'
                     for tab in page.locator('.tabs button').all():
                         tab.click()
                         page.locator('.shot img').evaluate('img => img.decode()')
                     page.locator('.shot').click()
                     page.keyboard.press('Escape')
+                    page.locator('.sitefoot a[href="#versions"]').click()
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
+                    page.locator('.sitefoot a[href="#gallery"]').click()
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
                     assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 3, 2, 6]
@@ -201,13 +221,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.wait_for_function('l => document.documentElement.lang === l', arg='en' if lang == 'fr' else 'fr')
 
             def navigate(section):
-                if width <= 850:
+                if width <= 1050:
                     page.locator('.burger').click()
                 else:
                     page.locator('.topbar .group', has=page.locator(f'a[href="#{section}"]')).locator('button').click()
                 page.locator(f'#menu a[href="#{section}"]').click()
                 assert not page.locator('.topbar.open, .group.open').count()
 
+            page.goto(f'{root}learn.html?lang={lang}#example/booster')
+            page.wait_for_selector('.explorer article pre')
+            assert page.locator('.explorer aside a.active').inner_text() == 'README.md'
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
@@ -257,6 +280,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
             navigate('reference')
+            page.wait_for_function('document.querySelector(".doc-nav select").value.endsWith("#reference")')
             page.locator('input[type=search]').evaluate("el=>{el.value='ppokit-run';el.dispatchEvent(new Event('input'))}")
             assert 0 < page.locator('details').count() < 23
             page.locator('summary').first.click()

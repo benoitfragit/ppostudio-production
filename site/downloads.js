@@ -430,22 +430,28 @@ async function start() {
   matrix();
   if (detected.os) choose(detected.os);
   else {
-    chosen = pick("runtime", "windows") || packages[0];
+    chosen = pick(wanted(), "windows") || packages.find((p) => p.product === wanted()) || packages[0];
     render();
   }
   state(
     "ready",
     os
       ? t(
-          "Une archive à extraire, et c’est parti.",
-          "One archive to extract, and you are ready.",
+          "Sélectionnez le système de votre ordinateur, puis choisissez une archive.",
+          "Select your operating system and choose an archive.",
         )
       : t(
           "Pour un ordinateur Windows ou Linux.",
           "For a Windows or Linux computer.",
         ),
   );
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  function showStep() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target === byId("verify")) target.open = true;
+    target?.scrollIntoView();
+  }
+  window.addEventListener("hashchange", showStep);
+  showStep();
 }
 if (typeof document !== "undefined") start();
 // What the older checks import from this file.

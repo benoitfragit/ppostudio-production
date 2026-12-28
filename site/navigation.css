@@ -16,15 +16,17 @@
   --sans: "Archivo", Arial, Helvetica, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --page: min(1240px, 100% - 48px);
-  --paper: #fff;
-  --soft: #f3f4f4;
+  --paper: #fafaf8;
+  --night: #101114;
+  --orange: #ff7849;
+  --soft: #f1f1ee;
   --soft-2: #e7e9ea;
   --panel: var(--paper);
   --ink: #14171a;
   --muted: #535a61;
   --line: #d5d8db;
   --edge: #868d94;
-  --accent: #bd3008;
+  --accent: #aa350f;
   --accent-deep: #96260a;
   --good: #14703f;
   --bad: #a3182c;
@@ -44,7 +46,15 @@ html {
   position: sticky;
   top: 0;
   z-index: 12;
-  background: var(--paper);
+  --ink: #fff;
+  --muted: #ccced1;
+  --soft: #22242a;
+  --soft-2: #34373e;
+  --line: #36373c;
+  --accent: var(--orange);
+  --accent-deep: #ff956f;
+  --paper: var(--night);
+  background: var(--night);
   min-height: 69px;
   border-bottom: 1px solid var(--line);
   font: 15px/1.4 var(--sans);
@@ -62,7 +72,7 @@ html {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-right: 28px;
+  margin-right: clamp(12px, 3vw, 46px);
   color: var(--ink);
   font-size: 20px;
   font-weight: 700;
@@ -86,7 +96,7 @@ html {
   align-items: center;
   gap: 7px;
   min-height: 44px;
-  padding: 0 13px;
+  padding: 0 clamp(8px, 0.9vw, 13px);
   border: 0;
   border-radius: 2px;
   background: none;
@@ -146,7 +156,7 @@ html {
   align-items: center;
   min-height: 44px;
   padding: 11px 17px;
-  border-radius: 2px;
+  border-radius: 5px;
   background: var(--accent);
   color: var(--paper);
   font: 600 15px/1.3 var(--sans);
@@ -160,7 +170,7 @@ html {
 .topbar .burger {
   display: none;
 }
-@media (min-width: 851px) {
+@media (min-width: 1051px) {
   .topbar .group.open .panel {
     display: grid;
     position: absolute;
@@ -175,7 +185,7 @@ html {
   }
 }
 /* On a phone and a tablet, one panel shows every group open. */
-@media (max-width: 850px) {
+@media (max-width: 1050px) {
   .topbar {
     min-height: 61px;
   }
@@ -274,7 +284,12 @@ html {
   }
 }
 .sitefoot {
-  margin-top: 112px;
+  --ink: #fff;
+  --muted: #c1c3c6;
+  --line: #36373c;
+  --accent: var(--orange);
+  --paper: var(--night);
+  margin-top: 82px;
   border-top: 1px solid var(--line);
   background: var(--paper);
   color: var(--muted);
@@ -393,7 +408,8 @@ main:focus {
 /* Titles and buttons are the same on every page. */
 main :is(h1, h2, h3) {
   color: var(--ink);
-  font-stretch: 112%;
+  font-stretch: 100%;
+  letter-spacing: -0.035em;
   font-weight: 600;
 }
 main :is(.button, .outline, .cta) {
@@ -402,7 +418,7 @@ main :is(.button, .outline, .cta) {
   justify-content: center;
   min-height: 48px;
   padding: 10px 21px;
-  border-radius: 2px;
+  border-radius: 5px;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.25;
@@ -435,4 +451,12 @@ main .crumb .outline {
 }
 .menu-open {
   overflow: hidden;
+}
+.nav-brand img {
+  filter: brightness(1.7) saturate(.8);
+}
+.topbar :focus-visible,
+.sitefoot :focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
 }
