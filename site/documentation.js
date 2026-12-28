@@ -4,7 +4,15 @@
   const lang = document.documentElement.lang;
   const label = (fr, en) => lang === "fr" ? fr : en;
   const url = (file, suffix = "") => file + ".html?lang=" + lang + suffix;
-  const groups = [
+  // The SDK has its own menu, with a way back to the rest.
+  const sdk = page === "api";
+  const groups = sdk ? [
+    ...sdkMenu,
+    [label("Autour du SDK", "Around the SDK"), [
+      ["learn", label("Tutoriels par objectif", "Tutorials by goal"), url("learn", "#tutorials")],
+      ["manual", label("Toute la documentation", "All the documentation"), url("manual")],
+    ]],
+  ] : [
     [label("Débuter, étape par étape", "Get started, step by step"),
       Journey.steps.map(([key, href, title], i) => [key, i + 1 + ". " + title, href])],
     [label("Approfondir", "Go further"), [
@@ -14,7 +22,8 @@
       ["help", label("Dépannage", "Troubleshooting"), url("manual", "&section=help")],
     ]],
     [label("Consulter", "Look up"), [
-      ["sdk", label("Référence du SDK", "SDK reference"), url("api", "#reference")],
+      ["sdk", label("SDK C++", "C++ SDK"), url("api")],
+      ["api", label("Référence de l’API", "API reference"), url("api", "#reference")],
       ["reference", label("Commandes et fichiers", "Commands and files"), url("learn", "#reference")],
       ["manual", label("Toute la documentation", "All the documentation"), url("manual")],
     ]],
@@ -22,10 +31,10 @@
   const layout = document.createElement("div");
   layout.className = "doc-layout";
   const nav = document.createElement("nav");
-  nav.className = "doc-nav";
+  nav.className = sdk ? "doc-nav sdk-nav" : "doc-nav";
   nav.setAttribute("aria-label", "Documentation");
   const heading = document.createElement("strong");
-  heading.textContent = "Documentation";
+  heading.textContent = sdk ? label("SDK C++", "C++ SDK") : "Documentation";
   const select = document.createElement("select");
   select.setAttribute("aria-label", label("Parcours documentaire", "Documentation section"));
   // A nested page must be able to navigate back to its own parent section.
@@ -60,10 +69,7 @@
   function update() {
     const params = new URLSearchParams(location.search);
     let active = page === "start" ? "demo" : page;
-    if (page === "api") {
-      const part = location.hash.slice(1);
-      active = !part ? "install" : links.has(part) ? part : "sdk";
-    }
+    if (sdk) active = sdkView();
     if (page === "manual" && params.has("page"))
       active = { "connect-your-simulation": "connect", algorithms: "algorithms", "your-library": "library" }[params.get("page").split("/")[1]];
     if (page === "manual" && params.get("section") === "help") active = "help";
@@ -72,6 +78,8 @@
       if (key === active) {
         a.setAttribute("aria-current", "page");
         select.value = a.getAttribute("href");
+        // The menu of the SDK is longer than the screen: keep the current page in it.
+        if (sdk) nav.scrollTop = a.offsetTop - nav.clientHeight / 2;
       } else a.removeAttribute("aria-current");
     }
     // A chapter or lesson already has its own persistent table of contents.

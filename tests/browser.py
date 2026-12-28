@@ -96,20 +96,20 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                             assert os.path.isfile(f'site/tour/{poster}.{kind}'), poster
                 if name == 'api':
                     page.locator('main[data-state=ready]').wait_for()
-                    # The path of a developer is open; the reference is folded under it.
                     assert page.locator('.journey a').count() == 5
-                    assert page.locator('section.topic').count() == 5
-                    assert page.locator('#reference details.entry').count() == 11
-                    assert page.locator('#reference details[open]').count() == 0
-                    assert page.locator('.capture').count() == 2
-                    assert page.locator('.codebox').count() >= 13
-                    # A folded part is not drawn: read its text, not what is shown.
-                    assert all(len(text) > 10 for text in page.locator('.codebox pre').all_text_contents())
-                    for target in page.locator('.pick a').evaluate_all('a => a.map(e => e.hash)'):
-                        assert page.locator(target).count() == 1, target
-                    # A link to a folded part opens it.
-                    page.evaluate('location.hash = "#export"')
-                    page.locator('details#export[open]').wait_for()
+                    # Every page of the SDK menu opens, with one title, its code and no overflow.
+                    parts = page.locator('.sdk-nav a[href^="#"]').evaluate_all('a => a.map(e => e.getAttribute("href").slice(1))')
+                    assert len(parts) == 28
+                    for part in parts:
+                        page.evaluate('part => { location.hash = part }', part)
+                        page.wait_for_function('part => document.getElementById(part) && document.querySelector("main").dataset.state === "ready"', arg=part)
+                        assert page.locator('main h1').count() == 1, part
+                        assert all(len(text) > 10 for text in page.locator('.codebox pre').all_text_contents()), part
+                        assert page.evaluate('document.documentElement.scrollWidth') <= width, part
+                    # The field of the reference finds a function by its name.
+                    page.evaluate('location.hash = "reference"')
+                    page.locator('.find input').fill('policy_act')
+                    assert page.locator('.names li:visible').all_text_contents() == ['policy_act']
                 if name == 'models':
                     page.locator('main[data-state=ready]').wait_for()
                     assert page.locator('.games button').count() == 12

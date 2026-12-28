@@ -140,7 +140,10 @@ def document_key(url, language):
     query.setdefault("lang", language)
     fragment = unquote(parts.fragment)
     dynamic = ""
-    if name == "learn.html":
+    if name == "api.html":
+        # One page of the SDK at a time; the names of a class (ref/agent/Act) are inside its page.
+        dynamic = "/".join(fragment.split("/")[:2])
+    elif name == "learn.html":
         dynamic = fragment
     elif name == "models.html":
         if fragment and fragment != "top":

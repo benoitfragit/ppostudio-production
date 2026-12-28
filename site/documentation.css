@@ -85,3 +85,5 @@
 @media (max-width: 620px) {
   .doc-layout .pick,.doc-layout .shelves {grid-template-columns: minmax(0, 1fr);}
 }
+.sdk-nav a {padding: 6px 11px;}
+.sdk-nav .doc-group {margin: 20px 0 4px;}

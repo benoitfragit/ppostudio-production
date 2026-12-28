@@ -721,8 +721,8 @@ const topics = [
       ),
       say(
         t(
-          "Téléchargez cart.zip, décompressez-le et ouvrez un terminal dans le dossier cart. Réglez le PATH comme indiqué plus haut. Les commandes sont les mêmes sous Linux et Windows :",
-          "Download cart.zip, extract it and open a terminal in the cart folder. Set the PATH as explained above. The commands are the same on Linux and Windows:",
+          "Téléchargez cart.zip, décompressez-le et ouvrez un terminal dans le dossier cart. Réglez le PATH comme dans la page Installation. Les commandes sont les mêmes sous Linux et Windows :",
+          "Download cart.zip, extract it and open a terminal in the cart folder. Set the PATH as in the Installation page. The commands are the same on Linux and Windows:",
         ),
       ),
       raw(
@@ -925,8 +925,8 @@ const topics = [
       "Using a Python simulation",
     ),
     text: t(
-      "PPOStudio appelle make() pour créer une simulation au format Gymnasium, avec les fonctions reset et step. Voici le thermostat précédent écrit en Python. Créez un dossier room, puis copiez-y les quatre fichiers suivants.",
-      "PPOStudio calls make() to create a simulation in the Gymnasium format, with the reset and step functions. Here is the previous thermostat written in Python. Create a folder named room, then copy the following four files into it.",
+      "PPOStudio appelle make() pour créer une simulation au format Gymnasium, avec les fonctions reset et step. Voici le thermostat de l’exemple complet, écrit en Python. Créez un dossier room, puis copiez-y les quatre fichiers suivants.",
+      "PPOStudio calls make() to create a simulation in the Gymnasium format, with the reset and step functions. Here is the thermostat of the complete example, written in Python. Create a folder named room, then copy the following four files into it.",
     ),
     parts: [
       page("room-python/game.py"),
@@ -1492,52 +1492,307 @@ function pictures(section) {
     img.src = `architecture/${name}-${lang}.svg`;
   }
 }
-// The path of a developer is open; the rest is a reference, folded.
-const path = ["install", "start", "connect", "choose"];
-async function draw() {
-  const main = document.querySelector("main");
-  main.replaceChildren();
-  node(main, "h1", t("Ajouter une IA à votre programme C++", "Add an AI to your C++ program"));
-  node(
-    main,
-    "p",
-    t(
-      "Cette page contient les étapes 2, 3 et 5 du parcours, avec un résumé de l’étape 4. La référence complète du SDK se trouve en bas.",
-      "This page holds steps 2, 3 and 5 of the path, with a summary of step 4. The full SDK reference is at the bottom.",
+// What the archive holds, tool by tool, example by example.
+const tools = [
+  ["ppokit-studio", t("L’éditeur : dessiner le réseau, régler les récompenses, entraîner, évaluer et comparer.", "The editor: draw the network, set the rewards, train, evaluate and compare."), "ppokit-studio my_project"],
+  ["ppokit-run", t("Toutes les étapes en ligne de commande, de l’entraînement à l’export. C’est aussi lui que Studio lance.", "Every step on the command line, from training to export. It is also what Studio starts."), "ppokit-run train --project . --updates 100"],
+  ["ppokit-viewer", t("L’affichage de la simulation, en direct ou en rediffusion.", "The display of the simulation, live or as a replay."), "ppokit-viewer --view my_visualiser"],
+  ["ppokit-new", t("La création d’un projet C++ qui s’entraîne déjà, à transformer en votre propre problème.", "The creation of a C++ project that already trains, to change into your own problem."), "ppokit-new my_game --into ../agents"],
+  ["ppokit-codegen", t("Le générateur du fichier des tailles et des noms. CMake l’appelle pour vous.", "The generator of the file of sizes and names. CMake calls it for you."), "ppokit-codegen layout task.json my_layout.hpp"],
+  ["ppokit-artifact", t("La lecture et le contrôle d’une IA enregistrée.", "The reading and checking of a saved AI."), "ppokit-artifact inspect checkpoints/policy.ppokit"],
+];
+const commands = [
+  ["train", t("Entraîner, ou continuer depuis le dernier enregistrement.", "Train, or continue from the last save.")],
+  ["eval", t("Mesurer une IA sur une évaluation du dossier eval/.", "Measure an AI on an evaluation of the eval/ folder.")],
+  ["play", t("Faire jouer une IA et afficher le résultat de chaque épisode.", "Let an AI play and print the result of each episode.")],
+  ["report", t("Écrire une page qui explique un entraînement. À ouvrir en premier quand l’IA n’apprend pas.", "Write a page that explains a run. Open it first when the AI does not learn.")],
+  ["timeline", t("Revoir ce que l’IA savait faire à chaque étape de son entraînement.", "Replay what the AI could do at each step of its training.")],
+  ["compare", t("Comparer deux entraînements.", "Compare two runs.")],
+  ["rewards", t("Voir quelles récompenses guident l’apprentissage.", "See which rewards drive the learning.")],
+  ["sweep · tune", t("Essayer vos propres réglages sur plusieurs graines, ou chercher de meilleurs réglages.", "Try your own settings on several seeds, or search for better settings.")],
+  ["demonstrate · improve", t("Enregistrer un contrôleur existant, puis faire mieux que lui.", "Record an existing controller, then do better than it.")],
+  ["transfer", t("Partir des poids d’un autre projet.", "Start from the weights of another project.")],
+  ["bench", t("Mesurer où passe le temps de calcul.", "Measure where the computing time goes.")],
+  ["export", t("Écrire l’IA entraînée dans un fichier C.", "Write the trained AI as a C file.")],
+];
+const samples = [
+  [t("Garder sa propre boucle, classe Agent", "Keep your own loop, Agent class"), [
+    ["catch", "example", t("Un panier attrape des balles.", "A basket catches balls."), "PPO"],
+    ["walker", "example", t("Un robot à deux jambes apprend à marcher, puis à courir, dans MuJoCo.", "A two-legged robot learns to walk, then to run, in MuJoCo."), "PPO"],
+  ]],
+  [t("Une bibliothèque C++, classe Environment", "A C++ library, Environment class"), [
+    ["cart", "example", t("Un chariot s’arrête sur un repère. Le projet le plus court.", "A cart stops on a mark. The shortest project."), "PPO"],
+    ["lander", "example", t("Une capsule se pose en douceur, avec son affichage.", "A capsule lands gently, with its display."), "PPO"],
+    ["starbot", "example", t("Un robot traverse un labyrinthe, avec des niveaux de difficulté.", "A robot crosses a maze, with difficulty levels."), "PPO"],
+    ["booster", "example", t("Un étage de fusée revient entre les bras de la tour.", "A rocket booster returns between the arms of the tower."), "PPO"],
+    ["storm", "example", t("Un vaisseau vole de mémoire dans la nuit.", "A ship flies from memory at night."), "PPO, LSTM"],
+    ["tanks", "sac", t("Deux pompes règlent le niveau de quatre cuves, face à un PID.", "Two pumps hold the levels of four tanks, against a PID."), "SAC"],
+    ["conveyor", "dqn", t("Une caméra trie des pièces sur un convoyeur.", "A camera sorts parts on a conveyor."), "DQN"],
+    ["starteam", "example", t("Deux robots coopèrent pour ouvrir une porte.", "Two robots cooperate to open a door."), "MAPPO"],
+  ]],
+  [t("Un programme Python", "A Python program"), [
+    ["flappy", "example", t("Flappy Bird, installé avec pip.", "Flappy Bird, installed with pip."), "PPO"],
+    ["flappyteam", "example", t("Deux oiseaux volent en équipe.", "Two birds fly as a team."), "MAPPO"],
+    ["apex", "example", t("Une voiture de course sur un circuit différent à chaque départ.", "A racing car on a different track at every start."), "PPO"],
+  ]],
+];
+const guidePage = { tanks: "four-tanks", conveyor: "sort-parts" };
+// Pages of the SDK that are neither a guide nor a class.
+const pages = {
+  "": {
+    title: "SDK C++",
+    text: t(
+      "Ajoutez un agent qui apprend à votre simulation ou à votre machine, puis livrez-le dans votre programme sous la forme d’un seul fichier C.",
+      "Add an agent that learns to your simulation or your machine, then ship it in your program as a single C file.",
     ),
-    "intro",
-  );
-  Journey.list(main);
-  let folded;
-  for (const topic of topics) {
-    const open = path.includes(topic.id);
-    if (!open && !folded) {
-      Journey.next(main, "connect");
-      folded = node(main, "section", "", "topic lookup");
-      folded.id = "reference";
-      node(folded, "h2", t("Référence du SDK", "SDK reference"));
-      node(folded, "p", t("Ouvrez une partie quand vous en avez besoin.", "Open a part when you need it."), "intro");
-    }
-    const section = node(open ? main : folded, open ? "section" : "details", "", open ? "topic" : "entry");
-    section.id = topic.id;
-    const top = open ? section : node(section, "summary");
-    if (open) Journey.label(top, topic.id);
-    node(top, open ? "h2" : "h3", topic.title);
-    if (open) node(section, "p", topic.text, "intro");
-    else node(section, "p", topic.text);
-    for (const part of topic.parts) await part(section);
-    if (topic.id === "export") Journey.next(section, topic.id);
+    parts: [
+      (s) => {
+        const bar = node(s, "div", "", "actions");
+        const get = link(bar, t("Télécharger le SDK", "Download the SDK"), at("downloads", "&product=sdk"), "cta");
+        link(bar, t("Installer", "Install"), "#install", "outline");
+        link(bar, t("Référence de l’API", "API reference"), "#reference", "outline");
+        fetch("releases.json", { cache: "no-cache" })
+          .then((answer) => answer.json())
+          .then((data) => (get.textContent += " " + data.packages[0].version))
+          .catch(() => {});
+      },
+      (s) => {
+        const list = node(s, "dl", "", "facts");
+        for (const [name, value] of [
+          [t("Langage", "Language"), t("C++17, et Python pour les simulations", "C++17, and Python for simulations")],
+          [t("Bibliothèques à installer", "Libraries to install"), t("Aucune : ni PyTorch, ni CUDA", "None: no PyTorch, no CUDA")],
+          [t("Compilation", "Build"), t("GCC 11 ou Visual Studio 2022, avec CMake 3.21", "GCC 11 or Visual Studio 2022, with CMake 3.21")],
+          [t("Systèmes", "Systems"), t("Windows et Linux, en 64 et 32 bits", "Windows and Linux, 64 and 32 bits")],
+          [t("Algorithmes", "Algorithms"), "PPO, MAPPO, DQN, SAC"],
+        ]) {
+          const row = node(list, "div");
+          node(row, "dt", name);
+          node(row, "dd", value);
+        }
+      },
+      (s) => codeBlock(s, reference[0].sample[1], "main.cpp", french, { whole: true }),
+      say(
+        t(
+          "Votre programme garde sa boucle. Act donne l’action, Learn reçoit le résultat, et l’agent progresse à chaque épisode.",
+          "Your program keeps its loop. Act gives the action, Learn receives the result, and the agent improves with each episode.",
+        ),
+      ),
+      head(t("Trois façons de vous brancher", "Three ways to connect")),
+      (s) => {
+        const rows = node(s, "div", "", "doors");
+        for (const [href, name, text, kind] of [
+          ["#environment", "Environment", t("Votre simulation devient une bibliothèque C++. PPOStudio conduit l’entraînement, l’évaluation et l’affichage. C’est le choix conseillé.", "Your simulation becomes a C++ library. PPOStudio runs training, evaluation and display. This is the recommended choice."), "C++"],
+          ["#agent", "Agent", t("Votre programme garde sa boucle et appelle l’agent à chaque pas.", "Your program keeps its loop and calls the agent at each step."), "C++"],
+          ["#python", "make()", t("Votre simulation est un fichier Python au format Gymnasium.", "Your simulation is a Python file in the Gymnasium format."), "Python"],
+        ]) {
+          const a = link(rows, "", href);
+          node(a, "strong", name);
+          node(a, "span", text);
+          node(a, "small", kind);
+        }
+      },
+      head(t("Débuter en cinq étapes", "Get started in five steps")),
+      (s) => Journey.list(s),
+      head(t("Ce que contient l’archive", "What the archive holds")),
+      rows([
+        ["include/ppokit/", t("35 en-têtes publics. La référence de l’API décrit ceux que vous utiliserez.", "35 public headers. The API reference describes the ones you will use.")],
+        ["lib/", t("8 bibliothèques statiques et le paquet CMake.", "8 static libraries and the CMake package.")],
+        ["bin/", t("6 programmes, dont Studio, le Viewer et ppokit-run.", "6 programs, including Studio, the Viewer and ppokit-run.")],
+        ["share/", t("14 projets d’exemple avec leurs sources, et les licences.", "14 example projects with their sources, and the licences.")],
+      ]),
+      links([t("Voir le contenu en détail", "See the content in detail"), "#package"], [t("Lire la licence", "Read the licence"), "LICENSE.txt"]),
+    ],
+  },
+  reference: {
+    title: t("Référence de l’API", "API reference"),
+    text: t(
+      "Les classes et les fonctions publiques, avec leurs signatures relevées dans les en-têtes du SDK 2.5.2.",
+      "The public classes and functions, with their signatures taken from the headers of SDK 2.5.2.",
+    ),
+    parts: [
+      referenceIndex,
+      say(
+        t(
+          "Les autres en-têtes servent aux outils de PPOStudio. Vous en trouverez la liste dans le contenu du paquet.",
+          "The other headers serve the PPOStudio tools. Their list is in the content of the package.",
+        ),
+      ),
+      links([t("Contenu du paquet", "Content of the package"), "#package"], [t("Fichiers JSON du projet (en anglais)", "JSON files of the project"), at("manual", "&page=reference/project-files")]),
+    ],
+  },
+  tools: {
+    title: t("Outils du SDK", "SDK tools"),
+    text: t("Six programmes du dossier bin. Studio et la ligne de commande travaillent sur les mêmes fichiers.", "Six programs in the bin folder. Studio and the command line work on the same files."),
+    parts: [
+      (s) => {
+        for (const [name, text, command] of tools) {
+          node(s, "h3", name);
+          node(s, "p", text);
+          codeBlock(s, command, "Terminal", french);
+        }
+      },
+      head(t("Les commandes de ppokit-run", "The commands of ppokit-run")),
+      rows(commands),
+      links([t("Toutes les options (en anglais)", "Every option"), at("manual", "&page=reference/cli")], [t("Guide de Studio (en anglais)", "Guide to Studio"), at("manual", "&page=reference/studio")]),
+    ],
+  },
+  examples: {
+    title: t("Projets d’exemple", "Example projects"),
+    text: t("Ils se trouvent dans share/PPOStudio/examples, avec leurs sources. Copiez celui qui ressemble le plus à votre problème.", "They are in share/PPOStudio/examples, with their sources. Copy the one closest to your problem."),
+    parts: [
+      (s) => {
+        for (const [title, list] of samples) {
+          node(s, "h3", title);
+          const box = node(s, "div", "", "doors");
+          for (const [id, , text, algorithm] of list) {
+            const a = link(box, "", guidePage[id] ? at("manual", "&page=tutorials/" + guidePage[id]) : at("example", "&game=" + id));
+            node(a, "strong", id);
+            node(a, "span", text);
+            node(a, "small", algorithm);
+          }
+        }
+      },
+      say(t("Le quatorzième, pong, est déjà compilé : c’est la démo de l’éditeur.", "The fourteenth, pong, is already built: it is the demo of the editor.")),
+    ],
+  },
+  package: {
+    title: t("Contenu du paquet", "Content of the package"),
+    text: t("Un dossier à décompresser où vous voulez. Rien n’est installé dans votre système.", "A folder to extract where you like. Nothing is installed in your system."),
+    parts: [
+      raw(
+        "ppostudio",
+        "ppostudio/\n  bin/                  ppokit-studio, ppokit-run, ppokit-viewer, ppokit-new, ...\n  include/ppokit/       " +
+          t("35 en-têtes C++17", "35 C++17 headers") +
+          "\n  include/nlohmann/     " +
+          t("JSON, licence MIT", "JSON, MIT licence") +
+          "\n  lib/                  " +
+          t("8 bibliothèques statiques", "8 static libraries") +
+          "\n  lib/cmake/PPOStudio/  find_package(PPOStudio CONFIG REQUIRED)\n  share/PPOStudio/      " +
+          t("14 exemples", "14 examples") +
+          "\n  share/doc/PPOStudio/  " +
+          t("licence et code tiers", "licence and third-party code"),
+      ),
+      head(t("Les en-têtes que vous utiliserez", "The headers you will use")),
+      rows([
+        ["host/agent.hpp", t("La classe Agent, pour garder votre boucle.", "The Agent class, to keep your loop.")],
+        ["environment/sdk.hpp", t("Votre simulation sous forme de bibliothèque.", "Your simulation as a library.")],
+        ["runtime/step_end.hpp", t("Le résultat d’un pas.", "The result of a step.")],
+        ["view/sdk.hpp · view/frames.hpp", t("L’affichage dans le Viewer.", "The display in the Viewer.")],
+        ["component/sdk.hpp", t("Vos propres blocs de réseau.", "Your own network blocks.")],
+        ["network/network_library.hpp", t("Une IA entraînée, utilisée depuis C++.", "A trained AI, used from C++.")],
+      ]),
+      head(t("Les interfaces C", "The C interfaces")),
+      say(
+        t(
+          "Les bibliothèques se parlent par des fonctions C. Vous pouvez donc écrire une simulation dans un autre langage, à condition qu’il puisse exporter ces fonctions.",
+          "The libraries talk through C functions. You can therefore write a simulation in another language, as long as it can export these functions.",
+        ),
+      ),
+      rows([
+        ["environment/environment_abi.h", t("Une simulation.", "A simulation.")],
+        ["network/network_abi.h", t("Un moteur de réseau.", "A network engine.")],
+        ["component/abi.h", t("Un bloc de réseau.", "A network block.")],
+        ["view/view_abi.h", t("Une vue.", "A view.")],
+        ["abi/step_end.h · abi/task_contract.h", t("Les types communs.", "The shared types.")],
+      ]),
+      head(t("Les en-têtes des outils", "The headers of the tools")),
+      rows([
+        ["schema/ · eval/", t("La lecture de task.json, de project.json et des évaluations.", "The reading of task.json, project.json and the evaluations.")],
+        ["artifacts/", t("Les fichiers enregistrés : identité, écriture sûre, empreintes SHA-256.", "The saved files: identity, safe writing, SHA-256 fingerprints.")],
+        ["runtime/curriculum.hpp · promotion_window.hpp", t("Les niveaux de difficulté.", "The difficulty levels.")],
+        ["live/ · view/replay.hpp", t("Les images en direct et les rediffusions.", "The live frames and the replays.")],
+      ]),
+      links([t("Bibliothèques et fonctions CMake", "CMake libraries and functions"), "#ref/cmake"], [t("Liste complète (en anglais)", "Complete list"), at("manual", "&page=reference/cpp-api")]),
+    ],
+  },
+};
+const topic = (id) => topics.find((one) => one.id === id);
+const short = {
+  start: t("Première IA", "First AI"),
+  install: t("Installation", "Installation"),
+  choose: t("Choisir son intégration", "Choose your integration"),
+  connect: t("Brancher votre simulation", "Connect your simulation"),
+  task: t("Observations, actions, récompenses", "Observations, actions, rewards"),
+  environment: t("Classe Environment", "Environment class"),
+  agent: t("Classe Agent", "Agent class"),
+  first: t("Exemple complet avec Agent", "Complete example with Agent"),
+  python: t("Simulation Python", "Python simulation"),
+  team: t("Équipe d’agents", "Team of agents"),
+  view: t("Affichage", "Display"),
+  export: t("Export en C", "C export"),
+  errors: t("Erreurs", "Errors"),
+  autonomous: t("Configuration et compatibilité", "Requirements and compatibility"),
+  architecture: "Architecture",
+  tools: t("Outils", "Tools"),
+  examples: t("Exemples", "Examples"),
+  package: t("Contenu du paquet", "Content of the package"),
+  reference: t("Toute l’API", "The whole API"),
+  "": t("Présentation", "Overview"),
+};
+// The menu of the SDK, drawn by documentation.js; its order is also that of the pages.
+const sdkMenu = [
+  [t("Démarrer", "Get started"), ["", "install", "start", "choose"]],
+  ["Guides", ["connect", "task", "environment", "agent", "first", "python", "team", "view", "export", "errors"]],
+  [t("Référence de l’API", "API reference"), ["reference", ...reference.map(refPage)]],
+  [t("Ressources", "Resources"), ["tools", "examples", "package", "autonomous", "architecture"]],
+].map(([title, ids]) => [
+  title,
+  ids.map((id) => [id, short[id] ?? reference.find((one) => refPage(one) === id).name, id ? "#" + id : at("api")]),
+]);
+const order = sdkMenu.flatMap(([, list]) => list);
+// Titles inside a page that other pages link to.
+const inside = { where: "export", rights: "export" };
+// The page that holds what the address asks for.
+function sdkView() {
+  const asked = decodeURIComponent(location.hash.slice(1));
+  if (asked.startsWith("ref/")) {
+    const id = asked.split("/").slice(0, 2).join("/");
+    if (order.some(([one]) => one === id)) return id;
   }
-  main.dataset.state = "ready";
-  show();
+  const id = inside[asked] || asked;
+  return order.some(([one]) => one === id) ? id : "";
 }
-// A link to a folded part, or to a title inside it, opens it.
-function show() {
-  const goal = location.hash && document.getElementById(location.hash.slice(1));
-  if (!goal) return;
-  const part = goal.closest("details");
-  if (part) part.open = true;
-  goal.scrollIntoView();
+let shown;
+async function draw() {
+  const id = sdkView();
+  const main = document.querySelector("main");
+  if (id !== shown) {
+    shown = id;
+    delete main.dataset.state;
+    const section = document.createElement("section");
+    section.className = "sdk";
+    if (id) section.id = id;
+    const entry = id.startsWith("ref/") && reference.find((one) => refPage(one) === id);
+    const view = entry || pages[id] || topic(id);
+    Journey.label(section, id);
+    if (entry) node(section, "small", t("Référence de l’API", "API reference"), "stage");
+    node(section, "h1", entry ? entry.name : view.title);
+    node(section, "p", view.text, "intro");
+    for (const one of reference)
+      if (one.guide && one.guide[0] === id)
+        link(node(section, "p", "", "either"), t("Référence : ", "Reference: ") + one.name, "#" + refPage(one));
+    if (entry) referencePage(section, entry);
+    else for (const part of view.parts) await part(section);
+    // The reader left for another page while this one was being prepared.
+    if (shown !== id) return;
+    if (id && Journey.steps.some(([key]) => key === id)) Journey.next(section, id);
+    else {
+      const after = order[order.findIndex(([one]) => one === id) + 1];
+      if (after && id) {
+        const a = link(section, "", after[2], "onward");
+        node(a, "small", t("Page suivante", "Next page"));
+        node(a, "strong", after[1]);
+      }
+    }
+    main.replaceChildren(section);
+if (id)
+      describe((entry ? entry.name : view.title) + " · SDK PPOStudio", view.text);
+    else describe();
+    main.dataset.state = "ready";
+  }
+  const goal = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (goal && goal.id !== id) goal.scrollIntoView();
+  else scrollTo(0, 0);
 }
-addEventListener("hashchange", show);
+addEventListener("hashchange", draw);
 draw();
