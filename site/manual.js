@@ -136,33 +136,70 @@ function resolve(href, page) {
     : path;
 }
 function contents() {
-  describe();
-  node(main, "small", t("Documentation", "Documentation"));
-  node(main, "h1", t("Guides complets", "Complete guides"));
-  node(
-    main,
-    "p",
-    t(
-      "Tout est expliqué ici, ligne par ligne. Ces pages sont en anglais, sauf « Quel algorithme choisir ? » et les quatre cuves. Pour commencer en français, suivez les tutoriels guidés.",
-      "Everything is explained here, line by line. For a first try, follow the guided tutorials.",
-    ),
-    "intro",
-  );
-  const actions = node(main, "div", "", "actions");
-  link(
-    actions,
-    t("Tutoriels guidés", "Guided tutorials"),
-    "learn.html?lang=" + lang + "#tutorials",
-    "cta",
-  );
+  const help = new URLSearchParams(location.search).get("section") === "help";
+  const heading = help ? t("Dépannage", "Troubleshooting") : t("Manuel technique", "Technical manual");
+  const intro = help
+    ? t("Choisissez le symptôme observé pour retrouver les vérifications à effectuer.",
+        "Choose the symptom you observed to find the checks to run.")
+    : t("Retrouvez un chapitre par son titre, son sujet ou son nom de fichier. La langue indiquée est celle du chapitre.",
+        "Find a chapter by title, topic or filename. Each entry shows the language of the chapter.");
+  if (help) describe(heading + " · PPOStudio", intro, "section=help");
+  else describe();
+  node(main, "h1", heading);
+  node(main, "p", intro, "intro");
+  const field = node(main, "div", "", "doc-search");
+  const caption = node(field, "label", t("Rechercher un chapitre", "Find a chapter"));
+  caption.htmlFor = "find-chapter";
+  const search = node(field, "input");
+  search.id = caption.htmlFor;
+  search.type = "search";
+  search.placeholder = help ? t("Score, vitesse, erreur…", "Score, speed, error…") : "Pong, CMake, MAPPO…";
+  const status = node(field, "p", "", "doc-count");
+  status.setAttribute("role", "status");
+  const symptoms = [
+    ["troubleshooting", t("Une commande ou la compilation échoue", "A command or build fails")],
+    ["why-not-learning", t("Le score ne progresse pas", "The score is not improving")],
+    ["training-stability", t("Le score chute pendant l’entraînement", "The score drops during training")],
+    ["performance", t("La simulation ou l’entraînement est trop lent", "Simulation or training is too slow")],
+  ];
   const shelves = node(main, "div", "", "shelves");
-  for (const [folder, title, list] of sections) {
+  const entries = help ? [["guides", t("Symptômes", "Symptoms"), symptoms]] : sections;
+  const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const aliases = {
+    "first-agent": "pong",
+    quickstart: "pong",
+    troubleshooting: "error erreur",
+    performance: "vitesse speed",
+    "your-own-loop": "sdk c++",
+    "python-games": "gymnasium",
+  };
+  const chapters = [];
+  for (const [folder, title, list] of entries) {
     const part = node(shelves, "div");
     node(part, "h2", title);
     const grid = node(part, "div", "", "shelf");
-    for (const [page, label] of list)
-      link(grid, label, at(folder + "/" + page));
+    for (const [file, title] of list) {
+      const id = folder + "/" + file;
+      const anchor = link(grid, title, at(id));
+      const locale = lang === "fr" && translated.includes(id) ? "FR" : "EN";
+      node(anchor, "span", locale);
+      chapters.push([anchor, normalize([title, id, aliases[file] || ""].join(" "))]);
+    }
   }
+  function filter() {
+    const words = normalize(search.value).trim().split(/\s+/);
+    let count = 0;
+    for (const [anchor, terms] of chapters) {
+      anchor.hidden = !words.every((word) => terms.includes(word));
+      if (!anchor.hidden) count++;
+    }
+    for (const part of shelves.children) part.hidden = !part.querySelector("a:not([hidden])");
+    status.textContent = count
+      ? count + " " + (count === 1 ? t("chapitre", "chapter") : t("chapitres", "chapters"))
+      : t("Aucun chapitre trouvé. Essayez un autre terme.", "No chapters found. Try another term.");
+  }
+  search.addEventListener("input", filter);
+  filter();
 }
 async function read(page) {
   const label = pages.find(([id]) => id === page)[1];

@@ -2,7 +2,6 @@
 // The examples: a wall of films, then one page for each (example.html#starbot).
 const french = lang === "fr";
 const root = document.querySelector("main");
-const order = Object.keys(examples);
 const game = (id) => at("example", "&game=" + id);
 // These two have a complete guide instead of a page of this one.
 const guided = {
@@ -27,78 +26,157 @@ const guided = {
     guide: "four-tanks",
   },
 };
+// Display order for the catalogue and the next example link.
+const tasks = {
+  pong: t("Renvoyer la balle avec une raquette.", "Return the ball with a paddle."),
+  booster: t(
+    "Freiner et stabiliser un étage de fusée entre les bras de la tour.",
+    "Slow a rocket booster and bring it to a stop between the tower arms.",
+  ),
+  walker: t(
+    "Coordonner les six moteurs d’un robot bipède.",
+    "Coordinate the six motors of a two-legged robot.",
+  ),
+  apex: t(
+    "Piloter sur un circuit différent à chaque départ.",
+    "Drive on a different track at every start.",
+  ),
+  copilot: t(
+    "Coordonner une patrouille de plusieurs avions.",
+    "Coordinate a formation of aircraft.",
+  ),
+  pilot: t(
+    "Suivre les consignes de vol du copilote.",
+    "Follow the copilot’s flight commands.",
+  ),
+  flight: t(
+    "Poser un T-6 et l’arrêter sur la piste.",
+    "Land a T-6 and bring it to a stop on the runway.",
+  ),
+  starteam: t(
+    "Maintenir une porte ouverte pour le second robot.",
+    "Hold a door open for the second robot.",
+  ),
+  starbot: t(
+    "Franchir une porte pour atteindre une étoile.",
+    "Go through a door to reach a star.",
+  ),
+  catch: t(
+    "Déplacer un panier pour intercepter des balles.",
+    "Move a basket to catch falling balls.",
+  ),
+  cart: t("Arrêter un wagonnet sur un repère.", "Stop a cart on a mark."),
+  flappy: t("Voler entre les tuyaux.", "Fly between the pipes."),
+  flappyteam: t(
+    "Faire franchir les mêmes obstacles à deux oiseaux.",
+    "Guide two birds through the same obstacles.",
+  ),
+  storm: t(
+    "Mémoriser le chemin après un bref éclair.",
+    "Remember the route after a brief flash of lightning.",
+  ),
+  lander: t(
+    "Se poser avec une réserve de carburant limitée.",
+    "Land with a limited fuel supply.",
+  ),
+};
+const order = Object.keys(tasks);
+
+function breadcrumbs(name) {
+  const trail = node(root, "nav", "", "example-path");
+  trail.setAttribute("aria-label", t("Fil d’Ariane", "Breadcrumb"));
+  link(trail, t("Accueil", "Home"), at("index"));
+  const label = t("Exemples", "Examples");
+  if (name) link(trail, label, at("example"));
+  node(trail, "span", name || label).setAttribute("aria-current", "page");
+}
+
 function wall() {
   describe();
-  node(root, "small", t("Exemples", "Examples"));
-  node(root, "h1", t("Apprenez par l’exemple", "Learn by example"));
-  node(
-    root,
-    "p",
-    t(
-      "Chaque film montre une IA déjà entraînée. Ouvrez un exemple pour voir comment elle a appris, avec son réseau dessiné dans Studio et le code expliqué étape par étape.",
-      "Each film shows a trained AI. Open an example to see how it learned, with its network drawn in Studio and the code explained step by step.",
-    ),
-    "intro",
+  breadcrumbs();
+  const header = node(root, "div", "", "example-header");
+  node(header, "h1", t("Exemples et modèles", "Examples and models"));
+  const search = node(header, "input");
+  search.type = "search";
+  search.placeholder = t(
+    "Nom, tâche ou algorithme",
+    "Name, task or algorithm",
   );
-  for (const [title, text, ids] of [
+  search.setAttribute(
+    "aria-label",
+    t("Rechercher un exemple", "Search examples"),
+  );
+  const filters = node(root, "div", "", "example-filters");
+  filters.setAttribute("role", "group");
+  filters.setAttribute("aria-label", t("Filtrer les exemples", "Filter examples"));
+  const list = node(root, "div", "", "wall");
+  const empty = node(root, "p", "", "example-empty");
+  empty.setAttribute("role", "status");
+  const normalise = (s) =>
+    s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  const entries = [...order, ...Object.keys(guided)].map((id) => {
+    const { name, tech, film, lead, guide } = examples[id] ?? guided[id];
+    const card = link(
+      list,
+      "",
+      guide ? at("manual", "&page=tutorials/" + guide) : game(id),
+    );
+    const preview = moving(card, film, name);
+    preview.setAttribute("aria-hidden", "true");
+    onScreen.observe(preview);
+    const caption = node(card, "div");
+    node(caption, "strong", name);
+    node(caption, "p", tasks[id] ?? lead);
+    node(card, "small", tech);
+    const text = normalise([name, tasks[id] ?? lead, tech].join(" "));
+    return { id, card, text, tech };
+  });
+  const choices = [
+    [t("Tous", "All"), () => true],
+    [t("Sans code", "No code"), ({ id }) => id === "pong"],
+    ["C++", ({ tech }) => tech.includes("C++")],
+    ["Python", ({ tech }) => tech.includes("Python")],
+    ["Multi-agent", ({ tech }) => tech.includes("MAPPO")],
     [
-      t("Pour commencer", "To start"),
-      t(
-        "Trois projets très courts, pour comprendre le principe.",
-        "Three very short projects, to get the idea.",
-      ),
-      ["pong", "catch", "cart"],
+      t("Vol spatial et aviation", "Spaceflight and aviation"),
+      ({ id }) => ["booster", "pilot", "copilot", "flight", "lander"].includes(id),
     ],
-    [
-      t("Créer son projet", "Make your own project"),
-      t(
-        "Des petits projets complets, à copier puis à modifier.",
-        "Small complete projects, to copy and then change.",
-      ),
-      ["booster", "storm", "lander", "starbot", "starteam", "walker"],
-    ],
-    [
-      t("Brancher un jeu Python", "Plug in a Python game"),
-      t(
-        "Des jeux qui existent déjà, branchés sans C++.",
-        "Games that already exist, plugged in without C++.",
-      ),
-      ["apex", "flappy", "flappyteam"],
-    ],
-    [
-      t("Dans l’industrie", "In industry"),
-      t(
-        "Deux machines simulées, chacune avec son tutoriel complet.",
-        "Two simulated machines, each with its complete tutorial.",
-      ),
-      ["conveyor", "tanks"],
-    ],
-    [
-      t("Démos avancées", "Advanced demos"),
-      t(
-        "Des projets plus grands, pour voir jusqu’où va la même méthode.",
-        "Larger projects, to see how far the same method goes.",
-      ),
-      ["pilot", "copilot", "flight"],
-    ],
-  ]) {
-    const section = node(root, "section", "", "topic shelf");
-    node(section, "h2", title);
-    node(section, "p", text, "intro");
-    const grid = node(section, "div", "", "wall");
-    for (const id of ids) {
-      const { name, tech, film, lead, guide } = examples[id] ?? guided[id];
-      const card = link(
-        grid,
-        "",
-        guide ? at("manual", "&page=tutorials/" + guide) : game(id),
-      );
-      onScreen.observe(moving(card, film, name));
-      node(card, "small", tech);
-      node(card, "strong", name);
-      node(card, "span", lead);
+  ];
+  let selected = 0;
+  function refresh() {
+    const words = normalise(search.value.trim()).split(/\s+/);
+    const matches = choices[selected][1];
+    let count = 0;
+    for (const entry of entries) {
+      entry.card.hidden =
+        !matches(entry) || !words.every((word) => entry.text.includes(word));
+      if (!entry.card.hidden) count++;
     }
+    empty.textContent = count
+      ? ""
+      : t(
+          "Aucun exemple pour cette recherche. Essayez un autre filtre.",
+          "No examples match your search. Try another filter.",
+        );
   }
+  choices.forEach(([label], index) => {
+    const button = node(filters, "button", label);
+    button.setAttribute("aria-pressed", index === selected);
+    button.onclick = () => {
+      filters.children[selected].setAttribute("aria-pressed", "false");
+      selected = index;
+      button.setAttribute("aria-pressed", "true");
+      refresh();
+    };
+  });
+  search.oninput = refresh;
+  refresh();
+  link(
+    root,
+    t("Durées d’entraînement et d’inférence", "Training and inference times"),
+    at("models", "#timings"),
+    "example-link",
+  );
 }
 // What each block is for, in plain words.
 const roles = {
@@ -458,77 +536,79 @@ async function page(id) {
   const it = examples[id];
   describe(it.name + " · " + it.tech + " · PPOStudio", it.lead, "game=" + id);
   const files = await kitFiles(id, it.advanced ? "advanced/" : "examples/");
+  if (activeGame !== id) return;
   root.replaceChildren();
-  link(
-    root,
-    t("← Tous les exemples", "← All the examples"),
-    at("example"),
-    "all",
-  );
-  node(root, "small", it.tech);
+  breadcrumbs(it.name);
   node(root, "h1", it.name);
-  node(root, "p", it.lead, "intro");
-  const box = node(root, "div", "", "film stage");
-  const video = moving(box, it.film, it.name);
+  node(root, "p", tasks[id], "intro");
+  node(root, "small", it.tech);
+  const overview = node(root, "div", "", "example-overview");
+  const media = node(overview, "div", "", "example-media");
+  const video = moving(node(media, "div", "", "film stage"), it.film, it.name);
   video.controls = true;
   onScreen.observe(video);
-  const trio = node(root, "div", "", "trio");
-  for (const [title, text] of [
-    [t("Elle voit", "It sees"), it.sees],
-    [t("Elle agit", "It acts"), it.does],
-    [t("Elle gagne", "It earns"), it.earns],
-  ]) {
-    const card = node(trio, "div");
-    node(card, "h2", title);
-    node(card, "p", text);
-  }
-  const brain = node(root, "div", "", "brain");
-  brain.setAttribute("role", "img");
-  brain.setAttribute(
-    "aria-label",
-    t("Le réseau : ", "The network: ") + it.net.join(" → "),
+  link(
+    media,
+    t("Lire la vidéo", "Watch video"),
+    it.film + ".mp4",
+    "example-link",
   );
-  it.net.forEach((text, i) => {
-    const cell = node(brain, "div");
-    node(
-      cell,
-      "small",
-      [
-        t("Entrées", "Inputs"),
-        t("Réseau", "Network"),
-        t("Décision", "Decision"),
-      ][i],
-    );
-    node(cell, "span", text);
-  });
-
-  if (id === "storm") playStorm();
-  if (it.live)
+  if (it.live || it.demo)
     link(
-      node(root, "div", "", "actions"),
-      t("Pilotez-le dans votre navigateur", "Fly it in your browser"),
-      at(it.live),
-      "cta",
+      media,
+      t("Voir la simulation", "View simulation"),
+      at(it.live || it.demo),
+      "example-link",
     );
-  drawing(id, it);
-  const learns = node(root, "section", "", "topic");
-  learns.id = "curve";
-  node(learns, "h2", t("Regardez-la apprendre", "Watch it learn"));
-  node(
-    learns,
-    "p",
-    it.advanced
-      ? t(
-          "Les exercices réussis au fil de l’entraînement, du plus facile au plus dur.",
-          "The exercises passed during the training, from the easiest to the hardest.",
-        )
-      : t(
-          "Son score au fil de l’entraînement, du premier essai à l’IA du film.",
-          "Its score during the training, from the first try to the AI of the film.",
-        ),
-    "intro",
+  else if (id === "pong")
+    link(media, t("Lancer la démo sans code", "Start the no-code demo"), at("start", "#open"), "example-link");
+  else if (id === "storm")
+    link(media, t("Essayer la simulation", "Try the simulation"), game(id) + "#play", "example-link");
+  else
+    link(
+      media,
+      t("Parcourir les fichiers", "Browse project files"),
+      at("learn", "#example/" + id),
+      "example-link",
+    );
+
+  const details = node(overview, "div", "", "example-specs");
+  for (const [title, text] of [
+    ["Observations", it.sees],
+    ["Actions", it.does],
+    [t("Récompense", "Reward"), it.earns],
+    [t("Réseau", "Network"), it.net.join(" → ")],
+  ]) {
+    node(details, "h2", title);
+    node(details, "p", text);
+  }
+  link(
+    details,
+    t("Construire le réseau", "Build the network"),
+    game(id) + "#build",
+    "example-link",
   );
-  trainingCurve(learns, id);
+  if (!it.advanced)
+    link(
+      details,
+      t("Examiner le modèle", "Inspect the model"),
+      at("models", "#" + id),
+      "example-link",
+    );
+
+  const learns = node(overview, "section", "", "example-curve");
+  learns.id = "curve";
+  node(learns, "h2", t("Courbe d’entraînement", "Training curve"));
+  await trainingCurve(learns, id);
+  if (!overview.isConnected) return;
+  if (!learns.querySelector(".training"))
+    node(
+      learns,
+      "p",
+      t("Courbe indisponible.", "Training curve unavailable."),
+    );
+  if (id === "storm") playStorm();
+  drawing(id, it);
   const code = node(root, "section", "", "topic");
   node(code, "h2", t("Le code, étape par étape", "The code, step by step"));
   if (it.advanced)
@@ -611,20 +691,27 @@ async function page(id) {
   node(more, "small", t("Exemple suivant", "Next example"));
   node(more, "strong", examples[next].name);
 }
+let activeGame;
 async function show() {
-  root.dataset.state = "";
-  root.replaceChildren();
   // example.html?game=pong#build, or the older example.html#pong/build
   let [id, part] = location.hash.slice(1).split("/");
   if (!Object.hasOwn(examples, id))
     [id, part] = [new URLSearchParams(location.search).get("game"), id];
   if (Object.hasOwn(guided, id))
     return location.replace(at("manual", "&page=tutorials/" + guided[id].guide));
-  if (Object.hasOwn(examples, id)) await page(id);
-  else wall();
-  if (part === "build") document.querySelector("#build")?.scrollIntoView();
+  if (id !== activeGame || root.dataset.state !== "ready") {
+    activeGame = id;
+    root.dataset.state = "";
+    onScreen.disconnect();
+    root.replaceChildren();
+    if (Object.hasOwn(examples, id)) await page(id);
+    else wall();
+    if (id !== activeGame) return;
+    root.dataset.state = "ready";
+  }
+  const target = document.getElementById(part);
+  if (target && root.contains(target)) target.scrollIntoView();
   else scrollTo(0, 0);
-  root.dataset.state = "ready";
 }
 addEventListener("hashchange", show);
 show();

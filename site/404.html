@@ -7,8 +7,9 @@
     <title>Page not found · PPOStudio</title>
     <!-- GitHub Pages shows this file at any address: its links start from the root of the site. -->
     <base href="/ppostudio-production/" />
+    <script src="fresh.js"></script>
     <script>
-      if (navigator.language.startsWith("fr"))
+      if ((new URLSearchParams(location.search).get("lang") || navigator.language).startsWith("fr"))
         document.documentElement.lang = "fr";
     </script>
     <link rel="icon" href="mark.svg" />

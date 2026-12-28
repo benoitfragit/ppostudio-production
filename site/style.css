@@ -131,58 +131,135 @@ small {
   align-items: center;
 }
 
-/* The opening */
+/* Opening film and project shortcuts */
+.hero {
+  --ink: white;
+  --accent: var(--orange);
+  --muted: #d3d4d7;
+  --line: #ffffff38;
+  --soft: #22242a;
+  --soft-2: #494a50;
+  --panel: var(--night);
+  color: white;
+  background: var(--night);
+}
 .hero .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.2fr);
-  gap: clamp(36px, 4vw, 56px);
-  align-items: end;
-  padding: clamp(36px, 4.5vw, 64px) 0 clamp(44px, 5vw, 72px);
+  align-items: center;
+  grid-template-columns: 41% minmax(0, 1fr);
+  gap: 30px 4%;
+  padding: clamp(36px, 4vw, 60px) 0 24px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.eyebrow::before {
+  content: "";
+  background: var(--orange);
+  height: 2px;
+  width: 26px;
+}
+.hero h1 {
+  margin: 24px 0 20px;
+  font-size: clamp(40px, 4.7vw, 64px);
+  letter-spacing: -.055em;
+  font-weight: 700;
 }
 .intro > p {
-  max-width: 480px;
-  margin-top: 24px;
-  font-size: 19px;
-}
-.big {
-  min-height: 56px;
-  padding: 12px 25px;
-  font-size: 17px;
-}
-.big svg {
-  width: 21px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  max-width: 448px;
+  font-size: 18px;
 }
 .hero .actions {
-  gap: 12px;
+  gap: 10px 18px;
+}
+.hero .actions .big {
+  font-size: 15px;
+  padding: 12px 16px;
+  min-height: 48px;
+}
+.hero .button {
+  color: var(--night);
+}
+.hero .button:hover {
+  background: #ff976f;
+}
+.hero .actions .outline {
+  border-color: #ffffff55;
+}
+.big svg {
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .release {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 20px;
-  min-height: 44px;
-  margin-top: 10px;
+  gap: 0 16px;
   align-items: center;
+  margin-top: 16px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
 }
 .release a {
-  padding: 10px 0;
-  color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--edge);
   text-underline-offset: 4px;
+  padding: 6px 0;
 }
 .release a:hover {
   color: var(--accent);
 }
-/* The film keeps its place while the script loads. */
-#featured {
-  min-height: calc((min(1200px, 100vw - 48px) - 64px) * 0.528 * 0.5625 + 139px);
+#featured .deck {
+  border: none;
+  border-radius: 6px;
+}
+#featured .deckhead {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  height: auto;
+  padding: 5px 10px;
+  gap: 12px;
+  background: #101114df;
+  border-radius: 3px;
+  font-size: 14px;
+  pointer-events: none;
+}
+#featured .transport {
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+}
+#featured .legend {
+  line-height: 1.4;
+  min-height: 3.6em;
+}
+#featured .sides span + span {
+  color: var(--night);
+}
+.trail {
+  padding: 26px 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.trail a {
+  margin-right: 10px;
+}
+.trail span {
+  margin-left: 10px;
+}
+.trail a:hover {
+  text-decoration: underline;
+}
+[data-view] > .block:first-child {
+  padding-top: 36px;
 }
 .deck {
   position: relative;
@@ -316,59 +393,119 @@ small {
   color: var(--paper);
 }
 
-/* The three steps */
-.flow {
+/* Shortcuts to selected recordings, in addition to the complete playlist. */
+.recordings {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border: solid var(--line);
-  border-width: 1px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
-.flow div {
-  padding: 24px 28px 28px 0;
-}
-.flow div + div {
-  padding-left: 28px;
-  border-left: 1px solid var(--line);
-}
-.flow h2 {
-  font-size: 19px;
-  letter-spacing: -0.01em;
-}
-.flow p {
-  margin-top: 5px;
-  font-size: 16px;
-}
-
-/* The editor */
-.tabrow {
+.recordings button {
   display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 22px;
-  margin-bottom: 26px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0 0;
+  text-align: left;
+  border-top: 2px solid var(--line);
+}
+.recordings button[aria-pressed=true],
+.recordings button:hover {
+  border-color: var(--orange);
+}
+.recordings img {
+  width: 85px;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.recordings small {
+  display: block;
+  font: 12px var(--mono);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+@media (max-width: 850px) {
+  .recordings { gap: 12px; }
+  .recordings button {
+    display: block;
+    font-size: 15px;
+    padding-top: 10px;
+  }
+  .recordings small { display: none; }
+  .recordings img { width: 100%; margin-bottom: 6px; }
+}
+/* Studio preview */
+#studio {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 7%;
+  align-items: center;
+  padding: clamp(44px, 6vw, 88px) 0;
 }
 .tabs {
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  display: grid;
+  margin-top: 24px;
 }
 .tabs button {
-  min-height: 44px;
-  padding: 0 15px;
-  border-radius: 2px;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 500;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  min-height: 48px;
+  font-weight: 600;
 }
-.tabs button:hover {
-  color: var(--ink);
+.tabs button::before {
+  content: "+";
+  color: var(--accent);
+  display: inline-block;
+  width: 26px;
 }
+.tabs button[aria-pressed="true"]::before {
+  content: "−";
+}
+.tabs button:hover,
 .tabs button[aria-pressed="true"] {
-  background: var(--soft-2);
-  color: var(--ink);
+  color: var(--accent);
+}
+#studio .more {
+  display: inline-block;
+  margin-top: 10px;
+}
+.routes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid var(--line);
+}
+.routes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.routes a:hover {
+  color: var(--accent);
+}
+.routes a::after {
+  content: "→";
+  color: var(--accent);
+}
+.algorithms {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.algorithms button {
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+.algorithms button[aria-pressed="true"],
+.algorithms button:hover {
+  color: var(--accent);
+  border-color: currentColor;
 }
 .shot {
   position: relative;
@@ -774,15 +911,6 @@ em {
   user-select: all;
   overflow-wrap: anywhere;
 }
-.company {
-  max-width: 780px;
-  margin-top: 24px;
-}
-.company b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 /* Questions and versions */
 .ask,
 #versions {
@@ -962,43 +1090,41 @@ dialog .close,
     border-top: 1px solid var(--line);
   }
 }
-/* On a phone, the film comes right after the title. */
 @media (max-width: 850px) {
-  .hero .wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 34px 0 40px;
-  }
-  .intro {
-    display: contents;
-  }
-  .intro > * {
-    order: 2;
-  }
-  .intro > h1 {
-    order: 0;
-    margin-bottom: 26px;
-  }
-  #featured {
-    order: 1;
-    min-height: calc((100vw - 36px) * 0.5625 + 139px);
-    margin-bottom: 14px;
-  }
-  .flow,
-  .split,
-  .ask,
-  #versions {
+  .hero .wrap, #studio, .routes, .split, .ask, #versions {
     grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
   }
-  .flow div,
-  .flow div + div {
-    padding: 18px 0;
+  .hero .wrap {
+    padding: 36px 0 22px;
   }
-  .flow div + div {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .eyebrow {
+    font-size: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 9.6vw, 52px);
+    margin: 20px 0 14px;
+  }
+  .hero .actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .hero .actions .big {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .routes {
+    gap: 0;
+  }
+  .routes a {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tabs button {
+    font-size: 15px;
   }
 }
 @media (max-width: 760px) {
@@ -1031,15 +1157,6 @@ dialog .close,
   .score .line {
     grid-area: auto/1/auto/3;
   }
-  .tabs {
-    width: 100%;
-  }
-  .tabs button {
-    flex: auto;
-    min-height: 44px;
-    padding: 0 4px;
-    font-size: 14px;
-  }
   .loads div,
   .loads div + div {
     padding: 18px 12px 18px 0;
@@ -1059,9 +1176,7 @@ dialog .close,
     font-size: 14px;
     white-space: nowrap;
   }
-  .hero .actions .big {
-    width: 100%;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   html {

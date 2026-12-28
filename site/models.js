@@ -86,21 +86,22 @@ const weight = (bytes) =>
   decimal(bytes / 1000, bytes < 10000 ? 1 : 0) + t("\u00a0Ko", "\u00a0kB");
 
 function gallery(data, speed) {
-  node(
-    root,
-    "small",
-    t("IA entraînées, parties de zéro", "Trained AIs, from scratch"),
-  );
-  node(root, "h1", t("Regardez-les apprendre", "Watch them learn"));
+  link(root, t("← Tous les exemples", "← All examples"), at("example"), "model-back");
+  node(root, "h1", t("Modèles entraînés", "Trained models"));
   node(
     root,
     "p",
     t(
-      "Choisissez un exemple, puis un moment de sa courbe : la vidéo montre ce que l’IA savait faire à cet instant.",
-      "Pick an example, then a moment on its curve: the film shows what the AI could do at that point.",
+      "Choisissez un modèle, puis un point de sa courbe pour revoir le comportement de l’agent à cette étape.",
+      "Select a model and a point on its learning curve to replay the agent’s behaviour at that stage.",
     ),
     "intro",
   );
+  const sections = node(root, "nav", "", "model-links");
+  sections.setAttribute("aria-label", t("Sur cette page", "On this page"));
+  link(sections, t("Performances CPU", "CPU performance"), "#timings");
+  link(sections, t("Tester un agent exporté", "Test an exported agent"), "#export");
+  link(sections, "Hosted Trainer", "#hosted");
   const choice = node(root, "div", "", "games");
   const card = node(root, "div", "", "model");
   card.setAttribute("aria-live", "polite");
@@ -146,7 +147,7 @@ function gallery(data, speed) {
     pick(it.marks.length - 1);
     link(
       facts,
-      t("Voir comment elle est faite", "See how it is made"),
+      t("Consulter la fiche technique", "View project details"),
       at("example", "&game=" + id),
     );
     const list = node(card, "dl");
@@ -169,6 +170,7 @@ function gallery(data, speed) {
     b.value = id;
     b.onclick = () => {
       history.replaceState(null, "", "#" + id);
+      window.dispatchEvent(new Event("modelchange"));
       open(id);
     };
   }
@@ -458,7 +460,7 @@ async function training() {
 
   const editor = section(
     "editor",
-    t("Son cerveau se dessine à la souris", "Draw its brain with the mouse"),
+    t("Construire le réseau dans le Studio", "Build the network in Studio"),
     t(
       "Ajoutez des blocs, reliez-les, lancez l’entraînement. L’éditeur vous dit ce qui manque.",
       "Add blocks, wire them, start the training. The editor tells you what is missing.",

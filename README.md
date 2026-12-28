@@ -15,7 +15,7 @@ The same robot, before its training and after a few minutes on a PC. Nobody show
 - [Download for Windows or Linux](https://benoitfragit.github.io/ppostudio-production/downloads.html)
 - [Examples, from Pong to a 3D team game](https://benoitfragit.github.io/ppostudio-production/example.html)
 - [PPO and MAPPO tutorials](https://benoitfragit.github.io/ppostudio-production/learn.html)
-- [Scores on seven public tasks, beside the published ones](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
+- [Scores on public tasks, beside the published ones](https://benoitfragit.github.io/ppostudio-production/?lang=en#benchmarks)
 - [C++17 SDK, with no library to install](https://benoitfragit.github.io/ppostudio-production/api.html#autonomous)
 
 *Site et tutoriels aussi [en français](https://benoitfragit.github.io/ppostudio-production/?lang=fr).*
@@ -44,11 +44,19 @@ Run `node tests/downloads.test.cjs`, `node tests/play.test.cjs`, `node tests/sto
 `python -m pip install playwright==1.56.0`, then `python -m playwright install chromium`
 and `python tests/browser.py`. Alternatively set BROWSER_BIN to the Chrome executable.
 
+After generating the example archives with `python tests/examples.py`, use `python tests/links.py` to check the rendered French and English links under the Pages prefix. Add `--external` to contact third-party sites, and `--verbose` to list the sources. A blocked request is reported separately from a missing target. HTTP probes do not check third-party page fragments or verify binary contents.
+
+## Navigation
+
+- `example.html` lists the projects and industrial guides. Each project keeps its original `?game=` URL.
+- `start.html`, `learn.html`, `guides.html?view=guides`, `api.html` and `manual.html` share the documentation menu. The old guide links still redirect.
+- The home page keeps its public fragments, including `#gallery`, `#benchmarks`, `#licence` and `#versions`. Each opens the relevant section directly.
+
 ## Publishing
 
 Select GitHub Actions under Settings → Pages → Build and deployment. Pushes to main
 deploy only site/ after tests. PRs run checks without publishing. See RELEASES.md
-for the catalog contract. The list of versions of the home page is in site/app.js: write a line for each release. The website has no credentials or access to the build repository.
+for the catalog contract. The version history at `index.html#versions` is in site/app.js: write a line for each release. The website has no credentials or access to the build repository.
 
 ## Content
 

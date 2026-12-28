@@ -277,6 +277,9 @@ function player(target) {
   function load(i, autoplay) {
     index = (i + list.length) % list.length;
     const [file, name, caption, page, invitation] = list[index];
+    if (target === "#featured")
+      for (const button of $(".recordings").children)
+        button.setAttribute("aria-pressed", String(file === button.value));
     sides.hidden = file !== "before-after";
     const fallback = get(".fallback");
     fallback.hidden = true;
@@ -312,6 +315,24 @@ function player(target) {
 }
 const hero = player("#featured"),
   detailed = player("#replay .mount");
+for (const [file, field] of [
+  ["booster", t("Aérospatial", "Aerospace")],
+  ["before-after", t("Robotique", "Robotics")],
+  ["apex", t("Jeu vidéo", "Video games")],
+]) {
+  const index = opening.findIndex(([id]) => id === file);
+  const button = make(".recordings", "button", "");
+  button.value = file;
+  const image = new Image();
+  image.src = "replays/" + file + ".jpg";
+  image.alt = "";
+  const label = document.createElement("span");
+  const category = document.createElement("small");
+  category.textContent = field;
+  label.append(category, opening[index][1]);
+  button.append(image, label);
+  button.onclick = () => hero.load(index, true);
+}
 hero.load(0, !reduced.matches);
 modal.onclose = () => {
   detailed.sync();
@@ -576,7 +597,7 @@ $("#older").onclick = () => {
     line.textContent = `v${app.version} · ${app.arch === "x64" ? 64 : 32} bits · ${Catalog.size(app.size, document.documentElement.lang)}`;
     for (const [hash, text] of [
       ["#start", t("Comment démarrer", "How to start")],
-      ["#all", t("Autres versions", "Other versions")],
+      ["#all", t("Autres configurations", "Other builds")],
     ]) {
       const a = document.createElement("a");
       a.href = page + hash;
@@ -585,3 +606,21 @@ $("#older").onclick = () => {
     }
   } catch {}
 })();
+
+// Keep existing deep links while giving each destination its own reading space.
+const viewsByLink = document.querySelectorAll("main > [data-view]");
+function showDestination() {
+  const target = document.getElementById(location.hash.slice(1));
+  const active = target?.closest("[data-view]") || viewsByLink[0];
+  for (const view of viewsByLink) view.hidden = view !== active;
+  const home = active === viewsByLink[0];
+  const heading = active.querySelector("h1, h2");
+  $(".trail").hidden = home;
+  $(".trail span").textContent = heading.textContent.trim();
+  describe(home ? undefined : heading.textContent.trim() + " · PPOStudio");
+  if (target && active.contains(target) && target !== active.firstElementChild)
+    target.scrollIntoView({ behavior: "instant" });
+  else window.scrollTo({ top: 0, behavior: "instant" });
+}
+window.addEventListener("hashchange", showDestination);
+showDestination();

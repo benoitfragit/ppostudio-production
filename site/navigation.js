@@ -48,6 +48,7 @@
 
   // [page, part of the page, name, what is there]
   const product = [
+    ["index", "#gallery", "Simulations", t("Vidéos et démos interactives", "Videos and interactive demos")],
     [
       "studio",
       "",
@@ -58,18 +59,13 @@
       "models",
       "",
       t("IA entraînées", "Trained AIs"),
-      t("Leur courbe, du début à la fin", "Their curve, from start to end"),
+      t("Courbes et relectures", "Learning curves and replays"),
     ],
-    [
-      "index",
-      "#benchmarks",
-      "Scores",
-      t("Face aux scores publiés", "Beside published scores"),
-    ],
+    ["index", "#editor", t("Créer un réseau", "Build a network"), t("Du graphe au premier agent", "From graph to first agent")],
     [
       "models",
       "#timings",
-      t("Vitesse", "Speed"),
+      t("Performances", "Performance"),
       t("Durées d’entraînement et de décision", "Training and decision times"),
     ],
     [
@@ -85,8 +81,8 @@
       "",
       t("Débuter", "Get started"),
       t(
-        "La démo, puis un projet de zéro",
-        "The demo, then a project from zero",
+        "Premier entraînement avec Pong",
+        "First training run with Pong",
       ),
     ],
     [
@@ -95,17 +91,12 @@
       t("Tutoriels", "Tutorials"),
       t("Pas à pas, à votre rythme", "Step by step, at your pace"),
     ],
-    [
-      "example",
-      "",
-      t("Exemples", "Examples"),
-      t("Des projets complets à ouvrir", "Complete projects to open"),
-    ],
+    ["index", "#questions", t("Questions fréquentes", "FAQ"), t("Installation, export et licence", "Setup, export and licensing")],
     [
       "manual",
       "",
-      t("Guides complets", "Complete guides"),
-      t("Tout le détail, en anglais", "Every detail"),
+      t("Manuel technique", "Technical manual"),
+      t("Rechercher un chapitre", "Find a chapter"),
     ],
     [
       "learn",
@@ -114,7 +105,7 @@
       t("Commandes et réglages", "Commands and settings"),
     ],
   ];
-  const narrow = matchMedia("(max-width: 850px)");
+  const narrow = matchMedia("(max-width: 1050px)");
   narrow.onchange = () => open(false);
   const links = [];
   function entry(parent, [p, hash, name, about]) {
@@ -123,8 +114,8 @@
     links.push([a, p, hash]);
   }
   const groups = [
-    [t("Produit", "Product"), product],
-    [t("Apprendre", "Learn"), learning],
+    ["Studio", product],
+    ["Documentation", learning],
   ].map(([name, entries]) => {
     const group = add(menu, "div", "", "group");
     const button = add(group, "button", name);
@@ -134,8 +125,11 @@
       unfold(group.classList.contains("open") ? null : group);
     return group;
   });
+  entry(menu, ["example", "", t("Exemples", "Examples")]);
+  menu.insertBefore(menu.lastChild, groups[1]);
   entry(menu, ["api", "", "SDK"]);
-  entry(menu, ["index", "#licence", "Licence"]);
+  entry(menu, ["index", "#benchmarks", "Benchmarks"]);
+  entry(menu, ["index", "#licence", t("Entreprise", "Business")]);
   const locale = anchor(inner, t("EN", "FR"), "", "nav-lang");
   locale.setAttribute("aria-label", t("English", "Français"));
   anchor(inner, t("Télécharger", "Download"), path("downloads"), "dl");
@@ -160,13 +154,14 @@
   for (const [title, entries] of [
     [
       t("Produit", "Product"),
-      [...product, ["downloads", "", t("Télécharger", "Download")]],
+      [...product, ["index", "#benchmarks", "Benchmarks"], ["downloads", "", t("Télécharger", "Download")]],
     ],
-    [t("Apprendre", "Learn"), learning],
+    ["Documentation", [["example", "", t("Exemples", "Examples")], ...learning]],
     [
       t("Développeurs et entreprises", "Developers and companies"),
       [
         ["api", "", t("SDK C++ et Python", "C++ and Python SDK")],
+        ["index", "#autonomous", t("Intégration", "Integration")],
         ["index", "#licence", t("Licence commerciale", "Commercial licence")],
       ],
     ],
@@ -223,7 +218,7 @@
     open(false);
     const query = new URLSearchParams(location.search);
     query.set("lang", t("en", "fr"));
-    locale.href = "?" + query + location.hash;
+    locale.href = (page === "404" ? "404.html" : "") + "?" + query + location.hash;
     const route = location.hash.split("/")[0];
     const current =
       page === "learn"
@@ -271,5 +266,6 @@
     if (e.relatedTarget && !bar.contains(e.relatedTarget)) open(false);
   });
   window.addEventListener("hashchange", update);
+  window.addEventListener("modelchange", update);
   update();
 })();

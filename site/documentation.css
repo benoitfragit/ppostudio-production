@@ -1,0 +1,90 @@
+.doc-layout {
+  width: var(--page);
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: clamp(185px, 17vw, 224px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 64px);
+  padding-top: 37px;
+  padding-bottom: 64px;
+}
+.doc-layout > main {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.doc-nav {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100dvh - 100px);
+  overflow: auto;
+  padding: 0 16px 10px 0;
+  border-right: 1px solid var(--line);
+  font: 15px/1.45 var(--sans);
+}
+.doc-nav strong {display: block; font-size: 19px; color: var(--ink);}
+.doc-nav select {display: none;}
+.doc-nav .doc-group {
+  display: block;
+  margin: 23px 0 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.doc-nav a {
+  display: block;
+  padding: 9px 11px;
+  color: var(--ink);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+}
+.doc-nav a:hover,.doc-nav a[aria-current] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.doc-nav a[aria-current] { border-color: var(--accent); font-weight: 600; }
+.doc-layout main > h1 { margin-top: 0; font-size: clamp(32px, 3.4vw, 49px); }
+.doc-layout main > .intro { max-width: 70ch; }
+.doc-layout main > .hop { gap: 0 20px; }
+.doc-layout .part {margin-top: 42px;}
+.doc-layout .scene {gap: 24px; margin-top: 26px;}
+.doc-layout .scene + .scene {border-top: 1px solid var(--line); padding-top: 26px;}
+.doc-layout .scene h3 {margin-top: 8px;}
+.doc-layout .topic {border-top: 1px solid var(--line); padding-top: 28px; margin-top: 48px;}
+.doc-layout .pick {grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 28px;}
+.doc-layout .pick a {background: none; border: 0; border-top: 1px solid var(--line); padding: 15px 0;}
+.doc-layout .pick a:hover strong {color: var(--accent);}
+.doc-layout .doc-search {max-width: 34rem; margin-top: 23px;}
+.doc-layout .doc-search label {font-weight: 600;}
+.doc-layout .doc-search input {background: var(--paper); margin-top: 6px;}
+.doc-layout .doc-count {margin-top: 8px; color: var(--muted); font-size: 14px;}
+.doc-layout .shelves {grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 22px;}
+.doc-layout .shelf a {display:flex; align-items: baseline; justify-content: space-between; gap: 10px;}
+.doc-layout .shelf span {font: 12px var(--mono); color: var(--muted);}
+.doc-layout [hidden] {display: none!important;}
+.doc-layout .guide-intro {padding: 0 0 20px;}
+.doc-layout .guide-intro h1 {font-size: clamp(32px, 3.4vw, 49px);}
+.doc-layout .guide-grid {display: block;}
+.doc-layout .guide-nav {position: static; display:flex; flex-wrap:wrap; gap: 14px; margin-bottom: 14px;}
+.doc-layout .guide-nav a {flex: 1; min-width: 125px;}
+.doc-layout .shelves:has(> div:only-child) {grid-template-columns:minmax(0, 720px);}
+.doc-reader {display:block;padding-top:12px;}
+.doc-reader .doc-nav {position:static;}
+.doc-reader .doc-nav {display: flex; align-items:center; gap:14px; border:0; margin-bottom:8px; padding:0;}
+.doc-reader .doc-nav > div {display:none;}
+.doc-reader .doc-nav select {display:block;}
+.doc-nav select {min-height:44px; padding:5px 10px; font:inherit; border:1px solid var(--line); border-radius:3px; background:var(--paper); color:var(--ink);}
+.doc-reader .reading {padding-top:16px;}
+@media (max-width: 850px) {
+  .doc-layout {display: block; padding:14px 0 40px;}
+  .doc-layout .doc-nav {display:flex; align-items:center; gap:10px; border:0; position:static; margin-bottom:18px; padding:0;}
+  .doc-nav strong {font-size:14px;}
+  .doc-nav select {display:block; min-width:0; max-width:100%; flex:1;}
+  .doc-nav > div {display:none;}
+  .doc-reader .doc-nav {margin-bottom:4px;}
+}
+@media (max-width: 620px) {
+  .doc-layout .pick,.doc-layout .shelves {grid-template-columns: minmax(0, 1fr);}
+}

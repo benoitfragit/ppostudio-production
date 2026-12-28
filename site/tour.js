@@ -13,19 +13,19 @@ const t = (fr, en) =>
 const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
 const pages = {
   start: {
-    title: t("Débuter", "Get started"),
+    title: t("Entraîner une raquette avec Pong", "Train a Pong paddle"),
     intro: t(
-      "Voyez d’abord une IA apprendre, sans écrire de code. Puis suivez la création d’un jeu et de son IA, étape par étape.",
-      "First watch an AI learn, without writing any code. Then follow a game and its AI being made, step by step.",
+      "Ouvrez la démo fournie avec le Studio. Comparez les échanges avant et après 150 mises à jour, puis construisez votre propre projet.",
+      "Open the demo included with Studio. Compare rallies before and after 150 updates, then build your own project.",
     ),
     parts: [
       {
         name: t("Sans code", "No code"),
-        title: t("Votre première IA", "Your first AI"),
+        title: t("Lancer la démo", "Run the demo"),
         scenes: [
           {
             id: "open",
-            title: t("Téléchargez, ouvrez", "Download, open"),
+            title: t("Ouvrir le Studio", "Open Studio"),
             text: t(
               "Il n’y a pas d’installateur : décompressez l’archive et lancez Studio.",
               "There is no installer: extract the archive and start Studio.",
@@ -46,7 +46,7 @@ const pages = {
           },
           {
             id: "pong",
-            title: t("Regardez la différence", "See the difference"),
+            title: t("Comparer les échanges", "Compare rallies"),
             text: t(
               "D’abord, la raquette ne sait rien et rate la balle. Ensuite, la même après 150 mises à jour : elle les renvoie toutes.",
               "First, the paddle knows nothing and misses the ball. Then the same one after 150 updates: it returns them all.",
@@ -89,7 +89,7 @@ const pages = {
           },
           {
             id: "network",
-            title: t("Dessinez son cerveau", "Draw its brain"),
+            title: t("Construire le réseau", "Build the network"),
             text: t(
               "Posez les blocs et reliez-les à la souris. Studio signale ce qui manque.",
               "Place the blocks and wire them with the mouse. Studio points out what is missing.",
@@ -107,7 +107,7 @@ const pages = {
           },
           {
             id: "result",
-            title: t("Admirez le résultat", "Enjoy the result"),
+            title: t("Vérifier le résultat", "Check the result"),
             text: t(
               "Avant, il fonce dans le mur. Après, il trouve la porte et attrape l’étoile.",
               "Before, it hits the wall. After, it finds the door and catches the star.",
@@ -177,10 +177,10 @@ const pages = {
     },
   },
   studio: {
-    title: t("L’éditeur en images", "The editor in motion"),
+    title: t("L’éditeur PPOStudio", "The PPOStudio editor"),
     intro: t(
-      "Tout se pilote depuis une seule fenêtre. Chaque animation est filmée dans le vrai Studio, dont l’interface est en anglais.",
-      "Everything is controlled from one window. Each animation is filmed in the real Studio.",
+      "Suivez la création d’un projet, de la définition des observations à l’évaluation de la politique entraînée.",
+      "Follow a project from defining observations to evaluating the trained policy.",
     ),
     parts: [
       {
@@ -243,7 +243,7 @@ const pages = {
       },
       {
         name: t("Entraîner", "Train"),
-        title: t("Regardez-la apprendre", "Watch it learn"),
+        title: t("Suivre l’entraînement", "Monitor training"),
         scenes: [
           {
             id: "settings",
@@ -273,11 +273,11 @@ const pages = {
       },
       {
         name: t("Comprendre", "Understand"),
-        title: t("Vérifiez ce qu’elle sait faire", "Check what it can do"),
+        title: t("Analyser les résultats", "Analyse results"),
         scenes: [
           {
             id: "evaluation",
-            title: t("Lui faire passer un examen", "Give it an exam"),
+            title: t("Évaluer la politique", "Evaluate the policy"),
             text: t(
               "« Evaluate » la fait passer une série d’essais, ici 64, et compare son score à votre objectif.",
               "“Evaluate” puts it through a series of trials, 64 here, and compares its score with your goal.",
@@ -295,7 +295,7 @@ const pages = {
           },
           {
             id: "timemachine",
-            title: t("Remonter le temps", "Go back in time"),
+            title: t("Restaurer un état", "Restore a checkpoint"),
             text: t(
               "Dans « Training », ouvrez « Time machine » et cliquez sur « Build timeline ».",
               "In “Training”, open “Time machine” and click “Build timeline”.",
@@ -310,7 +310,7 @@ const pages = {
           },
           {
             id: "xray",
-            title: t("Lire dans ses pensées", "Read its mind"),
+            title: t("Inspecter le réseau", "Inspect the network"),
             text: t(
               "Dans la rediffusion ouverte par « Time machine », appuyez sur X : vous voyez ce qu’elle observe et entre quoi elle hésite.",
               "In the replay opened from “Time machine”, press X: you see what it observes and what it hesitates between.",

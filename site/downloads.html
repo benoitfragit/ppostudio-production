@@ -50,37 +50,27 @@
         ></div>
       </div>
 
+      <nav class="download-nav filled">
+        <a href="#start" data-en="Installation">Installation</a>
+        <a href="#all" data-en="All builds">Toutes les configurations</a>
+        <a href="#verify" data-en="Verify a file">Vérifier un fichier</a>
+        <a href="index.html#versions" data-local data-en="Release notes">Notes de version</a>
+      </nav>
       <div class="cards">
-        <section class="card main" aria-labelledby="app-title">
-          <div class="pitch">
-            <span class="badge" data-en="To get started">Pour débuter</span>
-            <h2 id="app-title" data-en="The application">L’application</h2>
-            <p data-en="Train and watch your AIs. Nothing to build.">
-              Entraînez et regardez vos IA. Rien à compiler.
-            </p>
-            <div class="get" data-product="runtime"></div>
+        <section class="card" aria-labelledby="app-title">
+          <div>
+            <h2 id="app-title" data-en="Application">Application</h2>
+            <p data-en="Use the visual editor, launch the demos and train your agents without compiling the Studio.">Utilisez l’éditeur visuel, lancez les démos et entraînez vos agents sans compiler le Studio.</p>
           </div>
-          <img src="media/demo.png" width="1280" height="674" alt="" />
+          <div class="get" data-product="runtime"></div>
         </section>
         <section class="card" aria-labelledby="sdk-title">
-          <div class="pitch">
-            <span class="badge quiet" data-en="For developers"
-              >Pour développeurs</span
-            >
-            <h2 id="sdk-title" data-en="The C++ SDK">Le SDK C++</h2>
-            <p data-en="To connect your own C++ program.">
-              Pour brancher votre propre programme C++.
-            </p>
-            <ul>
-              <li data-en="The whole application">Toute l’application</li>
-              <li data-en="C++ headers and libraries">
-                En-têtes et bibliothèques C++
-              </li>
-              <li data-en="All the C++ examples">Tous les exemples C++</li>
-            </ul>
-            <div class="get" data-product="sdk"></div>
+          <div>
+            <h2 id="sdk-title" data-en="C++ SDK">SDK C++</h2>
+            <p data-en="Integrate your simulation. Includes the application, headers, libraries and C++ examples.">Intégrez votre simulation. Le SDK inclut l’application, les en-têtes, les bibliothèques et les exemples C++.</p>
             <p class="needs" id="needs"></p>
           </div>
+          <div class="get" data-product="sdk"></div>
         </section>
       </div>
       <p class="licence">
@@ -89,7 +79,7 @@
           >Gratuit pour un usage non commercial. En entreprise, même pour un
           test, demandez d’abord une licence.</span
         >
-        <a href="index.html#licence" data-en="Which licence do I need?"
+        <a href="index.html#licence" data-local data-en="Which licence do I need?"
           >Quelle licence me faut-il ?</a
         >
         <a href="LICENSE.txt" data-en="Licence">Licence</a>
@@ -143,7 +133,7 @@
       </section>
 
       <section class="filled" id="all" aria-labelledby="all-title">
-        <h2 id="all-title" data-en="All versions">Toutes les versions</h2>
+        <h2 id="all-title" data-en="All builds">Toutes les configurations</h2>
         <div class="matrix"></div>
         <p class="hint">
           <span
