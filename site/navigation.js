@@ -95,8 +95,8 @@
     [
       "manual",
       "",
-      t("Manuel technique", "Technical manual"),
-      t("Rechercher un chapitre", "Find a chapter"),
+      t("Toute la documentation", "All the documentation"),
+      t("DLL, observations, récompenses, fichiers", "DLL, observations, rewards, files"),
     ],
     [
       "learn",

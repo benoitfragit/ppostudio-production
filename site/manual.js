@@ -71,6 +71,7 @@ const sections = [
     "reference",
     t("Référence", "Reference"),
     [
+      ["your-library", t("Ce que votre DLL doit fournir", "What your DLL must provide")],
       ["architecture", t("Architecture", "Architecture")],
       ["studio", t("Le Studio", "The Studio")],
       ["cli", t("Ligne de commande", "Command line")],
@@ -89,10 +90,45 @@ const pages = sections.flatMap(([folder, , list]) =>
 );
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
 const translated = [
+  "reference/your-library",
   "guides/algorithms",
   "tutorials/four-tanks",
   "tutorials/copy-a-controller",
   "tutorials/catch-a-booster",
+];
+// What readers ask first, and the title that answers.
+const library = "reference/your-library";
+const questions = [
+  [t("Que doit fournir ma DLL ?", "What must my DLL provide?"), library],
+  [
+    t("Comment déclarer les observations ?", "How do I declare the observations?"),
+    library,
+    t("#déclarer-les-observations", "#declare-the-observations"),
+  ],
+  [
+    t("Comment déclarer les actions ?", "How do I declare the actions?"),
+    library,
+    t("#déclarer-les-actions", "#declare-the-actions"),
+  ],
+  [
+    t("Comment déclarer les récompenses ?", "How do I declare the rewards?"),
+    library,
+    t("#déclarer-les-récompenses", "#declare-the-rewards"),
+  ],
+  [
+    t("Comment dire que la partie est finie ?", "How do I say that the game is over?"),
+    library,
+    t("#dire-si-lépisode-est-fini", "#say-whether-the-episode-is-over"),
+  ],
+  [
+    t("Que puis-je changer sans recompiler ?", "What can I change without a rebuild?"),
+    library,
+    t("#ce-qui-demande-de-recompiler", "#what-needs-a-rebuild"),
+  ],
+  [t("Mon programme est en Python. Que dois-je écrire ?", "My program is in Python. What do I write?"), "tutorials/python-games"],
+  [t("Quel algorithme choisir ?", "Which algorithm do I choose?"), "guides/algorithms"],
+  [t("Pourquoi mon IA n’apprend-elle pas ?", "Why does my AI not learn?"), "guides/why-not-learning"],
+  [t("Comment mettre l’IA dans mon programme ?", "How do I put the AI in my program?"), "guides/ship-your-agent"],
 ];
 const main = document.querySelector("main");
 const at = (page, hash = "") =>
@@ -137,23 +173,23 @@ function resolve(href, page) {
 }
 function contents() {
   const help = new URLSearchParams(location.search).get("section") === "help";
-  const heading = help ? t("Dépannage", "Troubleshooting") : t("Manuel technique", "Technical manual");
+  const heading = help ? t("Dépannage", "Troubleshooting") : t("Toute la documentation", "All the documentation");
   const intro = help
     ? t("Choisissez le problème rencontré pour voir ce qu’il faut vérifier.",
         "Choose the problem you have to see what to check.")
-    : t("Cherchez un chapitre par titre, par sujet ou par nom de fichier. La liste indique la langue de chaque chapitre.",
-        "Search for a chapter by title, topic or filename. The list shows the language of each chapter.");
+    : t("Partez d’une question fréquente, ou cherchez une page par titre, par sujet ou par nom de fichier.",
+        "Start from a common question, or search for a page by title, topic or filename.");
   if (help) describe(heading + " · PPOStudio", intro, "section=help");
   else describe();
   node(main, "h1", heading);
   node(main, "p", intro, "intro");
   const field = node(main, "div", "", "doc-search");
-  const caption = node(field, "label", t("Rechercher un chapitre", "Find a chapter"));
+  const caption = node(field, "label", t("Rechercher", "Search"));
   caption.htmlFor = "find-chapter";
   const search = node(field, "input");
   search.id = caption.htmlFor;
   search.type = "search";
-  search.placeholder = help ? t("Score, vitesse, erreur…", "Score, speed, error…") : "Pong, CMake, MAPPO…";
+  search.placeholder = help ? t("Score, vitesse, erreur…", "Score, speed, error…") : t("récompense, task.json, CMake…", "reward, task.json, CMake…");
   const status = node(field, "p", "", "doc-count");
   status.setAttribute("role", "status");
   const symptoms = [
@@ -164,6 +200,7 @@ function contents() {
   ];
   const shelves = node(main, "div", "", "shelves");
   const entries = help ? [["guides", t("Problèmes fréquents", "Common problems"), symptoms]] : sections;
+  const asked = help ? [] : questions;
   const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const aliases = {
     "first-agent": "pong",
@@ -172,8 +209,17 @@ function contents() {
     performance: "vitesse speed",
     "your-own-loop": "sdk c++",
     "python-games": "gymnasium",
+    "your-library": "observation action reward recompense metrics task.json environment.cpp reset step sdk c++",
+    "project-files": "task.json network.json training.json curriculum.json project.json eval",
   };
   const chapters = [];
+  if (asked.length) {
+    const part = node(shelves, "div", "", "asked");
+    node(part, "h2", t("Vos questions", "Your questions"));
+    const grid = node(part, "div");
+    for (const [question, page, title = ""] of asked)
+      chapters.push([link(grid, question, at(page, title)), normalize(question + " " + page)]);
+  }
   for (const [folder, title, list] of entries) {
     const part = node(shelves, "div");
     node(part, "h2", title);
@@ -195,8 +241,8 @@ function contents() {
     }
     for (const part of shelves.children) part.hidden = !part.querySelector("a:not([hidden])");
     status.textContent = count
-      ? count + " " + (count === 1 ? t("chapitre", "chapter") : t("chapitres", "chapters"))
-      : t("Aucun chapitre trouvé. Essayez un autre terme.", "No chapters found. Try another term.");
+      ? count + " " + (count === 1 ? t("résultat", "result") : t("résultats", "results"))
+      : t("Aucun résultat. Essayez un autre mot.", "No results. Try another word.");
   }
   search.addEventListener("input", filter);
   filter();
@@ -264,6 +310,15 @@ async function read(page) {
   const used = new Set();
   for (const title of article.querySelectorAll("h1, h2, h3, h4, h5, h6"))
     title.id = name(title.textContent, used);
+  const parts = article.querySelectorAll("h2");
+  if (parts.length > 3) {
+    const here = document.createElement("details");
+    here.open = menu.open;
+    node(here, "summary", t("Sur cette page", "On this page"));
+    for (const title of parts) link(here, title.textContent, "#" + title.id);
+    menu.open = false;
+    menu.before(here);
+  }
   for (const a of article.querySelectorAll("a[href]"))
     a.setAttribute("href", resolve(a.getAttribute("href"), page));
   for (const img of article.querySelectorAll("img")) {
@@ -295,6 +350,9 @@ async function read(page) {
     img.replaceWith(film);
     seen.observe(film);
   }
+  // A short name is never cut in a table; a long line of code is.
+  for (const code of article.querySelectorAll(":is(th, td) code"))
+    if (/^\S{1,20}$/.test(code.textContent)) code.className = "word";
   for (const table of article.querySelectorAll("table")) {
     const box = document.createElement("div");
     box.className = "wide";

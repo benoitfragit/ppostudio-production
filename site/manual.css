@@ -10,12 +10,22 @@
   border-bottom: 1px solid var(--line);
   font-size: 22px;
 }
+.shelves .asked {
+  grid-column: 1 / -1;
+}
+.asked > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 40px;
+}
+.asked a,
 .shelf a {
   display: block;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
+.asked a:hover,
 .shelf a:hover {
   color: var(--accent);
 }
@@ -127,8 +137,8 @@ main.reading {
   margin: 24px 0 32px;
   overflow-x: auto;
 }
-.reading td code {
-  overflow-wrap: normal;
+.reading article .word {
+  white-space: nowrap;
 }
 .reading table {
   width: 100%;
@@ -242,6 +252,12 @@ main.reading {
   }
 }
 @media (max-width: 600px) {
+  .reading table {
+    font-size: 14px;
+  }
+  .reading :is(th, td) {
+    padding: 11px 12px 11px 0;
+  }
   /* The five columns fit on a phone. */
   .versus table {
     font-size: 13px;

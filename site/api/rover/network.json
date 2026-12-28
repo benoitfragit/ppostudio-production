@@ -1,0 +1,45 @@
+{
+  "schema": "ppokit.graph/2",
+  "actor": {
+    "nodes": {
+      "rover": { "type": "input", "from": "observation.rover" },
+      "nearest": { "type": "input", "from": "observation.nearest" },
+      "crystals": { "type": "input", "from": "observation.crystals" },
+      "embed": { "type": "entity_encoder", "width": 32, "activation": "tanh" },
+      "query": { "type": "dense", "width": 32, "activation": "tanh" },
+      "look": { "type": "masked_attention" },
+      "most": { "type": "masked_pool", "mode": "max" },
+      "features": { "type": "concat" },
+      "trunk": { "type": "mlp", "layers": 2, "width": 64, "activation": "tanh" },
+      "drive": { "type": "gaussian_head" },
+      "turbo": { "type": "bernoulli_head" },
+      "tool": { "type": "categorical_head" }
+    },
+    "edges": [
+      ["crystals", "embed"], ["rover", "query"], ["query", "look.query"],
+      ["embed", "look.set"], ["embed", "most"], ["rover", "features.in1"],
+      ["look", "features.in2"], ["most", "features.in3"], ["nearest", "features.in4"], ["features", "trunk"],
+      ["trunk", "drive"], ["trunk", "turbo"], ["trunk", "tool"]
+    ]
+  },
+  "critic": {
+    "nodes": {
+      "rover": { "type": "input", "from": "observation.rover" },
+      "nearest": { "type": "input", "from": "observation.nearest" },
+      "crystals": { "type": "input", "from": "observation.crystals" },
+      "embed": { "type": "entity_encoder", "width": 32, "activation": "tanh" },
+      "query": { "type": "dense", "width": 32, "activation": "tanh" },
+      "look": { "type": "masked_attention" },
+      "most": { "type": "masked_pool", "mode": "max" },
+      "features": { "type": "concat" },
+      "trunk": { "type": "mlp", "layers": 2, "width": 64, "activation": "tanh" },
+      "value": { "type": "value" }
+    },
+    "edges": [
+      ["crystals", "embed"], ["rover", "query"], ["query", "look.query"],
+      ["embed", "look.set"], ["embed", "most"], ["rover", "features.in1"],
+      ["look", "features.in2"], ["most", "features.in3"], ["nearest", "features.in4"], ["features", "trunk"],
+      ["trunk", "value"]
+    ]
+  }
+}
