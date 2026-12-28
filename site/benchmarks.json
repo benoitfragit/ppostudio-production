@@ -1,7 +1,7 @@
 {
  "schema": "ppostudio.benchmark/1",
- "version": "2.3.1",
- "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52086875353",
+ "version": "2.5.1",
+ "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52158614686",
  "libraries": {
   "python": "3.13.18",
   "gymnasium": "1.4.0",
@@ -19,7 +19,7 @@
    "interval": 1.14,
    "exam": 500.0,
    "random": 22.23,
-   "seconds": 41.9,
+   "seconds": 35.5,
    "reference": {
     "name": "CleanRL",
     "mean": 490.04,
@@ -34,70 +34,70 @@
      "seed": 1,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 44.0
+     "seconds": 38.4
     },
     {
      "game": "CartPole-v1",
      "seed": 2,
      "training": 496.83,
      "exam": 500.0,
-     "seconds": 43.2
+     "seconds": 40.5
     },
     {
      "game": "CartPole-v1",
      "seed": 3,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 43.1
+     "seconds": 39.0
     },
     {
      "game": "CartPole-v1",
      "seed": 4,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 42.2
+     "seconds": 40.3
     },
     {
      "game": "CartPole-v1",
      "seed": 5,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 41.7
+     "seconds": 35.8
     },
     {
      "game": "CartPole-v1",
      "seed": 6,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 42.0
+     "seconds": 35.0
     },
     {
      "game": "CartPole-v1",
      "seed": 7,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 41.0
+     "seconds": 34.8
     },
     {
      "game": "CartPole-v1",
      "seed": 8,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 40.9
+     "seconds": 35.3
     },
     {
      "game": "CartPole-v1",
      "seed": 9,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 27.0
+     "seconds": 22.2
     },
     {
      "game": "CartPole-v1",
      "seed": 10,
      "training": 495.71,
      "exam": 500.0,
-     "seconds": 27.0
+     "seconds": 22.1
     }
    ],
    "verdict": "same",
@@ -116,7 +116,7 @@
    "interval": 6.84,
    "exam": 496.96,
    "random": 22.23,
-   "seconds": 39.5,
+   "seconds": 24.6,
    "reference": {
     "name": "CleanRL",
     "mean": 488.69,
@@ -131,70 +131,70 @@
      "seed": 1,
      "training": 478.88,
      "exam": 500.0,
-     "seconds": 39.8
+     "seconds": 24.7
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 2,
      "training": 499.32,
      "exam": 500.0,
-     "seconds": 40.1
+     "seconds": 24.6
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 3,
      "training": 492.99,
      "exam": 500.0,
-     "seconds": 39.6
+     "seconds": 24.9
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 4,
      "training": 481.97,
      "exam": 500.0,
-     "seconds": 39.7
+     "seconds": 25.0
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 5,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 39.7
+     "seconds": 24.8
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 6,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 39.2
+     "seconds": 24.6
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 7,
      "training": 495.17,
      "exam": 484.35,
-     "seconds": 39.4
+     "seconds": 24.7
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 8,
      "training": 499.91,
      "exam": 500.0,
-     "seconds": 39.4
+     "seconds": 24.5
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 9,
      "training": 500.0,
      "exam": 500.0,
-     "seconds": 27.5
+     "seconds": 16.6
     },
     {
      "game": "CartPole-v1 DQN",
      "seed": 10,
      "training": 476.74,
      "exam": 485.24,
-     "seconds": 26.5
+     "seconds": 16.5
     }
    ],
    "verdict": "same",
@@ -213,7 +213,7 @@
    "interval": 2.02,
    "exam": -81.78,
    "random": -499.78,
-   "seconds": 87.0,
+   "seconds": 75.5,
    "reference": {
     "name": "CleanRL",
     "mean": -86.36,
@@ -228,70 +228,70 @@
      "seed": 1,
      "training": -80.04716981132076,
      "exam": -81.59,
-     "seconds": 91.7
+     "seconds": 76.8
     },
     {
      "game": "Acrobot-v1",
      "seed": 2,
      "training": -85.35643564356435,
      "exam": -83.71,
-     "seconds": 91.7
+     "seconds": 77.7
     },
     {
      "game": "Acrobot-v1",
      "seed": 3,
      "training": -81.86538461538461,
      "exam": -80.67,
-     "seconds": 92.2
+     "seconds": 76.2
     },
     {
      "game": "Acrobot-v1",
      "seed": 4,
      "training": -78.8529411764706,
      "exam": -77.06,
-     "seconds": 92.1
+     "seconds": 77.5
     },
     {
      "game": "Acrobot-v1",
      "seed": 5,
      "training": -78.69902912621359,
      "exam": -83.04,
-     "seconds": 87.3
+     "seconds": 75.1
     },
     {
      "game": "Acrobot-v1",
      "seed": 6,
      "training": -78.70192307692308,
      "exam": -80.18,
-     "seconds": 86.7
+     "seconds": 74.2
     },
     {
      "game": "Acrobot-v1",
      "seed": 7,
      "training": -84.67326732673267,
      "exam": -83.51,
-     "seconds": 86.8
+     "seconds": 75.2
     },
     {
      "game": "Acrobot-v1",
      "seed": 8,
      "training": -84.47,
      "exam": -83.13,
-     "seconds": 86.3
+     "seconds": 75.7
     },
     {
      "game": "Acrobot-v1",
      "seed": 9,
      "training": -84.88118811881188,
      "exam": -79.16,
-     "seconds": 52.5
+     "seconds": 46.9
     },
     {
      "game": "Acrobot-v1",
      "seed": 10,
      "training": -84.0,
      "exam": -85.7,
-     "seconds": 52.2
+     "seconds": 46.6
     }
    ],
    "verdict": "above",
@@ -310,7 +310,7 @@
    "interval": 0.92,
    "exam": -83.86,
    "random": -499.78,
-   "seconds": 53.3,
+   "seconds": 45.7,
    "reference": {
     "name": "CleanRL",
     "mean": -91.54,
@@ -325,70 +325,70 @@
      "seed": 1,
      "training": -87.68,
      "exam": -78.55,
-     "seconds": 53.0
+     "seconds": 45.0
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 2,
      "training": -86.66,
      "exam": -83.15,
-     "seconds": 54.2
+     "seconds": 45.2
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 3,
      "training": -89.23,
      "exam": -84.68,
-     "seconds": 53.6
+     "seconds": 45.6
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 4,
      "training": -89.2,
      "exam": -83.38,
-     "seconds": 55.0
+     "seconds": 45.7
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 5,
      "training": -90.26,
      "exam": -90.17,
-     "seconds": 53.3
+     "seconds": 46.8
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 6,
      "training": -88.84,
      "exam": -86.53,
-     "seconds": 53.3
+     "seconds": 46.7
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 7,
      "training": -88.27,
      "exam": -80.0,
-     "seconds": 53.2
+     "seconds": 47.0
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 8,
      "training": -88.77,
      "exam": -81.03,
-     "seconds": 53.6
+     "seconds": 47.3
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 9,
      "training": -86.96,
      "exam": -84.93,
-     "seconds": 38.9
+     "seconds": 33.7
     },
     {
      "game": "Acrobot-v1 DQN",
      "seed": 10,
      "training": -86.29702970297029,
      "exam": -86.17,
-     "seconds": 39.1
+     "seconds": 33.7
     }
    ],
    "verdict": "same",
@@ -407,7 +407,7 @@
    "interval": 20.03,
    "exam": 250.64,
    "random": -187.39,
-   "seconds": 213.4,
+   "seconds": 220.0,
    "reference": {
     "name": "SB3 Zoo",
     "mean": 242.12,
@@ -422,75 +422,171 @@
      "seed": 1,
      "training": 143.73277544919165,
      "exam": 250.64245822308814,
-     "seconds": 214.2
+     "seconds": 221.6
     },
     {
      "game": "LunarLander-v3",
      "seed": 2,
      "training": 155.55324959318546,
      "exam": 259.765998084561,
-     "seconds": 215.4
+     "seconds": 222.8
     },
     {
      "game": "LunarLander-v3",
      "seed": 3,
      "training": 251.87020402161264,
      "exam": 260.42627348228643,
-     "seconds": 215.3
+     "seconds": 222.9
     },
     {
      "game": "LunarLander-v3",
      "seed": 4,
      "training": 151.76993770204234,
      "exam": 246.005316236857,
-     "seconds": 212.8
+     "seconds": 220.9
     },
     {
      "game": "LunarLander-v3",
      "seed": 5,
      "training": 243.77627563838854,
      "exam": 259.92283502177395,
-     "seconds": 214.6
+     "seconds": 219.6
     },
     {
      "game": "LunarLander-v3",
      "seed": 6,
      "training": 245.60527410035957,
      "exam": 272.15040345153847,
-     "seconds": 214.1
+     "seconds": 220.4
     },
     {
      "game": "LunarLander-v3",
      "seed": 7,
      "training": 268.2434260455204,
      "exam": 268.5764403029867,
-     "seconds": 212.5
+     "seconds": 218.4
     },
     {
      "game": "LunarLander-v3",
      "seed": 8,
      "training": 139.89240810460018,
      "exam": 254.49039442248406,
-     "seconds": 212.6
+     "seconds": 218.0
     },
     {
      "game": "LunarLander-v3",
      "seed": 9,
      "training": 153.63682931767102,
      "exam": 173.96970162729048,
-     "seconds": 122.1
+     "seconds": 124.5
     },
     {
      "game": "LunarLander-v3",
      "seed": 10,
      "training": 263.20508287393267,
      "exam": 260.400856301934,
-     "seconds": 120.4
+     "seconds": 122.3
     }
    ],
    "verdict": "not compared",
    "floor": 200,
    "reached": 9,
+   "passed": true
+  },
+  {
+   "game": "Pendulum-v1 SAC",
+   "steps": 20000,
+   "seeds": 10,
+   "measure": "exam",
+   "mean": -148.88,
+   "deviation": 2.3,
+   "interval": 1.64,
+   "exam": -148.88,
+   "random": -1222.31,
+   "seconds": 314.9,
+   "reference": {
+    "name": "SB3 Zoo",
+    "mean": -156.995,
+    "deviation": 88.714,
+    "seeds": 1,
+    "url": "https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/benchmark.md",
+    "steps": 20000
+   },
+   "runs": [
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 1,
+     "training": -303.32465147812206,
+     "exam": -146.6196456481435,
+     "seconds": 315.6
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 2,
+     "training": -293.0947001983226,
+     "exam": -148.11049001667342,
+     "seconds": 316.3
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 3,
+     "training": -331.2238878273563,
+     "exam": -150.76034795678018,
+     "seconds": 317.0
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 4,
+     "training": -292.38120203347205,
+     "exam": -147.36841548719704,
+     "seconds": 317.7
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 5,
+     "training": -326.58480072575924,
+     "exam": -147.15691723527542,
+     "seconds": 312.5
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 6,
+     "training": -310.2710176735634,
+     "exam": -146.64795761193173,
+     "seconds": 312.4
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 7,
+     "training": -302.97009867877836,
+     "exam": -149.66814229747106,
+     "seconds": 315.6
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 8,
+     "training": -296.960591146026,
+     "exam": -151.26783655206856,
+     "seconds": 314.1
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 9,
+     "training": -289.5118900591161,
+     "exam": -153.42097333474473,
+     "seconds": 173.1
+    },
+    {
+     "game": "Pendulum-v1 SAC",
+     "seed": 10,
+     "training": -318.72256737763576,
+     "exam": -147.79459138509728,
+     "seconds": 174.3
+    }
+   ],
+   "verdict": "not compared",
+   "floor": -200,
+   "reached": 10,
    "passed": true
   },
   {
@@ -503,7 +599,7 @@
    "interval": 485.51,
    "exam": 2095.56,
    "random": -285.84,
-   "seconds": 151.1,
+   "seconds": 158.2,
    "reference": {
     "name": "CleanRL",
     "mean": 1442.64,
@@ -518,75 +614,172 @@
      "seed": 1,
      "training": 1517.072338131012,
      "exam": 1733.7928495973235,
-     "seconds": 155.9
+     "seconds": 162.6
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 2,
      "training": 1685.6263829263585,
      "exam": 1759.1610538143057,
-     "seconds": 157.6
+     "seconds": 160.2
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 3,
      "training": 1746.5852365966216,
      "exam": 1919.2792665402178,
-     "seconds": 156.2
+     "seconds": 162.7
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 4,
      "training": 2395.705183265939,
      "exam": 2708.3818469831085,
-     "seconds": 160.4
+     "seconds": 167.2
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 5,
      "training": 1783.3778231232043,
      "exam": 1899.1375223336936,
-     "seconds": 150.3
+     "seconds": 156.5
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 6,
      "training": 1778.1575952167354,
      "exam": 1866.2728289051604,
-     "seconds": 149.9
+     "seconds": 155.9
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 7,
      "training": 1604.2069924063296,
      "exam": 1721.4427740660003,
-     "seconds": 151.8
+     "seconds": 158.0
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 8,
      "training": 1192.9079187841023,
      "exam": 1334.3388677002272,
-     "seconds": 150.3
+     "seconds": 158.5
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 9,
      "training": 1714.058255100049,
      "exam": 1807.610230535595,
-     "seconds": 109.6
+     "seconds": 114.5
     },
     {
      "game": "HalfCheetah-v4",
      "seed": 10,
      "training": 3641.929929846151,
      "exam": 4206.227597365398,
-     "seconds": 110.4
+     "seconds": 114.8
     }
    ],
    "verdict": "same",
    "difference": 463.32,
    "margin": 489.22,
+   "floor": null,
+   "passed": true
+  },
+  {
+   "game": "HalfCheetah-v4 SAC",
+   "steps": 1000000,
+   "seeds": 10,
+   "measure": "training",
+   "mean": 10744.78,
+   "deviation": 1154.11,
+   "interval": 825.54,
+   "exam": 11294.47,
+   "random": -285.84,
+   "seconds": 9607.6,
+   "reference": {
+    "name": "CleanRL",
+    "mean": 9634.89,
+    "deviation": 1423.73,
+    "seeds": 3,
+    "url": "https://docs.cleanrl.dev/rl-algorithms/sac/",
+    "interval": 3537.03
+   },
+   "runs": [
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 1,
+     "training": 7958.080421403188,
+     "exam": 8548.058191874508,
+     "seconds": 9594.6
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 2,
+     "training": 11387.904308008503,
+     "exam": 12002.836836006418,
+     "seconds": 10547.3
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 3,
+     "training": 11347.23491906453,
+     "exam": 12051.48847134699,
+     "seconds": 10744.5
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 4,
+     "training": 10791.53207387336,
+     "exam": 11380.216978069137,
+     "seconds": 8514.4
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 5,
+     "training": 11317.005581535754,
+     "exam": 11289.782601447361,
+     "seconds": 9620.6
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 6,
+     "training": 10727.916120145575,
+     "exam": 11708.607842050033,
+     "seconds": 9407.4
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 7,
+     "training": 9523.944784346999,
+     "exam": 10463.44589708542,
+     "seconds": 10655.6
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 8,
+     "training": 11664.515129979905,
+     "exam": 11801.486633742239,
+     "seconds": 10722.7
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 9,
+     "training": 11293.227411712098,
+     "exam": 12176.098577718316,
+     "seconds": 8496.0
+    },
+    {
+     "game": "HalfCheetah-v4 SAC",
+     "seed": 10,
+     "training": 11436.429377356346,
+     "exam": 11522.709494548648,
+     "seconds": 9327.8
+    }
+   ],
+   "verdict": "same",
+   "difference": 1109.89,
+   "margin": 3869.99,
    "floor": null,
    "passed": true
   },
@@ -600,7 +793,7 @@
    "interval": 269.74,
    "exam": 2650.31,
    "random": 19.25,
-   "seconds": 319.9,
+   "seconds": 324.6,
    "reference": {
     "name": "CleanRL",
     "mean": 2382.86,
@@ -615,75 +808,172 @@
      "seed": 1,
      "training": 2578.7987532270204,
      "exam": 3179.5256387337813,
-     "seconds": 325.6
+     "seconds": 324.5
     },
     {
      "game": "Hopper-v4",
      "seed": 2,
      "training": 2193.519712952913,
      "exam": 1387.2663128412958,
-     "seconds": 325.3
+     "seconds": 326.7
     },
     {
      "game": "Hopper-v4",
      "seed": 3,
      "training": 1858.7762957145587,
      "exam": 1970.8722449081406,
-     "seconds": 323.0
+     "seconds": 324.7
     },
     {
      "game": "Hopper-v4",
      "seed": 4,
      "training": 2098.8429382068,
      "exam": 3030.591155714881,
-     "seconds": 324.9
+     "seconds": 325.7
     },
     {
      "game": "Hopper-v4",
      "seed": 5,
      "training": 2479.8236564424337,
      "exam": 3011.6912009837606,
-     "seconds": 319.7
+     "seconds": 327.1
     },
     {
      "game": "Hopper-v4",
      "seed": 6,
      "training": 2534.416894746505,
      "exam": 2351.732772089919,
-     "seconds": 319.8
+     "seconds": 322.8
     },
     {
      "game": "Hopper-v4",
      "seed": 7,
      "training": 2528.0150409802372,
      "exam": 3412.3502200688895,
-     "seconds": 319.9
+     "seconds": 326.5
     },
     {
      "game": "Hopper-v4",
      "seed": 8,
      "training": 2404.6840065196407,
      "exam": 3697.931901269566,
-     "seconds": 319.2
+     "seconds": 320.5
     },
     {
      "game": "Hopper-v4",
      "seed": 9,
      "training": 1446.3338939499245,
      "exam": 1882.8975769530534,
-     "seconds": 240.9
+     "seconds": 239.9
     },
     {
      "game": "Hopper-v4",
      "seed": 10,
      "training": 1880.6747746662782,
      "exam": 2578.285207835488,
-     "seconds": 235.8
+     "seconds": 233.8
     }
    ],
    "verdict": "same",
    "difference": -182.47,
    "margin": 547.05,
+   "floor": null,
+   "passed": true
+  },
+  {
+   "game": "Hopper-v4 SAC",
+   "steps": 1000000,
+   "seeds": 10,
+   "measure": "training",
+   "mean": 2298.36,
+   "deviation": 416.09,
+   "interval": 297.64,
+   "exam": 2454.64,
+   "random": 19.25,
+   "seconds": 8831.1,
+   "reference": {
+    "name": "CleanRL",
+    "mean": 2310.46,
+    "deviation": 342.82,
+    "seeds": 3,
+    "url": "https://docs.cleanrl.dev/rl-algorithms/sac/",
+    "interval": 851.68
+   },
+   "runs": [
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 1,
+     "training": 2572.95433487402,
+     "exam": 3195.1398153660207,
+     "seconds": 4838.0
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 2,
+     "training": 1804.5476437799866,
+     "exam": 2153.518797648675,
+     "seconds": 4542.2
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 3,
+     "training": 2180.0709315749705,
+     "exam": 59.61075696560926,
+     "seconds": 8933.2
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 4,
+     "training": 2742.983368046911,
+     "exam": 3545.0999602497204,
+     "seconds": 8917.7
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 5,
+     "training": 2712.5220399924474,
+     "exam": 3494.869826159961,
+     "seconds": 8962.6
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 6,
+     "training": 2229.0869225262086,
+     "exam": 1905.2767534691543,
+     "seconds": 4823.1
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 7,
+     "training": 2395.3725062288595,
+     "exam": 1923.6541646718179,
+     "seconds": 4512.4
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 8,
+     "training": 2233.196053077602,
+     "exam": 3248.9919775808257,
+     "seconds": 8744.5
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 9,
+     "training": 1456.3480368547998,
+     "exam": 1408.2301422010357,
+     "seconds": 9076.1
+    },
+    {
+     "game": "Hopper-v4 SAC",
+     "seed": 10,
+     "training": 2656.5610074357155,
+     "exam": 3612.022038727269,
+     "seconds": 9005.1
+    }
+   ],
+   "verdict": "same",
+   "difference": -12.1,
+   "margin": 756.28,
    "floor": null,
    "passed": true
   },
@@ -697,7 +987,7 @@
    "interval": 485.56,
    "exam": 3625.45,
    "random": 2.58,
-   "seconds": 284.2,
+   "seconds": 258.6,
    "reference": {
     "name": "CleanRL",
     "mean": 2287.95,
@@ -712,75 +1002,172 @@
      "seed": 1,
      "training": 2168.9696298766175,
      "exam": 3197.6959628209593,
-     "seconds": 287.5
+     "seconds": 263.0
     },
     {
      "game": "Walker2d-v4",
      "seed": 2,
      "training": 3979.3991706225697,
      "exam": 4924.457498382347,
-     "seconds": 283.3
+     "seconds": 259.9
     },
     {
      "game": "Walker2d-v4",
      "seed": 3,
      "training": 3444.7013969382724,
      "exam": 1520.0820263666358,
-     "seconds": 282.2
+     "seconds": 259.1
     },
     {
      "game": "Walker2d-v4",
      "seed": 4,
      "training": 3019.7986007170102,
      "exam": 4459.706582307399,
-     "seconds": 283.6
+     "seconds": 258.4
     },
     {
      "game": "Walker2d-v4",
      "seed": 5,
      "training": 2396.817188879388,
      "exam": 3525.1093877580493,
-     "seconds": 289.7
+     "seconds": 260.9
     },
     {
      "game": "Walker2d-v4",
      "seed": 6,
      "training": 2914.8777361226676,
      "exam": 2877.424542491708,
-     "seconds": 286.3
+     "seconds": 258.8
     },
     {
      "game": "Walker2d-v4",
      "seed": 7,
      "training": 2501.321856625675,
      "exam": 1372.3160663556157,
-     "seconds": 288.1
+     "seconds": 257.9
     },
     {
      "game": "Walker2d-v4",
      "seed": 8,
      "training": 4070.3162005631334,
      "exam": 5046.91335280466,
-     "seconds": 284.8
+     "seconds": 255.7
     },
     {
      "game": "Walker2d-v4",
      "seed": 9,
      "training": 3842.2578675915906,
      "exam": 5140.864539522747,
-     "seconds": 221.3
+     "seconds": 205.1
     },
     {
      "game": "Walker2d-v4",
      "seed": 10,
      "training": 3310.2311442012033,
      "exam": 4189.921508898149,
-     "seconds": 219.1
+     "seconds": 202.5
     }
    ],
    "verdict": "same",
    "difference": 876.92,
    "margin": 1252.98,
+   "floor": null,
+   "passed": true
+  },
+  {
+   "game": "Walker2d-v4 SAC",
+   "steps": 1000000,
+   "seeds": 10,
+   "measure": "training",
+   "mean": 4275.52,
+   "deviation": 672.4,
+   "interval": 480.97,
+   "exam": 4574.34,
+   "random": 2.58,
+   "seconds": 9413.0,
+   "reference": {
+    "name": "CleanRL",
+    "mean": 3591.45,
+    "deviation": 911.33,
+    "seeds": 3,
+    "url": "https://docs.cleanrl.dev/rl-algorithms/sac/",
+    "interval": 2264.05
+   },
+   "runs": [
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 1,
+     "training": 4745.368751194214,
+     "exam": 4650.305206482005,
+     "seconds": 8876.0
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 2,
+     "training": 3880.4051180123743,
+     "exam": 4620.221782750514,
+     "seconds": 8906.0
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 3,
+     "training": 5064.972027843395,
+     "exam": 5189.936246510806,
+     "seconds": 14511.5
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 4,
+     "training": 4980.615202055524,
+     "exam": 5083.717753511433,
+     "seconds": 9294.7
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 5,
+     "training": 3893.4030590814277,
+     "exam": 4166.048844752125,
+     "seconds": 10334.2
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 6,
+     "training": 4209.113148450037,
+     "exam": 4176.5645202311425,
+     "seconds": 8793.5
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 7,
+     "training": 3733.530343187143,
+     "exam": 3817.544679086055,
+     "seconds": 8825.7
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 8,
+     "training": 4476.948623417257,
+     "exam": 4658.529081856708,
+     "seconds": 14602.5
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 9,
+     "training": 2941.3099606393066,
+     "exam": 4351.104085312634,
+     "seconds": 9531.4
+    },
+    {
+     "game": "Walker2d-v4 SAC",
+     "seed": 10,
+     "training": 4829.531157522872,
+     "exam": 5029.449918333634,
+     "seconds": 10490.0
+    }
+   ],
+   "verdict": "same",
+   "difference": 684.07,
+   "margin": 2441.94,
    "floor": null,
    "passed": true
   },
@@ -794,7 +1181,7 @@
    "interval": 2.13,
    "exam": -123.54,
    "random": -230.18,
-   "seconds": 556.4,
+   "seconds": 1023.6,
    "reference": {
     "name": "EPyMARL",
     "mean": -133.54,
@@ -810,70 +1197,70 @@
      "seed": 101,
      "training": -133.2008994258151,
      "exam": -124.22283592993782,
-     "seconds": 566.0
+     "seconds": 1028.9
     },
     {
      "game": "Simple Spread",
      "seed": 102,
      "training": -133.70040886892465,
      "exam": -121.8761014144814,
-     "seconds": 573.8
+     "seconds": 1024.9
     },
     {
      "game": "Simple Spread",
      "seed": 103,
      "training": -135.28367429177146,
      "exam": -126.61263955044643,
-     "seconds": 568.7
+     "seconds": 1028.7
     },
     {
      "game": "Simple Spread",
      "seed": 104,
      "training": -130.9935795990055,
      "exam": -123.32909476434193,
-     "seconds": 575.5
+     "seconds": 1031.3
     },
     {
      "game": "Simple Spread",
      "seed": 105,
      "training": -127.076654438989,
      "exam": -122.52528043438986,
-     "seconds": 553.7
+     "seconds": 1025.1
     },
     {
      "game": "Simple Spread",
      "seed": 106,
      "training": -132.66672645656962,
      "exam": -123.33320788259243,
-     "seconds": 555.3
+     "seconds": 1022.3
     },
     {
      "game": "Simple Spread",
      "seed": 107,
      "training": -133.60656865460464,
      "exam": -123.12055434542047,
-     "seconds": 557.5
+     "seconds": 1018.1
     },
     {
      "game": "Simple Spread",
      "seed": 108,
      "training": -135.51642903731832,
      "exam": -127.2133285423864,
-     "seconds": 550.9
+     "seconds": 1018.6
     },
     {
      "game": "Simple Spread",
      "seed": 109,
      "training": -127.55810894739616,
      "exam": -121.61067342471783,
-     "seconds": 336.7
+     "seconds": 616.1
     },
     {
      "game": "Simple Spread",
      "seed": 110,
      "training": -129.96227785555166,
      "exam": -121.55645419565077,
-     "seconds": 335.4
+     "seconds": 614.1
     }
    ],
    "verdict": "same",
