@@ -16,6 +16,7 @@ const sections = [
     "tutorials",
     t("Tutoriels", "Tutorials"),
     [
+      ["connect-your-simulation", t("Brancher votre simulation", "Connect your simulation")],
       ["quickstart", t("Démarrage rapide", "Quickstart")],
       ["first-agent", t("Votre premier agent", "Your first agent")],
       ["from-scratch", t("Créer un jeu et son IA", "Create a game and its AI")],
@@ -90,6 +91,7 @@ const pages = sections.flatMap(([folder, , list]) =>
 );
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
 const translated = [
+  "tutorials/connect-your-simulation",
   "reference/your-library",
   "guides/algorithms",
   "tutorials/four-tanks",
@@ -99,7 +101,18 @@ const translated = [
 // What readers ask first, and the title that answers.
 const library = "reference/your-library";
 const questions = [
+  [t("Comment brancher ma simulation, étape par étape ?", "How do I connect my simulation, step by step?"), "tutorials/connect-your-simulation"],
   [t("Que doit fournir ma DLL ?", "What must my DLL provide?"), library],
+  [
+    t("Comment voir ma simulation pendant que l’IA joue ?", "How do I watch my simulation while the AI plays?"),
+    "tutorials/connect-your-simulation",
+    t("#9-voir-le-drone-voler", "#9-watch-the-drone-fly"),
+  ],
+  [
+    t("Comment monter la difficulté par niveaux (curriculum) ?", "How do I raise the difficulty level by level (curriculum)?"),
+    "tutorials/connect-your-simulation",
+    t("#10-monter-la-difficulté-par-niveaux", "#10-raise-the-difficulty-level-by-level"),
+  ],
   [
     t("Comment déclarer les observations ?", "How do I declare the observations?"),
     library,
@@ -204,6 +217,7 @@ function contents() {
   const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const aliases = {
     "first-agent": "pong",
+    "connect-your-simulation": "drone task.json environment.cpp sdk c++ reset step teacher agent.h viewer visualiser curriculum niveaux levels studio",
     quickstart: "pong",
     troubleshooting: "error erreur",
     performance: "vitesse speed",

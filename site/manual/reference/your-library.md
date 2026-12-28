@@ -587,6 +587,16 @@ void ApplyCurriculumStage(std::string const& name, std::string const& payload)
 
 Add `#include <nlohmann/json.hpp>`, which comes with the SDK. Only add levels if the AI fails without them: the rover, for example, learns faster without.
 
+The levels themselves are written in `curriculum.json`, or in Studio on the page **Environment → Curriculum**. Each level gives its `payload` and the rule that moves on to the next:
+
+| Rule (`source`) | The level is passed when | Fields |
+|---|---|---|
+| `episode` | a share of the last episodes succeeds | `metric` (a yes or no measure of `task.json`), `window` (number of episodes), `threshold` (between 0 and 1) |
+| `evaluation` | an evaluation reaches a score | `suite`, `metric` (for example `held.rate`), `threshold` |
+| `updates` | a number of updates has passed | `updates` |
+
+A change of level waits for the end of the current episode. The tutorial [Connect your simulation](../tutorials/connect-your-simulation.md#10-raise-the-difficulty-level-by-level) goes through a complete example with three wind levels, the commands and their results. Every field is described in [Project files](project-files.md#curriculumjson).
+
 **`Teacher`** writes the action your rule would choose. `ppokit-run eval --project . --teacher` scores it like an AI, which also checks that the game can be won:
 
 ```cpp
@@ -603,7 +613,7 @@ void Teacher(float* action)
 
 ## Display the simulation
 
-Training displays nothing, which makes it fast. To watch the AI, declare in `task.json` a group `world` with the numbers to draw, fill the array `world` in `Reset` and `Step`, and write a second small library that draws. The AI never sees `world`. The array can be null: test `world != nullptr` before writing in it. [Write your own project](../tutorials/write-your-own-game.md) starts from an example that displays a picture.
+Training displays nothing, which makes it fast. To watch the AI, declare in `task.json` a group `world` with the numbers to draw, fill the array `world` in `Reset` and `Step`, and write a second small library that draws. The AI never sees `world`. The array can be null: test `world != nullptr` before writing in it. The tutorial [Connect your simulation](../tutorials/connect-your-simulation.md#9-watch-the-drone-fly) shows the four places to write, with a complete `visualiser.cpp` file and the commands of the Viewer. [Write your own project](../tutorials/write-your-own-game.md) starts from another example that displays a picture.
 
 ## Several agents
 

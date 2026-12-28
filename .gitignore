@@ -2,4 +2,4 @@
 /site/examples/*.zip
 __pycache__/
 /site/sitemap.xml
-/site/api/rover.zip
+/site/api/*.zip

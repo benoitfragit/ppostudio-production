@@ -344,6 +344,19 @@ function guide(grid, page, kind, title, text) {
 function guides(grid) {
   guide(
     grid,
+    "connect-your-simulation",
+    t(
+      "Drone  ·  C++ + Studio · PPO  ·  guide complet",
+      "Drone  ·  C++ + Studio · PPO  ·  complete guide",
+    ),
+    t("Brancher votre simulation", "Connect your simulation"),
+    t(
+      "Vous partez d’une simulation C++ qui ne connaît pas PPOStudio. Vous la reliez, vous entraînez l’IA, vous la regardez voler, puis vous l’exportez dans votre programme.",
+      "You start from a C++ simulation that knows nothing about PPOStudio. You connect it, train the AI, watch it fly, then export it to your program.",
+    ),
+  );
+  guide(
+    grid,
     "catch-a-booster",
     t(
       "Booster  ·  C++ + Studio · PPO  ·  guide complet",

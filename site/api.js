@@ -18,6 +18,14 @@ const head = (title, id) => (s) => {
 const rows = (list) => (s) => calls(s, list);
 const raw = (name, text) => (s) => codeBlock(s, text, name, french);
 const proof = (text) => (s) => node(s, "div", text, "proof");
+// A picture of the drone project, from the folder of its tutorial.
+const picture = (file, label, width, height) => (s) => {
+  const img = node(s, "img", "", "capture");
+  [img.width, img.height] = [width, height];
+  img.alt = label;
+  img.loading = "lazy";
+  img.src = "manual/images/connect/" + file;
+};
 const links =
   (...list) =>
   (s) => {
@@ -48,77 +56,7 @@ const expected = t("Résultat affiché", "Output");
 
 const topics = [
   {
-    id: "architecture",
-    name: t("Choisir", "Choose"),
-    title: t(
-      "Choisir le type d’intégration",
-      "Choosing how to integrate",
-    ),
-    text: t(
-      "Pour apprendre, une IA recommence de nombreux essais : elle reçoit des observations, choisit une action, obtient une récompense et ajuste son réseau. Le choix de l’intégration dépend surtout d’une question : est-ce votre programme ou PPOStudio qui exécute la boucle de simulation ?",
-      "To learn, an AI repeats many trials: it receives observations, chooses an action, gets a reward and adjusts its network. The right integration mostly depends on one question: does your program or PPOStudio run the simulation loop?",
-    ),
-    parts: [
-      rows([
-        [
-          "C++ · Agent",
-          t(
-            "Votre programme garde sa boucle et appelle Act, puis Learn. Cette solution demande le SDK et gère une IA dans une seule simulation. Elle ne propose ni évaluation automatique, ni niveaux de difficulté, ni rediffusion. Si votre simulation est lente, choisissez plutôt Environment.",
-            "Your program keeps its loop and calls Act, then Learn. This option requires the SDK and handles one AI in a single simulation. It offers no automatic evaluation, no difficulty levels and no replays. If your simulation is slow, choose Environment instead.",
-          ),
-        ],
-        [
-          "C++ · Environment",
-          t(
-            "Vous écrivez votre simulation dans une classe qui contient Reset et Step. PPOStudio l’exécute sans affichage, et peut en lancer plusieurs à la fois si votre code le permet. Cette solution demande le SDK. Elle prend en charge les équipes, l’évaluation, les niveaux de difficulté et les rediffusions.",
-            "You write your simulation in a class that contains Reset and Step. PPOStudio runs it without a display, and can run several at once if your code allows it. This option requires the SDK. It supports teams, evaluation, difficulty levels and replays.",
-          ),
-        ],
-        [
-          "Python · make()",
-          t(
-            "Votre fichier Python fournit une simulation au format Gymnasium. L’application suffit : vous n’avez besoin ni du SDK ni d’un compilateur. Les équipes, l’évaluation et les niveaux de difficulté sont pris en charge, mais pas les rediffusions.",
-            "Your Python file provides a simulation in the Gymnasium format. The application is enough: you need neither the SDK nor a compiler. Teams, evaluation and difficulty levels are supported, but not replays.",
-          ),
-        ],
-        [
-          "C99 · agent.h",
-          t(
-            "Dans les trois cas, vous pouvez exporter l’IA entraînée sous forme de fichier C. Le programme que vous distribuez n’a alors plus besoin de PPOStudio.",
-            "In all three cases, you can export the trained AI as a C file. The program you distribute then no longer needs PPOStudio.",
-          ),
-        ],
-      ]),
-      say(
-        t(
-          "Vous choisissez la durée d’un pas de simulation. Gardez la même pendant l’entraînement et dans le produit final. Par exemple, pour prendre une décision toutes les 4 images, appelez l’IA toutes les 4 images et conservez son action entre deux appels.",
-          "You choose how long a simulation step lasts. Keep the same duration during training and in the final product. For example, to make a decision every 4 frames, call the AI every 4 frames and keep its action between two calls.",
-        ),
-      ),
-      links(
-        [t("Systèmes et compilateurs", "Systems and compilers"), "#autonomous"],
-        [
-          t("Compatibilité de l’IA exportée", "Where the exported AI runs"),
-          "#where",
-        ],
-      ),
-      head(t("Architecture", "Architecture")),
-      say(
-        t(
-          "Les éléments en rouge sont ceux que vous écrivez, les autres sont fournis. Le premier schéma compare les trois types d’intégration, le deuxième montre les programmes et les fichiers, et le troisième décrit un entraînement lancé avec ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre algorithmes d’apprentissage disponibles.",
-          "The parts in red are the ones you write, the others are provided. The first diagram compares the three types of integration, the second shows the programs and files, and the third describes a training run started with ppokit-run. PPO, MAPPO, DQN and SAC are the four learning algorithms available.",
-        ),
-      ),
-      pictures,
-      links([
-        t("Documentation de l’architecture (en anglais)", "Architecture documentation"),
-        at("manual", "&page=reference/architecture"),
-      ]),
-    ],
-  },
-  {
     id: "install",
-    name: t("Installer", "Install"),
     title: t("Installer le SDK", "Install the SDK"),
     text: t(
       "Le SDK est un simple dossier et ne modifie pas votre système. Téléchargez l’archive « SDK », décompressez-la dans votre dossier personnel et nommez le dossier obtenu ppostudio. Vous trouverez les commandes à copier sur la page de téléchargement.",
@@ -164,86 +102,226 @@ const topics = [
           "If everything works, the list of commands appears: train, eval, play, export and so on.",
         ),
       ),
-      head(t("Configuration requise", "Requirements"), "autonomous"),
+    ],
+  },
+  {
+    id: "start",
+    title: t(
+      "Entraîner une première IA",
+      "Train a first AI",
+    ),
+    text: t(
+      "Avant d’écrire du code, faites tourner un projet complet. Un drone doit rejoindre une cible malgré le vent, puis y rester. Sa simulation est un fichier C++ ordinaire, comme pourrait l’être la vôtre.",
+      "Before you write code, run a complete project. A drone must reach a target despite the wind, then stay there. Its simulation is an ordinary C++ file, as yours could be.",
+    ),
+    parts: [
+      say(
+        t(
+          "Téléchargez drone.zip, décompressez-le et ouvrez un terminal dans le dossier drone. Si c’est un nouveau terminal, retapez la ligne PATH de l’installation. Les commandes sont les mêmes sous Linux et sous Windows.",
+          "Download drone.zip, extract it and open a terminal in the drone folder. If it is a new terminal, type the PATH line of the installation again. The commands are the same on Linux and Windows.",
+        ),
+      ),
+      (s) =>
+        (link(
+          node(s, "div", "", "actions"),
+          t("Télécharger drone.zip", "Download drone.zip"),
+          "api/drone.zip",
+          "outline",
+        ).download = "drone.zip"),
+      head(t("Compiler", "Build")),
+      raw(
+        "Terminal",
+        "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=\"$HOME/ppostudio\"\ncmake --build build --config Release",
+      ),
+      say(
+        t(
+          "La compilation crée les bibliothèques du projet et les place à côté de project.json, où PPOStudio les cherche : drone_environment relie la simulation, drone_visualiser la dessine.",
+          "The build creates the libraries of the project and puts them next to project.json, where PPOStudio looks for them: drone_environment connects the simulation, drone_visualiser draws it.",
+        ),
+      ),
+      head(t("Entraîner", "Train")),
+      raw("Terminal", "ppokit-run train --project . --updates 100"),
+      raw(
+        expected,
+        "update 1/100  episodes 110  mean return -1.47159  explained variance -0.701357\n...\nevaluation 'drone_validation' at update 20: 64 episodes, passed, new BEST  [held.rate 1 ok]\n...\nupdate 100/100  episodes 21  mean return 9.58919  explained variance 0.930372",
+      ),
+      say(
+        t(
+          "Le nombre à suivre est « mean return », la moyenne des points gagnés par vol : il passe de −1,5 à 9,6. Vos nombres peuvent être un peu différents.",
+          "The number to follow is “mean return”, the average points earned per flight: it goes from −1.5 to 9.6. Your numbers may differ a little.",
+        ),
+      ),
+      head(t("Évaluer", "Evaluate")),
+      raw("Terminal", "ppokit-run eval --project . --suite drone_confirmation"),
+      raw(
+        t("Dernière ligne affichée", "Last line printed"),
+        "evaluation 'drone_confirmation' at update 100: 128 episodes, passed  [held.rate 1 ok]",
+      ),
+      say(
+        t(
+          "held.rate 1 signifie que le drone était sur la cible à la fin des 128 vols, dont aucun n’a servi à l’entraînement.",
+          "held.rate 1 means that the drone was on the target at the end of all 128 flights, none of which was used for training.",
+        ),
+      ),
+      head(t("Voir le drone voler", "Watch the drone fly")),
+      say(
+        t(
+          "La première commande enregistre les vols de l’évaluation, la seconde les rejoue dans le Viewer. Espace met en pause et les flèches avancent ou reculent.",
+          "The first command records the flights of the evaluation, the second one replays them in the Viewer. Space pauses and the arrows go forward or back.",
+        ),
+      ),
+      raw(
+        "Terminal",
+        "ppokit-run eval --replay --xray --project . --suite drone_validation\nppokit-viewer --view drone_visualiser --replay checkpoints/evaluation_drone_validation.ppkr",
+      ),
+      picture(
+        "viewer.png",
+        t(
+          "Le Viewer rejoue un vol : la pièce, la cible ronde, le drone et la flamme de sa poussée",
+          "The Viewer replays a flight: the room, the round target, the drone and the flame of its thrust",
+        ),
+        1280,
+        720,
+      ),
+      head(t("Tout faire dans Studio", "Do it all in Studio")),
+      say(
+        t(
+          "Studio ouvre le même projet. Train entraîne et montre la courbe à côté du drone, Evaluate évalue, Play fait voler l’IA. Le poids de chaque récompense se règle dans la page, sans recompiler.",
+          "Studio opens the same project. Train trains and shows the curve beside the drone, Evaluate evaluates, Play lets the AI fly. The weight of each reward is set in the page, without a rebuild.",
+        ),
+      ),
+      raw("Terminal", "ppokit-studio ."),
+      picture(
+        "studio-train.png",
+        t(
+          "Studio pendant l’entraînement : la courbe des points par vol, les trois récompenses et le drone qui vole vers la cible",
+          "Studio during training: the curve of the points per flight, the three rewards and the drone flying to the target",
+        ),
+        1280,
+        790,
+      ),
+      head(t("Mettre l’IA dans un programme", "Put the AI in a program")),
+      say(
+        t(
+          "La commande export écrit l’IA dans agent.h. CMake compile alors fly.cpp, un programme qui fait voler le drone sans PPOStudio. Sous Windows, la dernière ligne est .\\fly.exe.",
+          "The export command writes the AI to agent.h. CMake then builds fly.cpp, a program that flies the drone without PPOStudio. On Windows, the last line is .\\fly.exe.",
+        ),
+      ),
+      raw(
+        "Terminal",
+        "ppokit-run export --project . --output agent.h\ncmake -S . -B build\ncmake --build build --config Release\n./fly",
+      ),
+      raw(expected, "On the target at the end: 1000 flights out of 1000"),
+      head(t("Les outils que vous venez d’utiliser", "The tools you have just used")),
       rows([
-        [
-          t("Bibliothèques à installer", "Libraries to install"),
-          t(
-            "Aucune. Vous n’avez pas besoin de Python, de PyTorch ni de CUDA. Les calculs se font sur le processeur et la compilation ne télécharge rien.",
-            "None. You do not need Python, PyTorch or CUDA. Everything is computed on the processor and compiling downloads nothing.",
-          ),
-        ],
-        [
-          t("En-têtes C++", "C++ headers"),
-          t(
-            "Le SDK fournit 35 en-têtes publics, qui utilisent seulement la bibliothèque standard de C++17.",
-            "The SDK provides 35 public headers, which only use the C++17 standard library.",
-          ),
-        ],
-        [
-          t("Code tiers", "Third-party code"),
-          t(
-            "La bibliothèque nlohmann/json 3.12 (licence MIT) est incluse dans l’archive. Si votre projet CMake la contient déjà, c’est votre version qui est utilisée.",
-            "The nlohmann/json 3.12 library (MIT licence) is included in the archive. If your CMake project already contains it, your version is used.",
-          ),
-        ],
-        [
-          t("Bibliothèques chargées", "Libraries loaded"),
-          t(
-            "Votre programme charge une seule bibliothèque de PPOStudio : ppokit_graph_network (2,4 Mo sous Linux, 1,4 Mo sous Windows). Il utilise aussi la bibliothèque C++ du système.",
-            "Your program loads a single PPOStudio library: ppokit_graph_network (2.4 MB on Linux, 1.4 MB on Windows). It also uses the C++ library of the system.",
-          ),
-        ],
-        [
-          t("Systèmes", "Systems"),
-          t(
-            "Le SDK fonctionne sous Windows 10 ou 11 et sous Linux (Ubuntu 22.04, Debian 12 ou plus récents), en 64 et 32 bits. Il n’existe pas de version pour macOS.",
-            "The SDK runs on Windows 10 or 11 and on Linux (Ubuntu 22.04, Debian 12 or newer), in 64 and 32 bits. There is no version for macOS.",
-          ),
-        ],
-        [
-          t("Compilateurs", "Compilers"),
-          t(
-            "Utilisez GCC 11 ou plus récent, ou Visual Studio 2022. Sous Windows, le paquet Release se compile avec --config Release. Pour déboguer votre programme, téléchargez le paquet Debug.",
-            "Use GCC 11 or newer, or Visual Studio 2022. On Windows, the Release package is built with --config Release. To debug your program, download the Debug package.",
-          ),
-        ],
-        [
-          t("Compatibilité des versions", "Version compatibility"),
-          t(
-            "Un programme écrit pour une version 2.x se compile avec toutes les versions 2.x suivantes. Un en-tête public ne peut être supprimé que dans une nouvelle version majeure. Une bibliothèque Environment déjà compilée porte un numéro d’interface : si une nouvelle version change ce numéro, un message vous demande de la recompiler. Pour exiger une version précise, utilisez find_package(PPOStudio 2.2 CONFIG REQUIRED).",
-            "A program written for a 2.x version compiles with every later 2.x version. A public header can only be removed in a new major version. An Environment library that is already built carries an interface number: if a new version changes that number, a message asks you to rebuild it. To require a specific version, use find_package(PPOStudio 2.2 CONFIG REQUIRED).",
-          ),
-        ],
+        ["ppokit-run train", t("Il entraîne l’IA et garde la meilleure version, appelée BEST.", "It trains the AI and keeps the best version, called BEST.")],
+        ["ppokit-run eval", t("Il évalue l’IA sur des épisodes fixés d’avance. Avec --replay, il les enregistre.", "It evaluates the AI on episodes fixed in advance. With --replay, it records them.")],
+        ["ppokit-run play", t("Il fait jouer l’IA, à vitesse réelle avec --realtime.", "It lets the AI play, at real speed with --realtime.")],
+        ["ppokit-run report", t("Il écrit le rapport checkpoints/report.html, avec toutes les courbes.", "It writes the report checkpoints/report.html, with all the curves.")],
+        ["ppokit-run export", t("Il écrit l’IA dans un fichier C sans dépendance.", "It writes the AI as a C file without dependencies.")],
+        ["ppokit-studio", t("Il fait tout cela avec des boutons et montre le réseau.", "It does all of this with buttons and shows the network.")],
+        ["ppokit-viewer", t("Il affiche la simulation, en direct ou en replay.", "It displays the simulation, live or as a replay.")],
       ]),
       proof(
         t(
-          "Nous avons vérifié avec le SDK 2.3.0 sous Linux que les 35 en-têtes se compilent en C++17, et que l’exemple Catch se compile et s’entraîne sans connexion internet.",
-          "We checked with SDK 2.3.0 on Linux that the 35 headers compile in C++17, and that the Catch example compiles and trains without an internet connection.",
+          "Commandes et résultats obtenus avec le SDK 2.5.2 sous Linux (GCC 13.3). L’entraînement a duré 9 secondes. Ces commandes n’ont pas été essayées sous Windows.",
+          "Commands and results obtained with SDK 2.5.2 on Linux (GCC 13.3). Training took 9 seconds. These commands were not tried on Windows.",
         ),
       ),
-      links(
+    ],
+  },
+  {
+    id: "connect",
+    title: t(
+      "Brancher votre simulation",
+      "Connect your simulation",
+    ),
+    text: t(
+      "Pour remplacer le drone par votre programme, vous écrivez deux fichiers, et deux autres si vous en avez besoin. PPOStudio s’occupe de l’entraînement.",
+      "To replace the drone with your program, you write two files, and two more if you need them. PPOStudio takes care of training.",
+    ),
+    parts: [
+      rows([
         [
+          "task.json",
           t(
-            "Documentation du paquet CMake (en anglais)",
-            "CMake package documentation",
+            "Il donne un nom à ce que l’IA voit (observations), à ce qu’elle fait (actions) et à ce qu’elle gagne (récompenses).",
+            "It gives a name to what the AI sees (observations), what it does (actions) and what it earns (rewards).",
           ),
-          at("manual", "&page=reference/cmake-package"),
         ],
         [
+          "environment.cpp",
           t(
-            "Règles de compatibilité (en anglais)",
-            "Compatibility policy",
+            "Il appelle votre simulation : Reset recommence un épisode, Step applique l’action de l’IA, avance d’un pas et renvoie le résultat.",
+            "It calls your simulation: Reset starts an episode again, Step applies the action of the AI, moves one step forward and returns the result.",
           ),
-          at("manual", "&page=reference/compatibility"),
+        ],
+        [
+          "visualiser.cpp",
+          t(
+            "Facultatif. Il dessine votre simulation dans le Viewer et dans Studio.",
+            "Optional. It draws your simulation in the Viewer and in Studio.",
+          ),
+        ],
+        [
+          "curriculum.json",
+          t(
+            "Facultatif. Il décrit des niveaux de difficulté, du plus facile au plus dur.",
+            "Optional. It describes difficulty levels, from the easiest to the hardest.",
+          ),
+        ],
+      ]),
+      say(t("Voici la fonction Step du drone :", "This is the Step function of the drone:")),
+      async (s) => {
+        const answer = await fetch("api/drone/environment.cpp", { cache: "no-cache" });
+        if (!answer.ok) throw Error("drone");
+        const code = excerpt(await answer.text(), "StepEnd Step(", "StepEnd::Truncated");
+        codeBlock(s, code + "\n}", "drone / environment.cpp", french, { whole: true });
+      },
+      links(
+        [
+          t("Suivre le tutoriel étape par étape", "Follow the step-by-step tutorial"),
+          at("manual", "&page=tutorials/connect-your-simulation"),
+        ],
+        [
+          t("Tout ce que la DLL doit fournir", "All that the DLL must provide"),
+          at("manual", "&page=reference/your-library"),
         ],
       ),
     ],
   },
   {
+    id: "choose",
+    title: t(
+      "Une autre façon de vous brancher ?",
+      "Another way to connect?",
+    ),
+    text: t(
+      "Le drone utilise la classe Environment, qui convient à la plupart des simulations. Voici quand choisir autre chose.",
+      "The drone uses the Environment class, which suits most simulations. Here is when to choose something else.",
+    ),
+    parts: [
+      (s) => {
+        const pick = node(s, "div", "", "pick");
+        for (const topic of topics)
+          if (topic.pick) {
+            const card = link(pick, "", "#" + topic.id);
+            node(card, "small", topic.pick[0]);
+            node(card, "strong", topic.pick[1]);
+            node(card, "span", topic.pick[2]);
+          }
+      },
+      say(
+        t(
+          "Vous choisissez la durée d’un pas de simulation. Gardez la même pendant l’entraînement et dans le produit final. Par exemple, pour prendre une décision toutes les 4 images, appelez l’IA toutes les 4 images et conservez son action entre deux appels.",
+          "You choose how long a simulation step lasts. Keep the same duration during training and in the final product. For example, to make a decision every 4 frames, call the AI every 4 frames and keep its action between two calls.",
+        ),
+      ),
+    ],
+  },
+  {
     id: "first",
-    name: t("Premier projet", "First project"),
-    title: t("Un projet complet à copier", "A complete project to copy"),
+    title: t("Exemple complet avec votre propre boucle", "Complete example with your own loop"),
     text: t(
       "Dans cet exemple, une pièce doit rester à 20 °C. À chaque pas, l’IA allume ou coupe le chauffage. Elle ne connaît pas la règle à l’avance et la découvre grâce aux récompenses. Créez un dossier thermostat, puis copiez-y les cinq fichiers suivants.",
       "In this example, a room must stay at 20 °C. At each step, the AI turns the heating on or off. It does not know the rule in advance and discovers it through the rewards. Create a folder named thermostat, then copy the following five files into it.",
@@ -298,7 +376,6 @@ const topics = [
   },
   {
     id: "task",
-    name: "task.json",
     title: t("Décrire le problème dans task.json", "Describing the problem in task.json"),
     text: t(
       "Le fichier task.json décrit les données échangées entre votre programme et l’IA. Il fixe la taille et l’ordre de tous les tableaux.",
@@ -425,13 +502,12 @@ const topics = [
   },
   {
     id: "agent",
-    name: "Agent (C++)",
     pick: [
       "C++ · Agent",
       t("Garder la boucle de mon programme", "Keep the loop of my program"),
       t(
-        "Votre programme appelle Act, puis Learn, à chaque pas. C’est la solution la plus simple pour un programme existant.",
-        "Your program calls Act, then Learn, at each step. This is the simplest option for an existing program.",
+        "Votre programme ne peut pas être appelé de l’extérieur : il appelle lui-même Act, puis Learn, à chaque pas. Cette solution n’offre ni évaluation automatique, ni niveaux de difficulté, ni rediffusion.",
+        "Your program cannot be called from outside: it calls Act, then Learn, at each step. This option offers no automatic evaluation, no difficulty levels and no replays.",
       ),
     ],
     title: t("Utiliser la classe Agent", "Using the Agent class"),
@@ -609,15 +685,6 @@ const topics = [
   },
   {
     id: "environment",
-    name: "Environment (C++)",
-    pick: [
-      "C++ · Environment",
-      t("Confier la simulation à PPOStudio", "Let PPOStudio run my simulation"),
-      t(
-        "Vous écrivez une classe avec Reset et Step. C’est la solution la plus rapide, car PPOStudio enchaîne des milliers d’épisodes sans affichage.",
-        "You write a class with Reset and Step. This is the fastest option, because PPOStudio runs thousands of episodes without a display.",
-      ),
-    ],
     title: t(
       "Utiliser la classe Environment",
       "Using the Environment class",
@@ -781,7 +848,6 @@ const topics = [
   },
   {
     id: "team",
-    name: t("Une équipe", "A team"),
     title: t(
       "Entraîner une équipe d’agents",
       "Training a team of agents",
@@ -846,7 +912,6 @@ const topics = [
   },
   {
     id: "python",
-    name: "Python",
     pick: [
       "Python · Gymnasium",
       t("Utiliser un programme Python", "Use a Python program"),
@@ -947,7 +1012,6 @@ const topics = [
   },
   {
     id: "view",
-    name: t("Affichage", "Display"),
     title: t("Afficher la simulation", "Displaying the simulation"),
     text: t(
       "L’affichage est facultatif et fonctionne avec la classe Environment. Reset et Step remplissent « world », puis une petite bibliothèque l’envoie à ppokit-viewer, qui le dessine. L’affichage ne ralentit pas l’entraînement, et le même code sert pour les rediffusions.",
@@ -1023,15 +1087,6 @@ const topics = [
   },
   {
     id: "export",
-    name: t("Exporter", "Export"),
-    pick: [
-      "C99 · Export",
-      t("Intégrer l’IA à mon produit", "Ship the AI in my product"),
-      t(
-        "L’IA est exportée dans un fichier .h en C99, sans dépendance ni allocation de mémoire.",
-        "The AI is exported to a C99 .h file, with no dependency and no memory allocation.",
-      ),
-    ],
     title: t("Exporter l’IA dans un fichier C", "Exporting the AI to a C file"),
     text: t(
       "Une seule commande convertit l’IA entraînée en fichier C. Le programme que vous distribuez n’a plus besoin de PPOStudio. L’IA exportée n’apprend plus : elle applique ce qu’elle a appris.",
@@ -1194,7 +1249,6 @@ const topics = [
   },
   {
     id: "errors",
-    name: t("Erreurs", "Errors"),
     title: t("Résoudre les erreurs", "Fixing errors"),
     text: t(
       "Quand le SDK détecte un problème, il affiche un message d’erreur en anglais. En C++, ce message se trouve dans une exception dérivée de std::exception. ppokit-run l’affiche et renvoie un code différent de 0.",
@@ -1299,6 +1353,110 @@ const topics = [
       ),
     ],
   },
+  {
+    id: "autonomous",
+    title: t("Configuration requise et compatibilité", "Requirements and compatibility"),
+    text: t(
+      "Systèmes, compilateurs, bibliothèques et versions pris en charge.",
+      "Supported systems, compilers, libraries and versions.",
+    ),
+    parts: [
+      rows([
+        [
+          t("Bibliothèques à installer", "Libraries to install"),
+          t(
+            "Aucune. Vous n’avez pas besoin de Python, de PyTorch ni de CUDA. Les calculs se font sur le processeur et la compilation ne télécharge rien.",
+            "None. You do not need Python, PyTorch or CUDA. Everything is computed on the processor and compiling downloads nothing.",
+          ),
+        ],
+        [
+          t("En-têtes C++", "C++ headers"),
+          t(
+            "Le SDK fournit 35 en-têtes publics, qui utilisent seulement la bibliothèque standard de C++17.",
+            "The SDK provides 35 public headers, which only use the C++17 standard library.",
+          ),
+        ],
+        [
+          t("Code tiers", "Third-party code"),
+          t(
+            "La bibliothèque nlohmann/json 3.12 (licence MIT) est incluse dans l’archive. Si votre projet CMake la contient déjà, c’est votre version qui est utilisée.",
+            "The nlohmann/json 3.12 library (MIT licence) is included in the archive. If your CMake project already contains it, your version is used.",
+          ),
+        ],
+        [
+          t("Bibliothèques chargées", "Libraries loaded"),
+          t(
+            "Votre programme charge une seule bibliothèque de PPOStudio : ppokit_graph_network (2,4 Mo sous Linux, 1,4 Mo sous Windows). Il utilise aussi la bibliothèque C++ du système.",
+            "Your program loads a single PPOStudio library: ppokit_graph_network (2.4 MB on Linux, 1.4 MB on Windows). It also uses the C++ library of the system.",
+          ),
+        ],
+        [
+          t("Systèmes", "Systems"),
+          t(
+            "Le SDK fonctionne sous Windows 10 ou 11 et sous Linux (Ubuntu 22.04, Debian 12 ou plus récents), en 64 et 32 bits. Il n’existe pas de version pour macOS.",
+            "The SDK runs on Windows 10 or 11 and on Linux (Ubuntu 22.04, Debian 12 or newer), in 64 and 32 bits. There is no version for macOS.",
+          ),
+        ],
+        [
+          t("Compilateurs", "Compilers"),
+          t(
+            "Utilisez GCC 11 ou plus récent, ou Visual Studio 2022. Sous Windows, le paquet Release se compile avec --config Release. Pour déboguer votre programme, téléchargez le paquet Debug.",
+            "Use GCC 11 or newer, or Visual Studio 2022. On Windows, the Release package is built with --config Release. To debug your program, download the Debug package.",
+          ),
+        ],
+        [
+          t("Compatibilité des versions", "Version compatibility"),
+          t(
+            "Un programme écrit pour une version 2.x se compile avec toutes les versions 2.x suivantes. Un en-tête public ne peut être supprimé que dans une nouvelle version majeure. Une bibliothèque Environment déjà compilée porte un numéro d’interface : si une nouvelle version change ce numéro, un message vous demande de la recompiler. Pour exiger une version précise, utilisez find_package(PPOStudio 2.2 CONFIG REQUIRED).",
+            "A program written for a 2.x version compiles with every later 2.x version. A public header can only be removed in a new major version. An Environment library that is already built carries an interface number: if a new version changes that number, a message asks you to rebuild it. To require a specific version, use find_package(PPOStudio 2.2 CONFIG REQUIRED).",
+          ),
+        ],
+      ]),
+      proof(
+        t(
+          "Nous avons vérifié avec le SDK 2.3.0 sous Linux que les 35 en-têtes se compilent en C++17, et que l’exemple Catch se compile et s’entraîne sans connexion internet.",
+          "We checked with SDK 2.3.0 on Linux that the 35 headers compile in C++17, and that the Catch example compiles and trains without an internet connection.",
+        ),
+      ),
+      links(
+        [
+          t(
+            "Documentation du paquet CMake (en anglais)",
+            "CMake package documentation",
+          ),
+          at("manual", "&page=reference/cmake-package"),
+        ],
+        [
+          t(
+            "Règles de compatibilité (en anglais)",
+            "Compatibility policy",
+          ),
+          at("manual", "&page=reference/compatibility"),
+        ],
+      ),
+    ],
+  },
+  {
+    id: "architecture",
+    title: t("Schémas de l’architecture", "Architecture diagrams"),
+    text: t(
+      "Ce que vous écrivez, ce qui est fourni, et ce qui se passe pendant un entraînement.",
+      "What you write, what is provided, and what happens during a training run.",
+    ),
+    parts: [
+      say(
+        t(
+          "Les éléments en rouge sont ceux que vous écrivez, les autres sont fournis. Le premier schéma compare les trois types d’intégration, le deuxième montre les programmes et les fichiers, et le troisième décrit un entraînement lancé avec ppokit-run. PPO, MAPPO, DQN et SAC sont les quatre algorithmes d’apprentissage disponibles.",
+          "The parts in red are the ones you write, the others are provided. The first diagram compares the three types of integration, the second shows the programs and files, and the third describes a training run started with ppokit-run. PPO, MAPPO, DQN and SAC are the four learning algorithms available.",
+        ),
+      ),
+      pictures,
+      links([
+        t("Documentation de l’architecture (en anglais)", "Architecture documentation"),
+        at("manual", "&page=reference/architecture"),
+      ]),
+    ],
+  },
 ];
 function pictures(section) {
   const box = node(section, "div", "", "pictures");
@@ -1334,39 +1492,59 @@ function pictures(section) {
     img.src = `architecture/${name}-${lang}.svg`;
   }
 }
+// The path of a developer is open; the rest is a reference, folded.
+const path = ["install", "start", "connect", "choose"];
 async function draw() {
   const main = document.querySelector("main");
   main.replaceChildren();
-  node(main, "h1", t("Intégrer le SDK C++17", "Integrate the C++17 SDK"));
+  node(main, "h1", t("Ajouter une IA à votre programme C++", "Add an AI to your C++ program"));
   node(
     main,
     "p",
     t(
-      "Le SDK permet d’entraîner une IA dans un programme existant. Vous pouvez garder votre boucle de simulation avec la classe Agent, ou laisser PPOStudio l’exécuter avec la classe Environment.",
-      "The SDK lets you train an AI in an existing program. You can keep your simulation loop with the Agent class, or let PPOStudio run it with the Environment class.",
+      "Cette page vous accompagne de l’installation du SDK jusqu’à une IA qui fonctionne dans votre programme. Suivez les étapes dans l’ordre.",
+      "This page takes you from installing the SDK to an AI running in your program. Follow the steps in order.",
     ),
     "intro",
   );
-  const pick = node(main, "div", "", "pick");
-  for (const topic of topics)
-    if (topic.pick) {
-      const card = link(pick, "", "#" + topic.id);
-      node(card, "small", topic.pick[0]);
-      node(card, "strong", topic.pick[1]);
-      node(card, "span", topic.pick[2]);
-    }
-  const hop = node(main, "nav", "", "hop");
-  hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
-  for (const topic of topics) link(hop, topic.name, "#" + topic.id);
+  const steps = node(main, "ol", "", "journey");
+  for (const [href, title, about] of [
+    ["#install", t("Installer le SDK", "Install the SDK"), t("Un dossier à décompresser et un compilateur C++.", "A folder to extract and a C++ compiler.")],
+    ["#start", t("Entraîner une première IA", "Train a first AI"), t("Un projet prêt à compiler, avec le résultat attendu à chaque commande.", "A project ready to build, with the expected result of each command.")],
+    [at("manual", "&page=tutorials/connect-your-simulation"), t("Brancher votre simulation", "Connect your simulation"), t("Le tutoriel complet : observations, actions, récompenses, affichage, niveaux de difficulté.", "The complete tutorial: observations, actions, rewards, display, difficulty levels.")],
+    ["#export", t("Mettre l’IA dans votre produit", "Put the AI in your product"), t("Un seul fichier C, sans PPOStudio ni autre bibliothèque.", "A single C file, without PPOStudio or any other library.")],
+  ]) {
+    const a = link(node(steps, "li"), "", href);
+    node(a, "strong", title);
+    node(a, "span", about);
+  }
+  let folded;
   for (const topic of topics) {
-    const section = node(main, "section", "", "topic");
+    const open = path.includes(topic.id);
+    if (!open && !folded) {
+      folded = node(main, "section", "", "topic lookup");
+      folded.id = "reference";
+      node(folded, "h2", t("Référence du SDK", "SDK reference"));
+      node(folded, "p", t("Ouvrez une partie quand vous en avez besoin.", "Open a part when you need it."), "intro");
+    }
+    const section = node(open ? main : folded, open ? "section" : "details", "", open ? "topic" : "entry");
     section.id = topic.id;
-    node(section, "h2", topic.title);
-    node(section, "p", topic.text, "intro");
+    const top = open ? section : node(section, "summary");
+    node(top, open ? "h2" : "h3", topic.title);
+    if (open) node(section, "p", topic.text, "intro");
+    else node(section, "p", topic.text);
     for (const part of topic.parts) await part(section);
   }
   main.dataset.state = "ready";
-  if (location.hash)
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  show();
 }
+// A link to a folded part, or to a title inside it, opens it.
+function show() {
+  const goal = location.hash && document.getElementById(location.hash.slice(1));
+  if (!goal) return;
+  const part = goal.closest("details");
+  if (part) part.open = true;
+  goal.scrollIntoView();
+}
+addEventListener("hashchange", show);
 draw();

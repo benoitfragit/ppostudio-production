@@ -111,20 +111,35 @@ for name, data in curves.items():
     assert data.get('bytes', sizes[name]) == sizes[name], name
 print('The C99 file of the', len(sizes), 'models has its size')
 
-# The page on the library prints files of the rover, whole or in part, the same in both languages.
-rover = Path('site/api/rover')
-kit = {f.relative_to(rover).as_posix(): f.read_text(encoding='utf-8') for f in sorted(rover.rglob('*')) if f.is_file()}
-kit['LICENSE.txt'] = Path('site/LICENSE.txt').read_text()
-with ZipFile('site/api/rover.zip', 'w') as z:
-    for path, content in kit.items():
-        z.writestr(ZipInfo('rover/' + path), content.encode(), compress_type=ZIP_DEFLATED)
-pages = [Path('site/manual/reference', 'your-library' + end).read_text(encoding='utf-8') for end in ('.md', '.fr.md')]
-blocks, french = (re.findall(r'```(cpp|json|cmake|sh)\n(.*?)\n```', text, re.S) for text in pages)
-assert blocks == french
-flat = {name: ' '.join(text.split()) for name, text in kit.items()}
+# The complete projects of the developers' pages, with their archive.
+def bundle(name):
+    folder = Path('site/api', name)
+    files = {f.relative_to(folder).as_posix(): f.read_text(encoding='utf-8') for f in sorted(folder.rglob('*')) if f.is_file()}
+    files['LICENSE.txt'] = Path('site/LICENSE.txt').read_text()
+    with ZipFile(folder.with_suffix('.zip'), 'w') as z:
+        for path, content in files.items():
+            z.writestr(ZipInfo(name + '/' + path), content.encode(), compress_type=ZIP_DEFLATED)
+    return {name: ' '.join(text.split()) for name, text in files.items()}
+
+def printed(page):
+    """The blocks of code of a page, the same in both languages."""
+    blocks, french = (re.findall(r'```(cpp|json|cmake|sh|powershell)\n(.*?)\n```', Path('site/manual', page + end).read_text(encoding='utf-8'), re.S) for end in ('.md', '.fr.md'))
+    assert blocks == french, page
+    return blocks
+
+# The page on the library prints files of the rover, whole or in part.
+flat, blocks = bundle('rover'), printed('reference/your-library')
 for name in ('environment.cpp', 'task.json', 'CMakeLists.txt'):
     assert flat[name] in {' '.join(text.split()) for _, text in blocks}, name
 # Four examples are not in the rover: writing by name, a level, a teacher, the functions of a team.
-own = [text for kind, text in blocks if kind != 'sh' and not any(' '.join(text.split()) in whole for whole in flat.values())]
+own = [text for kind, text in blocks if kind in ('cpp', 'json', 'cmake') and not any(' '.join(text.split()) in whole for whole in flat.values())]
 assert len(own) == 4, own
 print('The page on the library holds the files of the rover')
+
+# The tutorial prints the files of the drone, and nothing else.
+flat, blocks = bundle('drone'), printed('tutorials/connect-your-simulation')
+code = {' '.join(text.split()) for kind, text in blocks if kind in ('cpp', 'json')}
+for name in ('drone.hpp', 'task.json', 'environment.cpp', 'network.json', 'eval/validation.json', 'visualiser.cpp', 'curriculum.json', 'fly.cpp'):
+    assert flat[name] in code, name
+assert all(any(text in whole for whole in flat.values()) for text in code)
+print('The tutorial on a simulation holds the files of the drone')
