@@ -587,6 +587,16 @@ void ApplyCurriculumStage(std::string const& name, std::string const& payload)
 
 Ajoutez `#include <nlohmann/json.hpp>`, qui est fourni avec le SDK. N'ajoutez des niveaux que si l'IA échoue sans eux : le rover, par exemple, apprend plus vite sans.
 
+Les niveaux eux-mêmes s'écrivent dans `curriculum.json`, ou dans Studio à la page **Environment → Curriculum**. Chaque niveau donne son `payload` et la règle qui fait passer au suivant :
+
+| Règle (`source`) | Le niveau est passé quand | Champs |
+|---|---|---|
+| `episode` | une part des derniers épisodes réussit | `metric` (une mesure oui ou non de `task.json`), `window` (nombre d'épisodes), `threshold` (entre 0 et 1) |
+| `evaluation` | une évaluation atteint un score | `suite`, `metric` (par exemple `held.rate`), `threshold` |
+| `updates` | un nombre de mises à jour est écoulé | `updates` |
+
+Un changement de niveau attend la fin de l'épisode en cours. Le tutoriel [Brancher votre simulation](../tutorials/connect-your-simulation.md#10-monter-la-difficulté-par-niveaux) déroule un exemple complet avec trois niveaux de vent, les commandes et leurs résultats. Tous les champs sont décrits dans [Les fichiers d'un projet](project-files.md#curriculumjson).
+
 **`Teacher`** écrit l'action que votre règle choisirait. `ppokit-run eval --project . --teacher` la note comme une IA, ce qui permet aussi de vérifier que le jeu peut être gagné :
 
 ```cpp
@@ -603,7 +613,7 @@ void Teacher(float* action)
 
 ## Afficher la simulation
 
-L'entraînement n'affiche rien, ce qui le rend rapide. Pour regarder l'IA, déclarez dans `task.json` un groupe `world` avec les nombres à dessiner, remplissez le tableau `world` dans `Reset` et `Step`, et écrivez une seconde petite bibliothèque qui dessine. L'IA ne voit jamais `world`. Le tableau peut être nul : testez `world != nullptr` avant d'y écrire. [Écrire votre projet](../tutorials/write-your-own-game.md) part d'un exemple qui affiche une image.
+L'entraînement n'affiche rien, ce qui le rend rapide. Pour regarder l'IA, déclarez dans `task.json` un groupe `world` avec les nombres à dessiner, remplissez le tableau `world` dans `Reset` et `Step`, et écrivez une seconde petite bibliothèque qui dessine. L'IA ne voit jamais `world`. Le tableau peut être nul : testez `world != nullptr` avant d'y écrire. Le tutoriel [Brancher votre simulation](../tutorials/connect-your-simulation.md#9-voir-le-drone-voler) montre les quatre endroits à écrire, avec un fichier `visualiser.cpp` complet et les commandes du Viewer. [Écrire votre projet](../tutorials/write-your-own-game.md) part d'un autre exemple qui affiche une image.
 
 ## Plusieurs agents
 

@@ -96,11 +96,20 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                             assert os.path.isfile(f'site/tour/{poster}.{kind}'), poster
                 if name == 'api':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.topic').count() == 11
+                    # The path of a developer is open; the reference is folded under it.
+                    assert page.locator('.journey a').count() == 4
+                    assert page.locator('section.topic').count() == 5
+                    assert page.locator('#reference details.entry').count() == 11
+                    assert page.locator('#reference details[open]').count() == 0
+                    assert page.locator('.capture').count() == 2
                     assert page.locator('.codebox').count() >= 13
-                    assert all(len(text) > 30 for text in page.locator('.codebox pre').all_inner_texts())
+                    # A folded part is not drawn: read its text, not what is shown.
+                    assert all(len(text) > 10 for text in page.locator('.codebox pre').all_text_contents())
                     for target in page.locator('.pick a').evaluate_all('a => a.map(e => e.hash)'):
                         assert page.locator(target).count() == 1, target
+                    # A link to a folded part opens it.
+                    page.evaluate('location.hash = "#export"')
+                    page.locator('details#export[open]').wait_for()
                 if name == 'models':
                     page.locator('main[data-state=ready]').wait_for()
                     assert page.locator('.games button').count() == 12
@@ -234,7 +243,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 11
+            assert page.locator('.card').count() == 12
             assert page.locator('.card.scratch').get_attribute('href').endswith('page=tutorials/from-scratch')
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')

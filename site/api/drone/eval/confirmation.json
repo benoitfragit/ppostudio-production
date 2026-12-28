@@ -1,0 +1,8 @@
+{
+  "schema": "ppokit.eval/1",
+  "suite": "drone_confirmation",
+  "seeds": { "first": 7001, "count": 64 },
+  "episodes": 2,
+  "policy": "deterministic",
+  "gates": { "held.rate": ">= 0.95" }
+}
