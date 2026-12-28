@@ -49,7 +49,7 @@ After generating the example archives with `python tests/examples.py`, use `pyth
 ## Navigation
 
 - `example.html` lists the projects and industrial guides. Each project keeps its original `?game=` URL.
-- `start.html`, `learn.html`, `guides.html?view=guides`, `api.html` and `manual.html` share the documentation menu. The old guide links still redirect.
+- `start.html`, `learn.html`, `api.html` and `manual.html` share the documentation menu. It opens with the path of a beginner: five steps, written once in `site/path.js` and shown by the home page, `start.html` and `api.html`. `api.html` is the SDK, with a menu of its own (`sdkMenu` in `site/api.js`) and one page at a time after the `#`. `site/reference.js` holds the API reference: when a release changes a public header, correct its signatures there. The old guide links still redirect.
 - The home page keeps its public fragments, including `#gallery`, `#benchmarks`, `#licence` and `#versions`. Each opens the relevant section directly.
 
 ## Publishing

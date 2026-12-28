@@ -39,14 +39,7 @@
   font-size: 20px;
   scroll-margin-top: 80px;
 }
-body[data-page="api"] .topic > p:not(.intro, .misra) {
-  margin-top: 16px;
-}
 /* Where an excerpt comes from. */
-body[data-page="api"] .topic > p.origin {
-  margin-top: 8px;
-  font-size: 14px;
-}
 .origin a {
   color: var(--muted);
   text-decoration: underline;
@@ -258,81 +251,6 @@ body[data-page="api"] .topic > p.origin {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* The path of a developer, then the reference in folded parts. */
-.journey {
-  margin: 36px 0 0;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-  list-style: none;
-  counter-reset: journey;
-}
-.journey a {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 260px) minmax(0, 1fr);
-  gap: 4px 16px;
-  align-items: baseline;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1.55;
-  counter-increment: journey;
-}
-.journey a::before {
-  color: var(--accent);
-  content: counter(journey);
-  font-weight: 600;
-}
-.journey strong {
-  font-size: 18px;
-}
-.journey a:hover strong {
-  color: var(--accent);
-}
-.journey span {
-  color: var(--muted);
-}
-.entry {
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 70px;
-}
-.lookup > .entry:first-of-type {
-  margin-top: 32px;
-  border-top: 1px solid var(--line);
-}
-.entry > summary {
-  cursor: pointer;
-}
-.entry > summary h3 {
-  display: inline;
-  font-size: 18px;
-}
-.entry > summary:hover h3 {
-  color: var(--accent);
-}
-.entry[open] {
-  padding-bottom: 48px;
-}
-.entry > p {
-  max-width: 760px;
-  margin: 16px 0 0;
-  color: var(--ink);
-  font-size: 17px;
-  line-height: 1.65;
-}
-.entry > p.origin {
-  margin-top: 8px;
-  font-size: 14px;
-}
-@media (max-width: 700px) {
-  .journey a {
-    grid-template-columns: 32px minmax(0, 1fr);
-  }
-  .journey span {
-    grid-column: 2;
-  }
-}
 .capture {
   display: block;
   width: 100%;
@@ -340,4 +258,222 @@ body[data-page="api"] .topic > p.origin {
   height: auto;
   margin-top: 24px;
   border: 1px solid var(--line);
+}
+/* The SDK: one page at a time, each with its own title. */
+.sdk {
+  scroll-margin-top: 120px;
+}
+.sdk > h1 {
+  margin-top: 0;
+  font-size: clamp(32px, 3.8vw, 48px);
+}
+.sdk > p,
+.sdk > ul {
+  max-width: 760px;
+}
+.sdk > p:not(.intro, .misra, .origin, .either) {
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.sdk > p.origin {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.sdk > h3 {
+  margin: 56px 0 0;
+  font-size: 23px;
+  line-height: 1.3;
+  scroll-margin-top: 88px;
+}
+.sdk > .actions {
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.sdk .calls code {
+  overflow-wrap: break-word;
+}
+/* Short facts, name then value. */
+.facts {
+  margin: 32px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 4px 32px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.facts code {
+  font: 14px/1.5 var(--mono);
+}
+.facts + .codebox {
+  margin-top: 32px;
+}
+/* Rows that open a page: name, purpose, kind. */
+.doors {
+  margin-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.doors a {
+  display: grid;
+  grid-template-columns: minmax(130px, 180px) minmax(0, 1fr) minmax(60px, auto);
+  gap: 4px 32px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.doors strong {
+  font: 600 16px/1.5 var(--mono);
+}
+.doors a:hover strong {
+  color: var(--accent);
+}
+.doors small {
+  text-align: right;
+}
+/* One name of the reference. */
+.member {
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+.member h4 {
+  margin: 0;
+  font: 600 17px/1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+.member h4 a {
+  color: var(--ink);
+}
+.member h4 a:hover,
+.member:target h4 a {
+  color: var(--accent);
+}
+.signature {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border-left: 3px solid var(--line);
+  background: var(--soft);
+  font: 14px/1.6 var(--mono);
+}
+.member > p {
+  max-width: 760px;
+  margin: 14px 0 0;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.member > dl {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 10px 24px;
+  margin: 18px 0 0;
+}
+.member dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+.member dd {
+  margin: 0;
+}
+.member dd p {
+  max-width: 680px;
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.member dd code {
+  margin-right: 10px;
+  font: 600 14px/1.5 var(--mono);
+}
+/* All the names, and the field that finds one. */
+.find {
+  display: block;
+  max-width: 560px;
+  margin-top: 32px;
+  font-weight: 600;
+}
+.find input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+.names {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+.names h3 {
+  margin: 0;
+  font: 600 20px/1.3 var(--mono);
+}
+.names h3 a {
+  color: var(--ink);
+}
+.names h3 a:hover {
+  color: var(--accent);
+}
+.names p {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.names ul {
+  columns: 2;
+  column-gap: 32px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.names li {
+  break-inside: avoid;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+  font: 14px/1.5 var(--mono);
+}
+@media (max-width: 700px) {
+  .facts > div,
+  .member > dl,
+  .doors a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doors small {
+    text-align: left;
+  }
+  .names ul {
+    columns: 1;
+  }
+  .names li {
+    padding: 8px 0;
+  }
+  .signature {
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .member > dl {
+    gap: 4px;
+  }
+  .member dd {
+    margin-bottom: 12px;
+  }
 }

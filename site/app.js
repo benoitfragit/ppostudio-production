@@ -582,6 +582,8 @@ $("#older").onclick = () => {
   } catch {}
 })();
 
+Journey.list($("#path"));
+
 // Keep existing deep links while giving each destination its own reading space.
 const viewsByLink = document.querySelectorAll("main > [data-view]");
 function showDestination() {

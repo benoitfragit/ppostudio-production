@@ -387,6 +387,10 @@ async function read(page) {
       ),
     );
   }
+  if (page === "tutorials/connect-your-simulation") {
+    article.prepend(Journey.label(article, "connect"));
+    Journey.next(article, "connect");
+  }
   const goal = document.getElementById(
     decodeURIComponent(location.hash.slice(1)),
   );

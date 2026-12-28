@@ -48,13 +48,13 @@
 
   // [page, part of the page, name, what is there]
   const product = [
-    ["index", "#gallery", "Simulations", t("Vidéos et démos interactives", "Videos and interactive demos")],
     [
       "studio",
       "",
       t("L’éditeur", "The editor"),
       t("Créer un réseau, l’entraîner et suivre ses progrès", "Build a network, train it and follow its progress"),
     ],
+    ["index", "#gallery", t("Modèles par catégorie", "Models by category"), t("Vidéos et démos interactives", "Videos and interactive demos")],
     [
       "models",
       "",
@@ -81,17 +81,16 @@
       "",
       t("Débuter", "Get started"),
       t(
-        "Un premier entraînement avec Pong",
-        "A first training run with Pong",
+        "Le parcours en cinq étapes, de la démo à votre programme",
+        "The five-step path, from the demo to your program",
       ),
     ],
     [
       "learn",
       "#tutorials",
       t("Tutoriels", "Tutorials"),
-      t("Des projets complets, étape par étape", "Complete projects, step by step"),
+      t("Des projets guidés, rangés par objectif", "Guided projects, sorted by goal"),
     ],
-    ["index", "#questions", t("Questions fréquentes", "FAQ"), t("Installation, export et licence", "Setup, export and licensing")],
     [
       "manual",
       "",
@@ -104,6 +103,7 @@
       t("Référence", "Reference"),
       t("Commandes et réglages", "Commands and settings"),
     ],
+    ["index", "#questions", t("Questions fréquentes", "FAQ"), t("Installation, export et licence", "Setup, export and licensing")],
   ];
   const narrow = matchMedia("(max-width: 1050px)");
   narrow.onchange = () => open(false);

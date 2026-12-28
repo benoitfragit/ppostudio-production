@@ -13,15 +13,28 @@ const t = (fr, en) =>
 const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
 const pages = {
   start: {
-    title: t("Entraîner une raquette avec Pong", "Train a Pong paddle"),
+    title: t("Débuter avec PPOStudio", "Get started with PPOStudio"),
     intro: t(
-      "Ouvrez la démo fournie avec Studio et regardez la raquette avant et après 150 mises à jour. Vous pourrez ensuite créer votre propre projet.",
-      "Open the demo included with Studio and watch the paddle before and after 150 updates. You can then create your own project.",
+      "Cinq étapes mènent d’une première démo à une IA dans votre programme. Suivez-les dans l’ordre : chacune se termine par un lien vers la suivante.",
+      "Five steps take you from a first demo to an AI in your program. Follow them in order: each one ends with a link to the next.",
     ),
+    step: "demo",
+    aside: [
+      [
+        t("Votre simulation est en Python ?", "Is your simulation in Python?"),
+        t("Suivez le tutoriel Python", "Follow the Python tutorial"),
+        at("learn", "#lesson/flappy"),
+      ],
+      [
+        t("Vous voulez d’abord voir l’éditeur ?", "Would you like to see the editor first?"),
+        t("Regardez les vidéos", "Watch the videos"),
+        at("studio"),
+      ],
+    ],
     parts: [
       {
-        name: t("Sans code", "No code"),
-        title: t("Lancer la démo", "Run the demo"),
+        id: "demo",
+        title: t("Essayer la démo dans l’éditeur", "Try the demo in the editor"),
         scenes: [
           {
             id: "open",
@@ -53,128 +66,13 @@ const pages = {
             ),
             film: "scratch-pong",
             link: [
-              t("Suivre le tutoriel", "Follow the tutorial"),
+              t("Tutoriel Pong, facultatif", "Pong tutorial, optional"),
               at("learn", "#lesson/pong"),
             ],
           },
         ],
       },
-      {
-        name: t("Avec un peu de code", "With some code"),
-        title: t("Créer votre propre projet", "Create your own project"),
-        intro: t(
-          "Dans ce tutoriel, un robot doit passer par une porte pour atteindre une étoile. Il ne connaît pas les règles et les découvre en jouant.",
-          "In this tutorial, a robot must go through a door to reach a star. It does not know the rules and discovers them by playing.",
-        ),
-        scenes: [
-          {
-            id: "code",
-            title: t("Programmer le jeu", "Program the game"),
-            text: t(
-              "Le jeu tient en une centaine de lignes de C++. Le tutoriel les explique une partie après l’autre :",
-              "The game takes about a hundred lines of C++. The tutorial explains them part by part:",
-            ),
-            list: [
-              t("les informations que le robot reçoit ;", "the information the robot receives;"),
-              t("les actions qu’il peut choisir ;", "the actions it can choose;"),
-              t("le calcul de la récompense.", "how the reward is computed."),
-            ],
-            film: "scratch-code",
-            link: [
-              t("Suivre le tutoriel", "Follow the complete tutorial"),
-              lang === "fr"
-                ? at("learn", "#lesson/starbot")
-                : at("manual", "&page=tutorials/from-scratch"),
-            ],
-          },
-          {
-            id: "network",
-            title: t("Construire le réseau", "Build the network"),
-            text: t(
-              "Placez les blocs et reliez-les à la souris. Studio vous signale ce qui manque.",
-              "Place the blocks and connect them with the mouse. Studio tells you what is missing.",
-            ),
-            film: "studio-network",
-          },
-          {
-            id: "train",
-            title: t("Lancer l’entraînement", "Start training"),
-            text: t(
-              "Cliquez sur « Train » et suivez la courbe pendant que le robot joue. L’entraînement dure une dizaine de secondes.",
-              "Click “Train” and follow the curve while the robot plays. Training takes about ten seconds.",
-            ),
-            film: "studio-train",
-          },
-          {
-            id: "result",
-            title: t("Vérifier le résultat", "Check the result"),
-            text: t(
-              "Avant l’entraînement, le robot heurte le mur. Ensuite, il passe par la porte et atteint l’étoile.",
-              "Before training, the robot hits the wall. Afterwards, it goes through the door and reaches the star.",
-            ),
-            film: "scratch-result",
-            link: [
-              t("Suivre le tutoriel", "Follow the complete tutorial"),
-              lang === "fr"
-                ? at("learn", "#lesson/starbot")
-                : at("manual", "&page=tutorials/from-scratch"),
-            ],
-          },
-        ],
-      },
-      {
-        name: t("Pour continuer", "Next steps"),
-        title: t("D’autres projets à essayer", "More projects to try"),
-        scenes: [
-          {
-            id: "team",
-            title: t(
-              "Faire coopérer deux robots",
-              "Make two robots cooperate",
-            ),
-            text: t(
-              "Un robot maintient la porte ouverte pendant que l’autre va chercher l’étoile.",
-              "One robot holds the door open while the other goes for the star.",
-            ),
-            film: "scratch-team",
-            link: [
-              t("Suivre le tutoriel", "Follow the tutorial"),
-              at("learn", "#lesson/starteam"),
-            ],
-          },
-          {
-            id: "python",
-            title: t("Utiliser un jeu Python", "Use a Python game"),
-            text: t(
-              "Vous entraînez une IA sur Flappy Bird depuis Studio, sans modifier le jeu.",
-              "You train an AI on Flappy Bird from Studio, without changing the game.",
-            ),
-            film: "scratch-flappy",
-            link: [
-              t("Suivre le tutoriel", "Follow the tutorial"),
-              at("learn", "#lesson/flappy"),
-            ],
-          },
-        ],
-      },
     ],
-    next: {
-      title: t("Suivre le tutoriel complet", "Follow the complete tutorial"),
-      text: t(
-        "Il détaille toutes les étapes du projet, avec le code complet et les commandes pour Windows et Linux.",
-        "It covers every step of the project, with the full code and the commands for Windows and Linux.",
-      ),
-      links: [
-        [
-          t("Créer le robot, pas à pas", "Build the robot, step by step"),
-          lang === "fr"
-            ? at("learn", "#lesson/starbot")
-            : at("manual", "&page=tutorials/from-scratch"),
-        ],
-        [t("Découvrir l’éditeur", "Discover the editor"), at("studio")],
-        [t("Démos avancées", "Advanced demos"), at("index", "#advanced")],
-      ],
-    },
   },
   studio: {
     title: t("L’éditeur PPOStudio", "The PPOStudio editor"),
@@ -328,7 +226,7 @@ const pages = {
       ),
       links: [
         [t("Télécharger PPOStudio", "Download PPOStudio"), at("downloads")],
-        [t("Suivre le premier tutoriel", "Follow the first tutorial"), at("start")],
+        [t("Débuter en cinq étapes", "Get started in five steps"), at("start")],
       ],
     },
   },
@@ -341,11 +239,7 @@ const sizes = {
   "cloudbreak-1v1": [960, 540],
   "cloudbreak-pilot": [960, 540],
   "cloudbreak-network": [1120, 594],
-  "scratch-code": [1100, 560],
-  "scratch-flappy": [900, 564],
   "scratch-pong": [800, 450],
-  "scratch-result": [800, 450],
-  "scratch-team": [800, 450],
   "studio-curriculum": [1120, 630],
   "studio-demo": [1120, 630],
   "studio-evaluation": [1120, 630],
@@ -432,7 +326,6 @@ const focus = {
     [0, 0.5, 0.35, 1.9],
     [1.7, 0.83, 0.5, 1.9],
   ],
-  "scratch-code": [[0, 0.32, 0.45, 1.5]],
 };
 const phone = matchMedia("(max-width: 700px)");
 function follow(video, steps) {
@@ -510,15 +403,22 @@ node(main, "h1", page.title);
 node(main, "p", page.intro, "intro");
 if (method) node(main, "small", method);
 page.live?.(main);
+if (page.step) {
+  Journey.list(main);
+  for (const [question, label, href] of page.aside)
+    link(node(main, "p", question + " ", "either"), [label, href]);
+}
 const hop = node(main, "nav", "", "hop");
+hop.hidden = Boolean(page.step);
 hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
 let number = 0;
 for (const part of page.parts) {
   const section = node(main, "section", "", "part");
   if (part.id) {
     section.id = part.id;
-    link(hop, [part.name, "#" + part.id]);
+    link(hop, [part.name || part.title, "#" + part.id]);
   }
+  if (page.step) Journey.label(section, page.step);
   node(section, "h2", part.title);
   if (part.intro) node(section, "p", part.intro, "intro");
   if (part.notes) {
@@ -541,7 +441,7 @@ for (const part of page.parts) {
     const row = node(section, "div", "", "scene");
     row.id = scene.id;
     const words = node(row, "div");
-    node(words, "b", String(++number));
+    if (!page.step) node(words, "b", String(++number));
     node(words, "h3", scene.title);
     node(words, "p", scene.text);
     if (scene.list) {
@@ -563,10 +463,13 @@ for (const part of page.parts) {
     trainingCurve(section, id);
   }
 }
-const next = node(main, "section", "", "next");
-node(next, "h2", page.next.title);
-node(next, "p", page.next.text);
-const actions = node(next, "div", "", "actions");
-page.next.links.forEach((l, i) => link(actions, l, i ? "outline" : "cta"));
+if (page.step) Journey.next(main, page.step);
+else {
+  const next = node(main, "section", "", "next");
+  node(next, "h2", page.next.title);
+  node(next, "p", page.next.text);
+  const actions = node(next, "div", "", "actions");
+  page.next.links.forEach((l, i) => link(actions, l, i ? "outline" : "cta"));
+}
 if (location.hash)
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
