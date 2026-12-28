@@ -16,7 +16,7 @@ import re
 from threading import Thread
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from playwright.sync_api import Error, sync_playwright
 
@@ -152,13 +152,25 @@ def document_key(url, language):
     return name, urlencode(sorted(query.items())), dynamic
 
 
+class PreserveHeadRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        # urllib otherwise changes HEAD to GET when following a release asset redirect.
+        if redirected is not None and req.get_method() == "HEAD":
+            redirected.method = "HEAD"
+        return redirected
+
+
+EXTERNAL_OPENER = build_opener(PreserveHeadRedirect())
+
+
 def external_probe(url):
     """Follow redirects and distinguish a definitive missing response from access failures."""
     headers = {"User-Agent": "PPOStudio link audit"}
     for method in ("HEAD", "GET"):
         try:
             request = Request(url, method=method, headers=headers)
-            with urlopen(request, timeout=9) as response:
+            with EXTERNAL_OPENER.open(request, timeout=9) as response:
                 target = response.geturl()
                 if urlsplit(target).path.startswith("/login"):
                     return "unverified", f"sign-in required ({target})"
