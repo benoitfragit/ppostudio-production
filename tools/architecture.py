@@ -50,14 +50,14 @@ class Picture:
 
 
 def ways(t):
-    p = Picture(400, t('Trois façons de brancher un programme', 'Three ways to connect a program'))
+    p = Picture(400, t('Les trois types d’intégration', 'The three types of integration'))
     p.box(0, 0, 150, t('Classe C++', 'C++ class'), 'Reset, Step', yours=True)
     p.box(0, 90, 150, t('Fichier Python', 'Python file'), 'make()', yours=True)
     p.box(0, 210, 150, t('Votre boucle', 'Your own loop'), 'Act, Learn', yours=True)
-    p.box(210, 0, 150, 'ppokit-run', t('mène la boucle,', 'runs the loop,'), t('entraîne,', 'trains,'),
-          t('fait passer', 'holds'), t('les examens', 'the exams'), height=145)
+    p.box(210, 0, 150, 'ppokit-run', t('exécute la boucle,', 'runs the loop,'), t('entraîne l’IA', 'trains the AI'),
+          t('et l’évalue', 'and evaluates it'), height=145)
     p.box(0, 326, 360, t('Le moteur d’apprentissage', 'The learning engine'),
-          t('PPO, DQN, SAC, MAPPO : le même dans les trois cas', 'PPO, DQN, SAC, MAPPO: the same in the three cases'))
+          t('commun aux trois : PPO, DQN, SAC, MAPPO', 'shared by all three: PPO, DQN, SAC, MAPPO'))
     p.arrow((152, 27), (208, 27), both=True)
     p.arrow((152, 117), (208, 117), both=True)
     p.arrow((285, 147), (285, 324), both=True)
@@ -68,12 +68,12 @@ def ways(t):
 
 def whole(t):
     p = Picture(536, t('Les programmes et les fichiers de PPOStudio', 'The programs and the files of PPOStudio'))
-    p.box(0, 0, 360, 'ppokit-studio', t('dessine, lance et suit les entraînements', 'designs, starts and follows the trainings'))
+    p.box(0, 0, 360, 'ppokit-studio', t('éditeur et suivi de l’entraînement', 'editor and training monitor'))
     p.box(0, 98, 160, t('Votre projet', 'Your project'), t('des fichiers JSON', 'JSON files'), yours=True)
     p.box(200, 98, 160, t('Votre programme', 'Your program'), t('C++ ou Python', 'C++ or Python'), yours=True)
-    p.box(0, 216, 360, 'ppokit-run', t('mène l’entraînement', 'runs the training'))
+    p.box(0, 216, 360, 'ppokit-run', t('exécute l’entraînement', 'runs the training'))
     p.box(0, 334, 160, t('Le moteur', 'The engine'), t('quatre algorithmes', 'four algorithms'))
-    p.box(200, 334, 160, 'ppokit-viewer', t('montre la simulation', 'shows the simulation'))
+    p.box(200, 334, 160, 'ppokit-viewer', t('affiche la simulation', 'shows the simulation'))
     p.box(0, 462, 172, 'checkpoints/', t('courbes, sauvegardes,', 'curves, saves,'), t('meilleur agent', 'best agent'))
     p.box(188, 462, 172, 'agent.h', t('l’agent seul, en C,', 'the agent alone, in C,'), t('sans PPOStudio', 'without PPOStudio'))
     p.arrow((60, 57), (60, 96))
@@ -96,18 +96,18 @@ def whole(t):
 
 
 def loop(t):
-    p = Picture(536, t('Un entraînement, étape par étape', 'A training, step by step'))
+    p = Picture(536, t('Les étapes d’un entraînement', 'The steps of a training run'))
     steps = [
         (t('1. Préparer', '1. Prepare'), t('lire le projet, charger le programme,', 'read the project, load the program,'),
          t('construire le réseau', 'build the network')),
         (t('2. Agir', '2. Act'), t('l’IA choisit une action,', 'the AI chooses an action,'),
-         t('votre programme répond', 'your program answers')),
-        (t('3. Apprendre', '3. Learn'), t('après beaucoup de pas,', 'after many steps,'),
-         t('l’algorithme corrige l’IA', 'the algorithm corrects the AI')),
-        (t('4. Écrire', '4. Write'), t('un point sur les courbes,', 'one point on the curves,'),
-         t('et parfois une sauvegarde', 'and sometimes a save')),
-        (t('5. Examiner', '5. Exam'), t('parfois, sur des épisodes fixes :', 'sometimes, on fixed episodes:'),
-         t('le meilleur agent reçu est gardé', 'the best one that passes is kept')),
+         t('votre programme l’exécute', 'your program carries it out')),
+        (t('3. Apprendre', '3. Learn'), t('après un grand nombre de pas,', 'after many steps,'),
+         t('le réseau est mis à jour', 'the network is updated')),
+        (t('4. Enregistrer', '4. Save'), t('les courbes à chaque fois,', 'the curves every time,'),
+         t('l’IA de temps en temps', 'the AI from time to time')),
+        (t('5. Évaluer', '5. Evaluate'), t('de temps en temps, puis garder', 'from time to time, then keep'),
+         t('le meilleur agent', 'the best agent')),
     ]
     for row, words in enumerate(steps):
         y = 115 * row
@@ -115,7 +115,7 @@ def loop(t):
         if row:
             p.arrow((145, y - 39), (145, y - 2))
     p.arrow((291, 497), (306, 497), (306, 152), (292, 152))
-    p.text(313, 329, t('encore', 'again'), anchor='start')
+    p.text(313, 329, t('répéter', 'repeat'), anchor='start')
     return p
 
 

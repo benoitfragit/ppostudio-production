@@ -409,7 +409,7 @@ main:focus {
 main :is(h1, h2, h3) {
   color: var(--ink);
   font-stretch: 100%;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.022em;
   font-weight: 600;
 }
 main :is(.button, .outline, .cta) {
@@ -459,4 +459,126 @@ main .crumb .outline {
 .sitefoot :focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 2px;
+}
+
+/* Code is the same on every page: a dark block that never breaks a line. */
+.codebox {
+  margin: 30px 0 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #16181d;
+  color: #e4e7ea;
+}
+.codebox > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 8px 4px 24px;
+  border-bottom: 1px solid #2b2e35;
+  color: #a9b0b8;
+  font: 500 14px/1.4 var(--sans);
+}
+.codebox button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #e4e7ea;
+  font: 500 14px/1.4 var(--sans);
+  cursor: pointer;
+}
+.codebox button:hover {
+  background: #2b2e35;
+  color: #fff;
+}
+.codebox pre {
+  max-height: none;
+  margin: 0;
+  padding: 24px 24px 28px;
+  overflow: auto hidden;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 14.5px/1.75 var(--mono);
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 4;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4f58 transparent;
+}
+.codebox pre code {
+  color: inherit;
+  font: inherit;
+}
+.codebox .c {
+  color: #8d959e;
+}
+.codebox .s {
+  color: #f0b583;
+}
+.codebox .k {
+  color: #8fbdf5;
+}
+.codebox .n {
+  color: #cdb2f7;
+}
+.codebox :focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+.codebox.folded pre {
+  max-height: 440px;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+.codebox .unfold {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-top: 1px solid #2b2e35;
+  border-radius: 0;
+}
+code {
+  font-variant-ligatures: none;
+}
+@media (max-width: 600px) {
+  .codebox {
+    margin-top: 24px;
+  }
+  .codebox > div:first-child {
+    padding-left: 18px;
+  }
+  .codebox pre {
+    padding: 20px 18px 24px;
+    font-size: 13.5px;
+  }
+}
+/* Where the page is, above its title. */
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.path a {
+  padding: 8px 0;
+  color: inherit;
+}
+.path a::after {
+  content: "/";
+  margin-left: 10px;
+  color: var(--edge);
+}
+.path a:hover {
+  color: var(--accent);
+}
+.path span {
+  padding: 8px 0;
+  color: var(--ink);
 }

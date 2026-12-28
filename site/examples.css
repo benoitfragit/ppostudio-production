@@ -1,35 +1,6 @@
-main {
-  max-width: 1180px;
-}
-.example-path {
-  display: flex;
-  align-items: baseline;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-.example-path a {
-  color: inherit;
-  white-space: nowrap;
-}
-.example-path a::after {
-  content: "/";
-  margin: 0 12px;
-  color: var(--edge);
-}
-.example-path a:hover,
 .example-link:hover {
   color: var(--accent-deep);
   text-decoration: underline;
-}
-main h1 {
-  margin: 26px 0 16px;
-  font-size: clamp(35px, 4vw, 55px);
-  letter-spacing: -0.05em;
-  font-stretch: 100%;
-  font-weight: 700;
 }
 main > .intro {
   margin-bottom: 20px;
@@ -40,8 +11,9 @@ main > .intro {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
+}
+.example-header h1 {
+  margin: 0;
 }
 .example-header input {
   width: min(100%, 360px);
@@ -77,10 +49,10 @@ main > .intro {
 }
 .wall a {
   display: grid;
-  grid-template-columns: 175px 1fr 150px 20px;
+  grid-template-columns: 200px 1fr 190px;
   align-items: center;
-  gap: 22px;
-  padding: 18px 0;
+  gap: 32px;
+  padding: 22px 0;
   color: var(--ink);
   background: none;
   border: none;
@@ -90,16 +62,12 @@ main > .intro {
 .wall a[hidden] {
   display: none;
 }
-.wall a::after {
-  content: "→";
-  font-size: 22px;
-}
 .wall a:hover,
 .wall a:hover strong {
   color: var(--accent-deep);
 }
 .wall video {
-  height: 95px;
+  height: 113px;
   border-radius: 4px;
 }
 .wall a > :not(video),
@@ -110,7 +78,6 @@ main > .intro {
   display: block;
   font-size: 23px;
   line-height: 1.25;
-  letter-spacing: -0.025em;
 }
 .wall a p {
   margin-top: 4px;
@@ -134,12 +101,10 @@ main > .intro {
 .example-overview {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 28px 6%;
-  margin-top: 30px;
+  gap: 48px 72px;
+  margin-top: 40px;
 }
 .example-media .stage {
-  border: none;
-  border-radius: 4px;
   margin: 0;
 }
 .example-specs {
@@ -147,11 +112,9 @@ main > .intro {
   grid-row: 1 / 3;
 }
 .example-overview h2 {
-  margin: 32px 0 14px;
-  font-size: 27px;
+  margin: 36px 0 10px;
+  font-size: 22px;
   line-height: 1.15;
-  letter-spacing: -0.03em;
-  font-stretch: 100%;
 }
 .example-overview h2:first-child {
   margin-top: 0;
@@ -159,22 +122,32 @@ main > .intro {
 .example-specs p {
   font-size: 17px;
 }
+.example-specs dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 0;
+  font-size: 16px;
+}
+.example-specs dt {
+  color: var(--muted);
+}
+.example-specs dd {
+  margin: 0;
+}
 .example-specs .example-link {
   margin-top: 16px;
 }
 .example-curve .training {
-  background: none;
   margin: 0;
-  padding: 0;
-  border: none;
-  font-size: 14px;
+  font-size: 15px;
 }
 @media (max-width: 800px) {
   main {
     padding-top: 22px;
   }
   .example-header h1 {
-    margin: 6px 0;
+    margin: 0;
   }
   .example-header input {
     width: 100%;
@@ -205,9 +178,6 @@ main > .intro {
   }
   .wall a small {
     grid-column: 2;
-  }
-  .wall a::after {
-    display: none;
   }
   .example-overview {
     grid-template-columns: minmax(0, 1fr);

@@ -9,14 +9,14 @@ const games = {
   booster: [
     "Booster",
     t(
-      "Revenir se faire rattraper par la tour",
-      "Fly back and be caught by the tower",
+      "Revenir entre les bras de la tour",
+      "Return between the arms of the tower",
     ),
   ],
   walker: ["Walker", t("Courir sans tomber", "Run without falling")],
   storm: [
     t("L’orage", "The storm"),
-    t("Voler dans le noir, de mémoire", "Fly in the dark, from memory"),
+    t("Voler dans le noir en utilisant sa mémoire", "Fly in the dark using its memory"),
   ],
   apex: [
     "Apex",
@@ -24,16 +24,16 @@ const games = {
   ],
   flappyteam: [
     t("Flappy en équipe", "Flappy team"),
-    t("Voler à deux", "Fly together"),
+    t("Faire voler deux oiseaux ensemble", "Make two birds fly together"),
     "flappy",
   ],
   starteam: [
     "Starteam",
-    t("S’entraider pour attraper l’étoile", "Work together to catch the star"),
+    t("Coopérer pour atteindre l’étoile", "Cooperate to reach the star"),
   ],
   starbot: [
     "Starbot",
-    t("Trouver la porte, puis l’étoile", "Find the door, then the star"),
+    t("Passer par la porte pour atteindre l’étoile", "Go through the door to reach the star"),
   ],
   lander: ["Lander", t("Freiner juste avant le sol", "Brake just in time")],
   flappy: [
@@ -44,9 +44,9 @@ const games = {
   pong: ["Pong", t("Renvoyer toutes les balles", "Return every ball")],
   catch: [
     "Catch",
-    t("Arriver sous la balle à temps", "Be under the ball in time"),
+    t("Se placer sous la balle à temps", "Get under the ball in time"),
   ],
-  cart: ["Cart", t("S’arrêter pile sur la marque", "Stop right on the mark")],
+  cart: ["Cart", t("S’arrêter exactement sur le repère", "Stop exactly on the mark")],
 };
 const onScreen = new IntersectionObserver(
   (entries) => {
@@ -86,14 +86,13 @@ const weight = (bytes) =>
   decimal(bytes / 1000, bytes < 10000 ? 1 : 0) + t("\u00a0Ko", "\u00a0kB");
 
 function gallery(data, speed) {
-  link(root, t("← Tous les exemples", "← All examples"), at("example"), "model-back");
   node(root, "h1", t("Modèles entraînés", "Trained models"));
   node(
     root,
     "p",
     t(
-      "Choisissez un modèle, puis un point de sa courbe pour revoir le comportement de l’agent à cette étape.",
-      "Select a model and a point on its learning curve to replay the agent’s behaviour at that stage.",
+      "Choisissez un exemple, puis un point de sa courbe d’entraînement. La vidéo montre comment l’IA se comportait à ce moment-là.",
+      "Choose an example, then a point on its training curve. The video shows how the AI behaved at that moment.",
     ),
     "intro",
   );
@@ -101,7 +100,7 @@ function gallery(data, speed) {
   sections.setAttribute("aria-label", t("Sur cette page", "On this page"));
   link(sections, t("Performances CPU", "CPU performance"), "#timings");
   link(sections, t("Tester un agent exporté", "Test an exported agent"), "#export");
-  link(sections, "Hosted Trainer", "#hosted");
+  link(sections, t("Entraîner dans votre programme", "Train inside your program"), "#hosted");
   const choice = node(root, "div", "", "games");
   const card = node(root, "div", "", "model");
   card.setAttribute("aria-live", "polite");
@@ -205,10 +204,10 @@ function timings(speed) {
     t("\u00a0%", "%");
   const part = section(
     "timings",
-    t("Un processeur suffit", "A CPU is enough"),
+    t("Durées d’entraînement sur un simple processeur", "Training times on an ordinary processor"),
     t(
-      `Pas de carte graphique. À 60 images par seconde, une décision prend de ${percent(Math.min(...share))} à ${percent(Math.max(...share))} du temps d’une image. La plus longue est celle de Convoyeur, une IA qui regarde des images.`,
-      `No graphics card. At 60 frames per second, one decision takes from ${percent(Math.min(...share))} to ${percent(Math.max(...share))} of the time of a frame. The longest is that of Conveyor, an AI that looks at pictures.`,
+      `Ces exemples ont été entraînés sans carte graphique. Dans un jeu à 60 images par seconde, une décision de l’IA occupe entre ${percent(Math.min(...share))} et ${percent(Math.max(...share))} du temps d’une image. La plus longue est celle de Convoyeur, qui analyse des images.`,
+      `These examples were trained without a graphics card. In a game running at 60 frames per second, one decision of the AI takes between ${percent(Math.min(...share))} and ${percent(Math.max(...share))} of the time of a frame. The longest is that of Conveyor, which analyses images.`,
     ),
   );
   // The examples that are not among the games above.
@@ -254,19 +253,19 @@ function timings(speed) {
     ) / 10,
     1,
   );
-  node(part, "h3", t("Et avec ma simulation ?", "And with my simulation?"));
+  node(part, "h3", t("Estimer la durée pour votre simulation", "Estimating the time for your simulation"));
   node(
     part,
     "p",
     t(
-      `Si votre simulation est lente, c’est elle qui fixe la durée : le nombre de pas ÷ les pas par seconde. Pour le montrer, nous avons ajouté du calcul à chaque pas de Cart. Sur cette machine, ${many} simulations côte à côte vont au moins ${gain} fois plus vite qu’une seule.`,
-      `If your simulation is slow, it sets the duration: the number of steps ÷ the steps per second. To show it, we added computation to each step of Cart. On this machine, ${many} simulations side by side go at least ${gain} times faster than one.`,
+      `Si votre simulation est lente, c’est elle qui détermine la durée de l’entraînement. Pour l’estimer, divisez le nombre de pas nécessaires par le nombre de pas par seconde. Nous l’avons vérifié en ajoutant du calcul à chaque pas de l’exemple Cart. Sur cette machine, ${many} simulations en parallèle vont au moins ${gain} fois plus vite qu’une seule.`,
+      `If your simulation is slow, it determines how long training takes. To estimate it, divide the number of steps needed by the number of steps per second. We checked this by adding computation to each step of the Cart example. On this machine, ${many} simulations in parallel run at least ${gain} times faster than one.`,
     ),
   );
   table(
     part,
     [
-      t("Calcul ajouté par pas", "Computation added per step"),
+      t("Calcul ajouté à chaque pas", "Computation added to each step"),
       t("1 simulation", "1 simulation"),
       t(`${many} simulations`, `${many} simulations`),
       t(
@@ -288,8 +287,8 @@ function timings(speed) {
     part,
     "p",
     t(
-      "Un programme qui fait un pas par image reste bloqué à 60 pas par seconde : pour l’entraînement, laissez-le avancer sans attendre l’affichage.",
-      "A program that makes one step per frame stays at 60 steps per second: for the training, let it run without waiting for the display.",
+      "Un programme qui calcule un pas par image affichée est limité à 60 pas par seconde. Pendant l’entraînement, laissez-le donc avancer sans attendre l’affichage.",
+      "A program that computes one step per displayed frame is limited to 60 steps per second. During training, let it run without waiting for the display.",
     ),
   );
   const cpu = speed.processor && ", " + speed.processor;
@@ -297,21 +296,21 @@ function timings(speed) {
     part,
     "p",
     t(
-      `Mesuré par une machine partagée de GitHub, où les temps changent un peu d’une fois à l’autre, avec PPOStudio ${speed.version} sous Linux : ${speed.cores} cœurs virtuels${cpu}. Une décision : le fichier C exporté, sur un seul cœur. Les courbes, les vidéos et les durées du haut viennent d’entraînements plus anciens, sur une autre machine. `,
-      `Measured by a shared machine of GitHub, where times change a little from one run to the next, with PPOStudio ${speed.version} on Linux: ${speed.cores} virtual cores${cpu}. One decision: the exported C file, on a single core. The curves, films and training times above come from older trainings, on another machine. `,
+      `Ces mesures ont été faites avec PPOStudio ${speed.version} sous Linux, sur une machine partagée de GitHub : ${speed.cores} cœurs virtuels${cpu}. Elles varient légèrement d’une fois à l’autre. Le temps d’une décision est celui du fichier C exporté, sur un seul cœur. Les courbes, les vidéos et les durées en haut de la page viennent d’entraînements plus anciens, faits sur une autre machine. `,
+      `These measurements were made with PPOStudio ${speed.version} on Linux, on a shared GitHub machine: ${speed.cores} virtual cores${cpu}. They vary slightly from one run to the next. The time of one decision is that of the exported C file, on a single core. The curves, videos and training times at the top of the page come from earlier training runs on another machine. `,
     ),
     "machine",
   );
-  link(machine, t("Voir la mesure", "See the measure"), speed.run);
+  link(machine, t("Voir les mesures d’origine", "See the original measurements"), speed.run);
 }
 
 async function independent() {
   const part = section(
     "export",
-    t("Cette IA joue sans PPOStudio", "This AI plays without PPOStudio"),
+    t("Essayer une IA exportée", "Try an exported AI"),
     t(
-      "Voici un autre jeu, écrit pour cette page. Il ne contient que le fichier C exporté. Déplacez l’étoile ou la porte : l’IA réagit.",
-      "Here is another game, written for this page. All it holds is the exported C file. Move the star or the door: the AI reacts.",
+      "Ce petit jeu a été écrit pour cette page. Il utilise seulement le fichier C exporté, sans PPOStudio. Déplacez l’étoile ou la porte et regardez l’IA réagir.",
+      "This small game was written for this page. It only uses the exported C file, without PPOStudio. Move the star or the door and watch the AI react.",
     ),
   );
   const box = node(part, "div", "", "film arcade");
@@ -330,35 +329,35 @@ async function independent() {
   const speed = node(bar, "span");
   const pair = node(part, "div", "", "pair topic");
   const words = node(pair, "div");
-  node(words, "h3", t("Un fichier, un appel", "One file, one call"));
+  node(words, "h3", t("Ajouter l’IA à votre programme", "Adding the AI to your program"));
   node(
     words,
     "p",
     t(
-      "Ajoutez agent.h à votre projet. Rien à installer, aucune mémoire allouée. Ici, il est compilé en WebAssembly pour le navigateur.",
-      "Add agent.h to your project. Nothing to install, no memory allocated. Here it is compiled to WebAssembly for the browser.",
+      "Il suffit d’ajouter agent.h à votre projet, sans rien installer. Le code n’alloue pas de mémoire. Sur cette page, il est compilé en WebAssembly pour fonctionner dans le navigateur.",
+      "You only need to add agent.h to your project, with nothing to install. The code allocates no memory. On this page, it is compiled to WebAssembly to run in the browser.",
     ),
   );
   node(
     words,
     "div",
     t(
-      "✓ Les 256 parties de l’examen, rejouées ici sans PPOStudio, sont identiques pas à pas.",
-      "✓ The 256 games of the exam, played again here without PPOStudio, are identical step by step.",
+      "Nous avons rejoué les 256 parties de test avec ce fichier, sans PPOStudio. Chaque pas est identique.",
+      "We replayed the 256 test games with this file, without PPOStudio. Every step is identical.",
     ),
     "proof",
   );
   misraNote(
     words,
     t(
-      "Le fichier C des 14 modèles de ce site est contrôlé selon MISRA C:2012 avec cppcheck : aucun autre écart que les trois assumés.",
-      "The C file of the 14 models of this site is checked against MISRA C:2012 with cppcheck: no deviation other than the three accepted ones.",
+      "Le code C des 14 modèles du site est contrôlé avec cppcheck selon les règles MISRA C:2012. Il ne s’en écarte que sur trois règles, pour des raisons expliquées ci-dessous.",
+      "The C code of the 14 models on this site is checked with cppcheck against the MISRA C:2012 rules. It departs from only three of them, for the reasons explained below.",
     ),
   );
   const links = node(words, "div", "", "hop");
   link(links, "agent.h", "play/agent.h");
   link(links, "game.js", "play/game.js");
-  link(links, t("Exporter la vôtre", "Export yours"), at("api", "#export"));
+  link(links, t("Exporter votre IA", "Export your AI"), at("api", "#export"));
   codeBlock(
     pair,
     `#define POLICY_IMPLEMENTATION
@@ -407,12 +406,12 @@ async function training() {
   const hosted = section(
     "hosted",
     t(
-      "Hosted Trainer : l’IA apprend dans votre programme",
-      "Hosted Trainer: the AI learns inside your program",
+      "Entraîner l’IA dans votre propre programme",
+      "Train the AI inside your own program",
     ),
     t(
-      "Il garde sa boucle, son moteur et son rythme. Act choisit, Learn apprend.",
-      "It keeps its loop, its engine and its pace. Act chooses, Learn learns.",
+      "Votre programme conserve sa boucle principale. Il appelle Act pour obtenir l’action de l’IA, puis Learn pour lui transmettre le résultat.",
+      "Your program keeps its main loop. It calls Act to get the action of the AI, then Learn to give it the result.",
     ),
   );
   let pair = node(hosted, "div", "", "pair turned stage");
@@ -420,29 +419,29 @@ async function training() {
   let list = node(words, "ul", "", "ideas");
   for (const text of [
     t(
-      "Une bibliothèque C++ à lier, pas de second programme.",
-      "A C++ library to link, no second program.",
+      "Vous ajoutez une bibliothèque C++ à votre programme, sans lancer d’autre logiciel.",
+      "You add a C++ library to your program, without starting any other software.",
     ),
     t(
-      "Studio s’y branche : courbes en direct, pause, poids des récompenses.",
-      "Studio connects to it: live curves, pause, reward weights.",
+      "Studio peut s’y connecter pour afficher les courbes, mettre l’entraînement en pause et régler les récompenses.",
+      "Studio can connect to it to show the curves, pause training and adjust the rewards.",
     ),
     t(
-      "Une fois entraînée, l’IA continue d’agir dans la même boucle.",
-      "Once trained, the AI keeps acting in the same loop.",
+      "Après l’entraînement, l’IA continue de fonctionner dans la même boucle.",
+      "After training, the AI keeps running in the same loop.",
     ),
   ])
     node(list, "li", text);
   let actions = node(words, "div", "", "actions");
   link(
     actions,
-    t("L’essayer avec Catch", "Try it with Catch"),
+    t("Essayer avec l’exemple Catch", "Try it with the Catch example"),
     at("example", "&game=catch"),
     "outline",
   );
   link(
     actions,
-    t("Les appels du SDK", "The SDK calls"),
+    t("Voir la documentation du SDK", "See the SDK documentation"),
     at("api", "#agent"),
     "outline",
   );
@@ -460,10 +459,10 @@ async function training() {
 
   const editor = section(
     "editor",
-    t("Construire le réseau dans le Studio", "Build the network in Studio"),
+    t("Construire un réseau dans Studio", "Build a network in Studio"),
     t(
-      "Ajoutez des blocs, reliez-les, lancez l’entraînement. L’éditeur vous dit ce qui manque.",
-      "Add blocks, wire them, start the training. The editor tells you what is missing.",
+      "Ajoutez des blocs, reliez-les, puis lancez l’entraînement. L’éditeur vous signale ce qui manque.",
+      "Add blocks, connect them, then start training. The editor tells you what is missing.",
     ),
   );
   pair = node(editor, "div", "", "pair stage");
@@ -471,36 +470,36 @@ async function training() {
   list = node(words, "ul", "", "ideas");
   for (const text of [
     t(
-      "Les réseaux de ces exemples y ont été dessinés, sans une ligne de code.",
-      "The networks of these examples were drawn in it, without a line of code.",
+      "Les réseaux de ces exemples ont été construits dans l’éditeur, sans écrire de code.",
+      "The networks of these examples were built in the editor, without writing code.",
     ),
     t(
-      "Regardez l’IA agir pendant qu’elle apprend, dans la même fenêtre.",
-      "Watch the AI act while it learns, in the same window.",
+      "Vous voyez l’IA jouer pendant qu’elle apprend, dans la même fenêtre.",
+      "You see the AI play while it learns, in the same window.",
     ),
     t(
-      "Revenez à n’importe quel moment de l’entraînement.",
-      "Go back to any moment of the training.",
+      "Vous pouvez revenir à n’importe quelle sauvegarde de l’entraînement.",
+      "You can go back to any version saved during training.",
     ),
   ])
     node(list, "li", text);
   actions = node(words, "div", "", "actions");
   link(
     actions,
-    t("Dessiner un réseau", "Draw a network"),
+    t("Construire un réseau", "Build a network"),
     at("example", "&game=starteam#build"),
     "outline",
   );
   link(
     actions,
-    t("L’éditeur en images", "The editor in motion"),
+    t("Voir l’éditeur en vidéo", "See the editor on video"),
     at("studio"),
     "outline",
   );
   show(
     film(
       node(pair, "div", "", "film"),
-      t("Un réseau dessiné dans Studio", "A network drawn in Studio"),
+      t("Construction d’un réseau dans Studio", "Building a network in Studio"),
     ),
     "replays/net-starteam",
   );

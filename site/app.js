@@ -31,32 +31,32 @@ const views = [
     "studio-network",
     t("Réseau", "Network"),
     t(
-      "Inspectez les couches et les connexions du réseau de l’acteur.",
-      "Explore the layers and connections of the actor network.",
+      "Affichez les couches du réseau de neurones et la façon dont elles sont reliées.",
+      "See the layers of the neural network and how they are connected.",
     ),
   ],
   [
     "demo",
     t("Entraînement", "Training"),
     t(
-      "Suivez les récompenses et regardez votre agent jouer dans la même fenêtre.",
-      "Watch the reward curve and the agent playing side by side.",
+      "La courbe des récompenses et la simulation s’affichent côte à côte pendant l’entraînement.",
+      "The reward curve and the simulation are shown side by side during training.",
     ),
   ],
   [
     "studio-time-machine",
     "Time Machine",
     t(
-      "Retrouvez un état sauvegardé à une étape précise de l’entraînement.",
-      "Find a saved snapshot at a specific point in training.",
+      "Revenez à une sauvegarde faite pendant l’entraînement et regardez comment l’agent se comportait à ce moment-là.",
+      "Go back to a snapshot saved during training and watch how the agent behaved at that point.",
     ),
   ],
   [
     "studio-overview",
     t("Bilan", "Overview"),
     t(
-      "Comparez le meilleur score et le dernier résultat de validation.",
-      "Compare the best score with the latest validation result.",
+      "Comparez le meilleur score obtenu à celui de la dernière validation.",
+      "Compare the best score so far with the latest validation score.",
     ),
   ],
 ];
@@ -93,66 +93,66 @@ const demos = [
     "walker",
     "Walker",
     t(
-      "Un robot a appris tout seul à courir",
-      "A robot that taught itself to run",
+      "Ce robot a appris à courir en s’entraînant dans un simulateur",
+      "This robot learned to run by training in a simulator",
     ),
   ],
   [
     "flappy",
     t("Flappy en équipe", "Flappy team"),
     t(
-      "Deux oiseaux ont appris à voler ensemble",
-      "Two birds learned to fly together",
+      "Deux oiseaux franchissent les mêmes tuyaux sans se toucher",
+      "Two birds fly through the same pipes without touching",
     ),
   ],
   [
     "storm",
     t("L’orage", "The storm"),
     t(
-      "Un éclair, puis le noir : il vole de mémoire",
-      "A flash, then darkness: it flies from memory",
+      "Un éclair montre le chemin, puis le vaisseau vole de mémoire dans le noir",
+      "A flash shows the way, then the ship flies in the dark from memory",
     ),
   ],
   [
     "apex",
     "Apex",
     t(
-      "Le pilote découvre le circuit et finit son tour",
-      "The driver discovers the circuit and finishes its lap",
+      "La voiture boucle un circuit qu’elle n’avait jamais vu",
+      "The car completes a lap on a track it had never seen",
     ),
   ],
   [
     "starteam",
     "Starteam",
     t(
-      "L’un tient la porte ouverte, l’autre attrape l’étoile",
-      "One holds the door open, the other catches the star",
+      "Un robot maintient la porte ouverte pendant que l’autre va chercher l’étoile",
+      "One robot holds the door open while the other goes for the star",
     ),
   ],
   [
     "lander",
     "Lander",
-    t("Le vaisseau freine juste avant le sol", "The ship brakes just in time"),
+    t("Le vaisseau allume son moteur à temps pour se poser en douceur", "The ship fires its engine in time to land softly"),
   ],
   [
     "starbot",
     "Starbot",
     t(
-      "Le robot trouve la porte, puis l’étoile",
-      "The robot finds the door, then the star",
+      "Le robot passe par la porte pour atteindre l’étoile",
+      "The robot goes through the door to reach the star",
     ),
   ],
   [
     "pong",
     "Pong",
-    t("La raquette renvoie toutes les balles", "The paddle returns every ball"),
+    t("Après l’entraînement, la raquette renvoie toutes les balles", "After training, the paddle returns every ball"),
   ],
   [
     "catch",
     "Catch",
     t(
-      "Le panier arrive toujours à temps",
-      "The basket always gets there in time",
+      "Le panier se place sous chaque balle avant qu’elle ne tombe",
+      "The basket gets under each ball before it lands",
     ),
   ],
 ];
@@ -162,11 +162,11 @@ const opening = [
     "booster",
     "Booster",
     t(
-      "Rattrapé en plein vol par une IA entraînée en 18 secondes.",
-      "Caught in mid-air by an AI trained in 18 seconds.",
+      "Ce booster est guidé jusqu’à la tour par une IA entraînée en 18 secondes.",
+      "This booster is guided back to its tower by an AI trained in 18 seconds.",
     ),
     "booster.html",
-    t("Pilotez-le dans votre navigateur", "Fly it in your browser"),
+    t("L’essayer dans le navigateur", "Try it in your browser"),
   ],
   [
     "before-after",
@@ -413,8 +413,8 @@ const pause = $(".films");
 let still = reduced.matches;
 function turn() {
   pause.textContent = still
-    ? t("Animer les vidéos", "Play the films")
-    : t("Figer les vidéos", "Pause the films");
+    ? t("Lire les vidéos", "Play the videos")
+    : t("Mettre les vidéos en pause", "Pause the videos");
   for (const film of looping) {
     films.unobserve(film);
     if (still) film.pause();
@@ -544,7 +544,7 @@ function historyRows(n) {
       notes.href =
         "https://github.com/benoitfragit/ppostudio-production/releases/tag/v" +
         v;
-      notes.textContent = t("Toutes les notes\u00a0↗", "Full notes\u00a0↗");
+      notes.textContent = t("Toutes les notes", "Full notes");
       text.append(notes);
     }
     row.append(num, text);

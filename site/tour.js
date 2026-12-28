@@ -15,8 +15,8 @@ const pages = {
   start: {
     title: t("Entraîner une raquette avec Pong", "Train a Pong paddle"),
     intro: t(
-      "Ouvrez la démo fournie avec le Studio. Comparez les échanges avant et après 150 mises à jour, puis construisez votre propre projet.",
-      "Open the demo included with Studio. Compare rallies before and after 150 updates, then build your own project.",
+      "Ouvrez la démo fournie avec Studio et regardez la raquette avant et après 150 mises à jour. Vous pourrez ensuite créer votre propre projet.",
+      "Open the demo included with Studio and watch the paddle before and after 150 updates. You can then create your own project.",
     ),
     parts: [
       {
@@ -27,8 +27,8 @@ const pages = {
             id: "open",
             title: t("Ouvrir le Studio", "Open Studio"),
             text: t(
-              "Il n’y a pas d’installateur : décompressez l’archive et lancez Studio.",
-              "There is no installer: extract the archive and start Studio.",
+              "PPOStudio n’a pas de programme d’installation. Décompressez l’archive, puis lancez Studio.",
+              "PPOStudio has no installer. Extract the archive, then start Studio.",
             ),
             list: [
               t(
@@ -48,8 +48,8 @@ const pages = {
             id: "pong",
             title: t("Comparer les échanges", "Compare rallies"),
             text: t(
-              "D’abord, la raquette ne sait rien et rate la balle. Ensuite, la même après 150 mises à jour : elle les renvoie toutes.",
-              "First, the paddle knows nothing and misses the ball. Then the same one after 150 updates: it returns them all.",
+              "Au début, la raquette n’a rien appris et manque la balle. Après 150 mises à jour, elle renvoie toutes les balles.",
+              "At first, the paddle has learned nothing and misses the ball. After 150 updates, it returns every ball.",
             ),
             film: "scratch-pong",
             link: [
@@ -61,23 +61,23 @@ const pages = {
       },
       {
         name: t("Avec un peu de code", "With some code"),
-        title: t("Votre propre projet", "Your own project"),
+        title: t("Créer votre propre projet", "Create your own project"),
         intro: t(
-          "Un robot doit rejoindre une étoile en passant par une porte. Il ne connaît pas les règles : il les découvre en jouant.",
-          "A robot must reach a star through a door. It does not know the rules: it finds them by playing.",
+          "Dans ce tutoriel, un robot doit passer par une porte pour atteindre une étoile. Il ne connaît pas les règles et les découvre en jouant.",
+          "In this tutorial, a robot must go through a door to reach a star. It does not know the rules and discovers them by playing.",
         ),
         scenes: [
           {
             id: "code",
-            title: t("Écrivez le jeu", "Write the game"),
+            title: t("Programmer le jeu", "Program the game"),
             text: t(
-              "Une centaine de lignes de C++, morceau par morceau.",
-              "About a hundred lines of C++, piece by piece.",
+              "Le jeu tient en une centaine de lignes de C++. Le tutoriel les explique une partie après l’autre :",
+              "The game takes about a hundred lines of C++. The tutorial explains them part by part:",
             ),
             list: [
-              t("Ce que le robot voit", "What the robot sees"),
-              t("Ce qu’il peut faire", "What it can do"),
-              t("Ce qui rapporte des points", "What earns points"),
+              t("les informations que le robot reçoit ;", "the information the robot receives;"),
+              t("les actions qu’il peut choisir ;", "the actions it can choose;"),
+              t("le calcul de la récompense.", "how the reward is computed."),
             ],
             film: "scratch-code",
             link: [
@@ -91,17 +91,17 @@ const pages = {
             id: "network",
             title: t("Construire le réseau", "Build the network"),
             text: t(
-              "Posez les blocs et reliez-les à la souris. Studio signale ce qui manque.",
-              "Place the blocks and wire them with the mouse. Studio points out what is missing.",
+              "Placez les blocs et reliez-les à la souris. Studio vous signale ce qui manque.",
+              "Place the blocks and connect them with the mouse. Studio tells you what is missing.",
             ),
             film: "studio-network",
           },
           {
             id: "train",
-            title: t("Appuyez sur Train", "Press Train"),
+            title: t("Lancer l’entraînement", "Start training"),
             text: t(
-              "La courbe monte pendant que le robot joue. Ici, tout l’entraînement dure une dizaine de secondes.",
-              "The curve rises while the robot plays. Here the whole training takes about ten seconds.",
+              "Cliquez sur « Train » et suivez la courbe pendant que le robot joue. L’entraînement dure une dizaine de secondes.",
+              "Click “Train” and follow the curve while the robot plays. Training takes about ten seconds.",
             ),
             film: "studio-train",
           },
@@ -109,8 +109,8 @@ const pages = {
             id: "result",
             title: t("Vérifier le résultat", "Check the result"),
             text: t(
-              "Avant, il fonce dans le mur. Après, il trouve la porte et attrape l’étoile.",
-              "Before, it hits the wall. After, it finds the door and catches the star.",
+              "Avant l’entraînement, le robot heurte le mur. Ensuite, il passe par la porte et atteint l’étoile.",
+              "Before training, the robot hits the wall. Afterwards, it goes through the door and reaches the star.",
             ),
             film: "scratch-result",
             link: [
@@ -123,18 +123,18 @@ const pages = {
         ],
       },
       {
-        name: t("Et après ?", "What next?"),
-        title: t("Allez plus loin", "Go further"),
+        name: t("Pour continuer", "Next steps"),
+        title: t("D’autres projets à essayer", "More projects to try"),
         scenes: [
           {
             id: "team",
             title: t(
-              "Faites coopérer deux robots",
+              "Faire coopérer deux robots",
               "Make two robots cooperate",
             ),
             text: t(
-              "L’un tient la porte ouverte, l’autre attrape l’étoile.",
-              "One holds the door open, the other catches the star.",
+              "Un robot maintient la porte ouverte pendant que l’autre va chercher l’étoile.",
+              "One robot holds the door open while the other goes for the star.",
             ),
             film: "scratch-team",
             link: [
@@ -144,10 +144,10 @@ const pages = {
           },
           {
             id: "python",
-            title: t("Branchez un jeu Python", "Connect a Python game"),
+            title: t("Utiliser un jeu Python", "Use a Python game"),
             text: t(
-              "Flappy Bird, tel quel, entraîné depuis le même Studio.",
-              "Flappy Bird, as it is, trained from the same Studio.",
+              "Vous entraînez une IA sur Flappy Bird depuis Studio, sans modifier le jeu.",
+              "You train an AI on Flappy Bird from Studio, without changing the game.",
             ),
             film: "scratch-flappy",
             link: [
@@ -159,10 +159,10 @@ const pages = {
       },
     ],
     next: {
-      title: t("À vous de jouer", "Your turn"),
+      title: t("Suivre le tutoriel complet", "Follow the complete tutorial"),
       text: t(
-        "Chaque étape du robot, avec le code complet et les commandes pour Windows et Linux.",
-        "Every step of the robot, with the full code and the commands for Windows and Linux.",
+        "Il détaille toutes les étapes du projet, avec le code complet et les commandes pour Windows et Linux.",
+        "It covers every step of the project, with the full code and the commands for Windows and Linux.",
       ),
       links: [
         [
@@ -179,20 +179,20 @@ const pages = {
   studio: {
     title: t("L’éditeur PPOStudio", "The PPOStudio editor"),
     intro: t(
-      "Suivez la création d’un projet, de la définition des observations à l’évaluation de la politique entraînée.",
-      "Follow a project from defining observations to evaluating the trained policy.",
+      "Cette page présente l’éditeur en vidéo, de la description du problème jusqu’à l’évaluation de l’IA entraînée.",
+      "This page shows the editor on video, from describing the problem to evaluating the trained AI.",
     ),
     parts: [
       {
         name: t("Préparer", "Prepare"),
-        title: t("Décrivez le problème", "Describe the problem"),
+        title: t("Décrire le problème", "Describe the problem"),
         scenes: [
           {
             id: "new",
             title: t("Créer un projet", "Create a project"),
             text: t(
-              "Choisissez un modèle, donnez un nom, cliquez sur « Create ».",
-              "Pick a template, give it a name, click “Create”.",
+              "Choisissez un modèle de projet, donnez-lui un nom, puis cliquez sur « Create ».",
+              "Choose a project template, give it a name, then click “Create”.",
             ),
             film: "studio-new",
           },
@@ -200,13 +200,13 @@ const pages = {
             id: "task",
             title: t("Régler les récompenses", "Set the rewards"),
             text: t(
-              "« Environment » résume ce que l’IA voit, ce qu’elle commande et ce qui lui rapporte des points.",
-              "“Environment” sums up what the AI sees, what it controls and what earns it points.",
+              "La page « Environment » présente les observations de l’IA, ses actions et ses récompenses.",
+              "The “Environment” page shows the observations, actions and rewards of the AI.",
             ),
             list: [
               t(
-                "Changez un poids : il s’applique au prochain entraînement.",
-                "Change a weight: it applies to the next training.",
+                "Si vous modifiez le poids d’une récompense, le changement s’applique au prochain entraînement.",
+                "If you change the weight of a reward, the change applies to the next training run.",
               ),
             ],
             film: "studio-task",
@@ -215,17 +215,17 @@ const pages = {
             id: "network",
             title: t("Dessiner le réseau", "Draw the network"),
             text: t(
-              "« + Add block » ouvre les blocs. Tirez un fil d’une sortie vers une entrée.",
-              "“+ Add block” opens the blocks. Pull a wire from an output to an input.",
+              "Cliquez sur « + Add block » pour choisir un bloc, puis reliez sa sortie à l’entrée d’un autre.",
+              "Click “+ Add block” to choose a block, then connect its output to the input of another.",
             ),
             list: [
               t(
-                "En bas, Studio indique ce qui manque encore.",
-                "At the bottom, Studio says what is still missing.",
+                "Studio indique en bas de la fenêtre ce qui manque encore.",
+                "Studio shows at the bottom of the window what is still missing.",
               ),
             ],
             link: [
-              t("Dessiner ceux des exemples", "Draw those of the examples"),
+              t("Voir les réseaux des exemples", "See the networks of the examples"),
               at("example", "&game=pong#build"),
             ],
             film: "studio-network",
@@ -234,8 +234,8 @@ const pages = {
             id: "curriculum",
             title: t("Augmenter la difficulté", "Raise the difficulty"),
             text: t(
-              "« Curriculum » commence par une grande porte, puis la rétrécit dès que l’IA réussit.",
-              "“Curriculum” starts with a wide door and narrows it as soon as the AI succeeds.",
+              "Dans « Curriculum », la porte est d’abord large. Elle rétrécit quand l’IA réussit.",
+              "In “Curriculum”, the door starts wide. It gets narrower when the AI succeeds.",
             ),
             film: "studio-curriculum",
           },
@@ -249,22 +249,22 @@ const pages = {
             id: "settings",
             title: t("Régler l’entraînement", "Tune the training"),
             text: t(
-              "Cinq réglages suffisent pour commencer. Le « ? » explique chacun d’eux.",
-              "Five settings are enough to start. The “?” explains each of them.",
+              "Cinq réglages suffisent pour commencer. Cliquez sur « ? » pour lire l’explication de chacun.",
+              "Five settings are enough to start. Click “?” to read what each one does.",
             ),
             film: "studio-settings",
           },
           {
             id: "train",
-            title: t("Lancer et suivre", "Start and follow"),
+            title: t("Lancer l’entraînement et le suivre", "Start training and follow it"),
             text: t(
-              "« Train » démarre tout. La courbe, le diagnostic et l’image avancent ensemble.",
-              "“Train” starts everything. The curve, the diagnosis and the picture move together.",
+              "Cliquez sur « Train » pour démarrer. La courbe, le diagnostic et l’image du jeu se mettent à jour en même temps.",
+              "Click “Train” to start. The curve, the diagnosis and the view of the game update together.",
             ),
             list: [
               t(
-                "« Pause » et « Stop » sont en haut à droite.",
-                "“Pause” and “Stop” are at the top right.",
+                "Les boutons « Pause » et « Stop » se trouvent en haut à droite.",
+                "The “Pause” and “Stop” buttons are at the top right.",
               ),
             ],
             film: "studio-train",
@@ -277,43 +277,43 @@ const pages = {
         scenes: [
           {
             id: "evaluation",
-            title: t("Évaluer la politique", "Evaluate the policy"),
+            title: t("Évaluer l’IA", "Evaluate the AI"),
             text: t(
-              "« Evaluate » la fait passer une série d’essais, ici 64, et compare son score à votre objectif.",
-              "“Evaluate” puts it through a series of trials, 64 here, and compares its score with your goal.",
+              "Le bouton « Evaluate » lance une série d’essais, 64 dans cet exemple, et compare le score obtenu à votre objectif.",
+              "The “Evaluate” button runs a series of trials, 64 in this example, and compares the score with your goal.",
             ),
             film: "studio-evaluation",
           },
           {
             id: "play",
-            title: t("La voir jouer", "Watch it play"),
+            title: t("Regarder l’IA jouer", "Watch the AI play"),
             text: t(
-              "« Play » lance le meilleur modèle dans une fenêtre à part.",
-              "“Play” runs the best model in its own window.",
+              "Le bouton « Play » ouvre le meilleur modèle dans une fenêtre séparée.",
+              "The “Play” button opens the best model in a separate window.",
             ),
             film: "studio-play",
           },
           {
             id: "timemachine",
-            title: t("Restaurer un état", "Restore a checkpoint"),
+            title: t("Revenir à une sauvegarde", "Go back to a saved version"),
             text: t(
               "Dans « Training », ouvrez « Time machine » et cliquez sur « Build timeline ».",
               "In “Training”, open “Time machine” and click “Build timeline”.",
             ),
             list: [
               t(
-                "Faites glisser le curseur, puis cliquez sur « Play ».",
-                "Drag the slider, then click “Play”.",
+                "Déplacez le curseur jusqu’au moment souhaité, puis cliquez sur « Play ».",
+                "Move the slider to the moment you want, then click “Play”.",
               ),
             ],
             film: "studio-timemachine",
           },
           {
             id: "xray",
-            title: t("Inspecter le réseau", "Inspect the network"),
+            title: t("Comprendre une décision", "Understand a decision"),
             text: t(
-              "Dans la rediffusion ouverte par « Time machine », appuyez sur X : vous voyez ce qu’elle observe et entre quoi elle hésite.",
-              "In the replay opened from “Time machine”, press X: you see what it observes and what it hesitates between.",
+              "Dans la fenêtre ouverte par « Time machine », appuyez sur la touche X. Vous verrez les observations de l’IA et la probabilité de chaque action.",
+              "In the window opened by “Time machine”, press the X key. You will see the observations of the AI and the probability of each action.",
             ),
             film: "studio-xray",
           },
@@ -321,14 +321,14 @@ const pages = {
       },
     ],
     next: {
-      title: t("Essayez-le", "Try it"),
+      title: t("Essayer l’éditeur", "Try the editor"),
       text: t(
-        "La démo Pong apprend sous vos yeux, sans rien régler.",
-        "The Pong demo learns before your eyes, with nothing to set.",
+        "La démo Pong s’entraîne devant vous, sans aucun réglage à faire.",
+        "The Pong demo trains in front of you, with nothing to set up.",
       ),
       links: [
         [t("Télécharger PPOStudio", "Download PPOStudio"), at("downloads")],
-        [t("Partir de zéro", "Start from zero"), at("start")],
+        [t("Suivre le premier tutoriel", "Follow the first tutorial"), at("start")],
       ],
     },
   },
@@ -497,17 +497,18 @@ function film(parent, name, title) {
 }
 const main = document.querySelector("main");
 main.replaceChildren();
-if (page.eyebrow) {
+const [project, method] = page.eyebrow?.split(" · ") || [];
+if (project) {
   // An advanced demonstration is one of the examples.
-  link(
-    main,
-    [t("← Tous les exemples", "← All the examples"), at("example")],
-    "all",
-  );
-  node(main, "small", page.eyebrow);
+  const path = node(main, "nav", "", "path");
+  path.setAttribute("aria-label", t("Fil d’Ariane", "Breadcrumb"));
+  link(path, [t("Accueil", "Home"), at("index")]);
+  link(path, [t("Exemples", "Examples"), at("example")]);
+  node(path, "span", project).setAttribute("aria-current", "page");
 }
 node(main, "h1", page.title);
 node(main, "p", page.intro, "intro");
+if (method) node(main, "small", method);
 page.live?.(main);
 const hop = node(main, "nav", "", "hop");
 hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
@@ -518,7 +519,6 @@ for (const part of page.parts) {
     section.id = part.id;
     link(hop, [part.name, "#" + part.id]);
   }
-  node(section, "small", part.name);
   node(section, "h2", part.title);
   if (part.intro) node(section, "p", part.intro, "intro");
   if (part.notes) {

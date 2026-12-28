@@ -31,15 +31,15 @@ function fallOn(flight, dt) {
 
 async function boosterDemo(parent) {
   const box = node(parent, "section", "", "sky");
-  box.setAttribute("aria-label", t("La simulation, en direct", "The simulation, live"));
+  box.setAttribute("aria-label", t("Simulation en direct", "Live simulation"));
   const view = node(box, "div", "", "sky-view");
   const canvas = node(view, "canvas");
   canvas.setAttribute("role", "img");
   canvas.setAttribute(
     "aria-label",
     t(
-      "Un booster descend vers une tour, au bord de la mer",
-      "A booster comes down towards a tower by the sea",
+      "Un booster descend vers une tour au bord de la mer",
+      "A booster descends towards a tower by the sea",
     ),
   );
   const data = node(view, "dl", "", "sky-data");
@@ -78,8 +78,8 @@ async function boosterDemo(parent) {
       bar,
       "p",
       t(
-        "Votre navigateur n’a pas pu ouvrir la scène 3D. Voici le film du même vol.",
-        "Your browser could not open the 3D scene. Here is a film of the same flight.",
+        "Votre navigateur ne peut pas afficher la scène en 3D. Voici une vidéo du même vol.",
+        "Your browser cannot display the 3D scene. Here is a video of the same flight.",
       ),
     );
   };
@@ -87,25 +87,25 @@ async function boosterDemo(parent) {
   const names = {
     start: t("Avant l’entraînement", "Before training"),
     early: t("Après 1 seconde", "After 1 second"),
-    best: t("Entraînée", "Trained"),
-    you: t("À vous de piloter", "Your turn to fly"),
+    best: t("Après l’entraînement", "After training"),
+    you: t("Piloter vous-même", "Fly it yourself"),
   };
   const about = {
     start: t(
-      "Son réseau est tiré au hasard. Elle appuie sur les commandes sans savoir ce qu’elles font.",
-      "Its network is random. It presses the controls without knowing what they do.",
+      "Avant l’entraînement, le réseau contient des valeurs aléatoires et l’IA agit au hasard.",
+      "Before training, the network holds random values and the AI acts at random.",
     ),
     early: t(
-      "20 mises à jour. Elle sait se poser quand elle part juste au-dessus des bras, mais n’a jamais vu une chute entière.",
-      "20 updates. It can finish when it starts just above the arms, but has never seen a whole fall.",
+      "Après 20 mises à jour, l’IA sait s’arrêter quand elle part juste au-dessus des bras. Elle n’a pas encore appris à gérer une chute complète.",
+      "After 20 updates, the AI can stop when it starts just above the arms. It has not yet learned to handle a complete fall.",
     ),
     best: t(
-      "Le même réseau, dix secondes plus tard. Chaque vol part d’un autre endroit, avec un vent qu’elle ne voit pas.",
-      "The same network, ten seconds later. Each flight starts elsewhere, with a wind that it does not see.",
+      "Voici le même réseau après dix secondes d’entraînement supplémentaires. Le point de départ et le vent changent à chaque vol, et l’IA ne connaît pas la force du vent.",
+      "This is the same network after ten more seconds of training. The starting point and the wind change in every flight, and the AI does not know how strong the wind is.",
     ),
     you: t(
-      "Flèches gauche et droite pour pencher, flèche du haut ou espace pour le moteur. Arrivez entre les bras, presque à l’arrêt : ils sont plus indulgents avec vous qu’avec elle.",
-      "Left and right arrows to lean, up arrow or space for the motor. Reach the arms almost at a stop: they are kinder to you than to the AI.",
+      "Utilisez les flèches gauche et droite pour incliner le booster, et la flèche du haut ou la barre d’espace pour allumer le moteur. Arrivez presque à l’arrêt entre les bras. Les conditions de réussite sont plus souples pour vous que pour l’IA.",
+      "Use the left and right arrows to tilt the booster, and the up arrow or the space bar to fire the engine. Arrive between the arms almost at a stop. The conditions for success are looser for you than for the AI.",
     ),
   };
   let scene, pilots;
@@ -164,8 +164,8 @@ async function boosterDemo(parent) {
   };
   const line = node(bar, "p");
   for (const [id, sign, name] of [
-    ["left", "◀", t("Pencher à gauche", "Lean left")],
-    ["right", "▶", t("Pencher à droite", "Lean right")],
+    ["left", "◀", t("Incliner à gauche", "Tilt left")],
+    ["right", "▶", t("Incliner à droite", "Tilt right")],
     ["motor", t("Moteur", "Motor"), t("Moteur", "Motor")],
   ]) {
     const key = node(keys, "button", sign);
@@ -198,7 +198,7 @@ async function boosterDemo(parent) {
     pause.textContent = paused ? t("Reprendre", "Resume") : t("Pause", "Pause");
     keys.hidden = mode !== "you";
     const [caught, all] = tally[mode];
-    const score = all ? " " + t(`Attrapé ${caught} fois sur ${all}.`, `Caught ${caught} out of ${all}.`) : "";
+    const score = all ? " " + t(`Booster rattrapé ${caught} fois sur ${all}.`, `Booster caught ${caught} times out of ${all}.`) : "";
     line.textContent = about[mode] + score;
   }
   function over() {
@@ -206,8 +206,8 @@ async function boosterDemo(parent) {
     tally[mode][0] += caught;
     tally[mode][1]++;
     word.textContent = caught
-      ? t("Attrapé !", "Caught!")
-      : { tower: t("Dans la tour", "Into the tower"), lost: t("Hors de portée", "Out of reach") }[flight.over] || t("Manqué", "Missed");
+      ? t("Booster rattrapé !", "Booster caught!")
+      : { tower: t("Collision avec la tour", "Collision with the tower"), lost: t("Booster hors de portée", "Booster out of reach") }[flight.over] || t("Booster manqué", "Booster missed");
     const [off, speed] = [Math.abs(flight.side), Math.hypot(flight.speed, flight.sideSpeed)];
     if (flight.height <= 0) {
       const number = (x) => x.toLocaleString(lang, { maximumFractionDigits: 1 });
@@ -217,7 +217,7 @@ async function boosterDemo(parent) {
         t(`À ${number(off)} m du centre, à ${number(speed)} m/s`, `${number(off)} m off centre, at ${number(speed)} m/s`),
       );
     }
-    if (mode === "you") node(word, "small", t("Une touche pour recommencer", "Any control to try again"));
+    if (mode === "you") node(word, "small", t("Appuyez sur une commande pour recommencer", "Press any control to try again"));
     if (flight.over === "tower") {
       scene.explode(flight.side, flight.height - 40);
       wrecked = true;

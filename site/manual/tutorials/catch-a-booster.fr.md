@@ -1,31 +1,30 @@
-# Rattraper un booster : un vol, un réseau
+# Rattraper un booster en plein vol
 
 [Documentation](../README.md) › Tutorials
 
-Un booster tombe à plat de 900 mètres, se redresse, freine, et s'arrête entre les deux bras d'une tour. Un seul réseau de neurones fait tout le vol.
-Vous allez dessiner ce réseau à la souris, l'entraîner en moins d'une minute, et l'emporter en un fichier C.
+Un booster de fusée tombe à l'horizontale depuis 900 mètres, se redresse, freine et s'arrête entre les deux bras d'une tour. Un seul réseau de neurones pilote tout le vol. Vous allez construire ce réseau dans Studio, l'entraîner en moins d'une minute, puis l'exporter en langage C.
 
 ![Le booster tombe à plat, se redresse, freine et s'arrête entre les bras de la tour](../images/booster/flight.gif)
 
-Si vous voulez, [pilotez-le d'abord dans votre navigateur](../../booster.html) : la page fait voler le réseau même de ce tutoriel, et vous laisse essayer de le battre.
+Vous pouvez aussi [essayer d'abord la démo dans votre navigateur](../../booster.html). Elle utilise le même réseau que ce tutoriel et vous permet de piloter le booster vous-même.
 
 Vous n'écrivez pas la simulation : ses fichiers sont prêts, et l'étape 2 explique les lignes importantes. Comptez 40 minutes. Si vous n'avez
 jamais entraîné d'IA, faites d'abord [le robot Starbot](../../learn.html#lesson/starbot).
 
 | Étape | Vous allez |
 |---|---|
-| [1](#1-le-problème) | comprendre ce que l'IA voit, fait et gagne |
+| [1](#1-le-problème) | comprendre les observations, les actions et les récompenses |
 | [2](#2-prendre-le-jeu-et-le-compiler) | compiler le jeu, et lire sa physique |
 | [3](#3-louvrir-dans-studio) | l'ouvrir dans Studio, sans réseau |
-| [4](#4-dessiner-le-réseau) | dessiner l'acteur et le critique |
-| [5](#5-commencer-par-la-fin) | voir pourquoi les derniers mètres viennent d'abord |
+| [4](#4-construire-le-réseau) | construire l'acteur et le critique |
+| [5](#5-préparer-les-étapes-de-lentraînement) | comprendre pourquoi l'entraînement commence près des bras |
 | [6](#6-entraîner) | entraîner |
-| [7](#7-lire-les-courbes) | comprendre une courbe en dents de scie |
-| [8](#8-la-regarder-voler) | la regarder voler en 3D |
-| [9](#9-lexamen) | la tester sur 256 vols jamais vus |
-| [10](#10-lemporter-en-c) | l'exporter en C, avec son test |
-| [11](#11-changer-quelque-chose-vous-même) | faire votre propre essai |
-| [12](#12-ce-que-cela-ne-montre-pas) | connaître les limites |
+| [7](#7-lire-les-courbes) | comprendre les variations de la courbe |
+| [8](#8-regarder-les-vols) | regarder les vols en 3D |
+| [9](#9-évaluer-lia) | évaluer l'IA sur 256 nouveaux vols |
+| [10](#10-exporter-lia-en-c) | l'exporter en C, avec son test |
+| [11](#11-modifier-le-projet) | faire vos propres essais |
+| [12](#12-les-limites-de-cette-simulation) | connaître les limites |
 
 **Il vous faut**, une fois :
 
@@ -51,7 +50,7 @@ Pour vérifier : `ppokit-run --help` doit afficher la liste de ses commandes.
 
 ## 1. Le problème
 
-**Ce que l'IA voit.** Huit nombres, en trois groupes :
+**Observations.** L'IA reçoit huit nombres, en trois groupes :
 
 | Groupe | Nombres |
 |---|---|
@@ -59,17 +58,17 @@ Pour vérifier : `ppokit-run --help` doit afficher la liste de ses commandes.
 | `speed` | sa vitesse de côté, et sa vitesse verticale |
 | `body` | son inclinaison, sa vitesse de rotation, sa poussée, et le carburant qui reste |
 
-**Ce qu'elle fait.** Cinq fois par seconde, elle fait deux choix : le moteur (coupé, à moitié ou à fond), et le sens dans lequel tourner (gauche, pas du tout, droite).
+**Actions.** Cinq fois par seconde, elle fait deux choix : le moteur (coupé, à moitié ou à fond), et le sens dans lequel tourner (gauche, pas du tout, droite).
 
-**Ce qu'elle gagne.** 8 points quand les bras la rattrapent. Sinon, elle perd des points, et plus le choc est violent, plus elle en perd.
+**Récompense.** L'IA gagne 8 points quand les bras rattrapent le booster. Sinon, elle perd des points, et plus le choc est violent, plus elle en perd.
 
 Trois choses compliquent la tâche :
 
 - **le booster tombe moins vite à plat que debout.** Sur le côté, l'air le freine neuf fois mieux. Mais le moteur n'aide qu'une fois debout ;
 - **se redresser prend du temps.** Passer d'à plat à debout demande trois à quatre secondes, et plus de 200 mètres ;
-- **le vent pousse, et personne ne le dit à l'IA.** Chaque vol a le sien, jusqu'à 8 m/s. L'IA voit seulement qu'elle dérive.
+- **le vent change à chaque vol, et l'IA ne le connaît pas.** Il peut atteindre 8 m/s. L'IA observe seulement que le booster dérive.
 
-Les bras sont stricts : moins de 1,5 m d'écart avec le milieu, moins de 2,5 m/s, moins de 5 degrés.
+Pour être rattrapé, le booster doit arriver à moins de 1,5 m du milieu, à moins de 2,5 m/s et avec une inclinaison de moins de 5 degrés.
 
 ## 2. Prendre le jeu et le compiler
 
@@ -103,17 +102,17 @@ for (int i = 0; i < 10 && height_ > 0.0; ++i)
 }
 ```
 
-Au-dessus de 550 m, ses choix ne font rien : le moteur est verrouillé, et les volets tiennent le booster à plat. C'est cette règle qui fait la longue chute.
-Plus bas, l'IA est seule.
+Au-dessus de 550 m, les choix de l'IA n'ont pas d'effet : le moteur est verrouillé, et les volets tiennent le booster à plat. C'est cette règle qui fait la longue chute.
+En dessous, l'IA contrôle seule le vol.
 
-Le deuxième dit ce que « rattrapé » veut dire :
+Le deuxième définit les conditions d'une capture réussie :
 
 ```cpp
 caught_ = arrived && std::abs(side_) <= 1.5 && std::abs(sideSpeed_) <= 1.5 && std::abs(speed_) <= 2.5
     && std::abs(tilt_) <= 5.0 && std::abs(tiltRate_) <= 6.0;
 ```
 
-Le troisième donne les points :
+Le troisième calcule la récompense :
 
 ```cpp
 rewards[0] = weights_[0] * (caught_ ? 8.0 : 0.0);
@@ -138,14 +137,13 @@ Cliquez sur **Environment**. La page **Task** montre le jeu tel que l'IA le conn
 ![La page Task : trois groupes de nombres vus, deux choix, trois récompenses](../images/booster/task.png)
 
 **Vous devez voir** huit nombres vus, deux actions de trois choix, et trois récompenses. Dans le menu, un point orange à côté de **Network** dit
-qu'il manque quelque chose : le cerveau.
+que le réseau de neurones manque.
 
 Studio occupe ce terminal. Ouvrez-en un deuxième pour les commandes suivantes, dans le même dossier, et tapez de nouveau la ligne qui règle `PATH`.
 
-## 4. Dessiner le réseau
+## 4. Construire le réseau
 
-PPO a besoin de deux réseaux. L'**acteur** pilote. Le **critique** est son entraîneur : il devine combien de points il reste à gagner, et ne sert que pendant
-l'entraînement.
+PPO a besoin de deux réseaux. L'**acteur** choisit les commandes. Le **critique** estime les récompenses à venir et sert seulement pendant l'entraînement.
 
 ### L'acteur
 
@@ -154,18 +152,18 @@ Cliquez sur **Network**. La page est vide.
 ![Dans Studio, l'acteur est construit depuis une page vide : trois entrées, un concat, un MLP et une categorical head](../images/booster/network-actor.gif)
 
 1. Cliquez sur **+ Add block** : la liste des blocs s'ouvre à droite. Si votre écran est petit, tournez la molette de la souris pour dézoomer.
-2. **Ce qu'elle voit.** Tirez **Input** sur la page et double-cliquez dessus. Dans **Name**, tapez `position`, puis appuyez sur Entrée. Dans **Group**, choisissez
+2. **Ajoutez les observations.** Faites glisser **Input** sur la page et double-cliquez dessus. Dans **Name**, tapez `position`, puis appuyez sur Entrée. Dans **Group**, choisissez
    `observation.position`. Cliquez sur **← Blocks** pour revenir à la liste.
 3. Faites de même pour `speed` (groupe `observation.speed`) et `body` (groupe `observation.body`).
-4. **Tout réunir.** Tirez **Concat** et nommez-le `features`. Tirez un fil du point à droite de `position` jusqu'au point `in1` de
+4. **Réunissez les observations.** Faites glisser **Concat** et nommez-le `features`. Reliez le point à droite de `position` jusqu'au point `in1` de
    `features`, puis `speed` vers `in2` et `body` vers `in3`.
-5. **Réfléchir.** Tirez **MLP** et nommez-le `trunk`. Mettez **Layers** à 2, **Width** à 64 et **Activation** à `relu`. Appuyez sur Entrée après chaque nombre. Reliez
+5. **Ajoutez les couches de neurones.** Faites glisser **MLP** et nommez-le `trunk`. Mettez **Layers** à 2, **Width** à 64 et **Activation** à `relu`. Appuyez sur Entrée après chaque nombre. Reliez
    `features` à `trunk`.
-6. **Décider.** Tirez **Categorical head** et nommez-la `commands`. Reliez `trunk` à `commands`.
+6. **Ajoutez la décision.** Faites glisser **Categorical head** et nommez-la `commands`. Reliez `trunk` à `commands`.
 
 Une seule sortie suffit pour les deux choix : elle lit dans `task.json` qu'il y en a deux, de trois possibilités chacun, et donne 6 nombres.
 
-`relu` est ce que chaque neurone fait de son résultat : il garde les nombres positifs et remplace les autres par zéro. C'est rapide à calculer.
+`relu` est la fonction appliquée au résultat de chaque neurone. Elle garde les nombres positifs et remplace les autres par zéro. C'est rapide à calculer.
 `tanh`, le choix habituel de PPOStudio, apprend aussi ce vol, mais il a mis environ trois fois plus de temps sur notre machine.
 
 ### Le critique
@@ -195,12 +193,11 @@ Le Viewer doit recevoir le vol. Il faut pour cela un troisième petit réseau, l
 
 Enregistrez le fichier. Studio le relit une seconde plus tard : cliquez sur **Observers** pour voir les deux blocs.
 
-**Bloqué ?** `finished_network.json` est le réseau complet. Copiez-le par-dessus le vôtre : `cmake -E copy finished_network.json network.json`.
+**En cas de difficulté**, `finished_network.json` est le réseau complet. Copiez-le par-dessus le vôtre : `cmake -E copy finished_network.json network.json`.
 
-## 5. Commencer par la fin
+## 5. Préparer les étapes de l'entraînement
 
-Un réseau neuf appuie sur les commandes au hasard. Lâché à 900 mètres, il n'approche jamais des bras, ne gagne jamais les 8 points, et n'apprend
-rien. Nous commençons donc par la fin. `curriculum.json`, le **curriculum**, contient quatre étapes :
+Avant l'entraînement, le réseau choisit les commandes au hasard. S'il commençait à 900 mètres, le booster n'atteindrait jamais les bras et l'IA n'apprendrait rien. L'entraînement commence donc près de l'arrivée. `curriculum.json`, le **curriculum**, contient quatre étapes :
 
 | Étape | Le vol commence | Ce qu'elle enseigne |
 |---|---|---|
@@ -209,9 +206,9 @@ rien. Nous commençons donc par la fin. `curriculum.json`, le **curriculum**, co
 | `flip` | à plat, vers 550 m | se retourner, freiner, puis finir |
 | `fall` | à plat, entre 850 et 1 000 m | le vol entier |
 
-L'IA passe à la suite quand elle est rattrapée 80 fois sur les 100 dernières. Pour voir les étapes dans Studio, ouvrez **Environment**, puis **Curriculum**.
+L'IA passe à l'étape suivante quand elle a réussi 80 des 100 derniers vols. Pour voir les étapes dans Studio, ouvrez **Environment**, puis **Curriculum**.
 
-**Elle ne doit pas oublier.** Pendant qu'elle apprend une étape, les précédentes reviennent. À l'étape `fall`, les poids des rappels sont 1 pour `arms`, 1 pour
+**Les étapes précédentes reviennent régulièrement**, pour que l'IA ne les oublie pas. À l'étape `fall`, les poids des rappels sont 1 pour `arms`, 1 pour
 `flip` et 4 pour `fall` : une mise à jour sur trois revient à un exercice plus ancien.
 
 ## 6. Entraîner
@@ -222,9 +219,9 @@ Appuyez sur **Train** en haut de Studio : l'entraînement s'arrête seul à 300 
 ppokit-run train --project . --updates 300 --history-every 10
 ```
 
-Le nôtre a pris 18 secondes sur quatre cœurs. Toutes les 10 mises à jour, l'IA passe un examen de 64 vols qui ne servent jamais à apprendre.
+Le nôtre a pris 18 secondes sur quatre cœurs. Toutes les 10 mises à jour, l'IA est évaluée sur 64 vols qui ne servent jamais à l'entraînement.
 
-**Vous devez voir** les quatre étapes défiler dans le terminal, chacune annoncée par `Promoted`, puis `new BEST` quand un examen est le meilleur jusqu'ici. Avec le réseau de
+**Vous devez voir** les quatre étapes défiler dans le terminal, chacune annoncée par `Promoted`, puis `new BEST` quand une évaluation donne le meilleur résultat obtenu jusque-là. Avec le réseau de
 l'étape 4 et les mêmes réglages, l'entraînement se répète : sous Linux, deux entraînements nous ont donné les mêmes nombres jusqu'au dernier chiffre. Sur un autre système, les vôtres
 peuvent être un peu différents.
 
@@ -234,7 +231,7 @@ Les réglages sont dans `training.json`. Voici ceux qui comptent ici :
 |---|---|---|
 | `rollout_steps` | 4096 | décisions jouées entre deux mises à jour |
 | `epochs`, `minibatch` | 6, 128 | combien de fois elle les relit, et par paquets de combien |
-| `gamma` | 0.99 | jusqu'où elle regarde. Un vol dure environ 120 décisions : avec 0.9, la fin ne compterait pour rien au départ |
+| `gamma` | 0.99 | l'importance des récompenses futures. Un vol dure environ 120 décisions : avec 0.9, la fin ne compterait pour rien au départ |
 | `entropy_coefficient` | 0.02 | un petit bonus quand elle essaie des choses différentes |
 
 ## 7. Lire les courbes
@@ -243,14 +240,14 @@ Ouvrez **Training**, puis **Progress**.
 
 ![La page Progress à la fin de l'entraînement](../images/booster/progress.png)
 
-**La première courbe est le score d'un épisode. Elle monte, puis fait des dents de scie.** Ici, c'est normal. Elle monte pendant la première étape, retombe
-quand une étape plus difficile commence, puis remonte. Les dents viennent des rappels : une mise à jour joue des vols courts et faciles, qui rapportent beaucoup,
+**La première courbe montre le score par épisode. Elle monte, puis varie fortement.** Dans cet exemple, c'est normal. Elle monte pendant la première étape, retombe
+quand une étape plus difficile commence, puis remonte. Ces variations viennent des étapes précédentes, qui reviennent régulièrement : une mise à jour joue des vols courts et faciles, qui rapportent beaucoup,
 la suivante joue des vols entiers, qui perdent plus de petits points en chemin.
 
 Studio peut aussi écrire « Worth a look: policy change » (à regarder). Cela veut dire que certaines mises à jour voulaient changer l'IA plus vite que `target_kl` ne le permet,
-et ont été arrêtées plus tôt. C'est une sécurité, pas un échec : ce sont les examens qui disent si elle apprend.
+et ont été arrêtées plus tôt. C'est une sécurité, pas un échec : l'évaluation permet de savoir si l'IA progresse.
 
-Pour savoir si elle apprend, il faut donner à chaque version gardée le même vol entier, 256 fois. Nous l'avons fait pour vous :
+Pour mesurer ses progrès, nous avons testé chaque version sauvegardée sur les mêmes 256 vols complets :
 
 | Mise à jour | Vols entiers rattrapés, sur 100 |
 |---|---|
@@ -264,11 +261,11 @@ Pour savoir si elle apprend, il faut donner à chaque version gardée le même v
 | 150 | 100 |
 | 300 | 100 |
 
-Deux choses à voir. À la mise à jour 50, elle ne s'était encore jamais entraînée sur un vol entier : ce qu'elle avait appris depuis 550 m suffisait pour la plupart.
+Ces résultats montrent deux choses. À la mise à jour 50, elle ne s'était encore jamais entraînée sur un vol entier : ce qu'elle avait appris depuis 550 m suffisait pour la plupart.
 Et à la mise à jour 90, elle a été moins bonne pendant un court moment. Cela arrive dans beaucoup d'entraînements. PPOStudio garde la meilleure version sous le nom **BEST** : un mauvais
 moment ne coûte donc rien.
 
-## 8. La regarder voler
+## 8. Regarder les vols
 
 ```sh
 ppokit-run eval --project . --suite booster_confirmation --best --replay
@@ -281,15 +278,15 @@ ppokit-viewer --view booster_visualiser --replay checkpoints/evaluation_booster_
 
 Pour voir comment elle volait au début, ouvrez **Training** dans Studio, puis **Time machine** : cliquez sur **Build timeline** et faites glisser le curseur.
 
-## 9. L'examen
+## 9. Évaluer l'IA
 
-La commande de l'étape 8 était aussi l'examen final : 256 vols, avec des départs et des vents jamais utilisés avant.
+La commande de l'étape 8 a aussi lancé l'évaluation finale : 256 vols, avec des positions de départ et des vents entièrement nouveaux.
 
-**Vous devez voir** `caught.rate` autour de 0.99, et `passed` (réussi) : la limite écrite dans l'examen est 0.95.
+**Vous devez voir** `caught.rate` autour de 0.99, et `passed` (réussi) : la limite fixée pour cette évaluation est de 0.95.
 
-Un entraînement peut avoir de la chance. Nous l'avons donc fait huit fois, avec huit graines, le nombre qui règle les dés. À chaque fois, entre 98 et 100 vols sur 100 ont été rattrapés.
+Le hasard peut influencer un entraînement. Nous l'avons donc répété avec huit graines aléatoires différentes. À chaque fois, entre 98 et 100 vols sur 100 ont été rattrapés.
 
-## 10. L'emporter en C
+## 10. Exporter l'IA en C
 
 ```sh
 ppokit-run export --project . --output booster.h
@@ -316,11 +313,11 @@ OK: 16 decisions and 2 refusals, 0 failed, largest difference 0
 ```
 
 Tout le pilote tient dans environ 20 Ko. [La page qui vole dans votre navigateur](../../booster.html) est faite de ce fichier : nous l'avons compilé pour le web, et
-nous avons réécrit la physique en JavaScript. Elle refait les 256 vols de l'examen comme l'original, et un test le vérifie à chaque changement du site.
+nous avons réécrit la physique en JavaScript. Elle reproduit exactement les 256 vols de l'évaluation, et un test le vérifie à chaque changement du site.
 
 [Livrer votre agent](../guides/ship-your-agent.md) (en anglais) explique comment l'appeler depuis votre programme.
 
-## 11. Changer quelque chose vous-même
+## 11. Modifier le projet
 
 Travaillez sur une copie, pour pouvoir toujours revenir en arrière, et entraînez-la depuis zéro avec `--fresh` :
 
@@ -336,16 +333,16 @@ Un changement à la fois. Après un changement dans `environment.cpp`, recompile
 
 | Changement | Question |
 |---|---|
-| `seed` à 2 dans `training.json` | quelle part du résultat vient de la chance ? Commencez toujours par celui-ci |
+| `seed` à 2 dans `training.json` | quelle part du résultat vient du hasard ? Commencez toujours par celui-ci |
 | `Ignition` à 450 dans `environment.cpp`, puis recompilez | jusqu'où peut-elle attendre pour se redresser ? |
-| le vent à ±15 dans `Start`, puis recompilez | quand ne supporte-t-elle plus ce qu'elle ne voit pas ? |
+| le vent à ±15 dans `Start`, puis recompilez | à partir de quelle force le vent devient-il trop difficile à compenser ? |
 | enlevez les étapes `turn` et `flip` de `curriculum.json`, et des poids des rappels | à quoi servaient-elles ? |
 
-## 12. Ce que cela ne montre pas
+## 12. Les limites de cette simulation
 
 - **C'est un jeu, pas la maquette d'un vrai véhicule.** Tout se passe dans un seul plan, le vent ne change jamais pendant un vol, et les nombres ont été choisis pour
   s'amuser. Rien ici ne peut voler pour de vrai.
-- **Elle voit toujours la vérité.** Sa position et sa vitesse sont exactes. De vrais capteurs se trompent : pour aller plus loin, ajoutez un peu de bruit à ce qu'elle voit, comme dans
+- **Les mesures sont parfaites.** Sa position et sa vitesse sont exactes. De vrais capteurs se trompent : pour aller plus loin, ajoutez un peu de bruit à ce qu'elle voit, comme dans
   [les quatre cuves](four-tanks.md).
 - **La règle des 550 mètres vient de nous.** Sans elle, l'IA se redresse tout de suite, dès qu'elle peut : c'est plus sûr, et beaucoup moins beau.
 

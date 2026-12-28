@@ -2,15 +2,13 @@
 
 [Documentation](../README.md) › Guides
 
-Un **algorithme**, c’est la façon dont votre agent apprend. L’**agent**, c’est le programme qui décide : un robot, un personnage de jeu, la commande d’une
-pompe. PPOStudio a quatre algorithmes : PPO, DQN, SAC et MAPPO. Cette page les explique sans formule et vous aide à choisir.
+Un **agent** est un programme qui prend des décisions, par exemple pour un robot, un personnage de jeu ou une pompe. Un **algorithme** est la méthode qui lui permet d’apprendre. PPOStudio en propose quatre : PPO, DQN, SAC et MAPPO. Cette page les compare sans formule mathématique et vous aide à choisir.
 
-**Vous êtes pressé ? Prenez PPO.** Il est déjà choisi quand vous créez un projet, et il accepte toutes les sortes d’actions.
+**En cas de doute, choisissez PPO.** C’est l’algorithme par défaut d’un nouveau projet, et il accepte tous les types d’actions.
 
-## L’idée commune
+## Le principe commun
 
-L’agent essaie quelque chose. Il gagne des points quand le résultat est bon, et en perd quand il est mauvais : c’est la **récompense**. Il refait alors plus souvent ce qui
-a marché, et recommence, des milliers de fois.
+L’agent essaie une action. Il gagne des points quand le résultat est bon et en perd quand il est mauvais : c’est la **récompense**. L’entraînement rend les actions utiles plus fréquentes, et ce cycle se répète des milliers de fois.
 
 <figure class="diagram"><svg viewBox="0 0 340 196" role="img" aria-label="Une boucle : l’agent essaie, reçoit des points, refait plus souvent ce qui a marché, puis recommence.">
 <rect x="105" y="8" width="130" height="46" rx="10" class="on"/>
@@ -31,10 +29,9 @@ a marché, et recommence, des milliers de fois.
 <text x="170" y="106.5" class="soft" text-anchor="middle">recommence</text>
 </svg></figure>
 
-Personne ne montre la bonne réponse à l’agent. Les quatre algorithmes ne diffèrent que sur deux points : ce qu’ils retiennent de
-leurs essais, et comment ils s’en servent pour corriger l’agent.
+L’agent ne reçoit jamais la bonne réponse. Les quatre algorithmes diffèrent sur deux points : les essais qu’ils conservent et la manière de les utiliser pour améliorer l’agent.
 
-## Trois questions qui choisissent pour vous
+## Trois questions pour choisir
 
 <figure class="diagram tall"><svg viewBox="0 0 340 392" role="img" aria-label="Une équipe : MAPPO. Un seul agent et des essais rapides : PPO. Un seul agent et des essais lents : DQN pour un choix dans une liste, SAC pour des quantités, PPO pour les deux.">
 <rect x="2" y="2" width="196" height="58" rx="10"/>
@@ -94,7 +91,7 @@ ou MAPPO pour une équipe. [L’orage](../../learn.html#lesson/storm) montre un 
 
 <div class="algorithm">
 
-### PPO : l’élève prudent
+### PPO : progresser par petites corrections
 
 <figure class="diagram"><svg viewBox="0 0 340 136" role="img" aria-label="PPO joue une séance, corrige un peu l’agent, oublie la séance, puis en joue une nouvelle.">
 <rect x="2" y="26" width="96" height="56" rx="10" class="on"/>
@@ -115,8 +112,7 @@ ou MAPPO pour une équipe. [L’orage](../../learn.html#lesson/storm) montre un 
 <text x="170" y="128.5" class="soft" text-anchor="middle">nouvelle séance</text>
 </svg></figure>
 
-PPO joue une séance, regarde ce qui s’est passé mieux ou moins bien que prévu, et corrige un peu l’agent. Puis il oublie cette séance et en joue une nouvelle. Ses
-corrections sont petites, exprès : une mauvaise séance risque peu de gâcher ce qu’il sait déjà.
+Avec PPO, l’agent joue pendant une séance. L’algorithme compare les résultats à ce qui était prévu et ajuste un peu l’agent. Il supprime ensuite les données de cette séance et en commence une nouvelle. Les corrections sont volontairement petites, pour qu’une mauvaise séance n’efface pas ce que l’agent a appris.
 
 - **Prenez-le** pour commencer, quand les essais sont rapides, ou quand l’agent décide un choix et une quantité en même temps.
 - **Évitez-le** quand chaque essai est lent ou coûteux : il jette chaque séance après en avoir appris.
@@ -126,7 +122,7 @@ corrections sont petites, exprès : une mauvaise séance risque peu de gâcher c
 
 <div class="algorithm">
 
-### DQN : celui qui note chaque choix
+### DQN : donner une note à chaque choix
 
 <figure class="diagram"><svg viewBox="0 0 340 142" role="img" aria-label="DQN relit son carnet d’essais, donne une note à chaque bac et choisit la meilleure.">
 <rect x="2" y="18" width="92" height="92" rx="8"/>
@@ -146,8 +142,7 @@ corrections sont petites, exprès : une mauvaise séance risque peu de gâcher c
 <text x="334" y="132.5" class="soft" text-anchor="end">meilleure note : choisie</text>
 </svg></figure>
 
-Imaginez une ligne de tri. Pour chaque pièce, DQN donne une note à chaque bac : « combien de points vais-je gagner si je choisis celui-ci ? » Il prend la meilleure note. Il écrit aussi
-ses essais dans un carnet, et relit sans cesse les anciennes pages. Un seul essai lui sert donc de nombreuses fois.
+Prenons l’exemple d’une ligne de tri. Pour chaque pièce, DQN estime le nombre de points que rapporterait chaque bac, puis choisit la meilleure estimation. Il conserve aussi ses essais dans une mémoire et les réutilise. Un même essai peut donc servir de nombreuses fois.
 
 - **Prenez-le** pour un seul agent, un seul choix dans une liste, et des essais lents ou de grandes images.
 - **Évitez-le** pour des quantités, pour plusieurs décisions à la fois ou pour une équipe.
@@ -157,7 +152,7 @@ ses essais dans un carnet, et relit sans cesse les anciennes pages. Un seul essa
 
 <div class="algorithm">
 
-### SAC : le curieux qui règle des quantités
+### SAC : régler des valeurs continues
 
 <figure class="diagram"><svg viewBox="0 0 340 142" role="img" aria-label="SAC relit son carnet d’essais, règle une quantité entre peu et beaucoup, et essaie aussi les valeurs voisines.">
 <rect x="2" y="18" width="92" height="92" rx="8"/>
@@ -176,8 +171,7 @@ ses essais dans un carnet, et relit sans cesse les anciennes pages. Un seul essa
 <text x="246" y="134.5" class="soft" text-anchor="middle">il essaie aussi autour</text>
 </svg></figure>
 
-SAC tient aussi un carnet, mais il tourne des boutons au lieu de choisir dans une liste. Pensez à quelqu’un qui cherche la bonne température de sa douche. SAC gagne en plus un
-petit bonus pour rester curieux : il continue d’essayer autour de la valeur qu’il préfère, et devient précis là où la précision rapporte.
+SAC conserve aussi ses essais, mais il règle des valeurs continues au lieu de choisir dans une liste, comme la température d’une douche. Il reçoit un petit bonus quand il varie ses actions. Il continue donc à explorer autour de la valeur qui lui semble la meilleure, et devient précis quand la précision est utile.
 
 - **Prenez-le** pour un seul agent qui règle des quantités, quand les essais sont lents ou coûteux : une pompe, un chauffage, un moteur.
 - **Évitez-le** pour des choix dans une liste ou pour une équipe. Quand les essais ne coûtent rien, PPO peut en jouer beaucoup plus et finir meilleur.
@@ -187,7 +181,7 @@ petit bonus pour rester curieux : il continue d’essayer autour de la valeur qu
 
 <div class="algorithm">
 
-### MAPPO : PPO avec un entraîneur
+### MAPPO : la version de PPO pour les équipes
 
 <figure class="diagram"><svg viewBox="0 0 340 148" role="img" aria-label="Pendant l’entraînement, un entraîneur voit les trois agents. Chaque agent ne voit que ce qui l’entoure.">
 <path class="line dash" d="M170,46L70,92"/>
@@ -204,20 +198,19 @@ petit bonus pour rester curieux : il continue d’essayer autour de la valeur qu
 <text x="170" y="140.5" class="soft" text-anchor="middle">chaque agent voit sa part</text>
 </svg></figure>
 
-MAPPO, c’est PPO pour une équipe. Pendant l’entraînement, un entraîneur voit tous les joueurs à la fois et juge si la situation est bonne pour l’équipe. Chaque joueur décide
-avec ce qu’il voit lui-même. Une fois l’entraînement fini, l’entraîneur rentre chez lui et l’équipe joue sans lui.
+MAPPO adapte PPO à plusieurs agents. Pendant l’entraînement, un réseau supplémentaire joue le rôle d’entraîneur : il observe tous les agents et évalue la situation de l’équipe. Chaque agent décide à partir de ses propres observations. Une fois l’entraînement terminé, l’équipe joue sans l’entraîneur.
 
-- **Prenez-le** dès que plusieurs agents doivent travailler ensemble. PPOStudio le choisit tout seul pour une équipe.
+- **Prenez-le** dès que plusieurs agents doivent travailler ensemble. PPOStudio le sélectionne automatiquement pour une équipe.
 - **Évitez-le** pour un seul agent : PPO suffit.
 - **À essayer :** [deux robots, une porte et une étoile](../../learn.html#lesson/starteam), ou [deux oiseaux qui volent ensemble](../../example.html?game=flappyteam). Nous le mesurons aussi sur [Simple Spread](../../index.html#benchmarks), une épreuve publique où trois agents se partagent trois cibles.
 
 </div>
 
-## Et si quelqu’un sait déjà faire ?
+## Partir d’un exemple existant
 
 <div class="algorithm">
 
-### Imitation : l’apprenti
+### Imitation : copier un programme existant
 
 <figure class="diagram"><svg viewBox="0 0 340 86" role="img" aria-label="Le professeur travaille, l’agent le copie, puis il le dépasse.">
 <rect x="2" y="16" width="96" height="56" rx="10" class="on"/>
@@ -235,16 +228,16 @@ avec ce qu’il voit lui-même. Une fois l’entraînement fini, l’entraîneur
 <text x="290.0" y="56.5" text-anchor="middle">le dépasse</text>
 </svg></figure>
 
-Un régulateur, un programme ou une autre IA fait déjà le travail. L’agent lit ses décisions et apprend à faire pareil, en quelques secondes, sans jouer et sans récompense.
+Si un régulateur, un programme ou une autre IA sait déjà accomplir la tâche, l’agent peut étudier ses décisions et apprendre à les reproduire. Cela prend quelques secondes, sans simulation ni récompense.
 Ensuite, SAC ou PPO peut continuer à partir de cette copie, avec les récompenses, pour faire mieux.
 
 - **Prenez-la** quand un professeur existe et que les essais sont lents ou coûteux, ou pour mettre le même comportement dans un fichier C.
-- **Évitez-la** pour une équipe, pour un réseau avec une mémoire, ou si l’agent ne voit pas ce que voit son professeur. La copie seule vaut au mieux son professeur.
-- **À essayer :** [Copier un régulateur, puis faire mieux](../tutorials/copy-a-controller.md), depuis la version 2.5.
+- **Évitez-la** pour une équipe, pour un réseau avec une mémoire, ou si l’agent ne voit pas ce que voit son professeur. Sans entraînement supplémentaire, la copie ne peut pas dépasser son modèle.
+- **À essayer :** [Imiter un régulateur, puis le dépasser](../tutorials/copy-a-controller.md), depuis la version 2.5.
 
 </div>
 
-## Côte à côte
+## Comparatif
 
 <div class="versus">
 
@@ -273,11 +266,11 @@ plus elle est petite, mieux c’est.
 | **SAC** | 160 000 | **0,861 cm** |
 | PPO, avec une décision toutes les 5 secondes | 3,3 millions | 0,81 à 0,83 cm |
 
-Avec le même nombre de décisions, SAC fait mieux. Avec vingt fois plus, PPO gagne. Le meilleur algorithme dépend de ce qu’un essai vous coûte.
+Avec le même nombre de décisions, SAC obtient un meilleur résultat. Avec vingt fois plus de décisions, PPO le dépasse. Le meilleur choix dépend donc du coût de chaque essai.
 
 ## Changer d’algorithme dans Studio
 
-Studio est en anglais : les mots en gras sont ceux que vous verrez.
+L’interface de Studio est en anglais. Les mots en gras sont ceux que vous verrez à l’écran.
 
 1. Ouvrez votre projet, puis la page **Training**, onglet **Settings**.
 2. La première ligne est **Learning algorithm** (l’algorithme d’apprentissage). Choisissez PPO, DQN, SAC ou Imitation. Un algorithme qui ne peut pas apprendre votre projet est grisé : laissez la souris dessus pour lire pourquoi. Une équipe apprend toujours avec MAPPO.
@@ -285,20 +278,19 @@ Studio est en anglais : les mots en gras sont ceux que vous verrez.
 4. Si Studio dit que l’environnement doit être recompilé, lancez la commande qu’il donne.
 5. Lancez un nouvel entraînement.
 
-**Un modèle entraîné ne passe pas d’un algorithme à l’autre.** Le nouveau repart de zéro. Seule exception : une copie faite par imitation, que SAC ou PPO peut améliorer. Gardez une copie de votre projet si vous voulez comparer les deux.
+**Un modèle entraîné ne peut pas changer d’algorithme.** Il faut recommencer l’entraînement. Seule exception : une copie faite par imitation, que SAC ou PPO peut améliorer. Gardez une copie de votre projet si vous voulez comparer les deux.
 
 Le même choix s’écrit à la ligne `algorithm` de [`training.json`](../reference/project-files.md#trainingjson) (page en anglais).
 
-## Six mots à connaître
+## Vocabulaire
 
-- **Politique** (*policy*) : la règle que l’agent suit pour décider. C’est elle que l’entraînement améliore, et que vous exportez à la fin.
-- **Acteur** (*actor*) : le réseau qui contient cette politique. Il regarde la situation et décide.
-- **Critique** (*critic*) : le réseau qui juge, comme un entraîneur. Il aide pendant l’entraînement et ne sert plus ensuite. DQN n’en a pas : ses notes servent aussi à décider.
-- **Entropie** (*entropy*) : à quel point l’agent varie encore ses décisions. Haute, il essaie beaucoup de choses. Basse, il fait presque toujours la même.
-- **On-policy** : apprend seulement de ce qu’il vient de jouer, puis l’oublie. C’est le cas de PPO et de MAPPO.
-- **Off-policy** : apprend aussi d’anciens essais, gardés dans un carnet appelé **mémoire de rejeu** (*replay memory*). C’est le cas de DQN et de SAC.
+- **Politique** (*policy*) : la règle que l’agent suit pour décider. L’entraînement améliore cette règle, que vous pouvez ensuite exporter.
+- **Acteur** (*actor*) : le réseau qui contient cette politique. Il reçoit les observations et choisit l’action.
+- **Critique** (*critic*) : le réseau qui évalue la situation. Il sert seulement pendant l’entraînement. DQN n’en a pas : ses notes servent aussi à décider.
+- **Entropie** (*entropy*) : la variété des décisions de l’agent. Quand elle est élevée, il essaie beaucoup d’actions différentes. Quand elle est faible, il choisit presque toujours la même.
+- **On-policy** : l’algorithme apprend seulement à partir des derniers essais, puis les supprime. C’est le cas de PPO et de MAPPO.
+- **Off-policy** : l’algorithme apprend aussi à partir d’essais plus anciens, conservés dans une **mémoire de rejeu** (*replay memory*). C’est le cas de DQN et de SAC.
 
-## Et maintenant ?
+## Pour continuer
 
-Vous débutez ? Commencez par [entraîner votre première IA](../../learn.html#lesson/pong). Pour voir chaque calcul, lisez [PPO pas à pas](../tutorials/ppo-step-by-step.md) (en anglais). Si les points
-ne montent pas, changer d’algorithme est rarement la première chose à essayer : lisez [Mon agent n’apprend pas](why-not-learning.md) (en anglais).
+Si vous débutez, commencez par [entraîner votre première IA](../../learn.html#lesson/pong). Pour voir chaque calcul, lisez [PPO pas à pas](../tutorials/ppo-step-by-step.md) (en anglais). Si le score ne progresse pas, changer d’algorithme est rarement la première solution. Consultez plutôt [Mon agent n’apprend pas](why-not-learning.md) (en anglais).

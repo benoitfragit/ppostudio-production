@@ -2,45 +2,45 @@
 // The advanced demonstrations. Every number was measured on games kept out of the training.
 const showroom = (t, at) => ({
   booster: {
-    title: t("Rattrapé en plein vol", "Caught in mid-air"),
+    title: t("Rattraper un booster en plein vol", "Catching a booster in mid-air"),
     eyebrow: "Booster · PPO",
     intro: t(
-      "Un booster tombe à plat de 900 mètres, se redresse, freine, puis s’arrête entre les bras d’une tour. Un seul réseau de neurones fait tout le vol, et il l’a appris en moins de 20 secondes.",
-      "A booster falls flat from 900 metres, turns upright, brakes, then stops between the arms of a tower. A single neural network flies it all, and it learned in less than 20 seconds.",
+      "Un booster de fusée tombe à l’horizontale depuis 900 mètres, se redresse, freine et s’arrête entre les bras d’une tour. Un seul réseau de neurones pilote tout le vol. Son entraînement a duré moins de 20 secondes.",
+      "A rocket booster falls on its side from 900 metres, turns upright, brakes and stops between the arms of a tower. A single neural network controls the whole flight. Its training took less than 20 seconds.",
     ),
     live: (parent) => boosterDemo(parent),
     parts: [
       {
         id: "how",
         name: t("Explications", "How it works"),
-        title: t("Comment elle a appris", "How it learned"),
+        title: t("Comment l’IA a appris", "How the AI learned"),
         notes: [
           [
-            t("Ce qu’elle voit", "What it sees"),
+            t("Observations", "Observations"),
             t(
-              "8 nombres : sa position, sa vitesse, son inclinaison, sa poussée et son carburant. Le vent n’en fait pas partie : elle doit réagir à ses effets.",
-              "8 numbers: its position, its speed, its tilt, its thrust and its fuel. The wind is not one of them: it must react to its effects.",
+              "L’IA reçoit 8 nombres : la position, la vitesse, l’inclinaison, la poussée et le carburant du booster. Le vent ne lui est pas communiqué, elle doit donc réagir à ses effets.",
+              "The AI receives 8 numbers: the position, speed, tilt, thrust and fuel of the booster. It is not told about the wind, so it has to react to its effects.",
             ),
           ],
           [
-            t("Ce qu’elle décide", "What it decides"),
+            t("Actions", "Actions"),
             t(
-              "Cinq fois par seconde : le moteur, coupé, à moitié ou à fond, et le sens dans lequel tourner.",
-              "Five times a second: the motor, off, half or full, and which way to turn.",
+              "Cinq fois par seconde, elle choisit la puissance du moteur (coupé, à moitié ou à fond) et le sens de rotation.",
+              "Five times a second, it chooses the engine power (off, half or full) and the direction of rotation.",
             ),
           ],
           [
-            t("Ce qui rapporte", "What it earns"),
+            t("Récompense", "Reward"),
             t(
-              "+8 si les bras la rattrapent. Sinon, elle perd des points, et plus le choc est violent, plus elle en perd. De petits points la guident en chemin.",
-              "+8 when the arms catch it. Otherwise it loses points, and more for a harder hit. Small points guide it on the way.",
+              "Elle gagne 8 points quand les bras rattrapent le booster. Sinon, elle perd d’autant plus de points que le choc est violent. De petites récompenses l’aident pendant l’approche.",
+              "It earns 8 points when the arms catch the booster. Otherwise, the harder the impact, the more points it loses. Small rewards help it during the approach.",
             ),
           ],
           [
-            t("Dans quel ordre", "In what order"),
+            t("Étapes de l’entraînement", "Training stages"),
             t(
-              "Elle commence par la fin : les derniers mètres, puis se redresser, puis se retourner, et enfin la chute entière. Les premiers exercices reviennent toujours.",
-              "It starts with the end: the last metres, then standing up, then the flip, and at last the whole fall. The first exercises always come back.",
+              "L’IA apprend d’abord les derniers mètres, puis à se redresser, puis à se retourner, et enfin la chute complète. Les premiers exercices reviennent régulièrement.",
+              "The AI first learns the last metres, then how to straighten up, then how to flip, and finally the complete fall. The first exercises come back regularly.",
             ),
           ],
         ],
@@ -48,8 +48,8 @@ const showroom = (t, at) => ({
           [
             "booster",
             t(
-              "De zéro à presque tous les vols, en 18 secondes",
-              "From none to almost every flight, in 18 seconds",
+              "Les progrès de l’IA en 18 secondes d’entraînement",
+              "Progress over 18 seconds of training",
             ),
           ],
         ],
@@ -57,61 +57,61 @@ const showroom = (t, at) => ({
           [
             "booster",
             t(
-              "Son réseau, construit à la souris dans Studio",
-              "Its network, built with the mouse in Studio",
+              "Le réseau de neurones, construit dans Studio",
+              "The neural network, built in Studio",
             ),
             t(
-              "C’est le vrai réseau de la démo. Touchez une étape pour aller à ce moment du film.",
-              "This is the real network of the demo. Pick a step to go to that moment of the film.",
+              "Cette vidéo montre la construction du réseau utilisé dans la démo. Touchez une étape de la liste pour voir le moment correspondant.",
+              "This video shows how the network used in the demo is built. Pick a step in the list to see the matching moment.",
             ),
           ],
         ],
       },
       {
         id: "tutorial",
-        name: t("Refaites-la", "Build it"),
-        title: t("Refaites-la chez vous", "Build it yourself"),
+        name: t("Refaire ce projet", "Build this project"),
+        title: t("Refaire ce projet sur votre ordinateur", "Build this project on your computer"),
         intro: t(
-          "Le jeu est fourni. Vous dessinez le réseau, vous l’entraînez, et vous finissez avec cette IA sur votre ordinateur.",
-          "The game is supplied. You draw the network, you train it, and you end with this AI on your computer.",
+          "Le jeu est fourni. Vous construisez le réseau, vous l’entraînez, puis vous obtenez la même IA sur votre ordinateur.",
+          "The game is included. You build the network, train it, and get the same AI on your computer.",
         ),
         steps: [
           [
-            t("Prenez le jeu", "Take the game"),
+            t("Découvrir le jeu", "Explore the game"),
             t(
-              "Une classe en C++, expliquée : la gravité, le moteur, l’air, et ce qui rapporte des points.",
-              "One C++ class, explained: gravity, the motor, the air, and what earns points.",
+              "Le tutoriel explique la classe C++ qui simule la gravité, le moteur et l’air, et qui calcule la récompense.",
+              "The tutorial explains the C++ class that simulates gravity, the engine and the air, and computes the reward.",
             ),
           ],
           [
-            t("Dessinez le réseau", "Draw the network"),
+            t("Construire le réseau", "Build the network"),
             t(
-              "Six blocs posés et reliés à la souris dans Studio.",
-              "Six blocks placed and wired with the mouse in Studio.",
+              "Vous placez six blocs dans Studio et vous les reliez à la souris.",
+              "You place six blocks in Studio and connect them with the mouse.",
             ),
           ],
           [
-            t("Entraînez, regardez", "Train, watch"),
+            t("Lancer l’entraînement", "Start training"),
             t(
-              "« Train », puis le Viewer montre chaque vol en 3D.",
-              "“Train”, then the Viewer shows each flight in 3D.",
+              "Cliquez sur « Train ». Le Viewer montre ensuite chaque vol en 3D.",
+              "Click “Train”. The Viewer then shows each flight in 3D.",
             ),
           ],
           [
-            t("Emportez-la", "Take it away"),
+            t("Exporter l’IA", "Export the AI"),
             t(
-              "Un seul fichier C, celui que cette page fait voler dans votre navigateur.",
-              "A single C file, the one that this page flies in your browser.",
+              "Vous obtenez un fichier C, le même que celui qui pilote le booster sur cette page.",
+              "You get a C file, the same one that flies the booster on this page.",
             ),
           ],
         ],
       },
     ],
     next: {
-      title: t("À vous", "Your turn"),
+      title: t("Commencer", "Get started"),
       text: t(
-        "C’est un jeu : sa physique est simplifiée, et ce n’est pas la maquette d’un vrai véhicule.",
-        "This is a game: its physics is simplified, and it is not a model of a real vehicle.",
+        "Cette démo est un jeu. Sa physique est simplifiée et elle ne reproduit pas un véhicule réel.",
+        "This demo is a game. Its physics is simplified and it does not reproduce a real vehicle.",
       ),
       links: [
         [
@@ -127,39 +127,39 @@ const showroom = (t, at) => ({
     },
   },
   flight: {
-    title: t("Apprendre à atterrir", "Learning to land"),
+    title: t("Une IA qui apprend à atterrir", "An AI that learns to land"),
     eyebrow: "FlightControl3D · PPO",
     intro: t(
-      "Un jeu où un réseau de neurones tient le manche, les pédales, les gaz, les freins et le train. Aucune règle d’atterrissage n’est écrite : il apprend par essais et erreurs.",
-      "A game where a neural network holds the stick, the pedals, the throttle, the brakes and the gear lever. No landing rule is written: it learns by trial and error.",
+      "Dans ce jeu, un réseau de neurones contrôle le manche, les pédales, les gaz, les freins et le train d’atterrissage. Aucune règle d’atterrissage n’est programmée : l’IA apprend par essais et erreurs.",
+      "In this game, a neural network controls the stick, the pedals, the throttle, the brakes and the landing gear. No landing rule is programmed: the AI learns by trial and error.",
     ),
     parts: [
       {
         id: "demo",
         name: t("Démo", "Demo"),
-        title: t("Regardez-le voler", "Watch it fly"),
+        title: t("Vidéos de vol", "Flight videos"),
         scenes: [
           {
             id: "landing",
-            title: t("De l’approche à l’arrêt", "From approach to stop"),
+            title: t("De l’approche à l’arrêt complet", "From the approach to a full stop"),
             text: t(
-              "La partie est gagnée quand l’avion est posé et immobile sur la piste.",
-              "The game is won when the aircraft is down and stands still on the runway.",
+              "L’atterrissage est réussi quand l’avion est immobile sur la piste.",
+              "The landing succeeds when the aircraft stands still on the runway.",
             ),
             list: [
               t(
-                "La piste change de place et de direction à chaque partie.",
-                "The runway changes place and direction in every game.",
+                "La position et la direction de la piste changent à chaque partie.",
+                "The position and direction of the runway change in every game.",
               ),
               t(
-                "Il réussit aussi sur des départs qu’il n’a jamais vus.",
-                "It also succeeds on starts it had never seen.",
+                "L’IA réussit aussi à partir de positions qu’elle n’avait jamais vues.",
+                "The AI also succeeds from positions it had never seen.",
               ),
             ],
             link: [
               t(
-                "Voir son réseau construit dans Studio",
-                "See its network built in Studio",
+                "Voir la construction du réseau",
+                "See how the network is built",
               ),
               at("example", "&game=flight#build"),
             ],
@@ -167,10 +167,10 @@ const showroom = (t, at) => ({
           },
           {
             id: "deck",
-            title: t("Sur un pont qui bouge", "On a moving deck"),
+            title: t("L’atterrissage sur un pont en mouvement", "Landing on a moving deck"),
             text: t(
-              "Ici la piste avance et monte avec la houle. C’est l’épreuve la plus difficile pour lui : 4 départs réussis sur 7.",
-              "Here the runway advances and heaves with the swell. It is its hardest test: 4 starts won out of 7.",
+              "Ici, la piste avance et bouge avec la houle. C’est l’épreuve la plus difficile : l’IA réussit 4 essais sur 7.",
+              "Here the runway moves forward and heaves with the swell. This is the hardest test: the AI succeeds in 4 attempts out of 7.",
             ),
             film: "flight-deck",
           },
@@ -179,17 +179,17 @@ const showroom = (t, at) => ({
       {
         id: "how",
         name: t("Explications", "How it works"),
-        title: t("Comment il apprend", "How it learns"),
+        title: t("Comment l’IA apprend", "How the AI learns"),
         networks: [
           [
             "flight",
             t(
-              "Construisez son réseau dans Studio",
-              "Build its network in Studio",
+              "Construire le réseau dans Studio",
+              "Build the network in Studio",
             ),
             t(
-              "Le vrai réseau de la démo, dessiné à la souris. Touchez une étape pour aller à ce moment du film.",
-              "The real network of the demo, drawn with the mouse. Pick a step to go to that moment of the film.",
+              "Cette vidéo montre la construction du réseau utilisé dans la démo. Touchez une étape de la liste pour voir le moment correspondant.",
+              "This video shows how the network used in the demo is built. Pick a step in the list to see the matching moment.",
             ),
           ],
         ],
@@ -197,38 +197,38 @@ const showroom = (t, at) => ({
           [
             "flight",
             t(
-              "Treize exercices réussis en une heure",
-              "Thirteen exercises passed in one hour",
+              "Treize niveaux franchis en une heure",
+              "Thirteen levels passed in one hour",
             ),
           ],
         ],
         notes: [
           [
-            t("Ce qu’il voit", "What it sees"),
+            t("Observations", "Observations"),
             t(
-              "35 nombres entre −1 et 1 : sa position par rapport à la piste, sa vitesse, son inclinaison et la direction à suivre.",
-              "35 numbers between −1 and 1: its position relative to the runway, its speed, its tilt and the direction to follow.",
+              "L’IA reçoit 35 nombres compris entre −1 et 1 : la position de l’avion par rapport à la piste, sa vitesse, son inclinaison et la direction à suivre.",
+              "The AI receives 35 numbers between −1 and 1: the position of the aircraft relative to the runway, its speed, its tilt and the direction to follow.",
             ),
           ],
           [
-            t("Ce qu’il fait", "What it does"),
+            t("Actions", "Actions"),
             t(
-              "6 commandes, dix fois par seconde. Un réseau neuf, proche de zéro partout, descend déjà doucement vers la piste.",
-              "6 controls, ten times a second. A new network, close to zero everywhere, already descends gently towards the runway.",
+              "Dix fois par seconde, elle règle six commandes. Un réseau pas encore entraîné donne des valeurs proches de zéro, qui font déjà descendre l’avion doucement vers la piste.",
+              "Ten times a second, it sets six controls. An untrained network gives values close to zero, which already make the aircraft descend gently towards the runway.",
             ),
           ],
           [
-            t("Ce qui rapporte", "What it earns"),
+            t("Récompense", "Reward"),
             t(
-              "+10 pour l’arrêt, jusqu’à +5 pour un beau toucher, −5 pour un crash. De petits points le guident en chemin.",
-              "+10 for the stop, up to +5 for a good touchdown, −5 for a crash. Small points guide it on the way.",
+              "L’IA gagne 10 points quand l’avion s’arrête, et jusqu’à 5 de plus si le contact est doux. Un accident lui en retire 5. De petites récompenses l’aident pendant l’approche.",
+              "The AI earns 10 points when the aircraft stops, and up to 5 more for a soft touchdown. A crash removes 5. Small rewards help it during the approach.",
             ),
           ],
           [
-            t("Comment il progresse", "How it progresses"),
+            t("Étapes de l’entraînement", "Training stages"),
             t(
-              "13 niveaux, d’une courte ligne droite aux circuits complets. Il passe au suivant après 28 arrêts sur 30.",
-              "13 levels, from a short straight line to full circuits. It moves on after 28 stops out of 30.",
+              "L’entraînement compte 13 niveaux, d’une courte ligne droite à des circuits complets. L’IA change de niveau après 28 atterrissages réussis sur 30.",
+              "Training has 13 levels, from a short straight line to full circuits. The AI moves to the next level after 28 successful landings out of 30.",
             ),
           ],
         ],
@@ -236,101 +236,101 @@ const showroom = (t, at) => ({
       {
         id: "tutorial",
         name: t("Tutoriel", "Tutorial"),
-        title: t("Refaites-le dans votre projet", "Do it in your own project"),
+        title: t("Appliquer cette méthode à votre projet", "Apply this method to your project"),
         steps: [
           [
-            t("Écrivez une victoire claire", "Write a clear win"),
+            t("Définissez clairement la réussite", "Define success clearly"),
             t(
-              "Récompensez l’arrêt complet, pas le passage au-dessus de la piste : sinon l’IA apprend à passer vite, sans se poser.",
-              "Reward the full stop, not the flight over the runway: otherwise the AI learns to pass fast, without landing.",
+              "Récompensez l’arrêt complet, et non le passage au-dessus de la piste. Sinon, l’IA apprend à survoler la piste rapidement sans se poser.",
+              "Reward the full stop, not the flight over the runway. Otherwise, the AI learns to fly over the runway quickly without landing.",
             ),
           ],
           [
-            t("Mesurez par rapport au but", "Measure from the goal"),
+            t("Mesurez les distances depuis l’objectif", "Measure distances from the goal"),
             t(
-              "Donnez les distances depuis la piste, jamais des coordonnées absolues. Ce qui est appris vaut alors partout.",
-              "Give distances from the runway, never absolute coordinates. What is learned then holds everywhere.",
+              "Donnez les distances par rapport à la piste plutôt que des coordonnées absolues. L’IA pourra ainsi réutiliser partout ce qu’elle a appris.",
+              "Give distances relative to the runway rather than absolute coordinates. The AI can then reuse what it has learned everywhere.",
             ),
           ],
           [
-            t("Guidez sans tricher", "Guide without cheating"),
+            t("Guidez l’IA avec de petites récompenses", "Guide the AI with small rewards"),
             t(
-              "Donnez des points quand l’avion se rapproche, retirez-en autant quand il s’éloigne. Tourner en rond ne rapporte alors rien.",
-              "Give points when the aircraft gets closer, take as many back when it moves away. Going in circles then earns nothing.",
+              "Donnez des points quand l’avion se rapproche et retirez-en autant quand il s’éloigne. Tourner en rond ne lui rapportera rien.",
+              "Give points when the aircraft gets closer and take away as many when it moves away. Flying in circles will earn nothing.",
             ),
           ],
           [
-            t("Commencez près du but", "Start close to the goal"),
+            t("Commencez près de l’objectif", "Start close to the goal"),
             t(
-              "Dans « Curriculum », le premier niveau part tout près. Les suivants s’éloignent, et les anciens reviennent toujours.",
-              "In “Curriculum”, the first level starts very close. The next ones move away, and the old ones always come back.",
+              "Dans « Curriculum », le premier niveau commence tout près de l’objectif et les suivants s’en éloignent. Les anciens niveaux continuent de revenir pendant l’entraînement.",
+              "In “Curriculum”, the first level starts very close to the goal and the next ones move away from it. Earlier levels keep coming back during training.",
             ),
           ],
           [
-            t("Jugez sur des départs nouveaux", "Judge on new starts"),
+            t("Évaluez l’IA sur des départs nouveaux", "Evaluate the AI on new starting positions"),
             t(
-              "Dans « Evaluation », gardez une série de départs qui ne sert jamais à l’entraînement.",
-              "In “Evaluation”, keep a set of starts that never serves the training.",
+              "Dans « Evaluation », réservez une série de départs qui ne sert jamais à l’entraînement.",
+              "In “Evaluation”, set aside a series of starting positions that is never used for training.",
             ),
           ],
         ],
       },
     ],
     next: {
-      title: t("Faites vos premiers pas", "Take your first steps"),
+      title: t("Commencer par un exemple plus simple", "Start with a simpler example"),
       text: t(
-        "Lander est la version courte de cette idée : un vaisseau qui freine avant de toucher le sol.",
-        "Lander is the short version of this idea: a ship that slows down before it touches the ground.",
+        "Lander reprend la même idée en plus simple : un vaisseau doit freiner avant de toucher le sol.",
+        "Lander uses the same idea in a simpler form: a ship must brake before it touches the ground.",
       ),
       links: [
         [t("Ouvrir Lander", "Open Lander"), at("example", "&game=lander")],
-        [t("Voir Cloudbreak", "See Cloudbreak"), at("cloudbreak")],
+        [t("Découvrir Cloudbreak", "Discover Cloudbreak"), at("cloudbreak")],
       ],
     },
   },
   cloudbreak: {
-    title: t("Une équipe dans le ciel", "A team in the sky"),
+    title: t("Une équipe d’avions coordonnée par l’IA", "A team of aircraft coordinated by AI"),
     eyebrow: "Cloudbreak · PPO + MAPPO",
     intro: t(
-      "Un jeu d’arcade en 3D. Deux réseaux se partagent chaque avion bleu : le copilote décide où aller, le pilote tient les commandes.",
-      "A 3D arcade game. Two networks share each blue aircraft: the copilot decides where to go, the pilot holds the controls.",
+      "Dans ce jeu d’arcade en 3D, deux réseaux de neurones contrôlent chaque avion bleu : le copilote décide où aller et le pilote manie les commandes.",
+      "In this 3D arcade game, two neural networks control each blue aircraft: the copilot decides where to go and the pilot works the controls.",
     ),
     parts: [
       {
         id: "demo",
         name: t("Démo", "Demo"),
-        title: t("Regardez-les jouer", "Watch them play"),
+        title: t("Vidéos du jeu", "Game videos"),
         scenes: [
           {
             id: "team",
             title: t("Trois contre trois", "Three against three"),
             text: t(
-              "Les Bleus ont appris seuls à quitter leur circuit et à affronter les Rouges, dont les règles sont écrites à la main.",
-              "The Blues learned by themselves to leave their circuit and face the Reds, whose rules are written by hand.",
+              "Les avions bleus ont appris à quitter leur circuit pour affronter les avions rouges, qui suivent des règles programmées.",
+              "The blue aircraft learned to leave their circuit and face the red aircraft, which follow programmed rules.",
             ),
             list: [
               t(
-                "Une vraie partie, redessinée en 3D et accélérée. Les avions sont agrandis pour rester visibles.",
-                "A real game, drawn again in 3D and sped up. The aircraft are enlarged so that you can see them.",
+                "La vidéo montre une vraie partie, redessinée en 3D et accélérée. Les avions sont agrandis pour rester visibles.",
+                "The video shows a real game, redrawn in 3D and sped up. The aircraft are enlarged so that they stay visible.",
               ),
             ],
             film: "cloudbreak-3v3",
           },
           {
             id: "patrol",
-            title: t("En formation", "In formation"),
+            title: t("Le vol en formation", "Flying in formation"),
             text: t(
-              "Un chef suit le circuit, ses deux équipiers restent derrière lui. 100 tours réussis sur 100.",
-              "A leader follows the circuit, its two wingmen stay behind. 100 laps out of 100.",
+              "Un avion de tête suit le circuit et ses deux équipiers restent derrière lui. L’équipe réussit les 100 tours de test.",
+              "A lead aircraft follows the circuit and its two wingmen stay behind it. The team completes all 100 test laps.",
             ),
             film: "cloudbreak-patrol",
           },
           {
             id: "duel",
-            title: t("Seul face à un Rouge", "Alone against a Red"),
+            title: t("Le combat à un contre un", "One against one"),
             text: t(
-              "C’est le plus dur : 75 victoires sur 100. Avec un équipier, il en gagne 96.",
-              "This is the hardest: 75 wins out of 100. With a wingman, it wins 96.",
+              "C’est la situation la plus difficile : l’IA gagne 75 parties sur 100. À deux avions contre un, elle en gagne 96.",
+              "This is the hardest situation: the AI wins 75 games out of 100. With two aircraft against one, it wins 96.",
             ),
             film: "cloudbreak-1v1",
           },
@@ -339,50 +339,50 @@ const showroom = (t, at) => ({
       {
         id: "how",
         name: t("Explications", "How it works"),
-        title: t("Une tête et des mains", "A head and hands"),
+        title: t("Le copilote décide, le pilote exécute", "The copilot decides, the pilot executes"),
         networks: [
           [
             "pilot",
             t(
-              "Construisez le réseau du pilote dans Studio",
-              "Build the network of the pilot in Studio",
+              "Construire le réseau du pilote dans Studio",
+              "Build the pilot network in Studio",
             ),
             t(
-              "Le vrai réseau de la démo, dessiné à la souris. Touchez une étape pour aller à ce moment du film.",
-              "The real network of the demo, drawn with the mouse. Pick a step to go to that moment of the film.",
+              "Cette vidéo montre la construction du réseau utilisé dans la démo. Touchez une étape de la liste pour voir le moment correspondant.",
+              "This video shows how the network used in the demo is built. Pick a step in the list to see the matching moment.",
             ),
           ],
           [
             "copilot",
             t(
-              "Construisez le réseau du copilote dans Studio",
-              "Build the network of the copilot in Studio",
+              "Construire le réseau du copilote dans Studio",
+              "Build the copilot network in Studio",
             ),
             t(
-              "Plus grand, mais avec la même méthode : des entrées, des blocs, des fils.",
-              "Larger, but with the same method: inputs, blocks, wires.",
+              "Ce réseau est plus grand, mais il se construit de la même façon, avec des entrées et des blocs reliés entre eux.",
+              "This network is larger, but it is built the same way, with inputs and connected blocks.",
             ),
           ],
         ],
         curves: [
-          ["pilot", t("L’entraînement du pilote", "The training of the pilot")],
+          ["pilot", t("L’entraînement du pilote", "Training the pilot")],
           [
             "copilot",
-            t("L’entraînement du copilote", "The training of the copilot"),
+            t("L’entraînement du copilote", "Training the copilot"),
           ],
         ],
         scenes: [
           {
             id: "pilot",
-            title: t("Le pilote exécute", "The pilot carries out"),
+            title: t("Le pilote suit les consignes", "The pilot follows commands"),
             text: t(
-              "Les anneaux orange montrent le but reçu : un cap, une pente, une vitesse. Le pilote choisit ses commandes dix fois par seconde pour le tenir.",
-              "The orange rings show the goal it receives: a heading, a climb, a speed. The pilot chooses its controls ten times a second to hold it.",
+              "Les anneaux orange montrent la consigne reçue : un cap, une pente et une vitesse. Le pilote ajuste ses commandes dix fois par seconde pour la respecter.",
+              "The orange rings show the command it receives: a heading, a climb and a speed. The pilot adjusts its controls ten times a second to follow it.",
             ),
             link: [
               t(
-                "Voir son réseau construit dans Studio",
-                "See its network built in Studio",
+                "Voir la construction du réseau",
+                "See how the network is built",
               ),
               at("example", "&game=pilot#build"),
             ],
@@ -393,29 +393,29 @@ const showroom = (t, at) => ({
           [
             t("Pourquoi deux réseaux ?", "Why two networks?"),
             t(
-              "Avec un seul, impossible de savoir si le plan était mauvais ou le geste maladroit. Séparés, chacun s’entraîne et se teste à part.",
-              "With only one, nobody could tell a bad plan from a clumsy move. Apart, each is trained and tested alone.",
+              "Avec un seul réseau, il serait difficile de savoir si une erreur vient de la décision ou du pilotage. Deux réseaux peuvent être entraînés et testés séparément.",
+              "With a single network, it would be hard to know whether a mistake comes from the decision or from the flying. Two networks can be trained and tested separately.",
             ),
           ],
           [
-            t("Un cerveau pour toute l’équipe", "One brain for the whole team"),
+            t("Le même réseau pour toute l’équipe", "The same network for the whole team"),
             t(
-              "Tous les Bleus utilisent le même réseau, chacun avec sa propre vue. C’est MAPPO : plus d’avions, plus d’expérience.",
-              "All the Blues use the same network, each with its own view. This is MAPPO: more aircraft, more experience.",
+              "Tous les avions bleus utilisent le même réseau, chacun avec ses propres observations. Cette méthode, appelée MAPPO, profite de l’expérience de tous les avions.",
+              "All blue aircraft use the same network, each with its own observations. This method, called MAPPO, benefits from the experience of every aircraft.",
             ),
           ],
           [
-            t("Un entraîneur en tribune", "A coach in the stands"),
+            t("Un second réseau pour l’évaluation", "A second network for evaluation"),
             t(
-              "Pendant l’entraînement, un second réseau voit toute l’équipe et juge chaque action. Il ne sert plus pendant le jeu.",
-              "During training, a second network sees the whole team and judges each action. It is not used while playing.",
+              "Pendant l’entraînement, un second réseau observe toute l’équipe et évalue chaque action. Il n’est plus utilisé une fois l’entraînement terminé.",
+              "During training, a second network observes the whole team and evaluates each action. It is no longer used once training is over.",
             ),
           ],
           [
-            t("Ne rien oublier", "Forget nothing"),
+            t("Réviser les niveaux précédents", "Reviewing earlier levels"),
             t(
-              "Au dernier niveau, près de trois quarts de l’entraînement rejouent les anciens. Sinon, les premiers acquis disparaissent.",
-              "At the last level, almost three quarters of the training replay the old ones. Otherwise the first skills disappear.",
+              "Au dernier niveau, près des trois quarts de l’entraînement reprennent les niveaux précédents. Sans cette révision, l’IA oublie ce qu’elle a appris au début.",
+              "At the last level, almost three quarters of the training goes back to earlier levels. Without this review, the AI forgets what it learned at the beginning.",
             ),
           ],
         ],
@@ -423,47 +423,47 @@ const showroom = (t, at) => ({
       {
         id: "tutorial",
         name: t("Tutoriel", "Tutorial"),
-        title: t("Refaites-le dans votre projet", "Do it in your own project"),
+        title: t("Appliquer cette méthode à votre projet", "Apply this method to your project"),
         steps: [
           [
-            t("Entraînez d’abord les mains", "Train the hands first"),
+            t("Entraînez d’abord le pilote", "Train the pilot first"),
             t(
-              "Un projet PPO où un seul agent apprend à suivre un but simple. Figez-le quand il réussit.",
-              "A PPO project where one agent learns to follow a simple goal. Freeze it when it succeeds.",
+              "Dans un premier projet PPO, un seul agent apprend à suivre une consigne simple. Quand il y parvient, ne modifiez plus son réseau.",
+              "In a first PPO project, a single agent learns to follow a simple command. Once it succeeds, stop changing its network.",
             ),
           ],
           [
-            t("Ajoutez la tête", "Add the head"),
+            t("Ajoutez le copilote", "Add the copilot"),
             t(
-              "Un second projet, en équipe, dont les actions sont les buts du premier.",
-              "A second project, for a team, whose actions are the goals of the first.",
+              "Créez un second projet, en équipe, dont les actions deviennent les consignes du premier.",
+              "Create a second project, for a team, whose actions become the commands of the first.",
             ),
           ],
           [
-            t("Une difficulté à la fois", "One difficulty at a time"),
+            t("Augmentez la difficulté petit à petit", "Increase the difficulty step by step"),
             t(
-              "Seul, puis face à une cible facile, puis à deux, puis à trois. Face à une cible hors d’atteinte, elle n’apprend rien.",
-              "Alone, then with an easy target, then two, then three. Against a target out of reach, it learns nothing.",
+              "Commencez avec un agent seul, puis ajoutez une cible facile, un deuxième agent et un troisième. Si la cible est hors de portée dès le départ, l’IA n’apprend rien.",
+              "Start with a single agent, then add an easy target, a second agent and a third. If the target is out of reach from the start, the AI learns nothing.",
             ),
           ],
           [
-            t("Rejouez les anciens niveaux", "Replay the old levels"),
+            t("Reprenez régulièrement les anciens niveaux", "Go back to earlier levels regularly"),
             t(
-              "Alternez souvent et par petits tours : ici, toutes les 2 mises à jour.",
-              "Switch often and in short turns: here, every 2 updates.",
+              "Alternez souvent entre les niveaux. Dans cette démo, le changement a lieu toutes les 2 mises à jour.",
+              "Switch between levels often. In this demo, the change happens every 2 updates.",
             ),
           ],
         ],
         scenes: [
           {
             id: "network",
-            title: t("Dessinez un grand réseau", "Draw a large network"),
+            title: t("Construisez un réseau plus grand", "Build a larger network"),
             text: t(
-              "Le copilote compte 30 blocs. Ici, les branches se rejoignent dans « features », puis viennent les décisions.",
-              "The copilot has 30 blocks. Here the branches meet in “features”, then come the decisions.",
+              "Le copilote compte 30 blocs. Ses différentes branches se rejoignent dans « features », avant les blocs de décision.",
+              "The copilot has 30 blocks. Its branches meet in “features”, before the decision blocks.",
             ),
             link: [
-              t("Le construire bloc par bloc", "Build it block by block"),
+              t("Voir la construction bloc par bloc", "See it built block by block"),
               at("example", "&game=copilot#build"),
             ],
             film: "cloudbreak-network",
@@ -473,19 +473,19 @@ const showroom = (t, at) => ({
     ],
     next: {
       title: t(
-        "Faites vos premiers pas en équipe",
-        "Take your first steps as a team",
+        "Commencer par une équipe plus petite",
+        "Start with a smaller team",
       ),
       text: t(
-        "Starteam reprend la même idée en petit : deux robots, une porte et une étoile.",
-        "Starteam is the same idea, small: two robots, a door and a star.",
+        "Starteam reprend la même idée en plus simple : deux robots doivent coopérer pour franchir une porte et atteindre une étoile.",
+        "Starteam uses the same idea in a simpler form: two robots must cooperate to go through a door and reach a star.",
       ),
       links: [
         [
-          t("Suivre Starteam", "Follow Starteam"),
+          t("Suivre le tutoriel Starteam", "Follow the Starteam tutorial"),
           at("learn", "#lesson/starteam"),
         ],
-        [t("Voir FlightControl3D", "See FlightControl3D"), at("flight")],
+        [t("Découvrir FlightControl3D", "Discover FlightControl3D"), at("flight")],
       ],
     },
   },

@@ -257,10 +257,9 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 page.wait_for_url('**/starbot/2')
             page.locator('article .source').click()
             page.wait_for_selector('article pre')
-            wrap = page.locator('article .bar button').first
-            before = wrap.inner_text()
-            wrap.click()
-            assert before != wrap.inner_text()
+            # The file viewer shows the whole file, in the code block of every page.
+            assert page.locator('article .codebox').count() == 1
+            assert not page.locator('article .unfold').count()
             assert 'ppokit.task' in page.inner_text('article pre')
             page.locator('article a').first.click()
             page.wait_for_selector('article .figure img')
@@ -275,6 +274,12 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('a[download]').click()
                 assert downloaded.value.suggested_filename == 'starbot.zip'
                 assert downloaded.value.failure() is None
+            # A long block opens on its first lines, and its button shows the others.
+            page.goto(f'{root}example.html?lang={lang}&game=pong')
+            fold = page.locator('.unfold').first
+            assert fold.get_attribute('aria-expanded') == 'false'
+            fold.click()
+            assert fold.get_attribute('aria-expanded') == 'true'
             page.goto(f'{root}learn.html?lang={lang}#examples')
             page.wait_for_url(f'**/example.html?lang={lang}')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')

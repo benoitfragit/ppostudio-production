@@ -45,8 +45,7 @@ main {
   width: var(--page);
   margin: auto;
 }
-.actions,
-.bar {
+.actions {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -70,9 +69,8 @@ p {
 }
 h1 {
   font-size: clamp(34px, 4.2vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  margin: 12px 0 18px;
+  line-height: 1.1;
+  margin: 0 0 20px;
 }
 h2 {
   font-size: clamp(23px, 2.4vw, 32px);
@@ -129,9 +127,6 @@ p {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .card,
-details,
-.sample,
-.check,
 dialog {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -247,12 +242,6 @@ dialog button {
   border-radius: 2px;
   font-size: 26px;
 }
-.check {
-  margin: 24px 0 12px;
-  background: var(--soft);
-  padding: 18px;
-  border-color: var(--line);
-}
 .check p {
   color: var(--ink);
   margin-top: 6px;
@@ -278,32 +267,6 @@ input[type="checkbox"] {
   overflow-wrap: anywhere;
   margin-top: 16px;
 }
-.sample {
-  margin: 20px 0;
-  min-width: 0;
-}
-article > .sample:first-child {
-  margin-top: 0;
-}
-.bar {
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 11px 16px;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-pre {
-  margin: 0;
-  padding: 16px;
-  overflow: auto;
-  max-height: 65vh;
-  font: 14px/1.65 var(--mono);
-  background: var(--paper);
-  tab-size: 4;
-}
-pre code {
-  font: inherit;
-}
 input[type="search"] {
   width: 100%;
   padding: 14px;
@@ -313,9 +276,9 @@ input[type="search"] {
   background: var(--soft);
 }
 details {
-  margin-top: 12px;
-  padding: 16px 21px;
-  scroll-margin-top: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 90px;
 }
 summary {
   font-size: 17px;
@@ -323,6 +286,7 @@ summary {
 }
 summary small {
   float: right;
+  color: var(--muted);
 }
 details p {
   margin: 16px 0;
@@ -356,10 +320,6 @@ details p {
   }
   progress {
     flex-shrink: 0;
-  }
-  .bar {
-    flex-wrap: wrap;
-    gap: 8px;
   }
   summary small {
     float: none;
@@ -581,11 +541,10 @@ article h1 {
   background: var(--accent);
 }
 .start {
-  border-left: 3px solid var(--edge);
-  padding: 10px 16px;
-  margin-bottom: 20px;
-  background: var(--soft);
-  border-radius: 0 2px 2px 0;
+  margin-bottom: 28px;
+  padding: 20px 0;
+  border: solid var(--line);
+  border-width: 1px 0;
 }
 .start p {
   font-size: 15px;
@@ -606,9 +565,9 @@ article ol {
 }
 article li {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: baseline;
-  margin: 12px 0;
+  margin: 16px 0;
   counter-increment: action;
   font-size: 17px;
   line-height: 1.55;
@@ -616,15 +575,10 @@ article li {
 }
 article li:before {
   content: counter(action);
-  min-width: 25px;
-  height: 25px;
-  display: grid;
-  place-items: center;
-  background: var(--soft-2);
-  font: 600 14px var(--sans);
-  color: var(--ink);
-  border-radius: 2px;
+  min-width: 20px;
   flex-shrink: 0;
+  color: var(--muted);
+  font-weight: 600;
 }
 article .figure {
   position: relative;
@@ -643,32 +597,6 @@ article .figure {
   padding: 5px 10px;
   border-radius: 2px;
 }
-.sample {
-  border-radius: 2px;
-}
-.bar {
-  font-size: 14px;
-  min-height: 43px;
-  padding: 4px 15px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.bar span {
-  margin-right: auto;
-}
-.bar button {
-  padding: 9px 0;
-}
-pre {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  line-height: 1.65;
-  color: var(--ink);
-}
-.nowrap {
-  white-space: pre;
-  overflow-wrap: normal;
-}
 .platform {
   display: flex;
   gap: 5px;
@@ -686,12 +614,19 @@ pre {
   border-color: var(--accent);
   background: var(--soft);
 }
-.platform + div .sample {
-  margin-top: 10px;
+.platform + div .codebox {
+  margin-top: 14px;
+}
+article > .codebox:first-child {
+  margin-top: 0;
 }
 .check {
-  margin: 24px 0 0;
-  border-radius: 2px;
+  margin: 36px 0 0;
+  padding: 0 0 0 20px;
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  background: none;
 }
 .check p {
   font-size: 16px;
@@ -770,7 +705,7 @@ details {
     padding-top: 14px;
   }
   .explorer .picker {
-    margin-top: 14px;
+    margin: 14px 0 28px;
   }
   .dots a {
     height: 24px;
@@ -817,15 +752,6 @@ details {
   .pager input {
     margin: 0;
   }
-  .bar {
-    padding: 5px 10px;
-    font-size: 14px;
-    gap: 7px;
-  }
-  pre {
-    font-size: 14px;
-    padding: 13px;
-  }
 }
 @media (max-width: 370px) {
   .setup summary {
@@ -856,11 +782,11 @@ h2 {
 .words {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: 8px 20px;
-  margin: 22px 0;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
+  gap: 12px 28px;
+  margin: 32px 0;
+  padding: 22px 0;
+  border: solid var(--line);
+  border-width: 1px 0;
 }
 .words dt {
   color: var(--ink);

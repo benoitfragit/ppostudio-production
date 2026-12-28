@@ -3,7 +3,7 @@
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#535a61"/></marker></defs>
 <rect x="0.5" y="0.5" width="359" height="54" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="180" y="24" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">ppokit-studio</text>
-<text x="180" y="44" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">designs, starts and follows the trainings</text>
+<text x="180" y="44" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">editor and training monitor</text>
 <rect x="0.5" y="98.5" width="159" height="54" rx="2" fill="#ffffff" stroke="#bd3008" stroke-width="1"/>
 <text x="80" y="122" font-size="16" fill="#bd3008" font-weight="600" text-anchor="middle">Your project</text>
 <text x="80" y="142" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">JSON files</text>

@@ -9,50 +9,50 @@
   if (!passed) return;
   const count = (value) => value.toLocaleString(en ? "en" : "fr");
   part.querySelector(".lead").textContent = t(
-    `PPOStudio ${version} a passé ces contrôles sur le SDK Linux que vous téléchargez. Si l’un d’eux échoue, la version n’est pas publiée.`,
-    `PPOStudio ${version} passed these checks on the Linux SDK that you download. When one fails, the version is not published.`,
+    `Le SDK Linux de PPOStudio ${version} a réussi tous ces contrôles avant sa publication. Une version qui échoue à l’un d’eux n’est pas publiée.`,
+    `The Linux SDK of PPOStudio ${version} passed all these checks before its release. A version that fails any of them is not released.`,
   );
   const about = {
     "reference:Stable-Baselines3": () => [
-      t("Mêmes calculs que Stable-Baselines3", "Same results as Stable-Baselines3"),
+      t("Calculs comparés à Stable-Baselines3", "Computations compared with Stable-Baselines3"),
       t(
-        "Une mise à jour de PPO, de DQN et de SAC, comparée à la sienne : la même, aux arrondis près.",
-        "An update of PPO, DQN and SAC, compared with its own: the same, up to rounding.",
+        "Une mise à jour de PPO, de DQN et de SAC donne le même résultat que Stable-Baselines3, aux arrondis près.",
+        "One update of PPO, DQN and SAC gives the same result as Stable-Baselines3, up to rounding.",
       ),
     ],
     "reference:PyTorch": (check) => [
-      t("Réseaux et MAPPO, face à PyTorch", "Networks and MAPPO, against PyTorch"),
+      t("Réseaux et MAPPO comparés à PyTorch", "Networks and MAPPO compared with PyTorch"),
       t(
-        `${check.comparisons} comparaisons, de la convolution au LSTM. Le même résultat, aux arrondis près.`,
-        `${check.comparisons} comparisons, from convolutions to the LSTM. The same result, up to rounding.`,
+        `${check.comparisons} comparaisons, des convolutions au LSTM, donnent le même résultat aux arrondis près.`,
+        `${check.comparisons} comparisons, from convolutions to the LSTM, give the same result up to rounding.`,
       ),
     ],
     export: (check) => [
-      t("Le C exporté, fidèle au réseau", "The exported C, true to the network"),
+      t("Code C exporté comparé au réseau d’origine", "Exported C code compared with the original network"),
       t(
-        `${count(check.decisions)} décisions comparées, aucune différente.`,
-        `${count(check.decisions)} decisions compared, none different.`,
+        `${count(check.decisions)} décisions ont été comparées. Elles sont toutes identiques.`,
+        `${count(check.decisions)} decisions were compared. They are all identical.`,
       ),
     ],
     reproducibility: () => [
-      t("Reproductible au bit près", "Reproducible to the last bit"),
+      t("Entraînement reproductible", "Reproducible training"),
       t(
-        "La même graine donne le même modèle, quel que soit le nombre de threads.",
-        "The same seed gives the same model, with any number of threads.",
+        "La même graine aléatoire donne exactement le même modèle, quel que soit le nombre de threads.",
+        "The same random seed gives exactly the same model, whatever the number of threads.",
       ),
     ],
     kills: (check) => [
-      t("Coupé net, il repart", "Killed, it starts again"),
+      t("Reprise après un arrêt brutal", "Recovery after a sudden stop"),
       t(
-        `${count(check.kills)} entraînements arrêtés de force, aucune sauvegarde perdue.`,
-        `${count(check.kills)} trainings killed, no save lost.`,
+        `${count(check.kills)} entraînements ont été arrêtés de force, sans perdre une seule sauvegarde.`,
+        `${count(check.kills)} training runs were stopped by force, without losing a single save.`,
       ),
     ],
     damaged_files: (check) => [
-      t("Fichiers abîmés, aucun plantage", "Damaged files, no crash"),
+      t("Résistance aux fichiers endommagés", "Handling damaged files"),
       t(
-        `${count(check.files)} fichiers abîmés au hasard, puis donnés au programme.`,
-        `${count(check.files)} files damaged at random, then given to the program.`,
+        `Le programme a reçu ${count(check.files)} fichiers endommagés au hasard, sans jamais planter.`,
+        `The program was given ${count(check.files)} randomly damaged files and never crashed.`,
       ),
     ],
   };

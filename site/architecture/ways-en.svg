@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="400" viewBox="0 0 360 400" font-family="'Archivo', Arial, sans-serif" role="img">
-<title>Three ways to connect a program</title>
+<title>The three types of integration</title>
 <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#535a61"/></marker></defs>
 <rect x="0.5" y="0.5" width="149" height="54" rx="2" fill="#ffffff" stroke="#bd3008" stroke-width="1"/>
 <text x="75" y="24" font-size="16" fill="#bd3008" font-weight="600" text-anchor="middle">C++ class</text>
@@ -11,14 +11,13 @@
 <text x="75" y="234" font-size="16" fill="#bd3008" font-weight="600" text-anchor="middle">Your own loop</text>
 <text x="75" y="254" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">Act, Learn</text>
 <rect x="210.5" y="0.5" width="149" height="144" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
-<text x="285" y="40.5" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">ppokit-run</text>
-<text x="285" y="60.5" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">runs the loop,</text>
-<text x="285" y="79.5" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">trains,</text>
-<text x="285" y="98.5" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">holds</text>
-<text x="285" y="117.5" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">the exams</text>
+<text x="285" y="50" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">ppokit-run</text>
+<text x="285" y="70" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">runs the loop,</text>
+<text x="285" y="89" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">trains the AI</text>
+<text x="285" y="108" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">and evaluates it</text>
 <rect x="0.5" y="326.5" width="359" height="54" rx="2" fill="#ffffff" stroke="#868d94" stroke-width="1"/>
 <text x="180" y="350" font-size="16" fill="#14171a" font-weight="600" text-anchor="middle">The learning engine</text>
-<text x="180" y="370" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">PPO, DQN, SAC, MAPPO: the same in the three cases</text>
+<text x="180" y="370" font-size="14" fill="#535a61" font-weight="normal" text-anchor="middle">shared by all three: PPO, DQN, SAC, MAPPO</text>
 <polyline points="152,27 208,27" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
 <polyline points="152,117 208,117" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>
 <polyline points="285,147 285,324" fill="none" stroke="#535a61" stroke-width="1" stroke-linejoin="round" marker-end="url(#tip)" marker-start="url(#tip)"/>

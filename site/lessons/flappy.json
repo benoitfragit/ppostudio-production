@@ -4,7 +4,7 @@
     "Flappy · Learn to clear the pipes"
   ],
   "summary": [
-    "Entraînez un oiseau à franchir les tuyaux de Flappy Bird, puis testez-le sur 64 parties inédites. Il faut l’application PPOStudio, l’archive flappy.zip et Python, de la version 3.10 à la version 3.13. Rien à compiler.",
+    "Vous entraînez une IA à jouer à Flappy Bird, puis vous la testez sur 64 nouvelles parties. Il faut l’application PPOStudio, l’archive flappy.zip et Python, de la version 3.10 à la version 3.13. Vous n’avez rien à compiler.",
     "Train a bird to clear the pipes of Flappy Bird, then test it on 64 unseen games. You’ll need the PPOStudio application, the archive flappy.zip and Python, from version 3.10 to version 3.13. Nothing to build."
   ],
   "steps": [
@@ -14,7 +14,7 @@
         "Get the terminal and the project ready"
       ],
       "body": [
-        "Un projet est un dossier qui réunit le jeu, le réseau et les réglages. Celui-ci est complet. Il reste à dire au terminal où il se trouve, et où se trouve PPOStudio.",
+        "Un projet est un dossier qui réunit le jeu, le réseau et les réglages. Celui-ci est complet. Vous devez encore indiquer au terminal l’emplacement du projet et celui de PPOStudio.",
         "A project is a folder that holds the game, the network and the settings. This one is complete. You only have to tell the terminal where it is, and where PPOStudio is."
       ],
       "code": "cd \"$HOME/flappy\"\nexport PATH=\"$HOME/ppostudio/bin:$PATH\"\nppokit-run --help\npython3 --version",
@@ -72,9 +72,9 @@
       ]
     },
     {
-      "title": ["Installer le jeu à part", "Install the game on its own"],
+      "title": ["Installer le jeu", "Install the game on its own"],
       "body": [
-        "Flappy Bird n’est pas livré avec PPOStudio : on l’installe dans un dossier .venv, à l’intérieur du projet. PPOStudio trouve ce dossier tout seul, vous n’avez rien à activer.",
+        "Flappy Bird n’est pas livré avec PPOStudio : on l’installe dans un dossier .venv, à l’intérieur du projet. PPOStudio détecte ce dossier automatiquement, vous n’avez rien à activer.",
         "Flappy Bird does not come with PPOStudio: you install it in a folder .venv, inside the project. PPOStudio finds this folder by itself, you have nothing to activate."
       ],
       "code": "python3 -m venv .venv\n.venv/bin/python -m pip install flappy-bird-gymnasium==0.4.0",
@@ -101,7 +101,7 @@
         [
           ["environnement virtuel", "virtual environment"],
           [
-            "Un Python réservé à un dossier : ce qu’on y installe ne touche pas au reste de l’ordinateur.",
+            "Une installation de Python réservée à un dossier. Ce que vous y ajoutez ne modifie pas le reste de l’ordinateur.",
             "A Python kept for one folder: what you install in it does not touch the rest of the computer."
           ]
         ]
@@ -172,7 +172,7 @@
     },
     {
       "title": [
-        "Lire ce que l’oiseau voit et gagne",
+        "Comprendre les observations et la récompense",
         "Read what the bird sees and earns"
       ],
       "body": [
@@ -222,22 +222,22 @@
         "Build the network in Studio"
       ],
       "body": [
-        "Le réseau est le « cerveau » qui s’entraîne. Celui de l’exemple est déjà prêt : cette étape est facultative et vous apprend à le dessiner vous-même. Regardez le film, puis faites pareil. Touchez une étape du film pour aller à ce moment.",
+        "L’entraînement modifie les nombres internes du réseau de neurones. L’exemple contient déjà un réseau prêt à l’emploi. Cette étape est facultative et montre comment le construire vous-même. Regardez la vidéo, puis reproduisez les étapes. Touchez une étape pour aller au moment correspondant.",
         "The network is the “brain” that is trained. The one of the example is ready: this step is optional and teaches you to draw it yourself. Watch the film, then do the same. Pick a step of the film to go to that moment."
       ],
       "network": true,
       "check": [
-        "Sous le dessin, Studio affiche « Ready to train. ». Un message orange dit au contraire ce qui manque.",
+        "Studio affiche « Ready to train. » sous le schéma. S’il manque quelque chose, un message orange l’indique.",
         "Below the drawing, Studio shows “Ready to train.”. An orange message tells you instead what is missing."
       ],
       "file": "network.json",
       "instructions": [
         [
-          "Lancez Studio avec la commande ci-dessous et ouvrez la page « Network ». Partez d’un endroit vide du dessin et tirez un cadre autour de tous les blocs, puis appuyez sur Suppr. Faites-le dans « Actor », puis dans « Critic ».",
+          "Lancez Studio avec la commande ci-dessous et ouvrez la page « Network ». Partez d’un endroit vide de la grille et tirez un cadre autour de tous les blocs, puis appuyez sur Suppr. Faites-le dans « Actor », puis dans « Critic ».",
           "Start Studio with the command below and open the page “Network”. Start from an empty place of the drawing and pull a box around all the blocks, then press Delete. Do it in “Actor”, then in “Critic”."
         ],
         [
-          "Cliquez sur « + Add block » et faites glisser chaque bloc sur le dessin. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs du film. Tirez ensuite les fils d’un point à l’autre.",
+          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs indiqués dans la vidéo. Reliez ensuite les points avec la souris.",
           "Click “+ Add block” and drag each block onto the drawing. Double-click a block to open its settings: give it the name and the values of the film. Then pull the wires from one dot to the other."
         ],
         [
@@ -254,21 +254,21 @@
         [
           ["acteur (Actor)", "actor"],
           [
-            "Le réseau qui choisit les actions. C’est lui que l’on garde à la fin.",
+            "Le réseau qui choisit les actions. C’est la partie que l’on conserve après l’entraînement.",
             "The network that chooses the actions. It is the one you keep at the end."
           ]
         ],
         [
           ["critique (Critic)", "critic"],
           [
-            "Le réseau qui estime les points encore à venir. Il conseille l’acteur, seulement pendant l’entraînement.",
+            "Le réseau qui estime les récompenses à venir. Il aide l’acteur à progresser et sert seulement pendant l’entraînement.",
             "The network that estimates the points still to come. It advises the actor, only during training."
           ]
         ]
       ],
       "trouble": [
         [
-          ["Le dessin ne ressemble plus à rien", "The drawing is a mess"],
+          ["Vous voulez revenir au réseau d’origine", "The drawing is a mess"],
           [
             "Annulez avec Ctrl+Z. Vous pouvez aussi fermer Studio sans enregistrer, ou reprendre network.json dans l’archive ZIP.",
             "Undo with Ctrl+Z. You can also close Studio without saving, or take network.json from the ZIP archive again."
@@ -276,11 +276,11 @@
         ],
         [
           [
-            "Un bloc se déplace au lieu d’être entouré",
+            "Le bloc se déplace au lieu d’être sélectionné",
             "A block moves instead of being selected"
           ],
           [
-            "Le cadre doit partir d’un endroit vide. Annulez avec Ctrl+Z et recommencez depuis un coin du dessin, en bas à droite des blocs.",
+            "Le cadre doit partir d’un endroit vide. Annulez avec Ctrl+Z et recommencez depuis un coin de la grille, en bas à droite des blocs.",
             "The box must start from an empty place. Undo with Ctrl+Z and start again from a corner of the drawing, below and to the right of the blocks."
           ]
         ]
@@ -289,7 +289,7 @@
     {
       "title": ["Entraîner jusqu’à la réussite", "Train until it passes"],
       "body": [
-        "L’oiseau joue, puis se corrige, et recommence. La commande prévoit 300 mises à jour au plus, et s’arrête avant si l’oiseau réussit son examen. Chez nous, 60 ont suffi, en moins d’une minute ; avec d’autres tirages au sort, il en a fallu jusqu’à 200.",
+        "L’oiseau joue, son réseau est ajusté, puis il recommence. La commande prévoit 300 mises à jour au plus, et s’arrête avant si l’oiseau réussit l’évaluation. Sur notre ordinateur, 60 ont suffi, en moins d’une minute ; avec d’autres graines aléatoires, il en a fallu jusqu’à 200.",
         "The bird plays, then corrects itself, and starts again. The command allows 300 updates at most, and stops earlier if the bird passes its exam. On our computer, 60 were enough, in less than a minute; with other random draws, it took up to 200."
       ],
       "file": "eval/flappy_validation.json",
@@ -371,22 +371,22 @@
     {
       "title": ["Tester sur de nouvelles parties", "Test on new games"],
       "body": [
-        "Le premier examen a servi à arrêter l’entraînement. Pour savoir si l’oiseau sait vraiment voler, il faut 64 autres parties, que rien n’a utilisées jusqu’ici.",
+        "La première évaluation a servi à arrêter l’entraînement. Pour vérifier le niveau de l’oiseau, utilisez 64 parties entièrement nouvelles.",
         "The first exam was used to stop the training. To know whether the bird can really fly, it takes 64 other games, which nothing has used so far."
       ],
       "file": "eval/flappy_confirmation.json",
       "code": "ppokit-run eval --project . --suite flappy_confirmation",
       "check": [
-        "La ligne affiche « passed » si l’oiseau franchit au moins 15 tuyaux en moyenne. Chez nous, score.mean vaut 18,4 ; votre nombre peut être un peu différent.",
+        "La ligne affiche « passed » si l’oiseau franchit au moins 15 tuyaux en moyenne. Sur notre ordinateur, score.mean vaut 18,4 ; votre nombre peut être un peu différent.",
         "The line shows “passed” if the bird clears at least 15 pipes on average. On our computer, score.mean is 18.4; your number may differ a little."
       ],
       "instructions": [
         [
-          "Lancez l’examen flappy_confirmation. Il dure quelques secondes.",
+          "Lancez l’évaluation flappy_confirmation. Elle dure quelques secondes.",
           "Run the exam flappy_confirmation. It takes a few seconds."
         ],
         [
-          "Dans eval/flappy_confirmation.json, repérez seeds : 64 parties à partir du numéro 7001. Celles du premier examen commencent à 2001.",
+          "Dans eval/flappy_confirmation.json, repérez seeds : 64 parties à partir du numéro 7001. Celles de la première évaluation commencent à 2001.",
           "In eval/flappy_confirmation.json, find seeds: 64 games from number 7001. Those of the first exam start at 2001."
         ]
       ],
@@ -394,7 +394,7 @@
         [
           ["graine (seed)", "seed"],
           [
-            "Un numéro qui fixe le hasard : la même graine redonne la même partie.",
+            "Un nombre qui initialise le tirage au hasard. La même graine donne toujours la même partie.",
             "A number that fixes chance: the same seed gives the same game again."
           ]
         ]
@@ -403,7 +403,7 @@
         [
           ["« not passed »", "“not passed”"],
           [
-            "Ce n’est pas une panne : l’oiseau est jugé trop faible sur ces parties. Entraînez-le jusqu’à sa prochaine réussite : ppokit-run train --project . --updates 100 --until-passed flappy_validation. Avant de repasser l’examen, changez ses parties : dans eval/flappy_confirmation.json, remplacez 7001 par 8001. Un examen qui a servi à décider n’est plus une surprise.",
+            "Ce n’est pas une panne : l’oiseau est jugé trop faible sur ces parties. Entraînez-le jusqu’à sa prochaine réussite : ppokit-run train --project . --updates 100 --until-passed flappy_validation. Avant de recommencer l’évaluation, changez ses parties : dans eval/flappy_confirmation.json, remplacez 7001 par 8001. Une évaluation qui a déjà servi à prendre une décision n’est plus un test indépendant.",
             "This is not a failure of the program: the bird is judged too weak on these games. Train it until it passes again: ppokit-run train --project . --updates 100 --until-passed flappy_validation. Before you run the exam again, change its games: in eval/flappy_confirmation.json, replace 7001 with 8001. An exam that was used to decide is no longer a surprise."
           ]
         ]
@@ -412,7 +412,7 @@
     {
       "title": ["Regarder l’oiseau voler", "Watch the bird fly"],
       "body": [
-        "La vraie fenêtre du jeu s’ouvre et personne ne touche au clavier. Il faut un ordinateur avec un écran.",
+        "La fenêtre du jeu s’ouvre et l’IA joue seule. Cette étape demande un ordinateur avec un écran.",
         "The real window of the game opens and nobody touches the keyboard. You need a computer with a screen."
       ],
       "code": "ppokit-run play --project .\nppokit-run play --project . --policy checkpoints/history/00000020/policy.ppokit",
@@ -467,7 +467,7 @@
         "Change a reward"
       ],
       "body": [
-        "Vous choisissez ce que l’oiseau cherche à éviter ou à gagner. Ici, un choc coûte 5 points au lieu de 1 : l’oiseau devient plus prudent.",
+        "La récompense détermine ce que l’oiseau cherche à obtenir ou à éviter. Ici, un choc coûte 5 points au lieu de 1 : l’oiseau devient plus prudent.",
         "You choose what the bird tries to avoid or to win. Here a crash costs 5 points instead of 1: the bird becomes more careful."
       ],
       "instructions": [
@@ -480,7 +480,7 @@
           "Run the command. --fresh starts from nothing: the former bird is kept in checkpoints/archive."
         ],
         [
-          "Pour votre propre règle, changez seulement les deux lignes qui suivent self.env.step, par exemple « if action == 1: » et « points -= 0.1 » pour faire payer chaque battement d’ailes. seen contient les nombres de task.json, dans l’ordre, en comptant à partir de 0 : seen[9] est la hauteur, 0 en haut de l’écran, plus grand vers le bas.",
+          "Pour votre propre règle, changez seulement les deux lignes qui suivent self.env.step, par exemple « if action == 1: » et « points -= 0.1 » pour retirer des points à chaque battement d’ailes. seen contient les nombres de task.json, dans l’ordre, en comptant à partir de 0 : seen[9] est la hauteur, 0 en haut de l’écran, plus grand vers le bas.",
           "For a rule of your own, change only the two lines after self.env.step, for example “if action == 1:” and “points -= 0.1” to make each flap cost something. seen holds the numbers of task.json in order, counted from 0: seen[9] is the height, 0 at the top of the screen, larger towards the bottom."
         ]
       ],
@@ -490,7 +490,7 @@
       ],
       "code": "ppokit-run train --project . --fresh --updates 300 --history-every 10 --until-passed flappy_validation\nppokit-run eval --project . --best --suite flappy_confirmation",
       "check": [
-        "L’oiseau réussit encore. Chez nous, il lui a fallu 100 mises à jour au lieu de 60, et il franchit ensuite les 20 tuyaux des 64 parties inédites (score.mean 20, contre 18,4).",
+        "L’oiseau réussit encore. Sur notre ordinateur, il lui a fallu 100 mises à jour au lieu de 60, et il franchit ensuite les 20 tuyaux des 64 parties inédites (score.mean 20, contre 18,4).",
         "The bird still passes. On our computer it took 100 updates instead of 60, and then it clears the 20 pipes of all 64 new games (score.mean 20, against 18.4)."
       ],
       "trouble": [

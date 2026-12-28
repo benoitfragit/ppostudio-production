@@ -8,55 +8,55 @@
   const about = {
     "CartPole-v1": [
       "CartPole",
-      t("Tenir un bâton en équilibre", "Balance a pole"),
+      t("Garder un bâton en équilibre", "Balance a pole"),
     ],
     "CartPole-v1 DQN": [
       "CartPole",
-      t("Tenir un bâton en équilibre", "Balance a pole"),
+      t("Garder un bâton en équilibre", "Balance a pole"),
     ],
     "Acrobot-v1": [
       "Acrobot",
-      t("Lancer un bras vers le haut", "Swing an arm up"),
+      t("Balancer un bras articulé jusqu’en haut", "Swing a jointed arm to the top"),
     ],
     "Acrobot-v1 DQN": [
       "Acrobot",
-      t("Lancer un bras vers le haut", "Swing an arm up"),
+      t("Balancer un bras articulé jusqu’en haut", "Swing a jointed arm to the top"),
     ],
     "LunarLander-v3": [
       "LunarLander",
       t(
-        "Alunir (réussi dès 200)",
-        "Land on the Moon (solved: 200)",
+        "Se poser sur la Lune (réussi à partir de 200)",
+        "Land on the Moon (solved from 200)",
       ),
     ],
     "Pendulum-v1 SAC": [
       "Pendulum",
-      t("Dresser un pendule (SAC, réussi dès -200)", "Swing a pendulum up (SAC, solved: -200)"),
+      t("Redresser un pendule (SAC, réussi à partir de -200)", "Swing a pendulum upright (SAC, solved from -200)"),
     ],
     "HalfCheetah-v4": [
       "HalfCheetah",
-      t("Courir à deux pattes", "Run on two legs"),
+      t("Faire courir un robot à deux pattes", "Make a two-legged robot run"),
     ],
     "HalfCheetah-v4 SAC": [
       "HalfCheetah",
-      t("Courir à deux pattes", "Run on two legs"),
+      t("Faire courir un robot à deux pattes", "Make a two-legged robot run"),
     ],
-    "Hopper-v4": ["Hopper", t("Avancer à cloche-pied", "Hop on one leg")],
-    "Hopper-v4 SAC": ["Hopper", t("Avancer à cloche-pied", "Hop on one leg")],
-    "Walker2d-v4": ["Walker2d", t("Marcher debout", "Walk upright")],
+    "Hopper-v4": ["Hopper", t("Faire sauter un robot sur une jambe", "Make a one-legged robot hop")],
+    "Hopper-v4 SAC": ["Hopper", t("Faire sauter un robot sur une jambe", "Make a one-legged robot hop")],
+    "Walker2d-v4": ["Walker2d", t("Faire marcher un robot debout", "Make a robot walk upright")],
     "Walker2d-v4 SAC": [
       "Walker2d",
-      t("Marcher debout", "Walk upright"),
+      t("Faire marcher un robot debout", "Make a robot walk upright"),
     ],
     "Simple Spread": [
       "Simple Spread",
-      t("Se répartir à trois (MAPPO)", "Spread out, three agents (MAPPO)"),
+      t("Répartir trois agents sur trois cibles (MAPPO)", "Spread three agents over three targets (MAPPO)"),
     ],
   };
   // What the test lets us say, and nothing more: a gap smaller than its margin proves nothing.
   const verdicts = {
     above: t("Au-dessus du score publié", "Above the published score"),
-    same: t("Pas d’écart démontré", "No proven difference"),
+    same: t("Différence non significative", "No significant difference"),
     below: t("En dessous du score publié", "Below the published score"),
   };
   const number = (value) =>
@@ -82,8 +82,8 @@
     head.children[2].textContent =
       verdicts[row.verdict] ||
       t(
-        `Réussi ${row.reached} fois sur\u00a0${row.seeds}`,
-        `Solved ${row.reached} times out of\u00a0${row.seeds}`,
+        `Objectif atteint dans ${row.reached} entraînements sur\u00a0${row.seeds}`,
+        `Solved in ${row.reached} training runs out of\u00a0${row.seeds}`,
       );
     for (const [who, value, margin, dots, cls] of [
       ["PPOStudio", row.mean, row.interval, scores, "ours"],
@@ -130,8 +130,8 @@
     item.append(meaning);
   }
   part.querySelector(".measured").textContent = t(
-    `PPOStudio ${data.version}. Plus à droite, c’est mieux. « Pas d’écart démontré » ne veut pas dire « égal ».`,
-    `PPOStudio ${data.version}. Further right is better. “No proven difference” does not mean “equal”.`,
+    `Résultats de PPOStudio ${data.version}. Plus un point est à droite, meilleur est le score. « Différence non significative » signifie que les mesures ne permettent pas de départager les deux résultats.`,
+    `Results for PPOStudio ${data.version}. The further right a point is, the better the score. “No significant difference” means that the measurements cannot separate the two results.`,
   );
   if (data.run) {
     const proof = part.querySelector(".proof-run");

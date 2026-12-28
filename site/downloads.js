@@ -168,12 +168,12 @@ async function start() {
       t("Extraire", "Extract"),
       windows
         ? t(
-            "Clic droit sur le fichier, puis <b>Extraire tout</b>. Windows 10 ou 11.",
-            "Right-click the file, then <b>Extract All</b>. Windows 10 or 11.",
+            "Faites un clic droit sur le fichier, puis choisissez <b>Extraire tout</b>. PPOStudio fonctionne sous Windows 10 et 11.",
+            "Right-click the file, then choose <b>Extract All</b>. PPOStudio runs on Windows 10 and 11.",
           )
         : t(
-            "Avec les lignes ci-dessous. Ubuntu 22.04, Debian 12 ou plus récent.",
-            "With the lines below. Ubuntu 22.04, Debian 12 or newer.",
+            "Copiez les commandes ci-dessous dans un terminal. PPOStudio fonctionne sous Ubuntu 22.04, Debian 12 ou plus récent.",
+            "Copy the commands below into a terminal. PPOStudio runs on Ubuntu 22.04, Debian 12 or newer.",
           ),
     );
     step(
@@ -182,10 +182,10 @@ async function start() {
         `<code>${windows ? "bin\\ppokit-studio.exe" : "bin/ppokit-studio"}</code>.`,
     );
     step(
-      t("Regarder", "Watch"),
+      t("Entraîner", "Train"),
       t(
-        "Cliquez sur <b>Watch an AI learn Pong</b>. Elle apprend en quelques secondes.",
-        "Click <b>Watch an AI learn Pong</b>. It learns in a few seconds.",
+        "Cliquez sur <b>Watch an AI learn Pong</b>. L’IA apprend à jouer en quelques secondes.",
+        "Click <b>Watch an AI learn Pong</b>. The AI learns to play in a few seconds.",
       ),
     );
     add(
@@ -193,12 +193,12 @@ async function start() {
       "p",
       windows
         ? t(
-            "Pour suivre les tutoriels, renommez « ppostudio » le dossier qui contient « bin », et placez-le dans votre dossier personnel (C:\\Users\\votre-nom).",
+            "Pour suivre les tutoriels, renommez en « ppostudio » le dossier qui contient « bin », puis placez-le dans votre dossier personnel (C:\\\\Users\\\\votre-nom).",
             "To follow the tutorials, rename the folder that holds “bin” to “ppostudio” and move it to your home folder (C:\\Users\\your-name).",
           )
         : t(
-            "Les tutoriels utilisent ce dossier ppostudio.",
-            "The tutorials use this ppostudio folder.",
+            "Les tutoriels supposent que PPOStudio se trouve dans ce dossier ppostudio.",
+            "The tutorials assume that PPOStudio is in this ppostudio folder.",
           ),
       "hint",
     );
@@ -207,8 +207,8 @@ async function start() {
         terminal,
         "p",
         t(
-          "Windows affiche un avertissement ? Choisissez « Informations complémentaires », puis « Exécuter quand même ».",
-          "Does Windows show a warning? Choose “More info”, then “Run anyway”.",
+          "Si Windows affiche un avertissement, choisissez « Informations complémentaires », puis « Exécuter quand même ».",
+          "If Windows shows a warning, choose “More info”, then “Run anyway”.",
         ),
         "hint",
       );
@@ -222,21 +222,21 @@ async function start() {
       add(
         target,
         "summary",
-        t("Tout faire avec PowerShell", "Do it all with PowerShell"),
+        t("Installer avec PowerShell", "Install with PowerShell"),
       );
     }
     add(
       target,
       "p",
       t(
-        "Nouvelle version, ou passage au SDK ? Renommez d’abord l’ancien dossier ppostudio en « ppostudio-application ». Sous Windows, il peut contenir vos projets : ne le supprimez pas avant de les avoir déplacés. Fichier introuvable ? Remplacez la première ligne par cd suivi du dossier où est l’archive.",
-        "New version, or moving to the SDK? First rename the old ppostudio folder to “ppostudio-application”. On Windows it may hold your projects: do not delete it before you have moved them. File not found? Replace the first line with cd followed by the folder that holds the archive.",
+        "Si vous installez une nouvelle version ou passez au SDK, renommez d’abord l’ancien dossier ppostudio en « ppostudio-application ». Sous Windows, il peut contenir vos projets : déplacez-les avant de le supprimer. Si le terminal ne trouve pas le fichier, remplacez la première ligne par cd suivi du dossier où se trouve l’archive.",
+        "If you install a new version or move to the SDK, first rename the old ppostudio folder to “ppostudio-application”. On Windows it may contain your projects: move them before you delete it. If the terminal cannot find the file, replace the first line with cd followed by the folder that contains the archive.",
       ),
       "hint",
     );
-    copyable(
+    codeBlock(
       target,
-      windows
+      (windows
         ? [
             'cd "$HOME\\Downloads"',
             `Expand-Archive ${chosen.file} "$HOME"`,
@@ -252,30 +252,13 @@ async function start() {
             chosen.product === "sdk"
               ? 'ls "$HOME/ppostudio"'
               : '"$HOME/ppostudio/bin/ppokit-studio"',
-          ],
+          ]
+      ).join("\n"),
       (windows ? "PowerShell" : "Terminal") +
         " · " +
         (chosen.product === "sdk" ? "SDK C++" : "Application"),
+      !en,
     );
-  }
-
-  function copyable(parent, lines, title) {
-    const block = add(parent, "div", "", "code");
-    const bar = add(block, "div", "", "bar");
-    add(bar, "span", title);
-    const button = add(bar, "button", t("Copier", "Copy"));
-    button.type = "button";
-    button.setAttribute("aria-live", "polite");
-    const code = add(add(block, "pre"), "code", lines.join("\n"));
-    button.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(code.textContent);
-        button.textContent = t("Copié ✓", "Copied ✓");
-      } catch {
-        getSelection().selectAllChildren(code);
-        button.textContent = t("Sélectionné", "Selected");
-      }
-    };
   }
 
   function matrix() {
@@ -283,7 +266,7 @@ async function start() {
     box.replaceChildren();
     for (const system of ["windows", "linux"]) {
       const table = add(box, "table");
-      add(table, "caption").innerHTML = icons[system] + names[system];
+      add(table, "caption", names[system]);
       const head = add(add(table, "thead"), "tr");
       add(head, "td");
       for (const name of ["Release", "Debug"])
@@ -303,7 +286,7 @@ async function start() {
               continue;
             }
             const size = Catalog.size(p.size, lang);
-            const a = add(cell, "a", "↓ " + size);
+            const a = add(cell, "a", size);
             a.href = p.href;
             a.title = p.file;
             a.setAttribute(
@@ -375,16 +358,16 @@ async function start() {
         (hex === expected
           ? t("Empreinte identique", "Checksums match")
           : t(
-              "Empreinte différente. N’exécutez pas ce fichier.",
-              "Mismatch. Do not run this file.",
+              "L’empreinte est différente. N’exécutez pas ce fichier.",
+              "The checksum is different. Do not run this file.",
             )) +
         " · " +
         hex;
     } catch {
       if (id === generation)
         out.textContent = t(
-          "Vérification indisponible. Utilisez HTTPS ou un outil local.",
-          "Verification unavailable. Use HTTPS or a local tool.",
+          "La vérification n’est pas disponible. Ouvrez cette page en HTTPS ou utilisez un outil de votre ordinateur.",
+          "Verification is not available. Open this page over HTTPS or use a tool on your computer.",
         );
     } finally {
       btn.disabled = false;
@@ -411,7 +394,7 @@ async function start() {
     const a = add(
       byId("lead"),
       "a",
-      t("Voir les archives sur GitHub ↗", "See the archives on GitHub ↗"),
+      t("Voir les archives sur GitHub", "See the archives on GitHub"),
     );
     a.href = Catalog.releases;
     return;
@@ -437,8 +420,8 @@ async function start() {
     "ready",
     os
       ? t(
-          "Sélectionnez le système de votre ordinateur, puis choisissez une archive.",
-          "Select your operating system and choose an archive.",
+          "Choisissez votre système, puis l’application ou le SDK.",
+          "Choose your system, then the application or the SDK.",
         )
       : t(
           "Pour un ordinateur Windows ou Linux.",

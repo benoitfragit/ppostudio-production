@@ -29,6 +29,7 @@
     <script src="navigation.js" defer></script>
     <link rel="stylesheet" href="documentation.css" />
     <script defer src="documentation.js"></script>
+    <script defer src="code.js"></script>
   </head>
   <body>
     <div class="topbar" role="banner" data-page="guides"></div>
@@ -52,24 +53,21 @@
       <div class="guide-grid">
         <nav class="guide-nav" aria-label="Guides">
           <a href="#pong"
-            ><b>01 &nbsp; / &nbsp; Pong</b><span lang="en">Train one agent</span
+            ><span lang="en">Train one agent</span
             ><span lang="fr">Entraîner un agent</span></a
           ><a href="#team"
-            ><b>02 &nbsp; / &nbsp; MAPPO</b
             ><span lang="en">Evaluate a team</span
             ><span lang="fr">Évaluer une équipe</span></a
           ><a href="#loop"
-            ><b>03 &nbsp; / &nbsp; C++</b
             ><span lang="en">Use your own loop</span
             ><span lang="fr">Intégrer un agent</span></a
           ><a href="#export"
-            ><b>04 &nbsp; / &nbsp; C99</b><span lang="en">Export a policy</span
-            ><span lang="fr">Exporter la politique</span></a
+            ><span lang="en">Export a policy</span
+            ><span lang="fr">Exporter le modèle</span></a
           >
         </nav>
         <div class="chapters">
           <section id="pong">
-            <small>01 &nbsp; / &nbsp; PPO</small>
             <h2 lang="en">Train a Pong player</h2>
             <h2 lang="fr">Entraîner une raquette</h2>
             <p lang="en">
@@ -105,7 +103,7 @@
                 <code>bin</code> dans le PATH, CMake 3.21 ou plus récent et un
                 compilateur C++17. Lancez ces commandes dans un dossier vide.
               </p>
-              <pre><code>ppokit-new mypong --template pong
+              <pre data-code="Terminal"><code>ppokit-new mypong --template pong
 cd mypong
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$HOME/ppostudio"
 cmake --build build --config Release</code></pre>
@@ -120,7 +118,7 @@ cmake --build build --config Release</code></pre>
                 <code>success.rate</code> vaut 1 si elle a gagné toutes les
                 parties.
               </p>
-              <pre><code>ppokit-run train --project . --updates 800 --until-passed mypong_validation --history-every 10
+              <pre data-code="Terminal"><code>ppokit-run train --project . --updates 800 --until-passed mypong_validation --history-every 10
 ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               <p lang="en">
                 To review the training, open
@@ -133,18 +131,13 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
                 Pour revoir l’entraînement dans Studio, ouvrez
                 <strong>Training → Time machine</strong> puis
                 <strong>Build timeline</strong>. Comparez deux étapes sur les
-                mêmes parties. <a href="#export">Exporter la politique</a>
+                mêmes parties. <a href="#export">Exporter le modèle</a>
               </p>
             </details>
-            <a class="top-link" href="#start"
-              ><span lang="fr">Tous les guides ↑</span
-              ><span lang="en">All guides ↑</span></a
-            >
           </section>
           <section id="team">
-            <small>02 &nbsp; / &nbsp; MAPPO</small>
             <h2 lang="en">Check how two robots cooperate</h2>
-            <h2 lang="fr">Observer la coopération entre deux robots</h2>
+            <h2 lang="fr">Faire coopérer deux robots</h2>
             <p lang="en">
               In the Starteam example, one robot holds the door open by standing
               on a button while the other reaches a star. They use the same
@@ -154,7 +147,7 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
             <p lang="fr">
               Dans l’exemple Starteam, un robot maintient la porte ouverte en
               restant sur un bouton pendant que l’autre rejoint une étoile. Ils
-              utilisent la même politique avec des observations différentes. La
+              utilisent le même réseau avec des observations différentes. La
               récompense partagée valorise les deux rôles.
             </p>
             <p lang="en">
@@ -173,14 +166,9 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               évaluez l’équipe entraînée et lisez <code>caught.rate</code>, la
               proportion de parties où elle a atteint l’étoile.
             </p>
-            <pre><code>ppokit-run eval --project . --suite starteam_confirmation</code></pre>
-            <a class="top-link" href="#start"
-              ><span lang="fr">Tous les guides ↑</span
-              ><span lang="en">All guides ↑</span></a
-            >
+            <pre data-code="Terminal"><code>ppokit-run eval --project . --suite starteam_confirmation</code></pre>
           </section>
           <section id="loop">
-            <small>03 &nbsp; / &nbsp; C++17</small>
             <h2 lang="en">Keep your simulation loop</h2>
             <h2 lang="fr">Conserver votre boucle de simulation</h2>
             <p lang="en">
@@ -206,9 +194,7 @@ ppokit-run eval --project . --suite mypong_confirmation</code></pre>
               <code>my_program</code> dans votre projet CMake. Remplacez ce nom
               par celui de votre cible.
             </p>
-            <pre
-              data-type="CMakeLists.txt"
-            ><code>find_package(PPOStudio CONFIG REQUIRED)
+            <pre data-code="CMakeLists.txt"><code>find_package(PPOStudio CONFIG REQUIRED)
 target_link_libraries(my_program PRIVATE PPOKit::Host)</code></pre>
             <p lang="en">
               At each step, call <code>Act</code>, advance the simulation, then
@@ -232,7 +218,7 @@ target_link_libraries(my_program PRIVATE PPOKit::Host)</code></pre>
               Le jeu Catch attend une seule action. Ce fragment suppose que le
               jeu et l’agent existent déjà.
             </p>
-            <pre data-type="C++17"><code>using End = ppokit::host::StepEnd;
+            <pre data-code="main.cpp"><code>using End = ppokit::host::StepEnd;
 float key = 0.F;
 agent.Act(game.Look().data(), &amp;key);
 game.Step(static_cast&lt;int&gt;(key));
@@ -251,13 +237,8 @@ if (game.Over()) game.Restart();</code></pre>
               dans un seul environnement. Pour une équipe, utilisez une
               bibliothèque d’environnement.
             </p>
-            <a class="top-link" href="#start"
-              ><span lang="fr">Tous les guides ↑</span
-              ><span lang="en">All guides ↑</span></a
-            >
           </section>
           <section id="export">
-            <small>04 &nbsp; / &nbsp; C99</small>
             <h2 lang="en">Run the agent without PPOStudio</h2>
             <h2 lang="fr">Exécuter l’agent sans PPOStudio</h2>
             <p lang="en">
@@ -267,10 +248,10 @@ if (game.Over()) game.Restart();</code></pre>
             </p>
             <p lang="fr">
               Revenez dans le projet <code>mypong</code> entraîné. L’export
-              utilise la meilleure politique sauvegardée si elle existe, sinon
-              la plus récente.
+              utilise le meilleur modèle sauvegardé s’il existe, sinon
+              le plus récent.
             </p>
-            <pre><code>ppokit-run export --project . --output pong_policy.h</code></pre>
+            <pre data-code="Terminal"><code>ppokit-run export --project . --output pong_policy.h</code></pre>
             <p lang="en">
               Run <code>pong_policy_test.c</code> on the target machine and
               check memory requirements in <code>pong_policy_report.md</code>.
@@ -294,16 +275,8 @@ if (game.Over()) game.Restart();</code></pre>
               Sous Linux, compilez le test depuis le dossier d’export. Vérifiez
               que le bilan affiche <code>0 failed</code>.
             </p>
-            <pre
-              data-type="Linux"
-            ><code>cc -std=c99 pong_policy_test.c -o pong_policy_test -lm &amp;&amp; ./pong_policy_test</code></pre>
-            <a class="top-link" href="#start"
-              ><span lang="fr">Tous les guides ↑</span
-              ><span lang="en">All guides ↑</span></a
-            >
+            <pre data-code="Terminal"><code>cc -std=c99 pong_policy_test.c -o pong_policy_test -lm &amp;&amp; ./pong_policy_test</code></pre>
           </section>
-          <a lang="fr" href="index.html?lang=fr">← PPOStudio</a>
-          <a lang="en" href="index.html?lang=en">← PPOStudio</a>
         </div>
       </div>
     </main>
