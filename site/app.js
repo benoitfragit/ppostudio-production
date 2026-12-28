@@ -431,6 +431,11 @@ turn();
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.5.2",
+    "Une version plus solide : PPOStudio refuse les fichiers abîmés avec une phrase claire, et Stop arrête toujours la démonstration. Nouvel exemple dans le SDK : le booster rattrapé par une tour. Rien à recompiler.",
+    "A steadier version: PPOStudio refuses damaged files with a clear sentence, and Stop always stops the demonstration. New example in the SDK: the booster caught by a tower. Nothing to build again.",
+  ],
+  [
     "2.5.1",
     "Studio : la courbe « Return per episode » n’est plus vide quand une mise à jour ne termine aucun épisode.",
     "Studio: the “Return per episode” curve is no longer empty when an update ends no episode.",
