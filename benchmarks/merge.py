@@ -16,6 +16,7 @@ def main():
     parser.add_argument("folder", type=pathlib.Path)
     parser.add_argument("out", type=pathlib.Path)
     parser.add_argument("--run", required=True)
+    parser.add_argument("--seeds", type=int, default=10, help="agents that each game must have")
     options = parser.parse_args()
     results = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(options.folder.glob("*.json"))]
     versions = {result["version"] for result in results}
@@ -33,6 +34,9 @@ def main():
         runs = sorted((one for row in rows for one in row["runs"]), key=lambda one: one["seed"])
         if [one["seed"] for one in runs] != sorted({one["seed"] for one in runs}):
             raise SystemExit(f"{name}: the same seed twice")
+        # A machine that was stopped leaves a hole: a mean of six trainings must not pass for one of ten.
+        if len(runs) != options.seeds:
+            raise SystemExit(f"{name}: {len(runs)} trainings instead of {options.seeds}")
         found[name] = rows[0] if len(rows) == 1 else run.summarise(name, wanted[name], runs)
     if set(found) != set(wanted):
         raise SystemExit(f"these games are missing or unknown: {sorted(set(found) ^ set(wanted))}")
