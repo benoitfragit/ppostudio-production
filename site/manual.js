@@ -17,6 +17,10 @@ const sections = [
     t("Tutoriels", "Tutorials"),
     [
       ["connect-your-simulation", t("Brancher votre simulation", "Connect your simulation")],
+      ["debug-your-ai", t("Déboguer votre IA", "Debug your AI")],
+      ["curriculum-in-studio", t("Créer un curriculum dans Studio", "Build a curriculum in Studio")],
+      ["self-play", t("Entraîner une IA contre elle-même", "Train an AI against itself")],
+      ["export-from-studio", t("Exporter une IA en C depuis Studio", "Export an AI to C from Studio")],
       ["quickstart", t("Démarrage rapide", "Quickstart")],
       ["first-agent", t("Votre premier agent", "Your first agent")],
       ["from-scratch", t("Créer un jeu et son IA", "Create a game and its AI")],
@@ -63,6 +67,7 @@ const sections = [
         "training-stability",
         t("Stabiliser l’entraînement", "Training stability"),
       ],
+      ["team-diagnostics", t("Comprendre une équipe d’IA", "Understand a team of AIs")],
       ["performance", t("Accélérer l’entraînement", "Speed up training")],
       ["ship-your-agent", t("Exporter et distribuer votre agent", "Export and ship your agent")],
       ["troubleshooting", t("Messages d’erreur", "Troubleshooting")],
@@ -91,6 +96,11 @@ const pages = sections.flatMap(([folder, , list]) =>
 );
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
 const translated = [
+  "tutorials/debug-your-ai",
+  "tutorials/curriculum-in-studio",
+  "tutorials/self-play",
+  "tutorials/export-from-studio",
+  "guides/team-diagnostics",
   "tutorials/connect-your-simulation",
   "reference/your-library",
   "guides/algorithms",
@@ -140,7 +150,13 @@ const questions = [
   ],
   [t("Mon programme est en Python. Que dois-je écrire ?", "My program is in Python. What do I write?"), "tutorials/python-games"],
   [t("Quel algorithme choisir ?", "Which algorithm do I choose?"), "guides/algorithms"],
-  [t("Pourquoi mon IA n’apprend-elle pas ?", "Why does my AI not learn?"), "guides/why-not-learning"],
+  [t("Pourquoi mon IA n’apprend-elle pas ?", "Why does my AI not learn?"), "tutorials/debug-your-ai"],
+  [
+    t("Comment revoir les essais ratés ?", "How do I watch the failed trials?"),
+    "tutorials/debug-your-ai",
+    t("#6-regarder-les-vols-ratés", "#6-watch-the-failed-flights"),
+  ],
+  [t("Comment entraîner une IA contre elle-même ?", "How do I train an AI against itself?"), "tutorials/self-play"],
   [t("Comment mettre l’IA dans mon programme ?", "How do I put the AI in my program?"), "guides/ship-your-agent"],
 ];
 const main = document.querySelector("main");
@@ -226,9 +242,11 @@ function contents() {
   const status = node(field, "p", "", "doc-count");
   status.setAttribute("role", "status");
   const symptoms = [
+    ["tutorials/debug-your-ai", t("L’IA n’apprend pas : trouver la cause avec un exemple", "The AI does not learn: find the cause with an example")],
     ["troubleshooting", t("Une commande ou la compilation échoue", "A command or build fails")],
     ["why-not-learning", t("Le score ne progresse pas", "The score is not improving")],
     ["training-stability", t("Le score chute pendant l’entraînement", "The score drops during training")],
+    ["team-diagnostics", t("Un membre de l’équipe ne semble rien faire", "A member of the team seems to do nothing")],
     ["performance", t("La simulation ou l’entraînement est trop lent", "Simulation or training is too slow")],
   ];
   const shelves = node(main, "div", "", "shelves");
@@ -250,6 +268,11 @@ function contents() {
     "first-agent": "pong",
     "connect-your-simulation": "drone task.json environment.cpp sdk c++ reset step teacher agent.h viewer visualiser curriculum niveaux levels studio",
     quickstart: "pong",
+    "debug-your-ai": "deboguer debogage debug bug erreur check environment watch replay oubli forgetting rehearsals curriculum drone",
+    "curriculum-in-studio": "niveaux levels stages etapes pong rehearsals promotion",
+    "self-play": "duel adversaire opponent competition.json ppokit_opponent",
+    "export-from-studio": "c99 agent.h export policy_act",
+    "team-diagnostics": "mappo equipe entropy entropie role cosine starteam",
     troubleshooting: "error erreur",
     performance: "vitesse speed",
     "your-own-loop": "sdk c++",
@@ -270,7 +293,7 @@ function contents() {
     node(part, "h2", title);
     const grid = node(part, "div", "", "shelf");
     for (const [file, title] of list) {
-      const id = folder + "/" + file;
+      const id = file.includes("/") ? file : folder + "/" + file;
       const anchor = link(grid, title, at(id));
       const locale = lang === "fr" && translated.includes(id) ? "FR" : "EN";
       node(anchor, "span", locale);
@@ -286,7 +309,7 @@ function contents() {
     (texts ??= Promise.all(
       entries.flatMap(([folder, , list]) =>
         list.map(async ([file, title]) => {
-          const id = folder + "/" + file;
+          const id = file.includes("/") ? file : folder + "/" + file;
           const french = lang === "fr" && translated.includes(id);
           const answer = await fetch("manual/" + id + (french ? ".fr.md" : ".md"), { cache: "no-cache" });
           return answer.ok ? passages(id, title, french ? t(await answer.text()) : await answer.text()) : [];

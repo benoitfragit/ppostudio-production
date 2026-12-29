@@ -17,6 +17,7 @@
       Journey.steps.map(([key, href, title], i) => [key, i + 1 + ". " + title, href])],
     [label("Approfondir", "Go further"), [
       ["learn", label("Tutoriels par objectif", "Tutorials by goal"), url("learn", "#tutorials")],
+      ["debug", label("Déboguer votre IA", "Debug your AI"), url("manual", "&page=tutorials/debug-your-ai")],
       ["algorithms", label("Choisir un algorithme", "Choose an algorithm"), url("manual", "&page=guides/algorithms")],
       ["library", label("Ce que votre DLL doit fournir", "What your DLL must provide"), url("manual", "&page=reference/your-library")],
       ["help", label("Dépannage", "Troubleshooting"), url("manual", "&section=help")],
@@ -71,7 +72,7 @@
     let active = page === "start" ? "demo" : page;
     if (sdk) active = sdkView();
     if (page === "manual" && params.has("page"))
-      active = { "connect-your-simulation": "connect", algorithms: "algorithms", "your-library": "library" }[params.get("page").split("/")[1]];
+      active = { "connect-your-simulation": "connect", "debug-your-ai": "debug", algorithms: "algorithms", "your-library": "library" }[params.get("page").split("/")[1]];
     if (page === "manual" && params.get("section") === "help") active = "help";
     if (page === "learn" && location.hash.split("/")[0] === "#reference") active = "reference";
     for (const [key, a] of links) {

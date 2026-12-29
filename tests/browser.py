@@ -32,7 +32,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'start', 'studio', 'booster', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
+            for name in ('index', 'downloads', 'start', 'studio', 'news', 'booster', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -84,16 +84,16 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('.sky-you').click()
                     assert page.locator('.sky-keys').is_visible() and page.locator('.sky-you').get_attribute('aria-pressed') == 'true'
                     page.locator('.sky-pause').click()
-                if name in ('start', 'studio', 'flight', 'cloudbreak'):
+                if name in ('start', 'studio', 'news', 'flight', 'cloudbreak'):
                     films = page.locator('.scene .film video')
                     assert films.count() == page.locator('.scene').count() >= 2
                     page.locator('.film').first.scroll_into_view_if_needed()
                     page.wait_for_function('document.querySelector(".film video").currentTime > 0')
                     page.locator('.keys button').first.click()
                     assert films.first.evaluate('v => v.paused')
-                    for poster in films.evaluate_all('v => v.map(e => e.poster.split("/").pop().slice(0, -4))'):
-                        for kind in ('jpg', 'webm', 'mp4'):
-                            assert os.path.isfile(f'site/tour/{poster}.{kind}'), poster
+                    for poster in films.evaluate_all('v => v.map(e => e.getAttribute("poster").slice(0, -4))'):
+                        for kind in ('jpg', 'mp4', 'webm' if poster.startswith('tour/') else 'gif'):
+                            assert os.path.isfile(f'site/{poster}.{kind}'), poster
                 if name == 'api':
                     page.locator('main[data-state=ready]').wait_for()
                     assert page.locator('.journey a').count() == 5
@@ -238,7 +238,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 12
+            assert page.locator('.card').count() == 16
             assert page.locator('.card.scratch').get_attribute('href').endswith('page=tutorials/from-scratch')
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')

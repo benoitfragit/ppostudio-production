@@ -1,0 +1,16 @@
+{
+  "schema": "ppokit.curriculum/1",
+  "id": "drone-wind",
+  "stages": [
+    {
+      "name": "wind-left",
+      "payload": { "wind": [-2.0, -1.0] },
+      "promotion": { "source": "evaluation", "suite": "drone_validation", "metric": "held.rate", "threshold": 0.95 }
+    },
+    {
+      "name": "wind-right",
+      "payload": { "wind": [1.0, 2.0] },
+      "promotion": { "source": "evaluation", "suite": "drone_validation", "metric": "held.rate", "threshold": 0.95 }
+    }
+  ]
+}

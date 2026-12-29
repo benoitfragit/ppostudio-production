@@ -10,7 +10,7 @@ Include these in your own code.
 
 | To | Include |
 |---|---|
-| write an environment that `ppokit-run` trains | `environment/sdk.hpp`, `environment/run_profile.h`, `runtime/step_end.hpp`, `runtime/step_outcome.hpp` |
+| write an environment that `ppokit-run` trains | `environment/sdk.hpp`, `environment/opponent.h`, `environment/run_profile.h`, `runtime/step_end.hpp`, `runtime/step_outcome.hpp` |
 | train from your own loop | `host/agent.hpp` |
 | show the simulation in the viewer | `view/sdk.hpp`, `view/frames.hpp`, `view/replay.hpp`, `view/view_library.hpp`, `live/datagram.hpp` |
 | add a block or a network library | `component/sdk.hpp`, `component/library.hpp`, `component/native_module.hpp`, `network/team_sdk.hpp` |

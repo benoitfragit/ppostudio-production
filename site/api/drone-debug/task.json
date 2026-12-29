@@ -1,0 +1,26 @@
+{
+  "schema": "ppokit.task/1",
+  "name": "drone",
+  "namespace": "drone",
+  "observation": {
+    "drone": { "fields": ["x", "z", "vx", "vz"] }
+  },
+  "actions": {
+    "motors": { "head": "gaussian", "names": ["side", "lift"], "bounds": [-1, 1], "map": "clip" }
+  },
+  "rewards": {
+    "OnTarget": { "label": "On the target", "weight": 1.0 },
+    "Closer": { "label": "Closer to the target", "weight": 1.0 },
+    "Crash": { "label": "Crash", "weight": 1.0 }
+  },
+  "metrics": {
+    "held": { "kind": "flag", "label": "On the target at the end" },
+    "distance": { "kind": "number", "label": "Distance at the end", "unit": "m" }
+  },
+  "world": {
+    "drone": { "fields": ["x", "z", "side", "lift", "wind"] }
+  },
+  "scenario": {
+    "wind": { "type": "float", "range": [-3.5, 3.5], "default": 1.5 }
+  }
+}

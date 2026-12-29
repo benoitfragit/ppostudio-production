@@ -33,6 +33,11 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.6 to 2.8
+
+Nothing to change or build again for 2.7 or 2.8: models, projects, journals and replays are read as before. An ordinary training gives the same
+numbers as with 2.6.1, to the last bit. A game exports one more function only to use [self-play](../tutorials/self-play.md).
+
 ## From 2.5 to 2.6
 
 Nothing to change or build again: models, projects, journals and replays of 2.5 are read as before. A network that uses a `select` block on a

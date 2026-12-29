@@ -144,3 +144,4 @@ for name in ('drone.hpp', 'task.json', 'environment.cpp', 'network.json', 'eval/
 own = [text for text in code if not any(text in whole for whole in flat.values())]
 assert len(own) == 1 and own[0].startswith('std::printf('), own
 print('The tutorial on a simulation holds the files of the drone')
+bundle('drone-debug')  # The copy with three mistakes, for the tutorial on debugging.

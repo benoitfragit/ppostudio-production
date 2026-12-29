@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-english="PPOStudio · Develop and train your AIs (PPO, MAPPO)"
-      >PPOStudio · Développez et entraînez vos IA (PPO, MAPPO)</title
+    <title data-english="PPOStudio · Develop, train and debug your AIs (PPO, MAPPO)"
+      >PPOStudio · Développez, entraînez et déboguez vos IA (PPO, MAPPO)</title
     >
     <meta
       name="description"
@@ -81,8 +81,8 @@
         <section class="hero">
           <div class="wrap">
             <div class="intro">
-              <h1 data-en="Develop<br>and train<br>your AIs.">Développez<br>et entraînez<br>vos IA.</h1>
-              <p data-en="PPOStudio is an editor and an SDK. You build the network with the mouse, follow the training live, then export the AI as C code.">PPOStudio, c’est un éditeur et un SDK. Vous construisez le réseau à la souris, vous suivez l’entraînement en direct, puis vous exportez l’IA en langage C.</p>
+              <h1 data-en="Develop,<br>train and debug<br>your AIs.">Développez,<br>entraînez et<br>déboguez vos IA.</h1>
+              <p data-en="PPOStudio is an editor and an SDK. You build the network with the mouse, follow the training live, find what goes wrong, then export the AI as C code.">PPOStudio, c’est un éditeur et un SDK. Vous construisez le réseau à la souris, vous suivez l’entraînement en direct, vous trouvez ce qui ne va pas, puis vous exportez l’IA en langage C.</p>
               <div class="actions">
                 <a class="button big" id="get" href="downloads.html"
                   ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -113,10 +113,41 @@
               <h2 data-en="The editor">L’éditeur</h2>
               <a class="more" href="studio.html" data-en="Discover the editor">Découvrir l’éditeur</a>
               <a class="more" href="start.html" data-en="Get started in five steps">Débuter en cinq étapes</a>
+              <a class="more" href="news.html" data-en="What is new in 2.7 and 2.8">Nouveautés 2.7 et 2.8</a>
             </div>
             <div class="tabs"></div>
             <button class="films" hidden></button>
           </div>
+        </section>
+        <section class="wrap block split drawn" id="debug">
+          <div>
+            <h2 data-en="Understand why an AI does not learn">Comprendre pourquoi une IA n’apprend pas</h2>
+            <p
+              class="lead"
+              data-en="Studio checks your game before training, lists the failed trials so that you can watch them, and warns you when the AI forgets what it could do. The tutorial starts from a drone whose code has three mistakes and fixes them one by one."
+            >Studio vérifie votre jeu avant l’entraînement, liste les essais ratés pour que vous puissiez les revoir, et vous prévient quand l’IA oublie ce qu’elle savait faire. Le tutoriel part d’un drone dont le code contient trois erreurs et les corrige une par une.</p>
+            <div class="actions">
+              <a
+                class="outline"
+                href="manual.html?page=tutorials/debug-your-ai"
+                data-en="Debug an AI, step by step"
+                >Déboguer une IA, pas à pas</a
+              ><a class="more" href="news.html#debug" data-en="See the tools on video"
+                >Voir les outils en vidéo</a
+              >
+            </div>
+          </div>
+          <video
+            muted
+            loop
+            playsinline
+            preload="none"
+            width="1200"
+            height="674"
+            data-poster="manual/images/debug/check.jpg"
+          >
+            <source src="manual/images/debug/check.mp4" type="video/mp4" />
+          </video>
         </section>
         <section class="wrap block" id="autonomous">
           <div class="split" id="hosted">

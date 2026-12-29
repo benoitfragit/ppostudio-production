@@ -19,6 +19,7 @@ ppokit-run <command> --project DIR [options]
 | [`xray-audit`](#xray-audit) | checks recorded PPO or MAPPO decisions against the policy |
 | [`xray-shift`](#xray-shift) | measures the effect of changing one input on one decision |
 | [`transfer`](#transfer) | makes a checkpoint of another environment this project's starting point |
+| [`check`](#check) | plays a few games at random and reports observations that never change and rewards never received |
 | [`rewards`](#rewards) | analyzes the reward channels of the run journal |
 | [`compare`](#compare) | overlays two runs by update and checks paired evaluations |
 | [`report`](#report) | writes a self-contained HTML report of a run |
@@ -69,6 +70,7 @@ ppokit-run train --project DIR [--updates N | --until-update N] [--save-every N]
                  [--until-passed SUITE] [--evaluate-every N] [--max-seconds S] [--threads auto|N] [--probe-every N]
                  [--reward-weights FILE] [--no-curriculum | --curriculum FILE] [--history-every N [--history-keep K]]
                  [--until-curriculum | --curriculum-stage NAME --one-curriculum-stage] [--restart-curriculum]
+                 [--competition FILE] [--team-diagnostics-every N [--team-roles A,B] [--team-identities X,Y]]
 ```
 
 | Option | Meaning |
@@ -85,6 +87,9 @@ ppokit-run train --project DIR [--updates N | --until-update N] [--save-every N]
 | `--reward-weights FILE` | the run starts with these reward weights, a JSON object `{"Channel": weight}`. The channels it does not name keep their weight: the one a resumed run was trained with, or the one compiled into the environment library for a new run. The journal records a change made on resume |
 | `--history-every N` | keep a snapshot of the policy every N updates in `checkpoints/history/`, for `timeline` and the Time machine |
 | `--history-keep K` | keep at most K snapshots (default 32, at least 2): the first and the newest stay, the others thin out evenly in proportion |
+| `--competition FILE` | train against frozen copies of the agent and a script, as [this file](project-files.md#competitionjson) says; the game must support it ([self-play](../tutorials/self-play.md)) |
+| `--team-diagnostics-every N` | measure each member of a team every N updates ([how to read it](../guides/team-diagnostics.md)) |
+| `--team-roles A,B`, `--team-identities X,Y` | with the option above: a group and a name for each member, in order |
 | `--no-curriculum` | train without the curriculum this time; its progress is kept |
 | `--curriculum FILE` | use another curriculum file |
 | `--until-curriculum` | train until the last stage of the curriculum is passed |
@@ -176,7 +181,7 @@ Also accepted, for projects that predate the current curriculum files:
 
 ```
 ppokit-run eval --project DIR [--suite NAME] [--best | --model ROLE | --policy FILE] [--environment-state FILE]
-                [--curriculum-stage NAME] [--replay [--xray]]
+                [--curriculum-stage NAME] [--replay [--xray] | --report-file NEW_FILE] [--teacher] [--opponent FILE]
 ```
 
 Plays the deterministic policy on the suite's seeds (every suite of `eval/` without
@@ -189,6 +194,8 @@ name that one with `--suite`, or the first other suite stops with "no BEST polic
 |---|---|
 | `--replay` | (not for a [Python game](project-files.md#a-game-in-python)) also record every frame of the world in `checkpoints/evaluation_<suite>.ppkr`, for `ppokit-viewer` |
 | `--xray` | with `--replay`: record the Decision X-ray beside it (`.xray`): what the policy saw, its probabilities, the critic's value, the rewards |
+| `--opponent FILE` | play against this policy instead of the script of the game, and write the wins, draws and losses in `checkpoints/match_<suite>.json` ([self-play](../tutorials/self-play.md)) |
+| `--report-file NEW_FILE` | write the report there instead of `checkpoints/evaluation_<suite>.json`; the file must not exist |
 | `--environment-state FILE` | evaluate in an explicit environment context (a `context.json` of the history, for instance) |
 | `--curriculum-stage NAME` | evaluate at that stage of the curriculum. Without it, the BEST is evaluated at the stage its campaign played (`"campaign_stage"` of its manifest), on top of its saved environment state, and any other agent without a stage, which a line says when the curriculum is on |
 
@@ -530,6 +537,24 @@ Transferred /home/me/agents/mypong/checkpoints/latest.ppokit (training, update 1
 ```
 
 A second time: `ppokit-run: nothing is overwritten: transfer destination is already in use: tr/mypong/checkpoints/latest.ppokit`.
+
+## check
+
+```
+ppokit-run check --project DIR
+```
+
+Plays a few games with random actions, on a temporary copy, and says what looks wrong in the game. Run it before the first
+training and after each change of the observations or the rewards. In Studio: **Environment → Task → Check environment**.
+
+```
+Check: vz  Never changed. Check where the game updates it.
+Check: OnTarget  Never received. Check when the game gives it.
+```
+
+It also tries each action and plays the same draw twice. `No problem found` means that nothing looked wrong. The `Check:` lines are
+clues, with exit code 0. A `Problem:` line is a fault, such as a value that is not a finite number, with exit code 1. Neither prevents a training. [Debug your AI](../tutorials/debug-your-ai.md) uses it on
+a project that holds three mistakes. Since version 2.8.
 
 ## rewards
 

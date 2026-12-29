@@ -325,6 +325,24 @@ the policy like any other but never counts for the episode window of the stage b
 A campaign during training plays the stage being learned, even in a rehearsal block: the BEST
 it promotes keeps that stage beside the training state, and `eval --best` replays it.
 
+## competition.json
+
+The opponents of a game with two sides, read by `train --competition competition.json`. Since version 2.7. The tutorial
+[Train an AI against itself](../tutorials/self-play.md) uses this file of the Duel example:
+
+```json
+{ "schema": "ppokit.competition/1", "every": 8, "keep": 32, "scripted": 0.75, "script": "practice" }
+```
+
+| Key | Meaning | Default |
+|---|---|---|
+| `every` | updates between two copies of the agent added to the opponents | 10 |
+| `keep` | copies kept, from 1 to 64 | 8 |
+| `scripted` | share of the games played against the script, from 0 to 1 | 0.2 |
+| `script` | name of the script, among those the game knows | `default` |
+
+A change of this file needs a new training (`--fresh`).
+
 ## eval/*.json: evaluation suites
 
 ```json

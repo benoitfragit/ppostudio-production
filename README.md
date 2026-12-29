@@ -61,13 +61,13 @@ for the catalog contract. The version history at `index.html#versions` is in sit
 ## Content
 
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
-Guides and lessons cover PPOStudio 2.6. The guides are in English; one that also has a French file, such as algorithms.fr.md, is listed in `translated` in site/manual.js. They only rely on the published downloads: the build repository is private.
+Guides and lessons cover PPOStudio 2.8. The guides are in English; one that also has a French file, such as algorithms.fr.md, is listed in `translated` in site/manual.js. They only rely on the published downloads: the build repository is private.
 See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
 The thumbnails are frames from the recordings. The originals remain available as
 a fallback. The home page opens on the product: the editor, shown by four films of site/tour (studio-network, studio-train,
-studio-evaluation and studio-timemachine, one for each tab), then the SDK, then the models by category, each category being one row
+studio-evaluation and studio-debug, one for each tab), then the SDK, then the models by category, each category being one row
 of large thumbnails that scrolls sideways. replays/booster is filmed from the scene of booster.html (seed 5, 5.5 to 25 seconds);
 replays/before-after is the Walker example at update 1 and at update 200, SDK 2.0.1.
 The films pause offscreen and start paused for visitors

@@ -16,7 +16,7 @@
     return a;
   }
   const path = (p, hash = "") =>
-    p === page && hash ? hash : p + ".html?lang=" + lang + hash;
+    p === page && hash.startsWith("#") ? hash : p + ".html?lang=" + lang + hash;
   const brand =
     '<img src="mark.svg" width="30" height="30" alt=""><span>PPO<b>Studio</b></span>';
   const main = document.querySelector("main");
@@ -54,6 +54,7 @@
       t("L’éditeur", "The editor"),
       t("Créer un réseau, l’entraîner et suivre ses progrès", "Build a network, train it and follow its progress"),
     ],
+    ["news", "", t("Nouveautés 2.7 et 2.8", "New in 2.7 and 2.8"), t("Déboguer une IA, self-play, curriculum, export", "Debug an AI, self-play, curriculum, export")],
     ["index", "#gallery", t("Modèles par catégorie", "Models by category"), t("Vidéos et démos interactives", "Videos and interactive demos")],
     [
       "models",
@@ -72,7 +73,7 @@
       "index",
       "#versions",
       "Versions",
-      t("Les nouveautés de chaque version", "What is new in each version"),
+      t("L’historique de chaque version", "The history of each version"),
     ],
   ];
   const learning = [
@@ -90,6 +91,12 @@
       "#tutorials",
       t("Tutoriels", "Tutorials"),
       t("Des projets guidés, rangés par objectif", "Guided projects, sorted by goal"),
+    ],
+    [
+      "manual",
+      "&page=tutorials/debug-your-ai",
+      t("Déboguer votre IA", "Debug your AI"),
+      t("Trouver pourquoi une IA n’apprend pas", "Find why an AI does not learn"),
     ],
     [
       "manual",
