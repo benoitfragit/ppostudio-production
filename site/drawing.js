@@ -35,7 +35,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    12.8,
+    13.5,
     t("Regarder les adversaires", "Look at the opponents"),
     t(
       "Entity encoder résume chaque ligne de la liste. Masked attention choisit qui regarder, deux Masked pool gardent la moyenne et le maximum.",
@@ -43,7 +43,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    18.9,
+    19.6,
     t("Regarder les équipiers", "Look at the mates"),
     t(
       "Les cinq mêmes blocs, branchés sur la liste des équipiers.",
@@ -51,7 +51,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    25.3,
+    26.0,
     t("Les objectifs", "The objectives"),
     t(
       "La même idée en plus court : un Entity encoder et deux Masked pool.",
@@ -59,7 +59,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    29.3,
+    30.2,
     t("Les distances tout autour", "The distances all around"),
     t(
       "Deux Conv 2D lisent le radar de distances comme une petite image, puis un Dense en garde 32 nombres.",
@@ -67,7 +67,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    35.9,
+    37.4,
     t("La décision", "The decision"),
     t(
       "Un Concat réunit les dix branches. Un MLP de 2 × 128 décide : Gaussian head donne le but du pilote, Bernoulli head le bouton.",
@@ -75,11 +75,19 @@ const copilotStages = () => [
     ),
   ],
   [
-    43.5,
+    45.3,
     t("Le Critic", "The Critic"),
     t(
       "Onglet Critic : cinq entrées sur toute l’équipe, un MLP de 2 × 256 et un bloc Value. Il ne sert que pendant l’entraînement.",
       "Critic tab: five inputs about the whole team, an MLP of 2 × 256 and a Value block. It is only used during training.",
+    ),
+  ],
+  [
+    55.6,
+    t("Ce que le Critic reçoit de l’équipe", "What the Critic receives from the team"),
+    t(
+      "Le panneau « Team critic » : le bloc « features » décrit un avion, et chaque entrée du Critic se choisit dans une liste.",
+      "The “Team critic” panel: the “features” block describes one aircraft, and each input of the Critic is chosen in a list.",
     ),
   ],
 ];
@@ -139,7 +147,16 @@ function networkFilm(parent, id) {
           "This network evaluates the situation during training. Build it the same way, in the “Critic” tab.",
         ),
       ],
+      [
+        "team",
+        "Team critic",
+        t(
+          "Ce panneau de l’onglet « Critic » indique ce que l’évaluation reçoit de toute l’équipe. Chaque ligne se choisit dans une liste.",
+          "This panel of the “Critic” tab says what the evaluation receives from the whole team. Each line is chosen in a list.",
+        ),
+      ],
     ]) {
+      if (!net[key]) continue;
       node(steps, "h3", title);
       node(steps, "p", text);
       const list = node(steps, "ol");

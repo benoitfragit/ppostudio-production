@@ -114,6 +114,10 @@ by 3). These are the `"critic"` groups of `task.json`; their width (32) must be 
 of `summary`. So the critic judges the situation of the whole team, while each actor
 still decides from what its agent sees. At play time only the actor runs.
 
+In Studio, these lines are the **Team critic** panel: open **Network**, **Critic**, then **Team critic**. The first list
+gives the block of the actor (`features`), the five others give the critic group of each part. Only the choices of the
+right width are offered.
+
 Is the centralized critic required here? No. The template was also measured with a critic
 that sees only the agent's own features (no team mean and max), 3 seeds: it still passes, at
 110 / 180 / 80 updates instead of 80 / 120 / 50. The team critic makes learning about 1.4

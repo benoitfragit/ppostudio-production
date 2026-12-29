@@ -605,20 +605,43 @@ It is the actor of part 1, with other inputs. Nothing in it says "two robots": P
 
 Click **Critic**, at the top.
 
-![The critic is built the same way, from two inputs: what this robot sees, and the average of the team](../images/from-scratch-team/team-network-critic.gif)
+![The critic is built the same way, from two inputs, then the Team critic panel says what it receives from the team](../images/from-scratch-team/team-network-critic.gif)
 
 1. Drag two **Input** blocks: `own`, with the group `critic.own`, and `mean`, with the group `critic.team_mean`.
 2. Drag **Concat**, name it `together`. Wire `own` to `in1` and `mean` to `in2`.
 3. Drag **MLP**, name it `trunk`, **Width** 32. Wire `together` to it.
 4. Drag **Value**, name it `value`. Wire `trunk` to it.
 
-Click **Save**. Studio saves a draft, and the line at the bottom says that `team_critic` is missing. This is normal: it
-cannot be drawn. You write it by hand, now.
+The line at the bottom of the window says that `team_critic` is missing. This is normal: the critic has its blocks, but
+nothing says yet what it receives from the team. You choose it now.
 
 ### Tell the critic what to see of the team
 
-Open `network.json` in your editor. The drawing is there, as text. Add a comma after the `}` that closes `critic`,
-then these lines before the very last `}`:
+Still on the **Critic** tab, click **Team critic**, next to **Remove** (Studio 2.6.1 or later). A panel opens on the right. Choose, from top to
+bottom:
+
+| In the panel | Choose | What the critic receives |
+|---|---|---|
+| **Block that describes an agent** | `features` | the block of the actor that describes one robot: your Concat of 10 numbers |
+| **Agent** | `own` | the 10 numbers of the robot being judged |
+| **Mean** | `team_mean` | the average of these 10 numbers over the team |
+| **Maximum** | `team_max` | the largest of each |
+| **In play** | `living` | how much of the team still plays: 1 for both robots, 0.5 for one. Always 1 here |
+| **Team size** | `team` | how much of the largest possible team is in this game. Always 1 here: we always play with 2 |
+
+Leave **Complete with zeros** empty. Ctrl+Z undoes a choice, like any other change of the drawing. Click **Save**: the
+line at the bottom now says **Ready to train**.
+
+Each choice fills one group of `critic` in `task.json`, and all five must be there. We only wired `own` and `mean`: with
+two robots, "me" and "the average of us two" already say everything. The others are for larger teams, or for teams
+that lose members.
+
+**Why an average, and not simply the two lists side by side?** So that the critic does not change when the team grows.
+With 2 robots or 9, the average is still 10 numbers.
+
+**Then plug in the picture.** Open `network.json` in your editor. The drawing is there, as text, and it ends with the `team_critic` part that Studio
+has just written. As in part 1, add the lines that plug in the picture: a comma after the `}` that closes `team_critic`,
+then `components` and `observers`, before the very last `}`. The end of the file becomes:
 
 ```json
   "team_critic": {
@@ -639,24 +662,6 @@ then these lines before the very last `}`:
     "edges": [ ["robot", "watch.robot"], ["scene", "watch.scene"] ]
   }
 ```
-
-The end of the file plugs in the picture, as in part 1. The new part is `team_critic`:
-
-| Line | What it says |
-|---|---|
-| `features` | which block of the actor describes one robot: `features`, your Concat of 10 numbers |
-| `own` | the 10 numbers of the robot being judged |
-| `mean` | the average of these 10 numbers over the team |
-| `max` | the largest of each |
-| `living_fraction` | how much of the team still plays: 1 for both robots, 0.5 for one. Always 1 here |
-| `team_fraction` | how much of the largest possible team is in this game. Always 1 here: we always play with 2 |
-
-Each line fills one group of `critic` in `task.json`, and all five must be there. We only wired `own` and `mean`: with
-two robots, "me" and "the average of us two" already say everything. The others are for larger teams, or for teams
-that lose members.
-
-**Why an average, and not simply the two lists side by side?** So that the critic does not change when the team grows.
-With 2 robots or 9, the average is still 10 numbers.
 
 Save the file: Studio reads it a second later, and says **Ready to train**.
 
@@ -963,7 +968,7 @@ team:
 
 | You see | Do this |
 |---|---|
-| `team_critic: missing`, or in a terminal `a "team_critic" section in network.json are required` | the lines after the critic in `network.json`: [step 6](#tell-the-critic-what-to-see-of-the-team) |
+| `team_critic: missing`, or in a terminal `a "team_critic" section in network.json are required` | in Studio, **Network**, **Critic**, then **Team critic**: [step 6](#tell-the-critic-what-to-see-of-the-team) |
 | `team_critic.features: 'features' must be a vector block of the actor` | the Concat of the actor has another name: rename it `features` |
 | `critic.own must be a vector of ... values` | an Input block of the actor is missing (`me`, `mate` or `room`), or the sizes of `critic` in `task.json` are not 10 |
 | `output is not used by any node`, or `has no port 'in3'` | a wire is missing: look at the block it names |

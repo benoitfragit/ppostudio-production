@@ -81,7 +81,7 @@
  ],
  "from-scratch-team/team-network-critic": [
   900,
-  519
+  506
  ],
  "from-scratch-team/team-play": [
   420,
@@ -162,6 +162,10 @@
  "storm/with-without": [
   680,
   212
+ ],
+ "studio/select-by-name": [
+  900,
+  650
  ],
  "walking-robot/robot-limps": [
   520,

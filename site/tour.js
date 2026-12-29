@@ -238,6 +238,7 @@ const sizes = {
   "cloudbreak-patrol": [960, 540],
   "cloudbreak-1v1": [960, 540],
   "cloudbreak-pilot": [960, 540],
+  "cloudbreak-copilot": [960, 540],
   "cloudbreak-network": [1120, 594],
   "scratch-pong": [800, 450],
   "studio-curriculum": [1120, 630],
@@ -451,6 +452,8 @@ for (const part of page.parts) {
     if (scene.link)
       link(node(words, "div", "", "actions"), scene.link, "outline");
     film(row, scene.film, scene.title);
+    // The picture has figures down to its edge: the buttons go below it.
+    if (scene.below) row.querySelector(".film").classList.add("below");
     if (!part.id) link(hop, [scene.title, "#" + scene.id]);
   }
   for (const [id, title, text] of part.networks || []) {

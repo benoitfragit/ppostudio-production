@@ -100,7 +100,7 @@ hash of it: a library built from another `task.json` is refused ("rebuild the li
 ## network.json
 
 The actor, the critic, optional `team_critic`, `components`, `observers` and
-`initialization`. Every block: [Network blocks](blocks.md).
+`initialization`. Studio writes the first three from the **Network** page. Every block: [Network blocks](blocks.md).
 
 ## training.json
 

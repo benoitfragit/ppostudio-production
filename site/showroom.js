@@ -302,6 +302,49 @@ const showroom = (t, at) => ({
         title: t("Vidéos du jeu", "Game videos"),
         scenes: [
           {
+            id: "pilot",
+            title: t("Le pilote suit les consignes", "The pilot follows commands"),
+            text: t(
+              "Le pilote reçoit cinq consignes successives : un cap, une pente et une vitesse. Il ajuste ses commandes dix fois par seconde pour les respecter.",
+              "The pilot receives five commands in a row: a heading, a climb and a speed. It adjusts its controls ten times a second to follow them.",
+            ),
+            list: [
+              t(
+                "Les valeurs demandées s’affichent en orange, à côté de celles de l’avion.",
+                "The values asked for are shown in orange, beside those of the aircraft.",
+              ),
+            ],
+            link: [
+              t(
+                "Voir la construction du réseau",
+                "See how the network is built",
+              ),
+              at("example", "&game=pilot#build"),
+            ],
+            film: "cloudbreak-pilot",
+            below: true,
+          },
+          {
+            id: "copilot",
+            title: t("Le copilote dirige l’équipe", "The copilot leads the team"),
+            text: t(
+              "L’équipe suit son circuit, le quitte pour affronter trois avions rouges, puis y revient. Personne n’a programmé ces changements : c’est le copilote qui les décide.",
+              "The team flies its circuit, leaves it to face three red aircraft, then comes back. Nobody programmed these changes: the copilot decides them.",
+            ),
+            list: [
+              t(
+                "La vidéo montre une partie choisie parmi 30, redessinée en 3D et accélérée. Les avions sont agrandis pour rester visibles.",
+                "The video shows one game chosen among 30, redrawn in 3D and sped up. The aircraft are enlarged so that they stay visible.",
+              ),
+              t(
+                "Dans le jeu, la partie s’arrête à la victoire. Elle a été prolongée pour filmer le retour, que l’IA n’a pas appris : elle retrouve son circuit, mais vole plus haut que prévu.",
+                "In the game, a win ends the game. It was extended to film the return, which the AI was not trained for: it finds its circuit again, but flies higher than intended.",
+              ),
+            ],
+            film: "cloudbreak-copilot",
+            below: true,
+          },
+          {
             id: "team",
             title: t("Trois contre trois", "Three against three"),
             text: t(
@@ -370,24 +413,6 @@ const showroom = (t, at) => ({
             "copilot",
             t("L’entraînement du copilote", "Training the copilot"),
           ],
-        ],
-        scenes: [
-          {
-            id: "pilot",
-            title: t("Le pilote suit les consignes", "The pilot follows commands"),
-            text: t(
-              "Les anneaux orange montrent la consigne reçue : un cap, une pente et une vitesse. Le pilote ajuste ses commandes dix fois par seconde pour la respecter.",
-              "The orange rings show the command it receives: a heading, a climb and a speed. The pilot adjusts its controls ten times a second to follow it.",
-            ),
-            link: [
-              t(
-                "Voir la construction du réseau",
-                "See how the network is built",
-              ),
-              at("example", "&game=pilot#build"),
-            ],
-            film: "cloudbreak-pilot",
-          },
         ],
         notes: [
           [
