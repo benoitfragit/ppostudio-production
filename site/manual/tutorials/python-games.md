@@ -599,6 +599,7 @@ the coach, looks at the two birds together:
 
 This is **MAPPO**: PPO for a team, with one actor for all and a critic that sees everybody. `team_critic` says what the
 critic receives of the team: the 14 numbers of the bird being judged (`own`), and the average of both birds (`mean`).
+You do not have to type it: in Studio, open **Network**, **Critic**, then **Team critic**, and choose each line in a list.
 [From scratch, part 2](from-scratch-team.md#1-the-idea-ppo-for-a-team) explains each line, and why it works.
 
 Two files change only by a name. `project.json`:

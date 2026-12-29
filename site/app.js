@@ -402,6 +402,11 @@ for (const field of document.querySelectorAll(".field")) {
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.6.1",
+    "Dans Studio, deux parties du réseau ne s’écrivent plus à la main : ce que le Critic reçoit de l’équipe, et les valeurs gardées par un bloc Select, que vous choisissez par leur nom. Select fonctionne aussi sur un groupe d’entités. Rien à recompiler.",
+    "In Studio, two parts of the network are no longer typed: what the Critic receives from the team, and the values kept by a Select block, which you choose by name. Select also works on a set of entities. Nothing to build again.",
+  ],
+  [
     "2.5.2",
     "Une version plus solide : PPOStudio refuse les fichiers abîmés avec une phrase claire, et Stop arrête toujours la démonstration. Nouvel exemple dans le SDK : le booster rattrapé par une tour. Rien à recompiler.",
     "A steadier version: PPOStudio refuses damaged files with a clear sentence, and Stop always stops the demonstration. New example in the SDK: the booster caught by a tower. Nothing to build again.",

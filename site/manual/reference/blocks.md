@@ -15,6 +15,7 @@ validation code as training.
 - [Block reference](#block-reference)
 - [Activations](#activations)
 - [Sets: `entity_encoder`, `masked_attention`, `masked_pool`, `set_attention`](#sets-entity_encoder-masked_attention-masked_pool-set_attention)
+- [Select by name](#select-by-name)
 - [Convolution and pooling](#convolution-and-pooling)
 - [`layer_norm` and `add`](#layer_norm-and-add)
 - [`embedding`](#embedding)
@@ -89,7 +90,7 @@ weights, same Adam state, same checkpoints.
 | `dense` | `vector[n]` | `vector[width]` | `width`, `activation` | One learned layer; a projection to a given width. |
 | `mlp` | `vector[n]` | `vector[width]` | `layers`, `width`, `activation` | The usual trunk: 2 layers of 32 to 128 units. |
 | `concat` | `in1 … inK: vector` | `vector[sum]` | none | Join several groups or branches before a trunk. |
-| `select` | `vector[n]` | `vector[k]` | `indices` | Pick some features of a group, in the order given. |
+| `select` | `vector[n]` or `set[c, n]` | `vector[k]` or `set[c, k]` | `indices` | Pick some features of a group, in the order given. On a set, the same ones for each entity. See [below](#select-by-name). |
 | `add` | `in1 … inK: vector[n]`, K ≥ 2 | `vector[n]` | none | A residual connection around a few layers. |
 | `layer_norm` | `vector[n]`, n ≥ 2 | `vector[n]` | `epsilon` (default 1e-5) | Deep networks (3+ layers) or after an `add`, when training is unstable. |
 | `embedding` | `vector[k]` of category numbers | `vector[k × width]` | `categories`, `width` | A feature is a category number (a type, a mode), not a quantity. |
@@ -202,6 +203,29 @@ y_i = Σ_j p_ij v_j                      (+ x_i with "residual": true)
   judged alone, an `entity_encoder` is enough and cheaper.
 - Not available: `share`, `mask_fill`, several heads, an output projection. To change the
   width, put an `entity_encoder` before or after.
+
+## Select by name
+
+A `select` block keeps some values of its input, in the order you choose. In the file, they are numbers, counted from 0:
+
+```json
+"legs": { "type": "select", "indices": [2, 3, 5, 6] }
+```
+
+In Studio, you choose them by name:
+
+![In Studio, a Select block lists the values of its input by name: a search, boxes to tick, and the order changed by dragging](../images/studio/select-by-name.gif)
+
+1. Click **+ Add block** and drag **Select** onto the grid.
+2. Wire its input first. The names come from the `fields` of the group in `task.json`.
+3. Tick the values to keep. The search field shortens a long list.
+4. Under **Order of the … kept**, drag a name, or use the arrows, to change the order.
+
+An input whose values have no name (a group with a `size`, or the output of a learned block) shows a field of numbers instead.
+
+**On a set**, a `select` keeps the same values of each entity: the position of every opponent but not its speed, for
+example. Which entities are present does not change. Training, the probes and the C export work the same way. A network that uses `select` on a set
+does not open in a version older than 2.6.1.
 
 ## Convolution and pooling
 
@@ -438,6 +462,18 @@ built from one vector block of the actor, computed for every member of the team:
 Each part fills a group of `"critic"` in `task.json`. The width of `own`, `mean` and `max`
 is the width of the `features` block. The members of an episode are the agents present at
 its first step; a row that was never present is ignored (no action, no update).
+
+**In Studio**, open **Network**, **Critic**, then **Team critic**. The panel has one list for `features` and one for each
+part, and offers only the blocks and the groups that fit:
+
+![In Studio, the critic is drawn, then the Team critic panel says what it receives from the team](../images/from-scratch-team/team-network-critic.gif)
+
+| In the panel | In the file |
+|---|---|
+| **Block that describes an agent** | `features` |
+| **Complete with zeros** | `pad_features`: accepts a block with fewer values than the critic groups, the places left hold zeros |
+| **Agent**, **Mean**, **Maximum** | `own`, `mean`, `max` |
+| **In play**, **Team size** | `living_fraction`, `team_fraction` |
 
 See [MAPPO step by step](../tutorials/mappo-step-by-step.md) for a worked example.
 

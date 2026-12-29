@@ -298,15 +298,9 @@ function drawing(id, it) {
       notes,
       "li",
       t(
-        "Seule la partie « team_critic » s’écrit à la main : ces six lignes de network.json donnent au Critic les observations de toute l’équipe.",
-        "Only the “team_critic” part is written by hand: these six lines of network.json give the Critic the observations of the whole team.",
-      ) +
-        (it.advanced
-          ? ""
-          : t(
-              " Elles sont déjà dans le ZIP.",
-              " They are already in the ZIP.",
-            )),
+        "Le panneau « Team critic », dans l’onglet « Critic », indique ce que le Critic reçoit de toute l’équipe. Il faut Studio 2.6.1 ou une version plus récente.",
+        "The “Team critic” panel, in the “Critic” tab, says what the Critic receives from the whole team. It needs Studio 2.6.1 or later.",
+      ),
     );
   node(
     notes,
@@ -316,12 +310,14 @@ function drawing(id, it) {
       "Keep the names and the order of the blocks if you want to reuse an AI that is already trained. Otherwise, it cannot be loaded.",
     ),
   );
+  const drawn =
+    { storm: "2.0.2", booster: "2.5.1", starteam: "2.6.1", flappyteam: "2.6.1", copilot: "2.6.1" }[id] || "2.0.1";
   node(
     part,
     "div",
     t(
-      `Dessiné à la souris dans Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, puis comparé : identique au réseau de l’exemple.`,
-      `Drawn with the mouse in Studio ${{ storm: "2.0.2", booster: "2.5.1" }[id] || "2.0.1"}, then compared: identical to the network of the example.`,
+      `Dessiné à la souris dans Studio ${drawn}, puis comparé : identique au réseau de l’exemple.`,
+      `Drawn with the mouse in Studio ${drawn}, then compared: identical to the network of the example.`,
     ),
     "proof",
   );

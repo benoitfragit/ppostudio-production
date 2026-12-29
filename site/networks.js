@@ -1,6 +1,6 @@
 "use strict";
 // The networks of the examples, as drawn in Studio in the films replays/net-*.
-// [second in the film, block, name, settings, wires into it]
+// [second in the film, block, name, settings, wires into it]; in team, a line of the Team critic panel and its choice
 const networks = {
   walker: {
     actor: [
@@ -65,18 +65,26 @@ const networks = {
   starteam: {
     actor: [
       [0.4, "Input", "me", ["Group observation.me"], []],
-      [3.0, "Input", "mate", ["Group observation.mate"], []],
-      [5.6, "Input", "room", ["Group observation.room"], []],
-      [8.3, "Concat", "features", [], ["me → in1", "mate → in2", "room → in3"]],
-      [11.6, "MLP", "trunk", ["Layers 2", "Width 32"], ["features → in"]],
-      [15.2, "Categorical head", "move", [], ["trunk → in"]],
+      [2.6, "Input", "mate", ["Group observation.mate"], []],
+      [4.8, "Input", "room", ["Group observation.room"], []],
+      [7.0, "Concat", "features", [], ["me → in1", "mate → in2", "room → in3"]],
+      [9.8, "MLP", "trunk", ["Layers 2", "Width 32"], ["features → in"]],
+      [12.8, "Categorical head", "move", [], ["trunk → in"]],
     ],
     critic: [
-      [18.2, "Input", "own", ["Group critic.own"], []],
-      [20.5, "Input", "mean", ["Group critic.team_mean"], []],
-      [22.9, "Concat", "together", [], ["own → in1", "mean → in2"]],
-      [25.8, "MLP", "trunk", ["Layers 2", "Width 32"], ["together → in"]],
-      [29.2, "Value", "value", [], ["trunk → in"]],
+      [15.1, "Input", "own", ["Group critic.own"], []],
+      [17.1, "Input", "mean", ["Group critic.team_mean"], []],
+      [19.3, "Concat", "together", [], ["own → in1", "mean → in2"]],
+      [21.7, "MLP", "trunk", ["Layers 2", "Width 32"], ["together → in"]],
+      [24.6, "Value", "value", [], ["trunk → in"]],
+    ],
+    team: [
+      [27.1, "Block that describes an agent", "features", [], []],
+      [27.7, "Agent", "own", [], []],
+      [28.3, "Mean", "team_mean", [], []],
+      [28.9, "Maximum", "team_max", [], []],
+      [29.5, "In play", "living", [], []],
+      [30.1, "Team size", "team", [], []],
     ],
   },
   pong: {
@@ -174,36 +182,44 @@ const networks = {
   flappyteam: {
     actor: [
       [0.4, "Input", "pipes", ["Group observation.pipes"], []],
-      [3.1, "Input", "bird", ["Group observation.bird"], []],
-      [5.8, "Input", "mate", ["Group observation.mate"], []],
+      [2.7, "Input", "bird", ["Group observation.bird"], []],
+      [4.9, "Input", "mate", ["Group observation.mate"], []],
       [
-        8.2,
+        7.1,
         "Concat",
         "features",
         [],
         ["pipes → in1", "bird → in2", "mate → in3"],
       ],
       [
-        11.5,
+        9.9,
         "MLP",
         "trunk",
         ["Layers 2", "Width 64", "Activation relu"],
         ["features → in"],
       ],
-      [15.6, "Categorical head", "wing", [], ["trunk → in"]],
+      [13.5, "Categorical head", "wing", [], ["trunk → in"]],
     ],
     critic: [
-      [18.4, "Input", "own", ["Group critic.own"], []],
-      [20.6, "Input", "mean", ["Group critic.team_mean"], []],
-      [23.1, "Concat", "together", [], ["own → in1", "mean → in2"]],
+      [15.9, "Input", "own", ["Group critic.own"], []],
+      [17.9, "Input", "mean", ["Group critic.team_mean"], []],
+      [20.0, "Concat", "together", [], ["own → in1", "mean → in2"]],
       [
-        26.1,
+        22.5,
         "MLP",
         "trunk",
         ["Layers 2", "Width 64", "Activation relu"],
         ["together → in"],
       ],
-      [30.5, "Value", "value", [], ["trunk → in"]],
+      [26.0, "Value", "value", [], ["trunk → in"]],
+    ],
+    team: [
+      [28.6, "Block that describes an agent", "features", [], []],
+      [29.2, "Agent", "own", [], []],
+      [29.8, "Mean", "team_mean", [], []],
+      [30.4, "Maximum", "team_max", [], []],
+      [31.0, "In play", "living", [], []],
+      [31.6, "Team size", "team", [], []],
     ],
   },
   apex: {
