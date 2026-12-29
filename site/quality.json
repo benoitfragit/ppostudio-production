@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2.7.0",
+ "version": "2.8.0",
  "date": "2026-12-29",
  "passed": true,
  "checks": {
@@ -10,8 +10,8 @@
    "largest_distance": 7.402143620767249e-06,
    "limit": 0.0001,
    "distances": {
-    "PPO, continuous actions": 2.342294106414301e-06,
-    "PPO, a list of choices": 2.10543270203728e-06,
+    "PPO, continuous actions": 2.3616532234367514e-06,
+    "PPO, a list of choices": 2.091332611498894e-06,
     "DQN": 1.9397171169280056e-06,
     "imitation, commands": 1.471914382709315e-06,
     "imitation, a list of choices": 1.918350783106581e-06,
@@ -29,7 +29,7 @@
     "PPO: dense, layer_norm": 2.7206561327923703e-06,
     "PPO: gru": 2.562248975448213e-06,
     "PPO: lstm": 1.989360710083803e-06,
-    "PPO: entity_encoder, set_attention, masked_pool": 2.0073684214153673e-06,
+    "PPO: entity_encoder, set_attention, masked_pool": 2.007368421390528e-06,
     "DQN: huber loss, simple targets": 1.506369028412915e-06,
     "DQN: huber loss, double targets": 1.4540969624497967e-06,
     "DQN: squared loss, simple targets": 1.700944450388346e-06,
@@ -82,7 +82,7 @@
   "kills": {
    "passed": true,
    "kills": 120,
-   "updates": 890,
+   "updates": 1167,
    "damaged": []
   },
   "damaged_files": {
@@ -92,9 +92,9 @@
   },
   "memory": {
    "passed": true,
-   "updates": 3590,
-   "early_kilobytes": 10456,
-   "late_kilobytes": 10456
+   "updates": 5250,
+   "early_kilobytes": 10260,
+   "late_kilobytes": 10260
   }
  }
 }
