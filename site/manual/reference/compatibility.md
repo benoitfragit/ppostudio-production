@@ -33,6 +33,11 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.5 to 2.6
+
+Nothing to change or build again: models, projects, journals and replays of 2.5 are read as before. A network that uses a `select` block on a
+[set](blocks.md#select-by-name) does not open in 2.5. There is no version 2.6.0: the first one is 2.6.1.
+
 ## From 2.4 to 2.5
 
 From 2.5.0 to 2.5.1 and 2.5.2, nothing to change or build again. Since 2.5.2, a damaged file that holds an impossible number is refused, and
