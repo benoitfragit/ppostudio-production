@@ -117,6 +117,7 @@ Avec PPO, l’agent joue pendant une séance. L’algorithme compare les résult
 - **Prenez-le** pour commencer, quand les essais sont rapides, ou quand l’agent décide un choix et une quantité en même temps.
 - **Évitez-le** quand chaque essai est lent ou coûteux : il jette chaque séance après en avoir appris.
 - **À essayer :** [arrêter un chariot sur une cible](../../example.html?game=cart), [apprendre à marcher à un robot](../../example.html?game=walker) ou [piloter une voiture de course](../../example.html?game=apex).
+- **Pour comprendre chaque étape :** [PPO en détail](../algorithms/ppo.md).
 
 </div>
 
@@ -147,6 +148,7 @@ Prenons l’exemple d’une ligne de tri. Pour chaque pièce, DQN estime le nomb
 - **Prenez-le** pour un seul agent, un seul choix dans une liste, et des essais lents ou de grandes images.
 - **Évitez-le** pour des quantités, pour plusieurs décisions à la fois ou pour une équipe.
 - **À essayer :** [trier des pièces filmées par une caméra](../tutorials/sort-parts.md) (guide en anglais).
+- **Pour comprendre chaque étape :** [DQN en détail](../algorithms/dqn.md).
 
 </div>
 
@@ -176,6 +178,7 @@ SAC conserve aussi ses essais, mais il règle des valeurs continues au lieu de c
 - **Prenez-le** pour un seul agent qui règle des quantités, quand les essais sont lents ou coûteux : une pompe, un chauffage, un moteur.
 - **Évitez-le** pour des choix dans une liste ou pour une équipe. Quand les essais ne coûtent rien, PPO peut en jouer beaucoup plus et finir meilleur.
 - **À essayer :** [Tenir le niveau de quatre cuves](../tutorials/four-tanks.md), avec deux pompes et des tuyaux croisés. Les autres exemples sont dans [la galerie](../../example.html).
+- **Pour comprendre chaque étape :** [SAC en détail](../algorithms/sac.md).
 
 </div>
 
@@ -203,6 +206,7 @@ MAPPO adapte PPO à plusieurs agents. Pendant l’entraînement, un réseau supp
 - **Prenez-le** dès que plusieurs agents doivent travailler ensemble. PPOStudio le sélectionne automatiquement pour une équipe.
 - **Évitez-le** pour un seul agent : PPO suffit.
 - **À essayer :** [deux robots, une porte et une étoile](../../learn.html#lesson/starteam), ou [deux oiseaux qui volent ensemble](../../example.html?game=flappyteam). Nous le mesurons aussi sur [Simple Spread](../../index.html#benchmarks), une épreuve publique où trois agents se partagent trois cibles.
+- **Pour comprendre chaque étape :** [MAPPO en détail](../algorithms/mappo.md).
 
 </div>
 
@@ -234,6 +238,7 @@ Ensuite, SAC ou PPO peut continuer à partir de cette copie, avec les récompens
 - **Prenez-la** quand un professeur existe et que les essais sont lents ou coûteux, ou pour mettre le même comportement dans un fichier C.
 - **Évitez-la** pour une équipe, pour un réseau avec une mémoire, ou si l’agent ne voit pas ce que voit son professeur. Sans entraînement supplémentaire, la copie ne peut pas dépasser son modèle.
 - **À essayer :** [Imiter un régulateur, puis le dépasser](../tutorials/copy-a-controller.md), depuis la version 2.5.
+- **Pour comprendre chaque étape :** [L’imitation en détail](../algorithms/imitation.md).
 
 </div>
 

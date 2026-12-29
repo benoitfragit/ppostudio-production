@@ -72,7 +72,7 @@
     let active = page === "start" ? "demo" : page;
     if (sdk) active = sdkView();
     if (page === "manual" && params.has("page"))
-      active = { "connect-your-simulation": "connect", "debug-your-ai": "debug", algorithms: "algorithms", "your-library": "library" }[params.get("page").split("/")[1]];
+      active = { "connect-your-simulation": "connect", "debug-your-ai": "debug", algorithms: "algorithms", ppo: "algorithms", mappo: "algorithms", dqn: "algorithms", sac: "algorithms", imitation: "algorithms", "your-library": "library" }[params.get("page").split("/")[1]];
     if (page === "manual" && params.get("section") === "help") active = "help";
     if (page === "learn" && location.hash.split("/")[0] === "#reference") active = "reference";
     for (const [key, a] of links) {
