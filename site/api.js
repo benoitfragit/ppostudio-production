@@ -1645,8 +1645,8 @@ const pages = {
   reference: {
     title: t("Référence de l’API", "API reference"),
     text: t(
-      "Les classes et les fonctions publiques, avec leurs signatures relevées dans les en-têtes du SDK 2.5.2.",
-      "The public classes and functions, with their signatures taken from the headers of SDK 2.5.2.",
+      "Les classes et les fonctions publiques, avec leurs signatures relevées dans les en-têtes du SDK 2.6.1.",
+      "The public classes and functions, with their signatures taken from the headers of SDK 2.6.1.",
     ),
     parts: [
       referenceIndex,
