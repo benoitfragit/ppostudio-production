@@ -55,10 +55,21 @@ const sections = [
     ],
   ],
   [
+    "algorithms",
+    t("Comprendre les algorithmes", "Understand the algorithms"),
+    [
+      ["guides/algorithms", t("Quel algorithme choisir ?", "Which algorithm?")],
+      ["ppo", t("PPO en détail", "PPO in detail")],
+      ["mappo", t("MAPPO en détail", "MAPPO in detail")],
+      ["dqn", t("DQN en détail", "DQN in detail")],
+      ["sac", t("SAC en détail", "SAC in detail")],
+      ["imitation", t("L’imitation en détail", "Imitation in detail")],
+    ],
+  ],
+  [
     "guides",
     t("Résoudre un problème", "Solve a problem"),
     [
-      ["algorithms", t("Quel algorithme choisir ?", "Which algorithm?")],
       [
         "why-not-learning",
         t("Mon agent n’apprend pas", "My agent does not learn"),
@@ -91,8 +102,10 @@ const sections = [
     ],
   ],
 ];
+// A page can stand in the list of another folder: it then gives its own.
+const place = (folder, file) => (file.includes("/") ? file : folder + "/" + file);
 const pages = sections.flatMap(([folder, , list]) =>
-  list.map(([name, title]) => [folder + "/" + name, title]),
+  list.map(([name, title]) => [place(folder, name), title]),
 );
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
 const translated = [
@@ -104,6 +117,11 @@ const translated = [
   "tutorials/connect-your-simulation",
   "reference/your-library",
   "guides/algorithms",
+  "algorithms/ppo",
+  "algorithms/mappo",
+  "algorithms/dqn",
+  "algorithms/sac",
+  "algorithms/imitation",
   "tutorials/four-tanks",
   "tutorials/copy-a-controller",
   "tutorials/catch-a-booster",
@@ -254,7 +272,12 @@ function contents() {
   const asked = help ? [] : questions;
   const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const aliases = {
-    algorithms: "ppo mappo dqn sac imitation",
+    "guides/algorithms": "ppo mappo dqn sac imitation",
+    ppo: "algorithme gae avantage clip acteur critique",
+    mappo: "algorithme equipe team",
+    dqn: "algorithme valeur q replay",
+    sac: "algorithme entropie temperature",
+    imitation: "algorithme behavioural cloning professeur teacher",
     blocks: "dense lstm gru conv2d conv1d convolution attention",
     cli: "ppokit-run ppokit-studio ppokit-viewer train eval play export report",
     "sort-parts": "dqn conv2d image images",
@@ -293,7 +316,7 @@ function contents() {
     node(part, "h2", title);
     const grid = node(part, "div", "", "shelf");
     for (const [file, title] of list) {
-      const id = file.includes("/") ? file : folder + "/" + file;
+      const id = place(folder, file);
       const anchor = link(grid, title, at(id));
       const locale = lang === "fr" && translated.includes(id) ? "FR" : "EN";
       node(anchor, "span", locale);
@@ -309,7 +332,7 @@ function contents() {
     (texts ??= Promise.all(
       entries.flatMap(([folder, , list]) =>
         list.map(async ([file, title]) => {
-          const id = file.includes("/") ? file : folder + "/" + file;
+          const id = place(folder, file);
           const french = lang === "fr" && translated.includes(id);
           const answer = await fetch("manual/" + id + (french ? ".fr.md" : ".md"), { cache: "no-cache" });
           return answer.ok ? passages(id, title, french ? t(await answer.text()) : await answer.text()) : [];
@@ -401,8 +424,8 @@ async function read(page) {
   for (const [folder, title, list] of sections) {
     node(menu, "small", title);
     for (const [id, name] of list) {
-      const a = link(menu, name, at(folder + "/" + id));
-      if (folder + "/" + id === page) a.setAttribute("aria-current", "page");
+      const a = link(menu, name, at(place(folder, id)));
+      if (place(folder, id) === page) a.setAttribute("aria-current", "page");
     }
   }
   const article = node(main, "article");

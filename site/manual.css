@@ -249,6 +249,20 @@ main.reading {
 .diagram .hill {
   fill: var(--accent);
 }
+.diagram .curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.diagram .soft-curve {
+  stroke: var(--muted);
+}
+.reading .formula {
+  margin: 22px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--accent);
+  font-weight: 600;
+}
 .algorithm {
   margin: 0 0 28px;
   padding: 28px 0 8px;

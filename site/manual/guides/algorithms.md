@@ -120,6 +120,7 @@ corrections are small on purpose: one bad session is unlikely to ruin what it al
 - **Take it** to start, when tries are quick, or when the agent decides a choice and an amount at the same time.
 - **Avoid it** when each try is slow or costly: it throws each session away after learning from it.
 - **Try it:** [stop a cart on a target](../../example.html?game=cart), [teach a robot to walk](../../example.html?game=walker) or [drive a racing car](../../example.html?game=apex).
+- **To understand each step:** [PPO in detail](../algorithms/ppo.md).
 
 </div>
 
@@ -151,6 +152,7 @@ its tries in a notebook, and reads old pages again and again. One try therefore 
 - **Take it** for one agent, one choice in a list, and slow tries or large pictures.
 - **Avoid it** for amounts, for several decisions at once, or for a team.
 - **Try it:** [sort parts filmed by a camera](../tutorials/sort-parts.md).
+- **To understand each step:** [DQN in detail](../algorithms/dqn.md).
 
 </div>
 
@@ -181,6 +183,7 @@ small bonus for staying curious: it keeps trying the values around the one it pr
 - **Take it** for one agent that sets amounts, when tries are slow or costly: a pump, a heater, a motor.
 - **Avoid it** for choices in a list or for a team. When tries cost nothing, PPO can play many more and may end better.
 - **Try it:** [Hold the levels of four tanks](../tutorials/four-tanks.md), with two pumps and crossed pipes. The other examples are in [the gallery](../../example.html).
+- **To understand each step:** [SAC in detail](../algorithms/sac.md).
 
 </div>
 
@@ -209,6 +212,7 @@ with what it sees itself. After the training the coach goes home, and the team p
 - **Take it** as soon as several agents must work together. PPOStudio chooses it by itself for a team.
 - **Avoid it** for one agent: PPO is enough.
 - **Try it:** [two robots, one door and one star](../tutorials/from-scratch-team.md), or [two birds that fly together](../../example.html?game=flappyteam). We also measure it on [Simple Spread](../../index.html#benchmarks), a public task where three agents share three targets.
+- **To understand each step:** [MAPPO in detail](../algorithms/mappo.md).
 
 </div>
 
@@ -240,6 +244,7 @@ Then SAC or PPO can go on from this copy, with the rewards, to do better.
 - **Use it** when a teacher exists and tries are slow or expensive, or to put the same behaviour in a C file.
 - **Avoid it** for a team, for a network with a memory, or when the agent does not see what its teacher sees. The copy alone is at best as good as its teacher.
 - **Try it:** [Copy a controller, then do better](../tutorials/copy-a-controller.md), since version 2.5.
+- **To understand each step:** [Imitation in detail](../algorithms/imitation.md).
 
 </div>
 
