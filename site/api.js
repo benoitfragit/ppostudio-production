@@ -1411,8 +1411,8 @@ const topics = [
         [
           t("En-têtes C++", "C++ headers"),
           t(
-            "Le SDK fournit 35 en-têtes publics, qui utilisent seulement la bibliothèque standard de C++17.",
-            "The SDK provides 35 public headers, which only use the C++17 standard library.",
+            "Le SDK fournit 36 en-têtes publics, qui utilisent seulement la bibliothèque standard de C++17.",
+            "The SDK provides 36 public headers, which only use the C++17 standard library.",
           ),
         ],
         [
@@ -1634,10 +1634,10 @@ const pages = {
       (s) => Journey.list(s),
       head(t("Ce que contient l’archive", "What the archive holds")),
       rows([
-        ["include/ppokit/", t("35 en-têtes publics. La référence de l’API décrit ceux que vous utiliserez.", "35 public headers. The API reference describes the ones you will use.")],
+        ["include/ppokit/", t("36 en-têtes publics. La référence de l’API décrit ceux que vous utiliserez.", "36 public headers. The API reference describes the ones you will use.")],
         ["lib/", t("8 bibliothèques statiques et le paquet CMake.", "8 static libraries and the CMake package.")],
         ["bin/", t("6 programmes, dont Studio, le Viewer et ppokit-run.", "6 programs, including Studio, the Viewer and ppokit-run.")],
-        ["share/", t("14 projets d’exemple avec leurs sources, et les licences.", "14 example projects with their sources, and the licences.")],
+        ["share/", t("15 projets d’exemple avec leurs sources, et les licences.", "15 example projects with their sources, and the licences.")],
       ]),
       links([t("Voir le contenu en détail", "See the content in detail"), "#package"], [t("Lire la licence", "Read the licence"), "LICENSE.txt"]),
     ],
@@ -1645,8 +1645,8 @@ const pages = {
   reference: {
     title: t("Référence de l’API", "API reference"),
     text: t(
-      "Les classes et les fonctions publiques, avec leurs signatures relevées dans les en-têtes du SDK 2.6.1.",
-      "The public classes and functions, with their signatures taken from the headers of SDK 2.6.1.",
+      "Les classes et les fonctions publiques, avec leurs signatures relevées dans les en-têtes du SDK 2.8.0.",
+      "The public classes and functions, with their signatures taken from the headers of SDK 2.8.0.",
     ),
     parts: [
       referenceIndex,
@@ -1701,13 +1701,13 @@ const pages = {
       raw(
         "ppostudio",
         "ppostudio/\n  bin/                  ppokit-studio, ppokit-run, ppokit-viewer, ppokit-new, ...\n  include/ppokit/       " +
-          t("35 en-têtes C++17", "35 C++17 headers") +
+          t("36 en-têtes C++17", "36 C++17 headers") +
           "\n  include/nlohmann/     " +
           t("JSON, licence MIT", "JSON, MIT licence") +
           "\n  lib/                  " +
           t("8 bibliothèques statiques", "8 static libraries") +
           "\n  lib/cmake/PPOStudio/  find_package(PPOStudio CONFIG REQUIRED)\n  share/PPOStudio/      " +
-          t("14 exemples", "14 examples") +
+          t("15 exemples", "15 examples") +
           "\n  share/doc/PPOStudio/  " +
           t("licence et code tiers", "licence and third-party code"),
       ),

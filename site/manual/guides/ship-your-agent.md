@@ -8,6 +8,8 @@ standard headers of C, allocates nothing, and plays the deterministic action
 (the most likely one), as `ppokit-run play` does. It is written for small processors too:
 see [On an embedded board](#on-an-embedded-board).
 
+Prefer buttons? [Export an AI to C from Studio](../tutorials/export-from-studio.md) does the same without a terminal.
+
 **You need** a trained project, a C compiler, and 15 minutes. This page uses the `mypong` project of the
 [quickstart](../tutorials/quickstart.md): do it first, 10 minutes. Type every command in the folder `mypong`, in a terminal that finds
 `ppokit-run` ([how](../tutorials/quickstart.md)).

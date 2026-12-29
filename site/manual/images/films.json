@@ -15,6 +15,62 @@
   1230,
   400
  ],
+ "debug/again": [
+  960,
+  539
+ ],
+ "debug/check": [
+  960,
+  539
+ ],
+ "debug/curriculum": [
+  960,
+  539
+ ],
+ "debug/export": [
+  960,
+  539
+ ],
+ "debug/fixed": [
+  960,
+  539
+ ],
+ "debug/forget": [
+  960,
+  539
+ ],
+ "debug/passed": [
+  960,
+  539
+ ],
+ "debug/rehearsals": [
+  960,
+  539
+ ],
+ "debug/remembered": [
+  960,
+  539
+ ],
+ "debug/self-play": [
+  960,
+  539
+ ],
+ "debug/stage-one": [
+  960,
+  539
+ ],
+ "debug/team": [
+  960,
+  539
+ ],
+ "debug/train": [
+  960,
+  539
+ ],
+ "debug/watch": [
+  960,
+  539
+ ],
  "first-agent/before-after": [
   900,
   485

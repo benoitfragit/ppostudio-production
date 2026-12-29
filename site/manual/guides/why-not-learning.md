@@ -7,6 +7,10 @@ at the first two. The commands use the `mypong` project of the
 [quickstart](../tutorials/quickstart.md), in a terminal that finds `ppokit-run` (the start of the quickstart says how). Run them from the folder that **holds** `mypong`: if you are still
 inside it, `cd ..` first.
 
+**First, check the game itself**: `ppokit-run check --project mypong`, or **Environment → Task → Check environment** in Studio. It names the
+observations that never change and the rewards never received. [Debug your AI](../tutorials/debug-your-ai.md) shows a complete example, step
+by step, on a project that holds three mistakes.
+
 | Step | Question | Tool | In Studio |
 |---|---|---|---|
 | 1 | What does the run look like? | `report` | Training → Progress → Open report |

@@ -315,6 +315,11 @@ const goals = [
     ["storm", "starteam", "sort-parts", "copy-a-controller"],
   ],
   [
+    t("Déboguer et améliorer une IA", "Debug and improve an AI"),
+    t("Trouver pourquoi elle n’apprend pas, augmenter la difficulté, puis l’exporter.", "Find why it does not learn, raise the difficulty, then export it."),
+    ["debug-your-ai", "curriculum-in-studio", "self-play", "export-from-studio"],
+  ],
+  [
     t("Réaliser un projet complet", "Make a complete project"),
     t("Une fusée, une installation industrielle et une voiture de course.", "A rocket, an industrial plant and a racing car."),
     ["catch-a-booster", "four-tanks", "apex"],
@@ -328,6 +333,42 @@ function art(card, src) {
 }
 // The complete guides of manual/, listed with the lessons: kind, title, text, picture.
 const guides = {
+  "debug-your-ai": [
+    t("Drone  ·  C++ + Studio  ·  guide complet", "Drone  ·  C++ + Studio  ·  complete guide"),
+    t("Déboguer votre IA", "Debug your AI"),
+    t(
+      "Le code du drone contient trois erreurs. Vous les trouvez avec Studio, et la réussite passe de 2 % à 100 %.",
+      "The code of the drone holds three mistakes. You find them with Studio, and the success rate goes from 2 % to 100 %.",
+    ),
+    "tour/studio-debug.jpg",
+  ],
+  "curriculum-in-studio": [
+    t("Pong  ·  Studio, sans code  ·  guide court", "Pong  ·  Studio, no code  ·  short guide"),
+    t("Créer un curriculum dans Studio", "Build a curriculum in Studio"),
+    t(
+      "L’IA commence par une balle lente, puis la vitesse augmente. Vous ajoutez une étape à la souris.",
+      "The AI starts with a slow ball, then the speed goes up. You add a stage with the mouse.",
+    ),
+    "replays/pong.jpg",
+  ],
+  "self-play": [
+    t("Duel  ·  Studio, sans code  ·  guide court", "Duel  ·  Studio, no code  ·  short guide"),
+    t("Entraîner une IA contre elle-même", "Train an AI against itself"),
+    t(
+      "Dans un jeu à deux camps, l’IA affronte ses propres versions précédentes.",
+      "In a game with two sides, the AI faces its own earlier versions.",
+    ),
+    "manual/images/debug/self-play.jpg",
+  ],
+  "export-from-studio": [
+    t("Drone  ·  Studio  ·  guide court", "Drone  ·  Studio  ·  short guide"),
+    t("Exporter une IA en C", "Export an AI to C"),
+    t(
+      "Studio crée le fichier C, le compile et vérifie qu’il prend les mêmes décisions que l’IA d’origine.",
+      "Studio creates the C file, compiles it and checks that it makes the same decisions as the original AI.",
+    ),
+    "manual/images/debug/export.jpg",
+  ],
   "from-scratch": [
     t("Partir de zéro  ·  C++ + Studio  ·  guide en anglais", "From scratch  ·  C++ + Studio  ·  complete guide"),
     t("Créer un jeu et son IA", "Make a game and its AI"),

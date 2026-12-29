@@ -53,11 +53,11 @@ const views = [
     ),
   ],
   [
-    "studio-timemachine",
-    "Time Machine",
+    "studio-debug",
+    t("Débogage", "Debugging"),
     t(
-      "Vous revenez à une sauvegarde faite pendant l’entraînement et vous regardez comment l’IA se comportait à ce moment-là.",
-      "You go back to a snapshot saved during training and watch how the AI behaved at that point.",
+      "Studio liste les essais ratés. Vous les revoyez pour comprendre ce qui ne va pas.",
+      "Studio lists the failed trials. You watch them to understand what holds the AI back.",
     ),
   ],
 ];
@@ -401,6 +401,16 @@ for (const field of document.querySelectorAll(".field")) {
 }
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
+  [
+    "2.8.0",
+    "Trois outils pour déboguer une IA : Studio vérifie votre jeu avant l’entraînement, liste les essais ratés pour que vous puissiez les revoir, et signale ce que l’IA a oublié. Vous n’avez rien à recompiler.",
+    "Three tools to debug an AI: Studio checks your game before training, lists the failed trials so that you can watch them, and reports what the AI has forgotten. Nothing to build again.",
+  ],
+  [
+    "2.7.0",
+    "L’IA peut s’entraîner contre ses anciennes versions. Dans Studio, vous créez un curriculum à la souris, vous exportez l’IA en C et vous mesurez chaque membre d’une équipe. Un nouvel exemple, Duel, est fourni. Vous n’avez rien à recompiler.",
+    "The AI can train against its earlier versions. In Studio, you build a curriculum with the mouse, export the AI to C and measure each member of a team. New example: Duel. Nothing to build again.",
+  ],
   [
     "2.6.1",
     "Dans Studio, deux parties du réseau ne s’écrivent plus à la main : ce que le Critic reçoit de l’équipe, et les valeurs gardées par un bloc Select, que vous choisissez par leur nom. Select fonctionne aussi sur un groupe d’entités. Rien à recompiler.",

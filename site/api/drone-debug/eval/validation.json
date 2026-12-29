@@ -1,0 +1,13 @@
+{
+  "schema": "ppokit.eval/1",
+  "suite": "drone_validation",
+  "seeds": { "first": 2001, "count": 32 },
+  "episodes": 2,
+  "policy": "deterministic",
+  "during_training": { "every_updates": 10 },
+  "gates": { "held.rate": ">= 0.95" },
+  "best": [
+    { "metric": "held.rate", "prefer": "higher" },
+    { "metric": "distance.mean", "prefer": "lower" }
+  ]
+}

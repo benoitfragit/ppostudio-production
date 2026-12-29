@@ -11,6 +11,7 @@ const t = (fr, en) =>
     ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1")
     : en;
 const at = (page, hash = "") => page + ".html?lang=" + lang + hash;
+const guide = (page, title = "") => at("manual", "&page=" + page + title);
 const pages = {
   start: {
     title: t("Débuter avec PPOStudio", "Get started with PPOStudio"),
@@ -217,6 +218,51 @@ const pages = {
           },
         ],
       },
+      {
+        name: t("Déboguer", "Debug"),
+        title: t("Trouver ce qui bloque l’IA", "Find what holds the AI back"),
+        scenes: [
+          {
+            id: "check",
+            title: t("Vérifier le jeu avant l’entraînement", "Check the game before training"),
+            text: t(
+              "« Check environment » joue quelques parties au hasard. Studio nomme les observations qui ne changent jamais et les récompenses jamais reçues.",
+              "“Check environment” plays a few games at random. Studio names the observations that never change and the rewards never received.",
+            ),
+            list: [
+              t("Le projet et l’IA ne sont pas modifiés.", "The project and the AI are not changed."),
+            ],
+            film: "debug/check",
+            link: [t("Voir la partie 3 du tutoriel", "See part 3 of the tutorial"), guide("tutorials/debug-your-ai", t("#3-vérifier-le-jeu-avant-lentraînement", "#3-check-the-game-before-training"))],
+          },
+          {
+            id: "failures",
+            title: t("Regarder les essais ratés", "Watch the failed trials"),
+            text: t(
+              "Après une évaluation, Studio liste chaque essai raté. Cliquez sur « Watch » pour le revoir et comprendre ce qui se passe.",
+              "After an evaluation, Studio lists each failed trial. Click “Watch” to see it again and understand what happens.",
+            ),
+            list: [
+              t("Ici, le drone échoue quand le vent est fort : la commande de son moteur est mal réglée.", "Here, the drone fails when the wind is strong: the command of its motor is badly set."),
+            ],
+            film: "debug/watch",
+            link: [t("Voir la partie 6 du tutoriel", "See part 6 of the tutorial"), guide("tutorials/debug-your-ai", t("#6-regarder-les-vols-ratés", "#6-watch-the-failed-flights"))],
+          },
+          {
+            id: "forgetting",
+            title: t("Repérer ce que l’IA a oublié", "Spot what the AI has forgotten"),
+            text: t(
+              "Une IA entraînée par étapes peut perdre ce qu’elle savait faire. « Check earlier stages » l’évalue de nouveau sur les étapes déjà réussies.",
+              "An AI trained in stages can lose what it could do. “Check earlier stages” evaluates it again on the stages already passed.",
+            ),
+            list: [
+              t("Une baisse nette s’affiche en orange. Ici, la première étape tombe de 100 % à 0 %.", "A clear drop is shown in orange. Here, the first stage falls from 100 % to 0 %."),
+            ],
+            film: "debug/forget",
+            link: [t("Voir la partie 8 du tutoriel", "See part 8 of the tutorial"), guide("tutorials/debug-your-ai", t("#8-repérer-une-compétence-oubliée", "#8-spot-a-forgotten-skill"))],
+          },
+        ],
+      },
     ],
     next: {
       title: t("Essayer l’éditeur", "Try the editor"),
@@ -227,6 +273,139 @@ const pages = {
       links: [
         [t("Télécharger PPOStudio", "Download PPOStudio"), at("downloads")],
         [t("Débuter en cinq étapes", "Get started in five steps"), at("start")],
+      ],
+    },
+  },
+  news: {
+    title: t("Nouveautés des versions 2.7 et 2.8", "What is new in versions 2.7 and 2.8"),
+    intro: t(
+      "La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
+      "Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
+    ),
+    parts: [
+      {
+        id: "debug",
+        name: t("Déboguer", "Debug"),
+        title: t("Déboguer une IA", "Debug an AI"),
+        intro: t(
+          "Une IA qui n’apprend pas n’affiche aucun message d’erreur. Ces outils vous aident à trouver la cause.",
+          "An AI that does not learn prints no error message. These tools help you find the cause.",
+        ),
+        scenes: [
+          {
+            id: "check",
+            title: t("Vérifier le jeu avant l’entraînement", "Check the game before training"),
+            text: t(
+              "« Check environment » joue quelques parties au hasard. Studio nomme les observations qui ne changent jamais et les récompenses jamais reçues.",
+              "“Check environment” plays a few games at random. Studio names the observations that never change and the rewards never received.",
+            ),
+            list: [
+              t("Le projet et l’IA ne sont pas modifiés.", "The project and the AI are not changed."),
+            ],
+            film: "debug/check",
+            link: [t("Voir la partie 3 du tutoriel", "See part 3 of the tutorial"), guide("tutorials/debug-your-ai", t("#3-vérifier-le-jeu-avant-lentraînement", "#3-check-the-game-before-training"))],
+          },
+          {
+            id: "failures",
+            title: t("Regarder les essais ratés", "Watch the failed trials"),
+            text: t(
+              "Après une évaluation, Studio liste chaque essai raté. Cliquez sur « Watch » pour le revoir et comprendre ce qui se passe.",
+              "After an evaluation, Studio lists each failed trial. Click “Watch” to see it again and understand what happens.",
+            ),
+            list: [
+              t("Ici, le drone échoue quand le vent est fort : la commande de son moteur est mal réglée.", "Here, the drone fails when the wind is strong: the command of its motor is badly set."),
+            ],
+            film: "debug/watch",
+            link: [t("Voir la partie 6 du tutoriel", "See part 6 of the tutorial"), guide("tutorials/debug-your-ai", t("#6-regarder-les-vols-ratés", "#6-watch-the-failed-flights"))],
+          },
+          {
+            id: "forgetting",
+            title: t("Repérer ce que l’IA a oublié", "Spot what the AI has forgotten"),
+            text: t(
+              "Une IA entraînée par étapes peut perdre ce qu’elle savait faire. « Check earlier stages » l’évalue de nouveau sur les étapes déjà réussies.",
+              "An AI trained in stages can lose what it could do. “Check earlier stages” evaluates it again on the stages already passed.",
+            ),
+            list: [
+              t("Une baisse nette s’affiche en orange. Ici, la première étape tombe de 100 % à 0 %.", "A clear drop is shown in orange. Here, the first stage falls from 100 % to 0 %."),
+            ],
+            film: "debug/forget",
+            link: [t("Voir la partie 8 du tutoriel", "See part 8 of the tutorial"), guide("tutorials/debug-your-ai", t("#8-repérer-une-compétence-oubliée", "#8-spot-a-forgotten-skill"))],
+          },
+          {
+            id: "team",
+            title: t("Comprendre chaque membre d’une équipe", "Understand each member of a team"),
+            text: t(
+              "Le score d’une équipe ne dit pas qui a travaillé. Les « MAPPO diagnostics » mesurent l’activité et les récompenses de chaque membre.",
+              "The score of a team does not say who did the work. The “MAPPO diagnostics” measure the activity and the rewards of each member.",
+            ),
+            list: [
+              t("Ils indiquent aussi si deux rôles tirent le réseau dans des directions opposées.", "They also say whether two roles pull the network in opposite directions."),
+            ],
+            film: "debug/team",
+            link: [t("Lire le guide", "Read the guide"), guide("guides/team-diagnostics")],
+          },
+        ],
+      },
+      {
+        id: "train",
+        name: t("Entraîner", "Train"),
+        title: t("De nouvelles façons d’entraîner", "New ways to train"),
+        scenes: [
+          {
+            id: "self-play",
+            title: t("Entraîner une IA contre elle-même", "Train an AI against itself"),
+            text: t(
+              "Dans un jeu à deux camps, l’IA affronte ses anciennes versions et un adversaire programmé. Studio affiche les victoires, les nuls et les défaites.",
+              "In a game with two sides, the AI faces its earlier versions and a scripted opponent. Studio shows the wins, draws and losses.",
+            ),
+            list: [
+              t("L’exemple Duel est fourni avec PPOStudio. Il s’entraîne en quelques secondes.", "The Duel example comes with PPOStudio. It trains in a few seconds."),
+            ],
+            film: "debug/self-play",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/self-play")],
+          },
+          {
+            id: "curriculum",
+            title: t("Créer un curriculum à la souris", "Build a curriculum with the mouse"),
+            text: t(
+              "Vous ajoutez des étapes de plus en plus difficiles, vous les renommez et vous les déplacez. Il n’y a pas de fichier à écrire.",
+              "You add harder and harder stages, rename them and move them. There is no file to write.",
+            ),
+            list: [
+              t("L’IA passe à l’étape suivante quand elle réussit assez souvent.", "The AI moves on to the next stage when it succeeds often enough."),
+            ],
+            film: "debug/curriculum",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/curriculum-in-studio")],
+          },
+        ],
+      },
+      {
+        id: "ship",
+        name: t("Utiliser l’IA", "Use the AI"),
+        title: t("Mettre l’IA dans votre programme", "Put the AI in your program"),
+        scenes: [
+          {
+            id: "export",
+            title: t("Exporter en C depuis Studio", "Export to C from Studio"),
+            text: t(
+              "« Export C99 » crée un fichier C qui contient l’IA. Studio peut aussi le compiler et comparer ses décisions avec celles du modèle.",
+              "“Export C99” creates a C file that holds the AI. Studio can also compile it and compare its decisions with those of the model.",
+            ),
+            film: "debug/export",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/export-from-studio")],
+          },
+        ],
+      },
+    ],
+    next: {
+      title: t("Déboguer une première IA", "Debug a first AI"),
+      text: t(
+        "Le tutoriel part d’un drone dont le code contient trois erreurs. En une demi-heure, vous les trouvez avec ces outils et la réussite passe de 2 % à 100 %.",
+        "The tutorial starts from a drone whose code has three mistakes. In half an hour, you find them with these tools and the success rate goes from 2 % to 100 %.",
+      ),
+      links: [
+        [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/debug-your-ai")],
+        [t("Télécharger PPOStudio", "Download PPOStudio"), at("downloads")],
       ],
     },
   },
@@ -328,6 +507,48 @@ const focus = {
     [1.7, 0.83, 0.5, 1.9],
   ],
 };
+Object.assign(focus, {
+  "debug/check": [
+    [0, 0.2, 0.25, 1.7],
+    [2.4, 0.75, 0.22, 1.7],
+    [3.5, 0.4, 0.22, 1.7],
+  ],
+  "debug/watch": [
+    [0, 0.6, 0.3, 1.5],
+    [3.1, 0.36, 0.6, 1.7],
+    [12, 0.72, 0.55, 1.6],
+  ],
+  "debug/forget": [
+    [0, 0.4, 0.3, 1.6],
+    [1.6, 0.76, 0.2, 1.7],
+    [5.2, 0.4, 0.35, 1.4],
+    [9.5, 0.4, 0.3, 1.8],
+  ],
+  "debug/team": [
+    [0, 0.76, 0.3, 1.8],
+    [8.5, 0.76, 0.5, 1.5],
+    [10.5, 0.4, 0.3, 1.4],
+    [12.1, 0.8, 0.55, 1.5],
+    [24, 0.42, 0.7, 1.7],
+  ],
+  "debug/self-play": [
+    [0, 0.4, 0.3, 1.6],
+    [1.7, 0.8, 0.3, 1.8],
+    [8, 0.4, 0.4, 1.5],
+    [10.4, 0.8, 0.65, 1.8],
+    [15.5, 0.4, 0.35, 1.6],
+  ],
+  "debug/curriculum": [
+    [0, 0.42, 0.35, 1.6],
+    [14.6, 0.7, 0.3, 1.5],
+    [17.2, 0.8, 0.55, 1.5],
+    [22.4, 0.42, 0.35, 1.6],
+  ],
+  "debug/export": [
+    [0, 0.42, 0.3, 1.5],
+    [2.6, 0.5, 0.38, 1.8],
+  ],
+});
 const phone = matchMedia("(max-width: 700px)");
 function follow(video, steps) {
   const draw = () => {
@@ -345,14 +566,17 @@ function film(parent, name, title) {
   const box = node(parent, "div", "", "film");
   const video = node(node(box, "div", "", "view"), "video");
   if (focus[name]) follow(video, focus[name]);
-  [video.width, video.height] = sizes[name];
+  // The films of a guide are in manual/images, in one format.
+  const own = name.includes("/");
+  const place = (own ? "manual/images/" : "tour/") + name;
+  [video.width, video.height] = sizes[name] || [1200, 674];
   video.muted = video.loop = video.playsInline = true;
   video.preload = "none";
-  video.poster = "tour/" + name + ".jpg";
+  video.poster = place + ".jpg";
   video.setAttribute("aria-label", title);
-  for (const type of ["webm", "mp4"]) {
+  for (const type of own ? ["mp4"] : ["webm", "mp4"]) {
     const source = node(video, "source");
-    source.src = "tour/" + name + "." + type;
+    source.src = place + "." + type;
     source.type = "video/" + type;
   }
   const keys = node(box, "div", "", "keys");
@@ -453,7 +677,7 @@ for (const part of page.parts) {
       link(node(words, "div", "", "actions"), scene.link, "outline");
     film(row, scene.film, scene.title);
     // The picture has figures down to its edge: the buttons go below it.
-    if (scene.below) row.querySelector(".film").classList.add("below");
+    if (scene.below || (scene.film.includes("/") && phone.matches)) row.querySelector(".film").classList.add("below");
     if (!part.id) link(hop, [scene.title, "#" + scene.id]);
   }
   for (const [id, title, text] of part.networks || []) {

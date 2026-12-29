@@ -90,7 +90,8 @@ update; by default the length written in `project.json`, else 100 more updates) 
 (**Keep learning history**, `--history-every`, needed by the Time machine; already ticked when
 the project asks for it, as Pong does). Behind **Show N advanced settings**: probes, threads, the
 policy evaluated and played (BEST, LATEST, a custom file) and how long Studio waits for a stopped
-training.
+training. A team adds [**MAPPO diagnostics**](../guides/team-diagnostics.md), and a game that supports it adds
+[**Self-play and opponents**](../tutorials/self-play.md).
 
 ![The panel of the launch settings: Start, Length and History](../images/studio/studio-launch-settings.png)
 
@@ -140,6 +141,10 @@ a team it adds what MAPPO changes.
 
 ![The Task tab: five values seen, one choice, two rewards with their weights and what they are worth](../images/studio/studio-task.png)
 
+**Check environment**, at the top right, plays a few games at random and names each observation that never changed and each
+reward never received. It works on a copy and never blocks a training. It also reports an action without effect. **Not enough play to tell** means that
+too few episodes ended in the two seconds of the check. See [Debug your AI](../tutorials/debug-your-ai.md).
+
 **Task** shows `task.json`: what the agent sees, what it controls, what it is rewarded for (a table:
 **Reward**, **Name**, **Weight**, [**Seen from the start**](#what-each-reward-is-worth)) and the metrics it is judged on. Type a new weight: it is saved in
 `task.json`, and the next **Train** takes it, even when it continues a training. No rebuild is needed.
@@ -175,7 +180,8 @@ the one of random play.
 **Settings** exists only when the project has a settings file. A value is editable only where the
 environment allows it.
 
-**Curriculum** exists only when `project.json` declares a curriculum, as the templates do. It holds
+**Curriculum** exists only when `project.json` declares a curriculum, as the templates do. When `task.json` declares
+scenario parameters, **+ Add curriculum** at the bottom of **Task** creates one. The tab holds
 the switch **Use a curriculum** (`"curriculumEnabled"` in `project.json`), then where the training
 stands ("Stage 1 of 2: pair", with the share of its last episodes that succeed, or "Completed: all 2
 stages passed") and the stages of `curriculum.json` as a row of buttons. Switching it off keeps both.
@@ -189,8 +195,10 @@ the environment draws between them; the tooltip of the name says what the task a
 writes the file, Save reads it with the reader of `ppokit-run` and compares the values you changed
 with what `task.json` lets a stage set (`"scenario"`): a file a training would refuse is not
 written, and the page says why ("Not saved: Stage 'pair' sets Team size from 2 to 5: the task
-allows 2 to 3."). Stage names, new stages and the metric a rule counts are changed in the file:
-**Open the file**, at the bottom of the page, which reads it again once it is written. A file that
+allows 2 to 3."). **Add stage**, **Duplicate**, **Earlier**, **Later**, **Rename** and **Delete** change the list of the
+stages, **Promotion and evaluation** the rule, **Rehearsals** the return of earlier stages:
+[Build a curriculum in Studio](../tutorials/curriculum-in-studio.md). **Open the file**, at the bottom of the page, opens
+`curriculum.json` itself, which the page reads again once it is written. A file that
 no longer reads is said at the top of the page with its line; Train then starts nothing until it
 is fixed.
 
@@ -364,6 +372,10 @@ edited (seeds, episodes, gates: the scores and pass marks shown are the former s
 unsaved edits included, since a build saves them first); the task contract changed; or the
 file does not record its suite and task and cannot be checked.
 
+**Check earlier stages** evaluates the latest agent on the stages already passed and adds a column of success rates. A clear drop
+from the best former result appears in orange, "Stage 1 dropped from 100 % to 0 %". The results of the Evaluation page and the BEST
+do not change. See [Spot a forgotten skill](../tutorials/debug-your-ai.md).
+
 ### Evaluation
 
 ![The Evaluation page: 8 seeds of 4 games, pass if success.rate is at least 0.95, and the results of the training](../images/studio/studio-evaluation.png)
@@ -385,6 +397,12 @@ The rules are a table:
 The results are below: the BEST, the last evaluation on demand (until a later campaign replaces it; it says
 *Former agent, evaluate again* once the project has another agent), then the campaigns of the training, newest first,
 with "passed" or the first condition that failed. A suite that `ppokit-run` would refuse is never saved.
+
+Under a result, Studio lists the episodes that missed a yes or no condition, or the **Lowest scores** when the suite has none.
+**Watch** opens one of them in the Viewer; when there is no replay of this agent, **Record replay** makes it first. A game in Python shows
+the list without **Watch**. See [Watch the failed flights](../tutorials/debug-your-ai.md).
+
+**Export C99** writes the trained actor as a C file: [Export an AI to C from Studio](../tutorials/export-from-studio.md).
 
 In BEST results, **termination rate** is the built-in `success_rate`, the fraction of
 episodes that ended by termination instead of truncation. A missed ball ends a

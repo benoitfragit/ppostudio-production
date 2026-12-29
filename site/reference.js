@@ -396,6 +396,28 @@ PPOKIT_ENVIRONMENT(Reach, "reach", Layout::Observation::Size, Layout::Action::Si
           ],
         ],
       ],
+      [
+        t("Pour un jeu à deux camps (self-play)", "For a game with two sides (self-play)"),
+        [
+          [
+            "Match",
+            "void Match(PpokitMatchV1& call);",
+            t("Fait jouer l’adversaire. PPOStudio appelle cette fonction pour quatre demandes : préparer la partie, lire ce que voit l’adversaire, donner son coup et demander le résultat. Depuis la version 2.7.", "Hosts the opponent. PPOStudio calls this function for four requests: prepare the game, read what the opponent sees, give its move, then ask for the result. Since version 2.7."),
+            {
+              params: [
+                ["call.operation", t("La demande : PPOKIT_MATCH_BEGIN, OBSERVE, ACTIONS ou RESULT.", "The request: PPOKIT_MATCH_BEGIN, OBSERVE, ACTIONS or RESULT.")],
+                ["call.script", t("Le nom du script à jouer. Vide si l’adversaire est une ancienne IA.", "The name of the script to play. Empty when the opponent is an earlier AI.")],
+                ["call.result", t("À remplir à la fin : 1 si l’IA gagne, 0 pour un nul, -1 si elle perd.", "To fill in at the end: 1 if the AI wins, 0 for a draw, -1 if it loses.")],
+              ],
+            },
+          ],
+          [
+            "PPOKIT_OPPONENT",
+            "#define PPOKIT_OPPONENT(Class)",
+            t("Exporte la fonction Match. Écrivez cette ligne après PPOKIT_ENVIRONMENT et incluez ppokit/environment/opponent.h.", "Exports the function Match. Write this line after PPOKIT_ENVIRONMENT and include ppokit/environment/opponent.h."),
+          ],
+        ],
+      ],
     ],
   },
   {
