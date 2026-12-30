@@ -837,9 +837,9 @@ leçons 3 et 4.) Les robots connaissent déjà le chemin de l'étoile quand ils 
 ## 8. Entraîner l'équipe
 
 Dans Studio, ouvrez **Environment → Curriculum** : vos cinq leçons y sont, et plus aucune page n'a de point orange. Cliquez sur
-**Train**. Le lecteur s'ouvre à côté.
+**Train**. Le Viewer s'ouvre à côté.
 
-![Dans Studio, les leçons passent l'une après l'autre, et dans le lecteur les deux robots apprennent à se partager le travail](../images/from-scratch-team/team-training.gif)
+![Dans Studio, les leçons passent l'une après l'autre, et dans le Viewer les deux robots apprennent à se partager le travail](../images/from-scratch-team/team-training.gif)
 
 La même chose dans le deuxième terminal :
 
@@ -864,7 +864,7 @@ la confirmation est un peu sous 0.9, voyez [la fin de l'étape 11 de la partie 1
 
 Cliquez maintenant sur **Play** :
 
-![Le lecteur : un robot tient le bouton, l'autre passe la porte jusqu'à l'étoile, et les rôles changent d'une partie à l'autre](../images/from-scratch-team/team-play.gif)
+![Le Viewer : un robot tient le bouton, l'autre passe la porte jusqu'à l'étoile, et les rôles changent d'une partie à l'autre](../images/from-scratch-team/team-play.gif)
 
 Regardez quelques parties. **Les rôles changent d'une partie à l'autre.** Dans les 246 parties que cette équipe a gagnées, le robot bleu
 a tenu le bouton 112 fois et le violet 134 fois. Il y a une règle derrière : dans 94 % de ces parties, le robot
@@ -877,7 +877,7 @@ ne l'a suivie que dans 73 % des parties.
 Cela fonctionne, mais grâce à quoi ? Retirez une idée, entraînez de nouveau, et regardez. C'est ainsi que vous apprenez à quoi sert chaque
 élément, dans ce jeu et dans le vôtre.
 
-Cliquez d'abord sur **Stop** et fermez le lecteur : il continuerait à montrer la bonne équipe. Si Windows dit qu'une `.dll` est utilisée
+Cliquez d'abord sur **Stop** et fermez le Viewer : il continuerait à montrer la bonne équipe. Si Windows dit qu'une `.dll` est utilisée
 quand vous compilez, fermez aussi Studio, et rouvrez-le après. Après chaque test, **remettez tout** comme avant.
 
 ### Chacun pour soi

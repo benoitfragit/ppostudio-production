@@ -408,10 +408,13 @@ function contents() {
       .slice(0, 12)
       .map(([, one]) => one);
   }
+  // The count answers a search: an empty box has nothing to count.
   function tell(count) {
-    status.textContent = count
-      ? count + " " + (count === 1 ? t("résultat", "result") : t("résultats", "results"))
-      : t("Aucun résultat. Essayez un autre mot.", "No results. Try another word.");
+    status.textContent = !search.value.trim()
+      ? ""
+      : count
+        ? count + " " + (count === 1 ? t("résultat", "result") : t("résultats", "results"))
+        : t("Aucun résultat. Essayez un autre mot.", "No results. Try another word.");
   }
   async function filter() {
     const words = normalize(search.value).trim().split(/\s+/);
@@ -500,12 +503,15 @@ async function read(page) {
   const used = new Set();
   for (const title of article.querySelectorAll("h1, h2, h3, h4, h5, h6"))
     title.id = name(title.textContent, used);
-  const parts = article.querySelectorAll("h2");
+  // A guide with few parts (the Studio has three) lists the titles under them too.
+  let parts = article.querySelectorAll("h2");
+  if (parts.length < 4) parts = article.querySelectorAll("h2, h3");
   if (parts.length > 3) {
     const here = document.createElement("details");
     here.open = menu.open;
     node(here, "summary", t("Sur cette page", "On this page"));
-    for (const title of parts) link(here, title.textContent, "#" + title.id);
+    for (const title of parts)
+      link(here, title.textContent, "#" + title.id, title.tagName === "H3" ? "under" : "");
     menu.open = false;
     menu.before(here);
   }
@@ -544,6 +550,18 @@ async function read(page) {
   for (const code of article.querySelectorAll(":is(th, td) code"))
     if (/^\S{1,20}$/.test(code.textContent)) code.className = "word";
   for (const table of article.querySelectorAll("table")) {
+    // On a phone a row becomes a block, and from three columns on each cell says its column.
+    // A comparison keeps its grid. So do two columns when one holds only a number or a short word: they fit.
+    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    const cells = [...table.querySelectorAll("tbody td")];
+    const longest = (column) =>
+      Math.max(...cells.filter((cell) => cell.cellIndex === column).map((cell) => cell.textContent.trim().length));
+    if (!table.closest(".versus") && (heads.length !== 2 || Math.min(longest(0), longest(1)) > 7)) {
+      table.className = "stacked";
+      if (heads.length > 2)
+        for (const cell of cells)
+          if (cell.cellIndex && heads[cell.cellIndex]) cell.dataset.label = heads[cell.cellIndex];
+    }
     const box = document.createElement("div");
     box.className = "wide";
     box.tabIndex = 0;

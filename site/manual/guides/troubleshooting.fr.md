@@ -154,13 +154,13 @@ Sous Windows seulement, et rarement : le remplacement a supprimé l'ancien fichi
 
 Sous Windows, un programme (le Viewer en train de lire l'un de ses enregistrements) retient un fichier de l'ancienne chronologie. Fermez-le et reconstruisez la chronologie : l'ancienne est toujours en place.
 
-**`no BEST policy yet in ./checkpoints/best`** (se termine par `for suite 'mypong_confirmation'` quand la BEST d'une suite précise est demandée)
+**`no BEST policy yet in ./checkpoints/best`** (se termine par `for suite 'mypong_confirmation'` quand le BEST d'une suite précise est demandé)
 
-`--best` (ou `export --model BEST`) avant qu'une politique BEST existe. Une BEST apparaît quand une suite qui déclare `"best"` est réussie. Utilisez plutôt la dernière politique (le choix par défaut). Dans Studio, Evaluate et Play sont alors grisés et le disent : choisissez LATEST dans Launch settings. Une suite qui ne garde pas de BEST à elle est évaluée avec l'unique BEST du projet (`Model BEST of 'mypong_validation'  ...`) : ce message signifie que le projet n'en a aucune.
+`--best` (ou `export --model BEST`) avant qu'un BEST existe. Un BEST apparaît quand une suite qui déclare `"best"` est réussie. Utilisez plutôt la dernière politique (le choix par défaut). Dans Studio, Evaluate et Play sont alors grisés et le disent : choisissez LATEST dans Launch settings. Une suite qui n'a pas son propre BEST est évaluée avec l'unique BEST du projet (`Model BEST of 'mypong_validation'  ...`) : ce message signifie que le projet n'en a aucun.
 
 **`suite 'smoke' keeps no BEST and several suites have one ('a', 'b')`**
 
-`--best` sur une suite sans section `"best"`, dans un projet où plusieurs suites ont une BEST : `ppokit-run` ne choisit pas à votre place. Évaluez l'une d'elles (`--suite a`), ou nommez le fichier (`--policy checkpoints/best/policy.ppokit`). Studio dit « Several tests have a BEST agent ('a', 'b'): choose LATEST in Launch settings. »
+`--best` sur une suite sans section `"best"`, dans un projet où plusieurs suites ont un BEST : `ppokit-run` ne choisit pas à votre place. Évaluez l'une d'elles (`--suite a`), ou nommez le fichier (`--policy checkpoints/best/policy.ppokit`). Studio dit « Several tests have a BEST agent ('a', 'b'): choose LATEST in Launch settings. »
 
 **`no policy at ./checkpoints/policy.ppokit`**
 
@@ -222,7 +222,7 @@ Une perte, un gradient ou une valeur n'est plus un nombre fini. La mise à jour 
 
 **`sweep` donne le même rang à toutes les configurations.** Sans `rank_by`, un balayage classe selon l'objectif propre à la suite (son premier critère `"best"`, sinon sa première condition de réussite) ; `success_rate` est la part des épisodes qui se sont *terminés*, ce que font tous les épisodes de Pong. Nommez la mesure qui vous intéresse, intégrée ou propre à la tâche : `"rank_by": "success.rate"`.
 
-**`tune` dit « Your current settings stay » alors qu'un candidat est classé premier.** Son avance ne dépasse pas le bruit des graines (la marge dans `summary.json` : la dispersion des graines, mise en commun sur les finalistes, augmentée selon le nombre de candidats essayés, et au moins un épisode de la suite pour un taux) : avec ce budget, la recherche ne peut pas la distinguer du bruit. Augmentez `--budget-updates` ou `--seeds`, ou ajoutez des épisodes à la suite. Avec deux graines, la dispersion est elle-même incertaine, donc la marge est large (un facteur de 6,6 à 11,8 erreurs types) : trois ou quatre graines la resserrent beaucoup.
+**`tune` dit « Your current settings stay » alors qu'un candidat est classé premier.** Son avance ne dépasse pas le bruit des graines (la marge inscrite dans `summary.json` : l'écart entre graines, estimé sur l'ensemble des finalistes et élargi selon le nombre de candidats essayés ; pour un taux, elle vaut au moins un épisode de la suite) : avec ce budget, la recherche ne peut pas la distinguer du bruit. Augmentez `--budget-updates` ou `--seeds`, ou ajoutez des épisodes à la suite. Avec deux graines, cet écart est lui-même incertain, donc la marge est large (un facteur de 6,6 à 11,8 erreurs types) : trois ou quatre graines la resserrent beaucoup.
 
 **`tune --seeds is at least 2`.** Avec une seule graine par candidat, le bruit ne peut pas être mesuré, donc aucun candidat ne pourrait jamais remplacer les réglages actuels : la recherche est refusée avant de commencer. Utilisez `--seeds 2` ou plus.
 
@@ -232,7 +232,7 @@ Une perte, un gradient ou une valeur n'est plus un nombre fini. La mise à jour 
 
 **`tune --apply` : « ... changed since the search ».** Le gagnant a été mesuré avec un autre `training.json`, `task.json`, `network.json`, `project.json`, fichier de curriculum, bibliothèque d'environnement (une recompilation la change) ou une autre suite que ceux du projet actuel. Relancez `ppokit-run tune` sur le projet tel qu'il est.
 
-**`tune` ou `sweep` : « stopped at update 40 of 90 (a time limit) ».** L'entraînement s'est terminé avant son budget, sans erreur et sans finir son curriculum : le `max_seconds` d'une étape est écoulé. Un tel entraînement compte comme une graine en échec. Augmentez le `max_seconds` de l'étape, ou cherchez avec un budget plus petit. Un entraînement dont le curriculum est *terminé* n'est pas un échec : il dit « curriculum completed at update 40 of 90, evaluated there » et il est noté là où il s'est arrêté.
+**`tune` ou `sweep` : « stopped at update 40 of 90 (a time limit) ».** L'entraînement s'est terminé avant son budget, sans erreur et sans finir son curriculum : le `max_seconds` d'une étape est écoulé. Un tel entraînement est compté comme une graine qui a échoué. Augmentez le `max_seconds` de l'étape, ou cherchez avec un budget plus petit. Un entraînement dont le curriculum est *terminé* n'est pas un échec : il dit « curriculum completed at update 40 of 90, evaluated there » et il est noté là où il s'est arrêté.
 
 **`tune` : « the run ... could not be carried out: ... the search stops here ».** Quelque chose a échoué en dehors de l'entraînement : la copie du projet, un fichier de la recherche, ou bien un entraînement ou une évaluation que le système a interrompus (le code de sortie 137 correspond à un arrêt forcé, souvent par manque de mémoire avec un grand `--parallel` ; un code supérieur à 128 ou inférieur à 0 correspond à un signal ou à un plantage). Cela ne dit rien des réglages du candidat, donc la recherche n'en tient pas compte dans son classement. Son `run.log` en dit plus ; supprimez la cause (un `--parallel` plus petit) et relancez la recherche.
 

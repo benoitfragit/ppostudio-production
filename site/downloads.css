@@ -393,6 +393,16 @@ output.error {
   .steps {
     gap: 24px;
   }
+  /* The links to the parts of the page are a plain list, as on the home page: the first card draws its last hairline. */
+  .download-nav {
+    display: block;
+    margin-bottom: 0;
+  }
+  .download-nav a {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
 }
 @media (max-width: 480px) {
   .big {

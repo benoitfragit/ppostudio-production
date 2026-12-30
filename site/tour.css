@@ -14,6 +14,10 @@
 .hop a:hover {
   color: var(--accent);
 }
+/* The groups of a page with many steps: a numbered list, for the narrow screens only. */
+.groups {
+  display: none;
+}
 main > .intro + small {
   display: block;
   margin: 14px 0 28px;
@@ -60,6 +64,13 @@ main > .intro + small {
   }
   .part {
     margin-top: 84px;
+  }
+  /* The steps would fill four lines or be cut: the list of the groups replaces the bar. */
+  .groups {
+    display: block;
+  }
+  .groups + .hop {
+    display: none;
   }
 }
 .scene h3 {

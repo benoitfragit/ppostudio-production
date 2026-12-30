@@ -10,21 +10,6 @@ forward or backward pass allocates nothing.
 You can edit the file by hand or in the Studio's Network page; both use the same
 validation code as training.
 
-- [A minimal network](#a-minimal-network)
-- [Values on a wire](#values-on-a-wire)
-- [Block reference](#block-reference)
-- [Activations](#activations)
-- [Sets: `entity_encoder`, `masked_attention`, `masked_pool`, `set_attention`](#sets-entity_encoder-masked_attention-masked_pool-set_attention)
-- [Select by name](#select-by-name)
-- [Convolution and pooling](#convolution-and-pooling)
-- [`layer_norm` and `add`](#layer_norm-and-add)
-- [`embedding`](#embedding)
-- [Memory: `gru`, `lstm`](#memory-gru-lstm)
-- [A critic that shares actor layers](#a-critic-that-shares-actor-layers)
-- [The team critic (MAPPO)](#the-team-critic-mappo)
-- [Component DLLs](#component-dlls)
-- [What is checked when the file is loaded](#what-is-checked-when-the-file-is-loaded)
-
 ## A minimal network
 
 This is the network of the `pong` template: two observation groups, joined, two hidden

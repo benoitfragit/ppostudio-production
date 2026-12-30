@@ -10,21 +10,6 @@ sont alloués à ce moment-là, et une passe avant ou arrière n'alloue rien.
 Vous pouvez modifier le fichier à la main ou dans la page Network de Studio : les deux utilisent le
 même code de validation que l'entraînement.
 
-- [Un réseau minimal](#un-réseau-minimal)
-- [Les valeurs sur un fil](#les-valeurs-sur-un-fil)
-- [Référence des blocs](#référence-des-blocs)
-- [Activations](#activations)
-- [Ensembles : `entity_encoder`, `masked_attention`, `masked_pool`, `set_attention`](#ensembles-entity_encoder-masked_attention-masked_pool-set_attention)
-- [Sélectionner par nom](#sélectionner-par-nom)
-- [Convolution et agrégation](#convolution-et-agrégation)
-- [`layer_norm` et `add`](#layer_norm-et-add)
-- [`embedding`](#embedding)
-- [Mémoire : `gru`, `lstm`](#mémoire-gru-lstm)
-- [Un critique qui partage des couches de l'acteur](#un-critique-qui-partage-des-couches-de-lacteur)
-- [Le critique d'équipe (MAPPO)](#le-critique-déquipe-mappo)
-- [DLL de composants](#dll-de-composants)
-- [Ce qui est vérifié au chargement du fichier](#ce-qui-est-vérifié-au-chargement-du-fichier)
-
 ## Un réseau minimal
 
 Voici le réseau du modèle de projet `pong` : deux groupes d'observations réunis, deux couches
@@ -366,7 +351,7 @@ une correction silencieuse entraînerait la politique sur la mauvaise catégorie
 Un `gru` se souvient des pas précédents de l'épisode : sa sortie dépend de son entrée et de son
 état, et cette sortie est l'état du pas suivant. Quand les observations sont complètes, un `dense`
 coûte moins cher : chaque mise à jour prend moins de temps. Le modèle de projet `memory` est une tâche impossible à résoudre
-sans mémoire. [Donner une mémoire à une IA](../tutorials/storm-lstm.md) entraîne un `lstm`, le retire, puis lit ce qu'il retient.
+sans mémoire. Dans [Donner une mémoire à une IA](../tutorials/storm-lstm.md), vous entraînez un `lstm`, vous le retirez, puis vous lisez ce qu'il retient.
 
 ```json
 "seen":   { "type": "dense", "width": 16, "activation": "tanh" },
@@ -422,7 +407,7 @@ réseau sans mémoire n'emprunte aucun de ces chemins.
 
 **Dans une équipe (MAPPO).** La mémoire se trouve dans l'acteur partagé : un état par agent de
 chaque environnement, effacé quand l'épisode de l'équipe commence. Le critique centralisé n'a pas
-de mémoire à lui : un `gru` ou un `lstm` y est refusé à la lecture de `network.json`. Il peut lire
+de mémoire propre : un `gru` ou un `lstm` y est refusé à la lecture de `network.json`. Il peut lire
 le bloc de mémoire de l'acteur à travers `team_critic.features`. Pour une équipe,
 `sequence_length` va de 1 à `minibatch`.
 
@@ -526,8 +511,8 @@ target_link_libraries(scale PRIVATE PPOKit::ComponentSdk)
 Règles vérifiées à la lecture du fichier :
 
 - un composant sans gradient doit être placé avant tout bloc entraînable ;
-- un port, un réglage ou une version inconnus font afficher la liste de ce qui existe ;
-- une exception levée par la DLL est rapportée avec son texte (« forward failed: sensor
+- pour un port, un réglage ou une version inconnus, le message donne la liste de ce qui existe ;
+- une exception levée par la DLL est signalée avec son texte (« forward failed: sensor
   offline »).
 
 Limites actuelles : une seule sortie de type float par composant dans un graphe, et pas de

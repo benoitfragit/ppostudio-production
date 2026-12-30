@@ -47,7 +47,7 @@ Toutes les sorties ci-dessous viennent du projet `mypong` du [démarrage rapide]
 | `--threads auto\|N` | train, bench | le nombre de threads pour les environnements et les mises à jour ; change la vitesse, jamais les résultats |
 | `--control PORT/SESSION` | train, eval, play, timeline | sert à Studio pour superviser l'exécution ; vous n'en avez pas besoin |
 
-Sans sélection, `eval` et `play` utilisent ce que `project.json` déclare. À défaut, `eval` prend la dernière politique (`checkpoints/policy.ppokit`), et `play` la BEST s'il y en a une, sinon la dernière politique.
+Sans sélection, `eval` et `play` utilisent ce que `project.json` déclare. À défaut, `eval` prend la dernière politique (`checkpoints/policy.ppokit`), et `play` le BEST s'il y en a un, sinon la dernière politique.
 
 ## train
 
@@ -136,7 +136,7 @@ ppokit-run eval --project DIR [--suite NAME] [--best | --model ROLE | --policy F
                 [--curriculum-stage NAME] [--replay [--xray] | --report-file NEW_FILE] [--teacher] [--opponent FILE]
 ```
 
-Joue la politique déterministe sur les graines de la suite (toutes les suites de `eval/` sans `--suite`), vérifie les seuils et écrit `checkpoints/evaluation_<suite>.json`. La commande ne change jamais la BEST : seules le font les campagnes qu'une suite dotée de `"best"` joue pendant un entraînement. `--best` évalue la BEST sur la suite qui la garde : dans un projet à plusieurs suites, nommez cette suite avec `--suite`, sinon la première autre suite s'arrête avec « no BEST policy yet ».
+Joue la politique déterministe sur les graines de la suite (toutes les suites de `eval/` sans `--suite`), vérifie les seuils et écrit `checkpoints/evaluation_<suite>.json`. La commande ne change jamais le BEST : seules le font les campagnes qu'une suite dotée de `"best"` joue pendant un entraînement. `--best` évalue le BEST sur la suite qui le garde : dans un projet à plusieurs suites, nommez cette suite avec `--suite`, sinon la première autre suite s'arrête avec « no BEST policy yet ».
 
 | Option | Signification |
 |---|---|
@@ -145,7 +145,7 @@ Joue la politique déterministe sur les graines de la suite (toutes les suites d
 | `--opponent FILE` | jouer contre cette politique au lieu du script du jeu, et écrire les victoires, les nuls et les défaites dans `checkpoints/match_<suite>.json` ([Entraîner une IA contre elle-même](../tutorials/self-play.md)) |
 | `--report-file NEW_FILE` | écrire le rapport dans ce fichier au lieu de `checkpoints/evaluation_<suite>.json` ; le fichier ne doit pas exister |
 | `--environment-state FILE` | évaluer dans un contexte d'environnement explicite (un `context.json` de l'historique, par exemple) |
-| `--curriculum-stage NAME` | évaluer à cette étape du curriculum. Sans cette option, la BEST est évaluée à l'étape que sa campagne a jouée (`"campaign_stage"` dans son manifeste), par-dessus l'état d'environnement enregistré avec elle, et tout autre agent est évalué sans étape, ce qu'une ligne signale quand le curriculum est actif |
+| `--curriculum-stage NAME` | évaluer à cette étape du curriculum. Sans cette option, le BEST est évalué à l'étape que sa campagne a jouée (`"campaign_stage"` dans son manifeste), par-dessus l'état d'environnement enregistré avec lui, et tout autre agent est évalué sans étape, ce qu'une ligne signale quand le curriculum est actif |
 
 Dans le Viewer, appuyez sur **X** pour examiner les décisions enregistrées. La ligne **verified** signifie que la politique, rejouée en contrôle, a choisi l'action enregistrée. Elle ne vérifie pas que le fichier X-ray et l'enregistrement du monde viennent de la même capture. Par défaut, le Viewer trouve le fichier X-ray d'après son nom et affiche les lignes de l'épisode et du pas correspondants. `--xray` désigne un fichier explicitement. Gardez ensemble les deux fichiers d'une même capture.
 
@@ -167,7 +167,7 @@ Les deux premières lignes désignent le modèle : son fichier, puis son emprein
 
 Pour évaluer un ancien instantané : `--policy checkpoints/history/00000050/policy.ppokit` affiche `evaluation 'mypong_validation' at update 50: ... not passed` et se termine avec le code 3.
 
-`--best` évalue la BEST de la suite. Une suite qui n'en garde pas à elle (elle n'a pas de section `"best"`, comme une vérification rapide à côté de la suite qui classe) est jouée avec la BEST du projet quand une seule suite en a une, et la première ligne dit à quelle suite elle appartient : `Model BEST of 'mypong_validation'  ./checkpoints/best/policy.ppokit`. Quand plusieurs suites ont une BEST, aucune n'est choisie à votre place : `suite 'smoke' keeps no BEST and several suites have one ('mypong_validation', 'other'): evaluate one of them (--suite NAME), or name the file (--policy FILE)`.
+`--best` évalue le BEST de la suite. Une suite qui n'a pas son propre BEST (elle n'a pas de section `"best"`, comme une vérification rapide à côté de la suite qui classe) est jouée avec le BEST du projet quand une seule suite en a un, et la première ligne dit à quelle suite il appartient : `Model BEST of 'mypong_validation'  ./checkpoints/best/policy.ppokit`. Quand plusieurs suites ont un BEST, aucun n'est choisi à votre place : `suite 'smoke' keeps no BEST and several suites have one ('mypong_validation', 'other'): evaluate one of them (--suite NAME), or name the file (--policy FILE)`.
 
 Pour regarder l'enregistrement :
 
@@ -175,7 +175,7 @@ Pour regarder l'enregistrement :
 ppokit-viewer --view mypong_visualiser --replay checkpoints/evaluation_mypong_validation.ppkr
 ```
 
-Options de `ppokit-viewer` : `--view LIBRARY` (obligatoire : le visualiseur du projet), `--replay FILE` (peut être répétée ; Page suivante et Page précédente changent d'enregistrement), `--replay-label TEXT` (nomme le `--replay` qui la précède), `--replay-start I` (premier enregistrement affiché, à partir de 0), `--replay-rate FPS`, `--xray FILE` (par défaut, le `.xray` situé à côté de l'enregistrement est utilisé), `--place X,Y,WIDTH,HEIGHT` (un emplacement sur le bureau, en pixels, au-dessus des autres fenêtres et sans prendre le clavier : Studio s'en sert pour placer le lecteur d'un entraînement à côté de ses courbes). Sans `--replay`, le Viewer montre une exécution en direct. Touches : Espace pour la pause, Flèche gauche et Flèche droite pour une image, Flèche haut et Flèche bas pour la vitesse, Origine pour revenir au début, X pour le panneau X-ray, Tab pour l'agent suivant. Changer d'enregistrement conserve le pas correspondant, l'état de pause et la vitesse, mais démarre un nouveau visualiseur : les traînées propres à la vue et la caméra interactive reviennent à leur état par défaut. La pause, l'avance image par image dans un enregistrement et l'affichage en direct ne le recréent pas.
+Options de `ppokit-viewer` : `--view LIBRARY` (obligatoire : le visualiseur du projet), `--replay FILE` (peut être répétée ; Page suivante et Page précédente changent d'enregistrement), `--replay-label TEXT` (nomme le `--replay` qui la précède), `--replay-start I` (premier enregistrement affiché, à partir de 0), `--replay-rate FPS`, `--xray FILE` (par défaut, le `.xray` situé à côté de l'enregistrement est utilisé), `--place X,Y,WIDTH,HEIGHT` (un emplacement sur le bureau, en pixels, au-dessus des autres fenêtres et sans prendre le clavier : Studio s'en sert pour placer le Viewer d'un entraînement à côté de ses courbes). Sans `--replay`, le Viewer montre une exécution en direct. Touches : Espace pour la pause, Flèche gauche et Flèche droite pour une image, Flèche haut et Flèche bas pour la vitesse, Origine pour revenir au début, X pour le panneau X-ray, Tab pour l'agent suivant. Changer d'enregistrement conserve le pas correspondant, l'état de pause et la vitesse, mais démarre un nouveau visualiseur : les traînées propres à la vue et la caméra interactive reviennent à leur état par défaut. La pause, l'avance image par image dans un enregistrement et l'affichage en direct ne le recréent pas.
 
 Sous Windows, le Viewer demande une fenêtre de 1280 × 720 en unités logiques. Avec une mise à l'échelle de 150 %, cela correspond à une zone de dessin de 1920 × 1080. Si la zone de dessin atteint la largeur ou la hauteur de l'écran, le Viewer démarre avec sa fenêtre agrandie. L'enregistrement, le panneau X-ray et la souris partagent les mêmes coordonnées logiques quand vous redimensionnez ou déplacez la fenêtre.
 
@@ -269,7 +269,7 @@ episode 3: return 5, 376 steps, terminated
 mean return over 3 episodes: 5
 ```
 
-`--best` sans BEST échoue : `ppokit-run: no BEST policy yet in ./checkpoints/best` (suivi de `for suite 'NAME'` quand il s'agit de la BEST d'une suite précise). Un projet a une BEST dès qu'une suite dotée d'une section `"best"` a été réussie. Avec `--suite NAME`, une suite qui ne garde pas de BEST à elle joue l'unique BEST du projet, comme le fait [`eval`](#eval).
+`--best` sans BEST échoue : `ppokit-run: no BEST policy yet in ./checkpoints/best` (suivi de `for suite 'NAME'` quand il s'agit du BEST d'une suite précise). Un projet a un BEST dès qu'une suite dotée d'une section `"best"` a été réussie. Avec `--suite NAME`, une suite qui n'a pas son propre BEST joue l'unique BEST du projet, comme le fait [`eval`](#eval).
 
 ## demonstrate
 
@@ -301,7 +301,7 @@ Recorded 100 episodes, mean return -24.5318: ./demonstrations/teacher.csv
 ppokit-run improve --project DIR [--algorithm sac|ppo] [--settings FILE] [--best | --policy FILE] [--reward-weights FILE]
 ```
 
-Prépare un entraînement qui continue à partir de la BEST d'une copie, ou du fichier donné à `--policy`. La commande n'entraîne rien : elle conserve les réglages de la copie dans `demonstrations/copy.training.json` et écrit les nouveaux dans `training.json`. Ensuite :
+Prépare un entraînement qui continue à partir du BEST d'une copie, ou du fichier donné à `--policy`. La commande n'entraîne rien : elle conserve les réglages de la copie dans `demonstrations/copy.training.json` et écrit les nouveaux dans `training.json`. Ensuite :
 
 ```sh
 ppokit-run train --project . --fresh
@@ -658,7 +658,7 @@ Avant le premier essai, le projet est copié une seule fois dans `checkpoints/tu
 ppokit-run export --project DIR --output FILE.h [--model BEST|LATEST | --policy FILE] [--name PREFIX]
 ```
 
-Écrit l'acteur dans un seul en-tête C99, avec à côté `FILE_test.c`, qui le vérifie sur la machine où il s'exécutera, et `FILE_report.md`, qui donne sa mémoire et ses opérations. Modèle par défaut : la BEST s'il y en a une, sinon la dernière politique. `--name` change le préfixe des noms générés (`policy` par défaut).
+Écrit l'acteur dans un seul en-tête C99, avec à côté `FILE_test.c`, qui le vérifie sur la machine où il s'exécutera, et `FILE_report.md`, qui donne sa mémoire et ses opérations. Modèle par défaut : le BEST s'il y en a un, sinon la dernière politique. `--name` change le préfixe des noms générés (`policy` par défaut).
 
 ```
 Exported ./checkpoints/policy.ppokit (task 'mypong', 5 observations, 1 actions) to pong_policy.h.
