@@ -86,7 +86,7 @@ const weight = (bytes) =>
   decimal(bytes / 1000, bytes < 10000 ? 1 : 0) + t("\u00a0Ko", "\u00a0kB");
 
 function gallery(data, speed) {
-  node(root, "h1", t("Modèles entraînés", "Trained models"));
+  node(root, "h1", t("IA entraînées", "Trained AIs"));
   node(
     root,
     "p",
@@ -98,8 +98,8 @@ function gallery(data, speed) {
   );
   const sections = node(root, "nav", "", "model-links");
   sections.setAttribute("aria-label", t("Sur cette page", "On this page"));
-  link(sections, t("Performances CPU", "CPU performance"), "#timings");
-  link(sections, t("Tester un agent exporté", "Test an exported agent"), "#export");
+  link(sections, t("Durées d’entraînement", "Training times"), "#timings");
+  link(sections, t("Essayer une IA exportée", "Try an exported AI"), "#export");
   link(sections, t("Entraîner dans votre programme", "Train inside your program"), "#hosted");
   const choice = node(root, "div", "", "games");
   const card = node(root, "div", "", "model");

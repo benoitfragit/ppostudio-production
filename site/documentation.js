@@ -25,7 +25,7 @@
     [label("Consulter", "Look up"), [
       ["sdk", label("SDK C++", "C++ SDK"), url("api")],
       ["api", label("Référence de l’API", "API reference"), url("api", "#reference")],
-      ["reference", label("Commandes et fichiers", "Commands and files"), url("learn", "#reference")],
+      ["reference", label("Référence technique", "Technical reference"), url("learn", "#reference")],
       ["manual", label("Toute la documentation", "All the documentation"), url("manual")],
     ]],
   ];
