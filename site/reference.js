@@ -593,7 +593,7 @@ private:
 };
 PPOKIT_COMPONENTS(Scale)`,
     ],
-    more: ["reference/blocks", t("Tous les blocs, et comment en écrire un (en anglais)", "Every block, and how to write one")],
+    more: ["reference/blocks", t("Tous les blocs, et comment en écrire un", "Every block, and how to write one")],
     groups: [
       [
         "Manifest",
@@ -750,7 +750,7 @@ add_library(cart_environment SHARED environment.cpp)
 target_link_libraries(cart_environment PRIVATE PPOKit::Core)
 ppokit_bind_task_contract(TARGET cart_environment TASK task.json HEADER cart_layout.hpp)`,
     ],
-    more: ["reference/cmake-package", t("Documentation du paquet CMake (en anglais)", "CMake package documentation")],
+    more: ["reference/cmake-package", t("Documentation du paquet CMake", "CMake package documentation")],
     groups: [
       [
         t("Bibliothèques", "Libraries"),

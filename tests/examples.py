@@ -75,7 +75,7 @@ for path in Path('site').rglob('*'):
     text = path.read_text()
     for old in ('github.com/benoitfragit/PpoStudio', 'git clone', 'PPOStudio 1.3'):
         assert old not in text, f'{path}: {old}'
-    if path.name not in ('reference.json', 'compatibility.md', 'troubleshooting.md'):  # they explain the move from 1.x
+    if path.name not in ('reference.json', 'compatibility.md', 'compatibility.fr.md', 'troubleshooting.md', 'troubleshooting.fr.md'):  # they explain the move from 1.x
         assert 'runtime/collector.hpp' not in text and 'runtime/rollout.hpp' not in text, path
 print('No link to the private repository, no 1.x header')
 

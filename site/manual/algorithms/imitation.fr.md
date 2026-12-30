@@ -109,7 +109,7 @@ L’apprentissage est nettement plus rapide. La différence finale, elle, est tr
 | `gradient_steps` | 100 | Il règle seulement la fréquence des vérifications. |
 | `learning_rate` | 0,001 | Baissez-le si l’erreur saute d’une mise à jour à l’autre. |
 
-La liste complète, avec le format des fichiers, est dans [Fichiers du projet](../reference/project-files.md#imitation-and-improve) (en anglais).
+La liste complète, avec le format des fichiers, est dans [Fichiers du projet](../reference/project-files.md#imitation-et-amélioration).
 
 ## Les limites de l’imitation
 

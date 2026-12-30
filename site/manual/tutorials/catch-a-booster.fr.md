@@ -315,7 +315,7 @@ OK: 16 decisions and 2 refusals, 0 failed, largest difference 0
 Tout le pilote tient dans environ 20 Ko. [La page qui vole dans votre navigateur](../../booster.html) est faite de ce fichier : nous l'avons compilé pour le web, et
 nous avons réécrit la physique en JavaScript. Elle reproduit exactement les 256 vols de l'évaluation, et un test le vérifie à chaque changement du site.
 
-[Livrer votre agent](../guides/ship-your-agent.md) (en anglais) explique comment l'appeler depuis votre programme.
+[Exporter et distribuer votre agent](../guides/ship-your-agent.md) explique comment l'appeler depuis votre programme.
 
 ## 11. Modifier le projet
 
@@ -346,5 +346,5 @@ Un changement à la fois. Après un changement dans `environment.cpp`, recompile
   [les quatre cuves](four-tanks.md).
 - **La règle des 550 mètres vient de nous.** Sans elle, l'IA se redresse tout de suite, dès qu'elle peut : c'est plus sûr, et beaucoup moins beau.
 
-Pour la suite : [Écrire votre projet](write-your-own-game.md) (en anglais) pour partir de votre idée, ou [Donner une mémoire à une IA](storm-lstm.md) (en anglais) pour un pilote qui doit se souvenir
+Pour la suite : [Écrire votre projet](write-your-own-game.md) pour partir de votre idée, ou [Donner une mémoire à une IA](storm-lstm.md) pour un pilote qui doit se souvenir
 de ce qu'il ne voit plus.

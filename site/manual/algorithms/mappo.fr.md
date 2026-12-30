@@ -169,7 +169,7 @@ MAPPO entraîne une équipe, pas des adversaires. Pour un duel, lisez [Entraîne
 
 - [Deux robots, une porte et une étoile](../../learn.html#lesson/starteam) : l’un tient la porte à l’autre.
 - [Deux oiseaux qui volent ensemble](../../example.html?game=flappyteam), écrit en Python.
-- [MAPPO pas à pas](../tutorials/mappo-step-by-step.md) (en anglais) : le projet `team`, fichier par fichier.
+- [MAPPO pas à pas](../tutorials/mappo-step-by-step.md) : le projet `team`, fichier par fichier.
 
 **L’article d’origine :** [The Surprising Effectiveness of PPO in Cooperative, Multi-Agent Games](https://arxiv.org/abs/2103.01955) (Yu et al., 2021).
 

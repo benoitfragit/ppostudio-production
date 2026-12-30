@@ -118,4 +118,4 @@ ppokit-run demonstrations --project .
 **L'IA doit recevoir les mêmes informations que son professeur.** Un PID additionne ses écarts : une IA qui ne reçoit pas cette somme ne peut pas le copier.
 L'imitation est faite pour un seul agent, sans mémoire (`gru`, `lstm`).
 
-[Quel algorithme choisir ?](../guides/algorithms.md) compare l'imitation aux autres. Tous les réglages sont dans [Fichiers du projet](../reference/project-files.md#imitation-and-improve) (en anglais).
+[Quel algorithme choisir ?](../guides/algorithms.md) compare l'imitation aux autres. Tous les réglages sont dans [Fichiers du projet](../reference/project-files.md#imitation-et-amélioration).

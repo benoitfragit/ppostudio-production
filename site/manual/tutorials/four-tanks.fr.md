@@ -112,7 +112,7 @@ Cela convient à une machine lente. Avec une décision toutes les 15 secondes, u
 |---|---|
 | des quantités à régler (une tension, une vanne, une vitesse), et chaque essai est lent ou cher | **SAC** |
 | des quantités à régler, et une simulation rapide | **PPO** |
-| un choix dans une liste, et chaque essai est lent | [**DQN**](sort-parts.md#5-dqn-learn-from-the-past) |
+| un choix dans une liste, et chaque essai est lent | [**DQN**](sort-parts.md#5-dqn-apprendre-du-passé) |
 | une équipe | **MAPPO**, le PPO des équipes |
 
 **Attention : SAC n'est pas meilleur partout.** Nos cuves sont simulées, et un pas simulé ne coûte presque rien. Avec vingt fois plus de décisions, PPO obtient un meilleur résultat que SAC. L'étape 12 donne les chiffres.
@@ -209,7 +209,7 @@ Trois signes d'un mauvais entraînement :
 | la courbe reste plate dès le début | vérifiez les récompenses et ce que l'IA voit, avant les réglages |
 | elle est bonne à l'entraînement et mauvaise à l'évaluation | des épisodes plus variés |
 
-[Mon agent n'apprend pas](../guides/why-not-learning.md) (en anglais) va plus loin.
+[Mon agent n'apprend pas](../guides/why-not-learning.md) va plus loin.
 
 ## 8. Regarder l'IA régler les pompes
 
@@ -295,7 +295,7 @@ OK: 16 decisions and 2 refusals, 0 failed, largest difference 0
 Les deux refus sont voulus : quand un capteur ne donne pas un nombre, le code doit refuser de décider. `tanks_report.md` donne la mémoire nécessaire : ici environ 74 Ko de
 constantes.
 
-[Livrer votre agent](../guides/ship-your-agent.md) (en anglais) explique comment l'appeler dans votre propre programme. Donnez-lui ces douze nombres, dans cet ordre,
+[Exporter et distribuer votre agent](../guides/ship-your-agent.md) explique comment l'appeler dans votre propre programme. Donnez-lui ces douze nombres, dans cet ordre,
 calculés comme dans `Observe()` de `environment.cpp` (niveaux et consignes en mètres) :
 
 | Nombres | Calcul |
@@ -363,6 +363,6 @@ Commencez toujours par la dernière. Si l'écart entre deux graines est plus gra
   essayés. Ils pourraient très bien faire mieux que tous ceux-ci.
 - **Les réglages de SAC ont eu plus d'essais** que ceux de PPO. Le PPO du tableau a aussi des couches plus petites.
 
-Pour votre propre machine : [Écrire votre projet](write-your-own-game.md) (en anglais) si PPOStudio peut lancer votre simulation, [Garder votre boucle](your-own-loop.md) (en anglais) si votre programme doit garder la main. Partez de l'exemple des cuves.
+Pour votre propre machine : [Écrire votre projet](write-your-own-game.md) si PPOStudio peut lancer votre simulation, [Utiliser votre propre boucle](your-own-loop.md) si votre programme doit garder la main. Partez de l'exemple des cuves.
 
-Pour la suite : [Imiter un régulateur, puis le dépasser](copy-a-controller.md) part du PID de cette page. [Project files](../reference/project-files.md) (en anglais) décrit tous les fichiers que vous avez ouverts, et [Sort parts from a video](sort-parts.md) (en anglais) montre DQN, l'algorithme des choix dans une liste.
+Pour la suite : [Imiter un régulateur, puis le dépasser](copy-a-controller.md) part du PID de cette page. [Fichiers du projet](../reference/project-files.md) décrit tous les fichiers que vous avez ouverts, et [Trier des pièces en vidéo](sort-parts.md) montre DQN, l'algorithme des choix dans une liste.
