@@ -33,6 +33,11 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.8 to 2.9
+
+Nothing to change or build again: models, projects, journals and replays keep their formats. Version 2.9 adds the
+[ONNX export and import](onnx.md).
+
 ## From 2.6 to 2.8
 
 Nothing to change or build again for 2.7 or 2.8: models, projects, journals and replays are read as before. An ordinary training gives the same

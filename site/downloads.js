@@ -218,7 +218,7 @@ async function start() {
       "p",
       windows
         ? t(
-            "Pour suivre les tutoriels, renommez en « ppostudio » le dossier qui contient « bin », puis placez-le dans votre dossier personnel (C:\\\\Users\\\\votre-nom).",
+            "Pour suivre les tutoriels, renommez en « ppostudio » le dossier qui contient « bin », puis placez-le dans votre dossier personnel (C:\\Users\\votre-nom).",
             "To follow the tutorials, rename the folder that holds “bin” to “ppostudio” and move it to your home folder (C:\\Users\\your-name).",
           )
         : t(

@@ -224,34 +224,29 @@
     aspect-ratio: 5/4;
   }
 }
-/* On a phone each row becomes a short list: every column stays, its title beside the value. */
+/* On a phone the table stays a table: one line for each example. The names stay in place and the columns slide under the finger. */
 @media (max-width: 700px) {
-  .timings thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .timings :is(table, tbody, tr, tbody th) {
-    display: block;
-  }
-  .timings tbody tr {
-    padding: 14px 0;
-  }
-  .timings tbody th {
-    padding: 0 0 4px;
-  }
+  .timings th,
   .timings td {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 4px 0;
+    padding: 12px 0 12px 20px;
   }
-  .timings td::before {
-    content: attr(data-title);
-    color: var(--muted);
-    text-align: left;
-    white-space: normal;
+  .timings th:first-child {
+    position: sticky;
+    left: 0;
+    padding-right: 12px;
+    background: var(--paper);
+  }
+  .timings thead th {
+    font-size: 14px;
+    vertical-align: bottom;
+  }
+  /* The examples stand on one line that slides, like tabs. */
+  .games {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .games button {
+    flex: none;
   }
 }

@@ -61,7 +61,7 @@ for the catalog contract. The version history at `index.html#versions` is in sit
 ## Content
 
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
-Guides and lessons cover PPOStudio 2.8. The guides are in English; one that also has a French file, such as algorithms.fr.md, is listed in `translated` in site/manual.js. They only rely on the published downloads: the build repository is private.
+Guides and lessons cover PPOStudio 2.9. The guides are in English; one that also has a French file, such as algorithms.fr.md, is listed in `translated` in site/manual.js. They only rely on the published downloads: the build repository is private.
 See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
