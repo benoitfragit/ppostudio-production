@@ -362,7 +362,7 @@ const guides = {
     "manual/images/debug/self-play.jpg",
   ],
   "export-from-studio": [
-    t("Drone  ·  Studio  ·  guide court", "Drone  ·  Studio  ·  short guide"),
+    t("Drone  ·  Studio, sans code  ·  guide court", "Drone  ·  Studio, no code  ·  short guide"),
     t("Exporter une IA en C", "Export an AI to C"),
     t(
       "Studio crée le fichier C, le compile et vérifie qu’il prend les mêmes décisions que l’IA d’origine.",
