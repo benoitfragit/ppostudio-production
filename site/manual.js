@@ -104,6 +104,7 @@ const sections = [
       ["cli", t("Ligne de commande", "Command line")],
       ["project-files", t("Fichiers du projet", "Project files")],
       ["blocks", t("Blocs du réseau", "Network blocks")],
+      ["onnx", t("Export et import ONNX", "ONNX export and import")],
       ["templates", t("Modèles de projet", "Templates")],
       ["cmake-package", t("Paquet CMake", "CMake package")],
       ["cpp-api", t("Interface C++", "C++ interface")],
@@ -135,6 +136,7 @@ const translated = [
   "tutorials/four-tanks",
   "tutorials/copy-a-controller",
   "tutorials/catch-a-booster",
+  "reference/onnx",
 ];
 // What readers ask first, and the title that answers.
 const library = "reference/your-library";
@@ -186,6 +188,7 @@ const questions = [
   ],
   [t("Comment entraîner une IA contre elle-même ?", "How do I train an AI against itself?"), "tutorials/self-play"],
   [t("Comment mettre l’IA dans mon programme ?", "How do I put the AI in my program?"), "guides/ship-your-agent"],
+  [t("Comment utiliser mon IA en Python, avec ONNX ?", "How do I use my AI from Python, with ONNX?"), "reference/onnx", t("#essayer-pong-en-python", "#try-pong-with-python")],
 ];
 const main = document.querySelector("main");
 const at = (page, hash = "") =>
@@ -305,6 +308,7 @@ function contents() {
     "curriculum-in-studio": "niveaux levels stages etapes pong rehearsals promotion",
     "self-play": "duel adversaire opponent competition.json ppokit_opponent",
     "export-from-studio": "c99 agent.h export policy_act",
+    onnx: "onnxruntime pytorch python export-onnx import-onnx exporter importer stable-baselines3",
     "team-diagnostics": "mappo equipe entropy entropie role cosine starteam",
     troubleshooting: "error erreur",
     performance: "vitesse speed",

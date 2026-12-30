@@ -277,10 +277,10 @@ const pages = {
     },
   },
   news: {
-    title: t("Nouveautés des versions 2.7 et 2.8", "What is new in versions 2.7 and 2.8"),
+    title: t("Nouveautés des versions 2.7 à 2.9", "What is new in versions 2.7 to 2.9"),
     intro: t(
-      "La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
-      "Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
+      "La version 2.9 exporte vos IA au format ONNX, pour les utiliser en Python. La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
+      "Version 2.9 exports your AIs to ONNX, to use them from Python. Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
     ),
     parts: [
       {
@@ -393,6 +393,19 @@ const pages = {
             ),
             film: "debug/export",
             link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/export-from-studio")],
+          },
+          {
+            id: "onnx",
+            title: t("Exporter au format ONNX", "Export to ONNX"),
+            text: t(
+              "« Export », puis « ONNX », enregistre l’IA dans un fichier que lisent Python et la plupart des outils qui exécutent des réseaux de neurones. Studio vérifie le fichier avant de l’écrire.",
+              "“Export”, then “ONNX”, saves the AI in a file that Python and most tools that run neural networks can read. Studio checks the file before writing it.",
+            ),
+            list: [
+              t("Studio importe aussi un modèle ONNX compatible, pour le faire jouer dans votre jeu.", "Studio also imports a compatible ONNX model, to play it in your game."),
+            ],
+            film: "debug/onnx",
+            link: [t("Lire le guide et l’exemple en Python", "Read the guide and the Python example"), guide("reference/onnx")],
           },
         ],
       },
@@ -547,6 +560,10 @@ Object.assign(focus, {
   "debug/export": [
     [0, 0.42, 0.3, 1.5],
     [2.6, 0.5, 0.38, 1.8],
+  ],
+  "debug/onnx": [
+    [0, 0.3, 0.25, 1.5],
+    [5.2, 0.5, 0.42, 1.8],
   ],
 });
 const phone = matchMedia("(max-width: 700px)");
