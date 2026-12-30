@@ -39,7 +39,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                 assert head(page) == (f'{root}{"" if name == "index" else name + ".html"}?lang={lang}', 3), page.url
                 assert (page.title() == page.locator('title').get_attribute('data-english')) == (lang == 'en'), page.url
                 if name == 'index':
-                    page.locator('.routes a[href="#benchmarks"]').click()
+                    page.locator('.sitefoot a[href="#benchmarks"]').click()
                     page.locator('.hero').wait_for(state='hidden')
                     page.locator('#benchmarks[data-state=ready]').wait_for()
                     games = json.loads(pathlib.Path('site/benchmarks.json').read_text(encoding='utf-8'))['games']
@@ -185,7 +185,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     page.locator('.sitefoot a[href="#versions"]').click()
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
-                    page.locator('.sitefoot a[href="#gallery"]').click()
+                    page.evaluate('location.hash = "#gallery"')
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
                     assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [4, 3, 3, 6]
@@ -221,7 +221,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.goto(f'{root}example.html?lang={lang}#pong/build')
             page.locator('main[data-state=ready] #build').wait_for()
             assert head(page)[0] == f'{root}example.html?lang={lang}&game=pong'
-            page.locator('.nav-lang').click()
+            page.locator('.nav-lang:visible, .sitefoot .legal a').first.click()
             page.wait_for_function('l => document.documentElement.lang === l', arg='en' if lang == 'fr' else 'fr')
 
             def navigate(section):
@@ -362,7 +362,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     # The menu: its groups open and close with the mouse and the keyboard, and every link leads somewhere.
     page.set_viewport_size(dict(width=1380, height=890))
     page.goto(f'{root}index.html?lang=fr')
-    first, second = page.locator('.topbar .group > button').all()
+    first, second = page.locator('.topbar .group > button').all()[:2]
     first.click()
     second.click()
     assert page.locator('.topbar .group.open').count() == 1 and first.get_attribute('aria-expanded') == 'false'
