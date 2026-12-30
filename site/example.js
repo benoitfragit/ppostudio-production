@@ -6,22 +6,22 @@ const game = (id) => at("example", "&game=" + id);
 // These two have a complete guide instead of a page of this one.
 const guided = {
   conveyor: {
-    name: t("Trier des pièces en vidéo", "Sort parts from a video"),
+    name: t("Convoyeur", "Conveyor"),
     tech: t("C++ · DQN", "C++ · DQN"),
     film: "replays/conveyor",
     lead: t(
-      "Une caméra filme un convoyeur. L’IA reconnaît les pièces et les dirige vers le bon bac.",
-      "A camera films a conveyor. The AI recognises the parts and sends them to the right bin.",
+      "Trier les pièces filmées par une caméra vers le bon bac.",
+      "Send the parts filmed by a camera to the right bin.",
     ),
     guide: "sort-parts",
   },
   tanks: {
-    name: t("Réguler le niveau de quatre cuves", "Hold the levels of four tanks"),
+    name: t("Quatre cuves", "Four tanks"),
     tech: "C++ · SAC",
     film: "replays/tanks",
     lead: t(
-      "L’IA commande deux pompes, puis ses résultats sont comparés à ceux d’un régulateur PID.",
-      "The AI controls two pumps, then its results are compared with those of a PID controller.",
+      "Tenir le niveau de quatre cuves avec deux pompes, face à un régulateur PID.",
+      "Hold the levels of four tanks with two pumps, against a PID controller.",
     ),
     guide: "four-tanks",
   },
@@ -95,7 +95,7 @@ function wall() {
   describe();
   breadcrumbs();
   const header = node(root, "div", "", "example-header");
-  node(header, "h1", t("Exemples et modèles", "Examples and models"));
+  node(header, "h1", t("Exemples", "Examples"));
   const search = node(header, "input");
   search.type = "search";
   search.placeholder = t(
@@ -173,7 +173,7 @@ function wall() {
   refresh();
   link(
     root,
-    t("Durées d’entraînement et d’inférence", "Training and inference times"),
+    t("Durées d’entraînement", "Training times"),
     at("models", "#timings"),
     "example-link",
   );

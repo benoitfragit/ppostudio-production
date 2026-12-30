@@ -224,11 +224,18 @@
     aspect-ratio: 5/4;
   }
 }
-/* On a phone the table stays a table: one line for each example. The names stay in place and the columns slide under the finger. */
+/* On a phone the table stays a table: one line for each example. The names stay in place if a column has to slide. */
 @media (max-width: 700px) {
   .timings th,
   .timings td {
-    padding: 12px 0 12px 20px;
+    padding: 12px 0 12px 14px;
+  }
+  /* Three columns fit, a long name on two lines: the card of each example, above, gives the other figures. */
+  .timings table:has(th:nth-child(6)) :is(th, td):nth-child(n + 4) {
+    display: none;
+  }
+  .timings table:has(th:nth-child(6)) th {
+    white-space: normal;
   }
   .timings th:first-child {
     position: sticky;

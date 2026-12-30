@@ -371,7 +371,7 @@ const guides = {
     "manual/images/debug/export.jpg",
   ],
   "from-scratch": [
-    t("Partir de zéro  ·  C++ + Studio  ·  guide complet", "From scratch  ·  C++ + Studio  ·  complete guide"),
+    t("Starbot  ·  C++ + Studio  ·  guide complet", "Starbot  ·  C++ + Studio  ·  complete guide"),
     t("Créer un jeu et son IA", "Make a game and its AI"),
     t(
       "Vous partez d’un dossier vide. Vous écrivez le jeu en C++, vous construisez le réseau dans Studio, puis vous entraînez l’IA.",
@@ -744,7 +744,7 @@ function algorithms(parent) {
 function manual(parent) {
   link(
     node(parent, "div", "", "actions"),
-    t("Consulter le manuel technique", "Read the technical manual"),
+    t("Toute la documentation", "All the documentation"),
     "manual.html?lang=" + lang,
     "outline",
   );
