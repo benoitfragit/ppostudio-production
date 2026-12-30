@@ -386,24 +386,6 @@ small {
   color: var(--accent);
   text-align: center;
 }
-.routes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: clamp(56px, 7vw, 96px);
-  border-top: 1px solid var(--line);
-}
-.routes a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 26px 0;
-  font-size: 19px;
-  font-weight: 600;
-}
-.routes a:hover {
-  color: var(--accent);
-}
 .algorithms {
   margin-top: 20px;
   display: flex;
@@ -917,7 +899,7 @@ dialog .close {
   }
 }
 @media (max-width: 850px) {
-  .hero .wrap, .routes, .split, .ask, #versions {
+  .hero .wrap, .split, .ask, #versions {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
@@ -935,13 +917,6 @@ dialog .close {
   .hero .actions .big {
     font-size: 14px;
     padding: 10px;
-  }
-  .routes {
-    gap: 0;
-  }
-  .routes a {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
   }
   .product {
     margin-top: 0;

@@ -73,9 +73,11 @@ html {
   display: flex;
   align-items: center;
   gap: 9px;
+  flex: none;
   margin-right: clamp(12px, 3vw, 46px);
   color: var(--ink);
   font-size: 20px;
+  white-space: nowrap;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -168,7 +170,8 @@ html {
   background: var(--accent-deep);
   color: var(--paper);
 }
-.topbar .burger {
+.topbar .burger,
+.topbar #menu > :is(.spare-lang, .spare-dl) {
   display: none;
 }
 @media (min-width: 1051px) {
@@ -231,22 +234,32 @@ html {
     box-shadow: 0 30px 50px #14171a26;
   }
   .topbar #menu > a {
-    min-height: 48px;
+    min-height: 54px;
     padding: 0 14px;
     color: var(--ink);
     font-weight: 600;
-    font-size: 16px;
+    font-size: 17px;
+  }
+  .topbar .group,
+  .topbar #menu > a:not(:last-child) {
+    border-bottom: 1px solid var(--line);
   }
   .topbar .group {
-    padding-bottom: 10px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid var(--line);
+    padding: 6px 0 8px;
+  }
+  .topbar.tight .dl {
+    display: none;
+  }
+  .topbar.tight #menu > .spare-dl {
+    display: flex;
   }
   .topbar .group > button,
   .topbar .group > button:hover {
+    min-height: 40px;
     padding: 0 14px;
     background: none;
     color: var(--muted);
+    font-size: 14px;
     cursor: default;
   }
   .topbar .group > button::after {
@@ -254,11 +267,10 @@ html {
   }
   .topbar .panel {
     display: grid;
-    grid-template-columns: 1fr 1fr;
   }
   .topbar .panel a {
-    padding: 12px 14px;
-    font-size: 16px;
+    padding: 11px 14px;
+    font-size: 17px;
   }
   .topbar .panel a span {
     display: none;
@@ -275,11 +287,15 @@ html {
   .nav-brand img {
     width: 25px;
   }
+  /* On a phone the bar has no room for the other language: the menu and the foot of the page hold it. */
   .topbar .nav-lang {
-    padding: 0 9px;
-    font-size: 14px;
+    display: none;
+  }
+  .topbar #menu > .spare-lang {
+    display: flex;
   }
   .topbar .dl {
+    margin-right: 4px;
     padding: 11px 12px;
     font-size: 14px;
   }
@@ -302,7 +318,7 @@ html {
 }
 .sitefoot .columns {
   display: grid;
-  grid-template-columns: 1.7fr repeat(3, 1fr);
+  grid-template-columns: 1.5fr repeat(4, 1fr);
   gap: 36px 32px;
   padding: 56px 0 44px;
 }
@@ -349,7 +365,7 @@ html {
 .sitefoot a {
   display: block;
   width: fit-content;
-  padding: 10px 0;
+  padding: 9px 0;
   color: var(--ink);
   text-decoration: none;
 }
@@ -365,25 +381,26 @@ html {
   border-top: 1px solid var(--line);
   font-size: 14px;
 }
+/* On a tablet the families stand under the name. On a phone they stand side by side only where no name breaks. */
+@media (max-width: 1050px) {
+  .sitefoot .columns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sitefoot .about {
+    grid-column: 1 / -1;
+  }
+  .sitefoot p {
+    max-width: 34em;
+  }
+}
 @media (max-width: 760px) {
   .sitefoot {
     margin-top: 80px;
   }
   .sitefoot .columns {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(11.5em, 1fr));
+    gap: 28px 24px;
     padding: 40px 0 28px;
-  }
-  .sitefoot a {
-    padding: 10px 0;
-  }
-}
-@media (max-width: 350px) {
-  .topbar .nav-lang {
-    padding: 0 5px;
-  }
-  .topbar .dl {
-    padding: 11px 9px;
-    font-size: 13px;
   }
 }
 /* For the keyboard: the first stop of every page. */

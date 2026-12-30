@@ -130,7 +130,10 @@ configuration set only. The site and CI do not read the upstream repository.
 Keep any additions to the example data under review as public source material.
 Figures are from the corresponding public tutorials for the same version.
 
-navigation.js writes the header and the footer of every page. navigation.css, loaded by every page, also holds the typefaces
+navigation.js writes the header and the footer of every page from one map of the site (`map`): four families, Product, Examples,
+Documentation and Business, in the same order in the menu and in the footer. A page goes in one family only, and a part of a page
+does not get an entry. On a phone the lists stand in one column, and the other language is in the menu and in the footer.
+navigation.css, loaded by every page, also holds the typefaces
 (site/fonts/, SIL Open Font License), the page width and the colours: change a colour there, not in a page.
 The accent is for actions, links and our measures. Corners are square, and a list is preferred to a grid of cards.
 site/404.html is what GitHub Pages shows at an unknown address. The navigation links to `learn.html#tutorials`, `#examples` and `#reference`.

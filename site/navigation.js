@@ -46,72 +46,38 @@
     t("Navigation principale", "Main navigation"),
   );
 
+  // The map of the site, written once. The menu and the foot of every page show it in this order.
   // [page, part of the page, name, what is there]
-  const product = [
+  const map = [
     [
-      "studio",
-      "",
-      t("L’éditeur", "The editor"),
-      t("Créer un réseau, l’entraîner et suivre ses progrès", "Build a network, train it and follow its progress"),
-    ],
-    ["news", "", t("Nouveautés 2.7 et 2.8", "New in 2.7 and 2.8"), t("Déboguer une IA, self-play, curriculum, export", "Debug an AI, self-play, curriculum, export")],
-    ["index", "#gallery", t("Modèles par catégorie", "Models by category"), t("Vidéos et démos interactives", "Videos and interactive demos")],
-    [
-      "models",
-      "",
-      t("IA entraînées", "Trained AIs"),
-      t("Courbes d’entraînement et vidéos", "Learning curves and videos"),
-    ],
-    ["index", "#editor", t("Créer un réseau", "Build a network"), t("Assembler les blocs dans l’éditeur", "Assemble the blocks in the editor")],
-    [
-      "models",
-      "#timings",
-      t("Performances", "Performance"),
-      t("Durées d’entraînement et temps de calcul", "Training and computing times"),
+      t("Produit", "Product"),
+      [
+        ["studio", "", t("L’éditeur", "The editor"), t("Créer un réseau, l’entraîner et le déboguer", "Build a network, train it and debug it")],
+        ["api", "", t("SDK C++ et Python", "C++ and Python SDK"), t("Ajouter une IA à votre programme", "Add an AI to your program")],
+        ["index", "#benchmarks", "Benchmarks", t("Les scores, à côté de ceux d’autres outils", "The scores, beside those of other tools")],
+        ["news", "", t("Nouveautés", "What’s new"), t("Débogage, self-play, curriculum, export en C", "Debugging, self-play, curriculum, export to C")],
+      ],
     ],
     [
-      "index",
-      "#versions",
-      "Versions",
-      t("L’historique de chaque version", "The history of each version"),
+      t("Exemples", "Examples"),
+      [
+        ["example", "", t("Tous les exemples", "All the examples"), t("Du Pong à une équipe d’avions, avec leurs tutoriels", "From Pong to a team of aircraft, with their tutorials")],
+        ["models", "", t("IA entraînées", "Trained AIs"), t("Courbes d’entraînement, vidéos et durées", "Learning curves, videos and timings")],
+      ],
+    ],
+    [
+      "Documentation",
+      [
+        ["start", "", t("Débuter", "Get started"), t("Cinq étapes, de la démo à votre programme", "Five steps, from the demo to your program")],
+        ["learn", "#tutorials", t("Tutoriels", "Tutorials"), t("Des projets guidés, rangés par objectif", "Guided projects, sorted by goal")],
+        ["manual", "&page=tutorials/debug-your-ai", t("Déboguer une IA", "Debug an AI"), t("Trouver pourquoi une IA n’apprend pas", "Find why an AI does not learn")],
+        ["learn", "#reference", t("Référence technique", "Technical reference"), t("Commandes, fichiers du projet et messages d’erreur", "Commands, project files and error messages")],
+        ["manual", "", t("Toute la documentation", "All the documentation"), t("Tous les guides, avec la recherche", "Every guide, with the search")],
+        ["index", "#questions", t("Questions fréquentes", "FAQ"), t("Installation, export et licence", "Setup, export and licensing")],
+      ],
     ],
   ];
-  const learning = [
-    [
-      "start",
-      "",
-      t("Débuter", "Get started"),
-      t(
-        "Le parcours en cinq étapes, de la démo à votre programme",
-        "The five-step path, from the demo to your program",
-      ),
-    ],
-    [
-      "learn",
-      "#tutorials",
-      t("Tutoriels", "Tutorials"),
-      t("Des projets guidés, rangés par objectif", "Guided projects, sorted by goal"),
-    ],
-    [
-      "manual",
-      "&page=tutorials/debug-your-ai",
-      t("Déboguer votre IA", "Debug your AI"),
-      t("Trouver pourquoi une IA n’apprend pas", "Find why an AI does not learn"),
-    ],
-    [
-      "manual",
-      "",
-      t("Toute la documentation", "All the documentation"),
-      t("DLL, observations, récompenses, fichiers", "DLL, observations, rewards, files"),
-    ],
-    [
-      "learn",
-      "#reference",
-      t("Référence", "Reference"),
-      t("Commandes et réglages", "Commands and settings"),
-    ],
-    ["index", "#questions", t("Questions fréquentes", "FAQ"), t("Installation, export et licence", "Setup, export and licensing")],
-  ];
+  const business = ["index", "#licence", t("Entreprise", "Business")];
   const narrow = matchMedia("(max-width: 1050px)");
   narrow.onchange = () => open(false);
   const links = [];
@@ -119,11 +85,9 @@
     const a = anchor(parent, name, path(p, hash));
     if (about) add(a, "span", about);
     links.push([a, p, hash]);
+    return a;
   }
-  const groups = [
-    ["Studio", product],
-    ["Documentation", learning],
-  ].map(([name, entries]) => {
+  const groups = map.map(([name, entries]) => {
     const group = add(menu, "div", "", "group");
     const button = add(group, "button", name);
     const panel = add(group, "div", "", "panel");
@@ -132,19 +96,37 @@
       unfold(group.classList.contains("open") ? null : group);
     return group;
   });
-  entry(menu, ["example", "", t("Exemples", "Examples")]);
-  menu.insertBefore(menu.lastChild, groups[1]);
-  entry(menu, ["api", "", "SDK"]);
-  entry(menu, ["index", "#benchmarks", "Benchmarks"]);
-  entry(menu, ["index", "#licence", t("Entreprise", "Business")]);
-  const locale = anchor(inner, t("EN", "FR"), "", "nav-lang");
-  locale.setAttribute("aria-label", t("English", "Français"));
-  anchor(inner, t("Télécharger", "Download"), path("downloads"), "dl");
+  entry(menu, business);
+  // The other language: in the bar, in the menu of a phone, where the bar has no room, and at the foot of the page.
+  const locales = [];
+  function language(parent, cls, text) {
+    const a = anchor(parent, text, "", cls);
+    a.lang = t("en", "fr");
+    locales.push(a);
+    return a;
+  }
+  const download = () => [t("Télécharger", "Download"), path("downloads")];
+  anchor(menu, ...download(), "spare-dl");
+  language(menu, "spare-lang", t("English", "Français"));
+  language(inner, "nav-lang", t("EN", "FR")).setAttribute(
+    "aria-label",
+    t("English", "Français"),
+  );
+  anchor(inner, ...download(), "dl");
+  // A phone set to very large text: the bar keeps the name and the menu, and the menu holds the download.
+  function fit() {
+    bar.classList.remove("tight");
+    const over = toggle.getBoundingClientRect().right - inner.getBoundingClientRect().right;
+    bar.classList.toggle("tight", narrow.matches && over > 10.5);
+  }
+  fit();
+  addEventListener("resize", fit);
+  document.fonts?.ready.then(fit);
 
   const foot = add(document.body, "div", "", "sitefoot");
   foot.setAttribute("role", "contentinfo");
   const columns = add(foot, "div", "", "columns");
-  const about = add(columns, "div");
+  const about = add(columns, "div", "", "about");
   add(about, "div", "", "nav-brand").innerHTML = brand;
   add(
     about,
@@ -158,35 +140,25 @@
   add(made, "i").setAttribute("aria-hidden", "true");
   made.append(t("Conçu en France", "Made in France"));
   const issues = "https://github.com/benoitfragit/ppostudio-production/issues";
-  for (const [title, entries] of [
+  // The same families as the menu, in the same order. Each one ends with what the menu leaves out.
+  const more = [
+    [["index", "#versions", "Versions"], ["downloads", "", t("Télécharger", "Download")]],
+    [],
+    [["", issues, t("Aide et questions", "Help and questions")]],
+  ];
+  const families = map.map(([title, entries], i) => [title, [...entries, ...more[i]]]);
+  families.push([
+    business[2],
     [
-      t("Produit", "Product"),
-      [...product, ["index", "#benchmarks", "Benchmarks"], ["downloads", "", t("Télécharger", "Download")]],
+      ["index", "#licence", t("Licence commerciale", "Commercial licence")],
+      ["", "LICENSE.txt", t("Texte de la licence", "Licence text")],
     ],
-    ["Documentation", [["example", "", t("Exemples", "Examples")], ...learning]],
-    [
-      t("Développeurs et entreprises", "Developers and companies"),
-      [
-        ["api", "", t("SDK C++ et Python", "C++ and Python SDK")],
-        ["index", "#autonomous", t("Intégration", "Integration")],
-        ["index", "#licence", t("Licence commerciale", "Commercial licence")],
-      ],
-    ],
-  ]) {
+  ]);
+  for (const [title, entries] of families) {
     const column = add(columns, "div");
     add(column, "strong", title);
-    for (const [p, hash, name] of entries) anchor(column, name, path(p, hash));
+    for (const [p, hash, name] of entries) anchor(column, name, p ? path(p, hash) : hash);
   }
-  anchor(
-    columns.lastChild,
-    t("Texte de la licence", "Licence text"),
-    "LICENSE.txt",
-  );
-  anchor(
-    columns.lastChild,
-    t("Aide et questions", "Help and questions"),
-    issues,
-  );
   const legal = add(foot, "div", "", "legal");
   add(legal, "span", "© 2026 benoitfragit");
   add(
@@ -194,6 +166,7 @@
     "span",
     t("Gratuit pour un usage non commercial", "Free for noncommercial use"),
   );
+  language(legal, "", t("English", "Français"));
 
   function unfold(chosen) {
     for (const group of groups) {
@@ -225,7 +198,8 @@
     open(false);
     const query = new URLSearchParams(location.search);
     query.set("lang", t("en", "fr"));
-    locale.href = (page === "404" ? "404.html" : "") + "?" + query + location.hash;
+    for (const locale of locales)
+      locale.href = (page === "404" ? "404.html" : "") + "?" + query + location.hash;
     const route = location.hash.split("/")[0];
     const current =
       page === "learn"
@@ -260,7 +234,7 @@
   const top = (e) => e.getBoundingClientRect().top + scrollY;
   const seen = (e) => e.getClientRects().length > 0;
   const folds = () => [...main.querySelectorAll("details")];
-  locale.addEventListener("click", () => {
+  const remember = () => {
     update();
     const all = marks();
     const shown = all.filter(seen);
@@ -272,7 +246,7 @@
       sessionStorage.setItem(
         "place",
         JSON.stringify({
-          page: new URL(locale.href).href,
+          page: new URL(locales[0].href).href,
           count: all.length,
           above: all.indexOf(above),
           below: all.indexOf(below),
@@ -281,7 +255,8 @@
         }),
       );
     } catch {} // Without storage, the page opens at its top.
-  });
+  };
+  for (const locale of locales) locale.addEventListener("click", remember);
   (() => {
     let place;
     try {

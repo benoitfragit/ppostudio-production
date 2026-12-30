@@ -11,47 +11,55 @@ const t = (fr, en) =>
   lang === "fr"
     ? fr.replace(/« /g, "«\u00a0").replace(/ ([»:;!?%])/g, "\u00a0$1")
     : en;
+// The tutorials stand under the same goals as on the page of the tutorials.
 const sections = [
   [
     "tutorials",
-    t("Tutoriels", "Tutorials"),
+    t("Faire ses premiers pas", "Take your first steps"),
+    [
+      ["quickstart", t("Démarrage rapide", "Quickstart")],
+      ["first-agent", t("Votre premier agent", "Your first agent")],
+      ["from-scratch", t("Créer un jeu et son IA", "Create a game and its AI")],
+    ],
+  ],
+  [
+    "tutorials",
+    t("Brancher votre programme", "Connect your program"),
     [
       ["connect-your-simulation", t("Brancher votre simulation", "Connect your simulation")],
+      ["write-your-own-game", t("Écrire votre projet", "Write your own project")],
+      ["your-own-loop", t("Utiliser votre propre boucle", "Use your own loop")],
+      ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
+    ],
+  ],
+  [
+    "tutorials",
+    t("Donner une nouvelle capacité à l’IA", "Give the AI a new ability"),
+    [
+      ["storm-lstm", t("Donner une mémoire à l’IA avec un LSTM", "Give the AI a memory with an LSTM")],
+      ["from-scratch-team", t("Créer un jeu en équipe", "Create a team game")],
+      ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
+      ["copy-a-controller", t("Imiter un régulateur, puis le dépasser", "Imitate a controller, then do better")],
+    ],
+  ],
+  [
+    "tutorials",
+    t("Déboguer et améliorer une IA", "Debug and improve an AI"),
+    [
       ["debug-your-ai", t("Déboguer votre IA", "Debug your AI")],
       ["curriculum-in-studio", t("Créer un curriculum dans Studio", "Build a curriculum in Studio")],
       ["self-play", t("Entraîner une IA contre elle-même", "Train an AI against itself")],
       ["export-from-studio", t("Exporter une IA en C depuis Studio", "Export an AI to C from Studio")],
-      ["quickstart", t("Démarrage rapide", "Quickstart")],
-      ["first-agent", t("Votre premier agent", "Your first agent")],
-      ["from-scratch", t("Créer un jeu et son IA", "Create a game and its AI")],
-      [
-        "from-scratch-team",
-        t("Créer un jeu en équipe", "Create a team game"),
-      ],
+    ],
+  ],
+  [
+    "tutorials",
+    t("Réaliser un projet complet", "Make a complete project"),
+    [
       ["catch-a-booster", t("Rattraper un booster", "Catch a booster")],
-      ["storm-lstm", t("Donner une mémoire à l’IA avec un LSTM", "Give the AI a memory with an LSTM")],
-      ["sort-parts", t("Trier des pièces en vidéo", "Sort parts from a video")],
-      [
-        "four-tanks",
-        t("Réguler le niveau de quatre cuves", "Hold the levels of four tanks"),
-      ],
-      [
-        "copy-a-controller",
-        t(
-          "Imiter un régulateur, puis le dépasser",
-          "Imitate a controller, then do better",
-        ),
-      ],
-      ["python-games", t("Flappy Bird en Python", "Flappy Bird, in Python")],
+      ["four-tanks", t("Réguler le niveau de quatre cuves", "Hold the levels of four tanks")],
       ["car-racing", t("Voiture de course en Python", "Racing car, in Python")],
-      [
-        "write-your-own-game",
-        t("Écrire votre projet", "Write your own project"),
-      ],
-      ["your-own-loop", t("Utiliser votre propre boucle", "Use your own loop")],
       ["walking-robot", t("Le robot qui marche", "The robot that walks")],
-      ["ppo-step-by-step", t("PPO pas à pas", "PPO step by step")],
-      ["mappo-step-by-step", t("MAPPO pas à pas", "MAPPO step by step")],
     ],
   ],
   [
@@ -59,6 +67,8 @@ const sections = [
     t("Comprendre les algorithmes", "Understand the algorithms"),
     [
       ["guides/algorithms", t("Quel algorithme choisir ?", "Which algorithm?")],
+      ["tutorials/ppo-step-by-step", t("PPO pas à pas", "PPO step by step")],
+      ["tutorials/mappo-step-by-step", t("MAPPO pas à pas", "MAPPO step by step")],
       ["ppo", t("PPO en détail", "PPO in detail")],
       ["mappo", t("MAPPO en détail", "MAPPO in detail")],
       ["dqn", t("DQN en détail", "DQN in detail")],
@@ -284,8 +294,8 @@ function contents() {
     "four-tanks": "sac",
     "storm-lstm": "gru memoire",
     "ship-your-agent": "agent.h ppokit-run policy_act",
-    "ppo-step-by-step": "algorithme",
-    "mappo-step-by-step": "algorithme equipe",
+    "tutorials/ppo-step-by-step": "algorithme",
+    "tutorials/mappo-step-by-step": "algorithme equipe",
     "walking-robot": "walker marche",
     "car-racing": "gymnasium car",
     "first-agent": "pong",
@@ -310,6 +320,14 @@ function contents() {
     const grid = node(part, "div");
     for (const [question, page, title = ""] of asked)
       chapters.push([link(grid, question, at(page, title)), normalize(question + " " + page)]);
+    // The first six questions are shown. The others wait for a click or for a search.
+    const others = asked.length - 6;
+    if (others > 1) {
+      part.classList.add("short");
+      const all = node(part, "button", t(`Voir les ${others} autres questions`, `Show the ${others} other questions`));
+      all.type = "button";
+      all.onclick = () => part.classList.remove("short");
+    }
   }
   for (const [folder, title, list] of entries) {
     const part = node(shelves, "div");
@@ -318,8 +336,8 @@ function contents() {
     for (const [file, title] of list) {
       const id = place(folder, file);
       const anchor = link(grid, title, at(id));
-      const locale = lang === "fr" && translated.includes(id) ? "FR" : "EN";
-      node(anchor, "span", locale);
+      // In French, only a page that exists in English alone says so.
+      if (lang === "fr" && !translated.includes(id)) node(anchor, "span", "en anglais").lang = "fr";
       chapters.push([anchor, normalize([title, id, aliases[file] || ""].join(" "))]);
     }
   }
@@ -365,6 +383,7 @@ function contents() {
   }
   async function filter() {
     const words = normalize(search.value).trim().split(/\s+/);
+    if (words[0]) shelves.querySelector(".asked")?.classList.remove("short");
     let count = 0;
     for (const [anchor, terms] of chapters) {
       anchor.hidden = !words.every((word) => terms.includes(word));

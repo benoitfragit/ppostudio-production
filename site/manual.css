@@ -40,6 +40,22 @@
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
+.asked.short > div a:nth-child(n + 7),
+.asked:not(.short) > button {
+  display: none;
+}
+.asked > button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 16px/1.4 var(--sans);
+  cursor: pointer;
+}
+.shelf a > span {
+  flex: none;
+}
 .asked a:hover,
 .found a:hover,
 .shelf a:hover {
