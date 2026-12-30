@@ -521,31 +521,6 @@ async function read(page) {
     img.src = resolve(img.getAttribute("src"), page);
     img.loading = "lazy";
   }
-  // The films of the guides weigh five times less as videos, and can be stopped.
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const seen = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries)
-      if (!isIntersecting) target.pause();
-      else if (!calm) target.play().catch(() => {});
-  });
-  const moving = article.querySelectorAll('img[src$=".gif"]');
-  const films =
-    moving.length &&
-    (await (
-      await fetch("manual/images/films.json", { cache: "no-cache" })
-    ).json());
-  for (const img of moving) {
-    const film = document.createElement("video");
-    const name = img.getAttribute("src").slice(0, -4);
-    film.src = name + ".mp4";
-    film.poster = name + ".jpg";
-    film.muted = film.loop = film.playsInline = film.controls = true;
-    film.preload = "none";
-    film.setAttribute("aria-label", img.alt);
-    [film.width, film.height] = films[name.replace("manual/images/", "")];
-    img.replaceWith(film);
-    seen.observe(film);
-  }
   // A short name is never cut in a table; a long line of code is.
   for (const code of article.querySelectorAll(":is(th, td) code"))
     if (/^\S{1,20}$/.test(code.textContent)) code.className = "word";
@@ -580,6 +555,32 @@ async function read(page) {
         { kind },
       ),
     );
+  }
+  // The tables and the code are set before the films are asked for: the page is never wider than the screen while it waits.
+  // The films of the guides weigh five times less as videos, and can be stopped.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries)
+      if (!isIntersecting) target.pause();
+      else if (!calm) target.play().catch(() => {});
+  });
+  const moving = article.querySelectorAll('img[src$=".gif"]');
+  const films =
+    moving.length &&
+    (await (
+      await fetch("manual/images/films.json", { cache: "no-cache" })
+    ).json());
+  for (const img of moving) {
+    const film = document.createElement("video");
+    const name = img.getAttribute("src").slice(0, -4);
+    film.src = name + ".mp4";
+    film.poster = name + ".jpg";
+    film.muted = film.loop = film.playsInline = film.controls = true;
+    film.preload = "none";
+    film.setAttribute("aria-label", img.alt);
+    [film.width, film.height] = films[name.replace("manual/images/", "")];
+    img.replaceWith(film);
+    seen.observe(film);
   }
   if (page === "tutorials/connect-your-simulation") {
     article.prepend(Journey.label(article, "connect"));
