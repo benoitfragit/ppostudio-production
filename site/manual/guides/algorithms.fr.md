@@ -147,7 +147,7 @@ Prenons l’exemple d’une ligne de tri. Pour chaque pièce, DQN estime le nomb
 
 - **Prenez-le** pour un seul agent, un seul choix dans une liste, et des essais lents ou de grandes images.
 - **Évitez-le** pour des quantités, pour plusieurs décisions à la fois ou pour une équipe.
-- **À essayer :** [trier des pièces filmées par une caméra](../tutorials/sort-parts.md) (guide en anglais).
+- **À essayer :** [trier des pièces filmées par une caméra](../tutorials/sort-parts.md).
 - **Pour comprendre chaque étape :** [DQN en détail](../algorithms/dqn.md).
 
 </div>
@@ -298,4 +298,4 @@ Le même choix s’écrit à la ligne `algorithm` de [`training.json`](../refere
 
 ## Pour continuer
 
-Si vous débutez, commencez par [entraîner votre première IA](../../learn.html#lesson/pong). Pour voir chaque calcul, lisez [PPO pas à pas](../tutorials/ppo-step-by-step.md) (en anglais). Si le score ne progresse pas, changer d’algorithme est rarement la première solution. Consultez plutôt [Mon agent n’apprend pas](why-not-learning.md) (en anglais).
+Si vous débutez, commencez par [entraîner votre première IA](../../learn.html#lesson/pong). Pour voir chaque calcul, lisez [PPO pas à pas](../tutorials/ppo-step-by-step.md). Si le score ne progresse pas, changer d’algorithme est rarement la première solution. Consultez plutôt [Mon agent n’apprend pas](why-not-learning.md).

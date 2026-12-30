@@ -138,7 +138,7 @@ Une erreur qui remonte n’est pas forcément mauvaise : quand l’agent découv
 
 ## L’essayer
 
-- [Trier des pièces filmées par une caméra](../tutorials/sort-parts.md) (en anglais) : cinq bacs, des images et DQN.
+- [Trier des pièces filmées par une caméra](../tutorials/sort-parts.md) : cinq bacs, des images et DQN.
 - [Résultats de référence](../reference/benchmarks.md) (en anglais) : DQN sur CartPole et Acrobot, à côté des scores publiés.
 
 **Les articles d’origine :** [Human-level control through deep reinforcement learning](https://doi.org/10.1038/nature14236) (Mnih et al., 2015) et [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461) (van Hasselt et al., 2016).

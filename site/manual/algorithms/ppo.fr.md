@@ -166,7 +166,7 @@ Aucune de ces courbes ne dit si l’agent est bon. Seule l’[évaluation](../re
 ## L’essayer
 
 - [Entraîner votre première IA](../../learn.html#lesson/pong) : Pong, en quelques minutes.
-- [PPO pas à pas](../tutorials/ppo-step-by-step.md) (en anglais) : les mêmes étapes, avec les vraies valeurs d’un projet et l’écran de Studio.
+- [PPO pas à pas](../tutorials/ppo-step-by-step.md) : les mêmes étapes, avec les vraies valeurs d’un projet et l’écran de Studio.
 - [Apprendre à marcher à un robot](../../example.html?game=walker) : des quantités au lieu de choix.
 
 **Les articles d’origine :** [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) (Schulman et al., 2017) et [Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438) (Schulman et al., 2015).

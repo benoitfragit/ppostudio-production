@@ -114,7 +114,7 @@ L'IA apprend mal si une valeur vaut 0,01 et une autre 5 000. Ramenez chaque nomb
 | oui ou non | `1` ou `0` |
 | la position d'un objet | la différence avec la vôtre : `objet - moi` |
 
-Vous pouvez aussi laisser PPOStudio s'en charger avec [`"normalize"`](../guides/training-stability.md#observation-normalization), sans recompiler.
+Vous pouvez aussi laisser PPOStudio s'en charger avec [`"normalize"`](../guides/training-stability.md#normalisation-des-observations), sans recompiler.
 
 **L'IA ne connaît que ces nombres.** Si vous ne pouvez pas gagner en les lisant, elle ne le peut pas non plus.
 
