@@ -133,7 +133,7 @@ PPOStudio efface ensuite la séance et en joue une nouvelle avec l’acteur corr
 
 ## Les réglages importants
 
-Changez un seul réglage à la fois, et comparez sur plusieurs graines (`seed`). La liste complète est dans [Fichiers du projet](../reference/project-files.md#trainingjson) (en anglais).
+Changez un seul réglage à la fois, et comparez sur plusieurs graines (`seed`). La liste complète est dans [Fichiers du projet](../reference/project-files.md#trainingjson).
 
 | Réglage | Défaut | Quand le changer |
 |---|---|---|
@@ -155,7 +155,7 @@ Dans Studio, ouvrez **Training**, puis **Progress**. Les noms sont ceux que vous
 | **Entropy** | la variété des actions | baisse lentement | chute dès le début : ajoutez un peu d’`entropy_coefficient` |
 | **Explained variance** | la part des variations du score que le critique prévoit | monte vers 1 | reste sous 0 : regardez l’échelle des récompenses |
 
-Aucune de ces courbes ne dit si l’agent est bon. Seule l’[évaluation](../reference/project-files.md#evaljson-evaluation-suites), sur des parties qu’il n’a jamais jouées, le dit.
+Aucune de ces courbes ne dit si l’agent est bon. Seule l’[évaluation](../reference/project-files.md#evaljson-suites-dévaluation), sur des parties qu’il n’a jamais jouées, le dit.
 
 ## Les limites de PPO
 

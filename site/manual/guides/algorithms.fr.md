@@ -285,7 +285,7 @@ L’interface de Studio est en anglais. Les mots en gras sont ceux que vous verr
 
 **Un modèle entraîné ne peut pas changer d’algorithme.** Il faut recommencer l’entraînement. Seule exception : une copie faite par imitation, que SAC ou PPO peut améliorer. Gardez une copie de votre projet si vous voulez comparer les deux.
 
-Le même choix s’écrit à la ligne `algorithm` de [`training.json`](../reference/project-files.md#trainingjson) (page en anglais).
+Le même choix s’écrit à la ligne `algorithm` de [`training.json`](../reference/project-files.md#trainingjson).
 
 ## Vocabulaire
 

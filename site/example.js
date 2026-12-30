@@ -7,7 +7,7 @@ const game = (id) => at("example", "&game=" + id);
 const guided = {
   conveyor: {
     name: t("Trier des pièces en vidéo", "Sort parts from a video"),
-    tech: t("C++ · DQN · guide en anglais", "C++ · DQN"),
+    tech: t("C++ · DQN", "C++ · DQN"),
     film: "replays/conveyor",
     lead: t(
       "Une caméra filme un convoyeur. L’IA reconnaît les pièces et les dirige vers le bon bac.",

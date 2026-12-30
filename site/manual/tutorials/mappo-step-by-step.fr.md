@@ -80,7 +80,7 @@ own --------------------------------------------------------------------+
 - `masked_attention` : l'état de l'agent, passé par une couche `dense` (la requête), donne une note à chaque cible présente, et le bloc renvoie la moyenne pondérée des cibles. L'agent apprend quelles cibles comptent *de là où il se trouve*.
 - `masked_pool` : la moyenne ou le maximum des entités présentes.
 
-Un bloc `set_attention` (les entités se regardent entre elles) existe aussi. Il n'est pas utilisé ici. Voir [Blocs du réseau](../reference/blocks.md#sets-entity_encoder-masked_attention-masked_pool-set_attention).
+Un bloc `set_attention` (les entités se regardent entre elles) existe aussi. Il n'est pas utilisé ici. Voir [Blocs du réseau](../reference/blocks.md#ensembles-entity_encoder-masked_attention-masked_pool-set_attention).
 
 ## 4. Un critique centralisé
 

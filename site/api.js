@@ -493,7 +493,7 @@ const topics = [
       ),
       links([
         t(
-          "Tous les réglages des fichiers (en anglais)",
+          "Tous les réglages des fichiers",
           "Every setting in the files",
         ),
         at("manual", "&page=reference/project-files"),
@@ -675,7 +675,7 @@ const topics = [
         ],
         [
           t(
-            "Tutoriel sur la classe Agent (en anglais)",
+            "Tutoriel sur la classe Agent",
             "Tutorial on the Agent class",
           ),
           at("manual", "&page=tutorials/your-own-loop"),
@@ -838,7 +838,7 @@ const topics = [
         ],
         [
           t(
-            "Créer un projet étape par étape (en anglais)",
+            "Créer un projet étape par étape",
             "Create a project step by step",
           ),
           at("manual", "&page=tutorials/write-your-own-game"),
@@ -1002,7 +1002,7 @@ const topics = [
         ],
         [
           t(
-            "Le tutoriel Python complet (en anglais)",
+            "Le tutoriel Python complet",
             "The full Python tutorial",
           ),
           at("manual", "&page=tutorials/python-games"),
@@ -1280,7 +1280,7 @@ const topics = [
         ],
         [t("Lire la licence", "Read the licence"), "LICENSE.txt"],
         [
-          t("Documentation de l’export (en anglais)", "Export documentation"),
+          t("Documentation de l’export", "Export documentation"),
           at("manual", "&page=guides/ship-your-agent"),
         ],
       ),
@@ -1380,13 +1380,13 @@ const topics = [
       links(
         [
           t(
-            "Pourquoi mon agent n’apprend pas (en anglais)",
+            "Pourquoi mon agent n’apprend pas",
             "Why my agent does not learn",
           ),
           at("manual", "&page=guides/why-not-learning"),
         ],
         [
-          t("Tous les en-têtes publics (en anglais)", "Every public header"),
+          t("Tous les en-têtes publics", "Every public header"),
           at("manual", "&page=reference/cpp-api"),
         ],
       ),
@@ -1460,14 +1460,14 @@ const topics = [
       links(
         [
           t(
-            "Documentation du paquet CMake (en anglais)",
+            "Documentation du paquet CMake",
             "CMake package documentation",
           ),
           at("manual", "&page=reference/cmake-package"),
         ],
         [
           t(
-            "Règles de compatibilité (en anglais)",
+            "Règles de compatibilité",
             "Compatibility policy",
           ),
           at("manual", "&page=reference/compatibility"),
@@ -1491,7 +1491,7 @@ const topics = [
       ),
       pictures,
       links([
-        t("Documentation de l’architecture (en anglais)", "Architecture documentation"),
+        t("Documentation de l’architecture", "Architecture documentation"),
         at("manual", "&page=reference/architecture"),
       ]),
     ],
@@ -1656,7 +1656,7 @@ const pages = {
           "The other headers serve the PPOStudio tools. Their list is in the content of the package.",
         ),
       ),
-      links([t("Contenu du paquet", "Content of the package"), "#package"], [t("Fichiers JSON du projet (en anglais)", "JSON files of the project"), at("manual", "&page=reference/project-files")]),
+      links([t("Contenu du paquet", "Content of the package"), "#package"], [t("Fichiers JSON du projet", "JSON files of the project"), at("manual", "&page=reference/project-files")]),
     ],
   },
   tools: {
@@ -1672,7 +1672,7 @@ const pages = {
       },
       head(t("Les commandes de ppokit-run", "The commands of ppokit-run")),
       rows(commands),
-      links([t("Toutes les options (en anglais)", "Every option"), at("manual", "&page=reference/cli")], [t("Guide de Studio (en anglais)", "Guide to Studio"), at("manual", "&page=reference/studio")]),
+      links([t("Toutes les options", "Every option"), at("manual", "&page=reference/cli")], [t("Guide de Studio", "Guide to Studio"), at("manual", "&page=reference/studio")]),
     ],
   },
   examples: {
@@ -1741,7 +1741,7 @@ const pages = {
         ["runtime/curriculum.hpp · promotion_window.hpp", t("Les niveaux de difficulté.", "The difficulty levels.")],
         ["live/ · view/replay.hpp", t("Les images en direct et les rediffusions.", "The live frames and the replays.")],
       ]),
-      links([t("Bibliothèques et fonctions CMake", "CMake libraries and functions"), "#ref/cmake"], [t("Liste complète (en anglais)", "Complete list"), at("manual", "&page=reference/cpp-api")]),
+      links([t("Bibliothèques et fonctions CMake", "CMake libraries and functions"), "#ref/cmake"], [t("Liste complète", "Complete list"), at("manual", "&page=reference/cpp-api")]),
     ],
   },
 };

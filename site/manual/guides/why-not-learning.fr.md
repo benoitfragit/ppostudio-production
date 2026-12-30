@@ -142,7 +142,7 @@ Against base / base, training seed by training seed (a failed seed is worse than
   fast / base: no difference shown (better on 3, worse on 4, equal on 1; median difference -0.1719; p 0.375)
 ```
 
-À l'étape 4, le taux plus élevé semblait nettement moins bon. Sur 8 graines d'entraînement, il gagne trois fois et perd quatre fois : rien n'est prouvé, gardez donc votre réglage. Pour confirmer un « better », relancez le même fichier avec d'autres `seeds`, sous un autre nom. Pour lire les autres réponses : [La différence dépasse-t-elle le hasard ?](../reference/cli.md#is-the-difference-more-than-luck)
+À l'étape 4, le taux plus élevé semblait nettement moins bon. Sur 8 graines d'entraînement, il gagne trois fois et perd quatre fois : rien n'est prouvé, gardez donc votre réglage. Pour confirmer un « better », relancez le même fichier avec d'autres `seeds`, sous un autre nom. Pour lire les autres réponses : [La différence dépasse-t-elle le hasard ?](../reference/cli.md#la-différence-dépasse-t-elle-le-hasard)
 
 ## 6. Laisser l'ordinateur chercher
 

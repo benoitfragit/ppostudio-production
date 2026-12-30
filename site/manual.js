@@ -155,6 +155,16 @@ const translated = [
   "guides/training-stability",
   "guides/troubleshooting",
   "guides/why-not-learning",
+  "reference/architecture",
+  "reference/benchmarks",
+  "reference/blocks",
+  "reference/cli",
+  "reference/cmake-package",
+  "reference/compatibility",
+  "reference/cpp-api",
+  "reference/project-files",
+  "reference/studio",
+  "reference/templates",
 ];
 // What readers ask first, and the title that answers.
 const library = "reference/your-library";

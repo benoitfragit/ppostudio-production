@@ -154,7 +154,7 @@ Sur le modèle de projet Pong (`ppokit-run sweep --project mypong --spec kl.json
 
 Ici, le taux adaptatif n'aide pas : gardez les valeurs par défaut.
 
-Chaque essai (réglages × poids × graine) entraîne une **copie** du projet sans ses sauvegardes (`train --fresh --updates N`), l'évalue séparément (`eval --suite S --model LATEST`) et écrit `result.json`. La copie contient de vrais fichiers là où le projet a des liens symboliques, et ne doit écrire que dans son propre dossier ([Copies d'un projet](../reference/cli.md#copies-of-a-project)). `summary.json` et `summary.txt` classent les configurations d'abord par nombre de graines en échec, le plus petit en tête (une graine en échec est un essai qui ne donne aucun score), puis par la moyenne du critère sur les graines évaluées (avec la médiane, l'écart type, le minimum, le maximum, le score moyen, les seuils franchis, les transitions et les transitions par seconde) : une graine en échec pénalise sa configuration.
+Chaque essai (réglages × poids × graine) entraîne une **copie** du projet sans ses sauvegardes (`train --fresh --updates N`), l'évalue séparément (`eval --suite S --model LATEST`) et écrit `result.json`. La copie contient de vrais fichiers là où le projet a des liens symboliques, et ne doit écrire que dans son propre dossier ([Copies d'un projet](../reference/cli.md#copies-dun-projet)). `summary.json` et `summary.txt` classent les configurations d'abord par nombre de graines en échec, le plus petit en tête (une graine en échec est un essai qui ne donne aucun score), puis par la moyenne du critère sur les graines évaluées (avec la médiane, l'écart type, le minimum, le maximum, le score moyen, les seuils franchis, les transitions et les transitions par seconde) : une graine en échec pénalise sa configuration.
 
 - Le projet source n'est jamais modifié et rien n'est promu en BEST. Il est copié une seule fois, dans `base/` à l'intérieur de la sortie, et chaque essai copie cet instantané.
 - Une sortie qui existe déjà est refusée sans `--resume`, qui ne relance que les essais inachevés. Un second balayage vers une sortie qu'un balayage utilise déjà est refusé.
@@ -163,7 +163,7 @@ Chaque essai (réglages × poids × graine) entraîne une **copie** du projet sa
 - Les graines vont de 0 à 4294967295.
 - `rank_by` accepte toute mesure donnée par la suite, intégrée ou propre à la tâche. Une variante `weights` entraîne ses copies avec `train --reward-weights` (voir [le guide de la ligne de commande](../reference/cli.md)).
 
-Pour savoir si une différence dépasse le hasard des graines, ajoutez une [`reference`](../reference/cli.md#is-the-difference-more-than-luck) au fichier de description, avec au moins 6 graines.
+Pour savoir si une différence dépasse le hasard des graines, ajoutez une [`reference`](../reference/cli.md#la-différence-dépasse-t-elle-le-hasard) au fichier de description, avec au moins 6 graines.
 
 Pour une recherche toute faite autour de vos réglages actuels, voyez `ppokit-run tune` dans [le guide de la ligne de commande](../reference/cli.md).
 

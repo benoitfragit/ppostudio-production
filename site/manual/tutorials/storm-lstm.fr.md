@@ -1014,7 +1014,7 @@ Posez-vous une question : **avec seulement ce que l'agent voit maintenant, pourr
 - un `policy_state` par agent. Deux vaisseaux qui en partageraient un mélangeraient leurs mémoires ;
 - `policy_reset(&state)` au début de chaque partie. Sinon, le pilote vole avec les passages de la partie précédente : vous venez de voir ce que cela donne.
 
-Une équipe peut avoir une mémoire dans son acteur, mais pas dans son critique partagé : voir [Blocs du réseau](../reference/blocks.md#memory-gru-lstm).
+Une équipe peut avoir une mémoire dans son acteur, mais pas dans son critique partagé : voir [Blocs du réseau](../reference/blocks.md#mémoire-gru-lstm).
 
 **À vous de jouer.** Allongez la nuit : mettez `WallsPerFlash` à 4, avec un `gap_4` en plus dans `task.json`. Compilez, et entraînez avec `--fresh`. Combien de pas faut-il maintenant retenir ? Est-ce que 32 suffit encore ?
 

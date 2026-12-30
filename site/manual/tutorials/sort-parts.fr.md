@@ -322,5 +322,5 @@ vraie ligne, entraînez sur des images proches des vraies, testez sur beaucoup d
 
 Commencez petit. Si vous arrivez à reconnaître l'objet dans une image de 40 x 24, le réseau y arrive aussi.
 
-Pour la suite : [Blocs du réseau](../reference/blocks.md#convolution-and-pooling) décrit chaque réglage de `conv2d` et de `pool2d`, et
+Pour la suite : [Blocs du réseau](../reference/blocks.md#convolution-et-agrégation) décrit chaque réglage de `conv2d` et de `pool2d`, et
 [Fichiers du projet](../reference/project-files.md#trainingjson) chaque réglage de DQN.

@@ -370,7 +370,7 @@ const guides = {
     "manual/images/debug/export.jpg",
   ],
   "from-scratch": [
-    t("Partir de zéro  ·  C++ + Studio  ·  guide en anglais", "From scratch  ·  C++ + Studio  ·  complete guide"),
+    t("Partir de zéro  ·  C++ + Studio  ·  guide complet", "From scratch  ·  C++ + Studio  ·  complete guide"),
     t("Créer un jeu et son IA", "Make a game and its AI"),
     t(
       "Vous partez d’un dossier vide. Vous écrivez le jeu en C++, vous construisez le réseau dans Studio, puis vous entraînez l’IA.",
@@ -404,7 +404,7 @@ const guides = {
   ],
   "sort-parts": [
     t(
-      "Convoyeur  ·  C++ · DQN  ·  guide en anglais",
+      "Convoyeur  ·  C++ · DQN  ·  guide complet",
       "Conveyor  ·  C++ · DQN  ·  complete guide",
     ),
     t("Trier des pièces en vidéo", "Sort parts from a video"),
@@ -878,7 +878,7 @@ async function reference(parent, focus) {
         list,
         "p",
         t(
-          "Aucun résultat. Essayez avec un ou deux mots du message, ou consultez la page « Messages d’erreur » du manuel, en anglais.",
+          "Aucun résultat. Essayez avec un ou deux mots du message, ou consultez la page « Messages d’erreur » du manuel.",
           "No results. Try one or two words of the message, or read the “Troubleshooting” page of the manual.",
         ),
       );

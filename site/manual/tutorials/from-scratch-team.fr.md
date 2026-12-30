@@ -959,7 +959,7 @@ ont trouvé tout seuls qui fait quoi. Puis vous avez retiré chaque idée, et vu
 | **trois robots ou plus** | `Agents`, `agents` dans `task.json`, `SomeoneOnButton`, qui regarde deux robots, `RobotCount` et les cercles dans `visualiser.cpp`, et `mate` : une liste de coéquipiers est un *ensemble*. [MAPPO pas à pas](mappo-step-by-step.md) montre une équipe de 2 ou 3 avec des ensembles et de l'attention |
 | voir ce que chaque robot a vu au moment de décider | la Decision X-ray, dans [MAPPO pas à pas](mappo-step-by-step.md#6-ce-quil-faut-surveiller) : la touche Tab passe d'un robot à l'autre |
 | mettre l'équipe dans votre propre programme | [Exporter et distribuer votre agent](../guides/ship-your-agent.md) : chaque robot exécute le même acteur exporté |
-| connaître chaque bloc, ou chaque champ de chaque fichier | [Blocs du réseau](../reference/blocks.md#the-team-critic-mappo), [Fichiers du projet](../reference/project-files.md) |
+| connaître chaque bloc, ou chaque champ de chaque fichier | [Blocs du réseau](../reference/blocks.md#le-critique-déquipe-mappo), [Fichiers du projet](../reference/project-files.md) |
 
 ## Quelque chose ne va pas
 

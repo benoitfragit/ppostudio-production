@@ -57,7 +57,7 @@ L'ordinateur ne présente aucun écran au programme (un terminal distant, un con
 
 **`ppokit/runtime/collector.hpp: No such file or directory`** (ou un autre en-tête `ppokit/`)
 
-Le projet a été écrit pour PPOStudio 1.x, qui installait aussi les en-têtes du moteur d'apprentissage. Dans un projet, cette ligne se remplace par `#include "ppokit/runtime/step_outcome.hpp"` ; [De 1.x à 2.0](../reference/compatibility.md#from-1x-to-20) énumère les autres.
+Le projet a été écrit pour PPOStudio 1.x, qui installait aussi les en-têtes du moteur d'apprentissage. Dans un projet, cette ligne se remplace par `#include "ppokit/runtime/step_outcome.hpp"` ; [De 1.x à 2.0](../reference/compatibility.md#de-la-1x-à-la-20) énumère les autres.
 
 **`Could not find a configuration file for package "PPOStudio" that is compatible with requested version "0.7"`**
 
@@ -113,7 +113,7 @@ Une faute de frappe dans le curriculum. Avant la version 2.1, elle était ignor�
 
 **`PPOKit curriculum: stage 'near' waits for the evaluation suite 'nope', which ./eval does not have. Available: ...`**
 
-Aucune évaluation ne pourrait jamais faire franchir cette étape. Écrivez le nom `"suite"` d'un fichier de `eval/`. Cette suite a aussi besoin de [`during_training`](../reference/project-files.md#evaljson-evaluation-suites) : sans cette clé, l'entraînement ne la joue jamais et l'étape ne se termine jamais.
+Aucune évaluation ne pourrait jamais faire franchir cette étape. Écrivez le nom `"suite"` d'un fichier de `eval/`. Cette suite a aussi besoin de [`during_training`](../reference/project-files.md#evaljson-suites-dévaluation) : sans cette clé, l'entraînement ne la joue jamais et l'étape ne se termine jamais.
 
 **`The curriculum is completed: nothing is left to train`**
 

@@ -117,7 +117,7 @@ Si le réseau donnait 3,5 à l’action jouée et qu’il fallait viser 4,07, so
 | `target_every` | 500 | Augmentez-le si les notes s’emballent. |
 | `loss` | `huber` | `huber` limite l’effet des grandes erreurs. Essayez `squared` si les notes montent sans fin alors que le score reste bas. |
 
-La liste complète est dans [Fichiers du projet](../reference/project-files.md#trainingjson) (en anglais).
+La liste complète est dans [Fichiers du projet](../reference/project-files.md#trainingjson).
 
 ## Lire les courbes
 
@@ -139,7 +139,7 @@ Une erreur qui remonte n’est pas forcément mauvaise : quand l’agent découv
 ## L’essayer
 
 - [Trier des pièces filmées par une caméra](../tutorials/sort-parts.md) : cinq bacs, des images et DQN.
-- [Résultats de référence](../reference/benchmarks.md) (en anglais) : DQN sur CartPole et Acrobot, à côté des scores publiés.
+- [Résultats de référence](../reference/benchmarks.md) : DQN sur CartPole et Acrobot, à côté des scores publiés.
 
 **Les articles d’origine :** [Human-level control through deep reinforcement learning](https://doi.org/10.1038/nature14236) (Mnih et al., 2015) et [Deep Reinforcement Learning with Double Q-learning](https://arxiv.org/abs/1509.06461) (van Hasselt et al., 2016).
 

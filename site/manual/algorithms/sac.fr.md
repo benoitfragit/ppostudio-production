@@ -124,7 +124,7 @@ Studio vérifie ces trois points et propose un bouton **Fix** pour chacun :
 | `target_rate` | 0,005 | Baissez-le si les notes s’emballent, montez-le si l’apprentissage est stable mais lent. |
 | `initial_temperature` | 0,1 | Baissez-la si vos récompenses sont très petites. L’article d’origine commence à 1, mais une température élevée gonfle les notes au départ. |
 
-La liste complète est dans [Fichiers du projet](../reference/project-files.md#trainingjson) (en anglais).
+La liste complète est dans [Fichiers du projet](../reference/project-files.md#trainingjson).
 
 ## Lire les courbes
 

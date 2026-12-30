@@ -14,6 +14,8 @@ if (en) {
   document
     .querySelectorAll("[data-en]")
     .forEach((el) => (el.innerHTML = el.dataset.en));
+  // A link to a title of a guide: the English guide gives that title another name.
+  for (const a of document.querySelectorAll("[data-en-hash]")) a.hash = a.dataset.enHash;
 }
 for (const a of document.querySelectorAll('a[href*=".html"],.brand')) {
   const url = new URL(a.href);
