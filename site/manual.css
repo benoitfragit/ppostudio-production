@@ -87,6 +87,9 @@ main.reading {
   color: var(--accent);
   background: var(--soft);
 }
+.reading aside a.under {
+  padding-left: 24px;
+}
 .reading article h1 {
   margin-top: 0;
 }
@@ -303,6 +306,57 @@ main.reading {
   }
   .reading :is(th, td) {
     padding: 11px 12px 11px 0;
+  }
+  /* A table is a list on a phone: each row is a block, named by its first cell. The other cells stand under it. */
+  .reading .stacked,
+  .stacked :is(tbody, tr, td) {
+    display: block;
+  }
+  .reading .stacked {
+    font-size: 15.5px;
+  }
+  /* The titles of the columns leave the eye, not the screen readers. */
+  .stacked thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .stacked tbody {
+    border-bottom: 1px solid var(--line);
+  }
+  .stacked tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  /* A row without a name goes on with the row above. */
+  .stacked tr:has(> td:first-child:empty) {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .reading .stacked td {
+    padding: 0;
+    border: 0;
+    line-height: 1.55;
+  }
+  .stacked td:first-child {
+    font-weight: 600;
+  }
+  .stacked td + td {
+    margin-top: 4px;
+  }
+  .stacked td:empty {
+    display: none;
+  }
+  /* The title of the column opens the line, so that a row of short values stays short. */
+  .stacked td[data-label]::before {
+    content: attr(data-label);
+    margin-right: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
   }
   /* The five columns fit on a phone. */
   .versus table {

@@ -918,11 +918,37 @@ dialog .close {
     font-size: 14px;
     padding: 10px;
   }
+  /* On a phone the title comes first, then the film with its tabs right under it, then the links. */
   .product {
-    margin-top: 0;
+    display: contents;
+  }
+  .hero .intro {
+    order: -2;
   }
   .product h2 {
-    flex-basis: 100%;
+    order: -1;
+  }
+  .product .more,
+  .hero .films {
+    order: 1;
+  }
+  /* A row made only of links is a plain list there: one link per line, between hairlines. */
+  .lead + .actions:not(:has(.outline, .button)) {
+    display: block;
+    border-bottom: 1px solid var(--line);
+  }
+  .lead + .actions:not(:has(.outline, .button)) .more,
+  .product .more {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  /* The rows of the opening screen are 26px apart: its links touch. */
+  .product .more + .more {
+    margin-top: -26px;
+  }
+  .product .more:last-child {
+    border-bottom: 1px solid var(--line);
   }
   .tabs {
     grid-template-columns: minmax(0, 1fr);
@@ -949,6 +975,10 @@ dialog .close {
   .lead,
   .intro > p {
     font-size: 17px;
+  }
+  /* The five algorithms hold on one line of a phone. */
+  .algorithms {
+    gap: 4px 16px;
   }
   .showroom,
   .gallery {

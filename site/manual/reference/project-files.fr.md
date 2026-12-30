@@ -115,7 +115,7 @@ Les clés de `ppo`, avec leur valeur par défaut et la plage acceptée. Une clé
 | `environments` | 1 | 1 à 256 | environnements qui avancent ensemble ; la séance est partagée entre eux |
 | `minibatch` | 64 | 1 à 65536 | lignes par pas de gradient |
 | `epochs` | 4 | 1 à 100 | passages sur la séance par mise à jour |
-| `sequence_length` | 16 | 1 à 4096 | nombre de pas sur lesquels un réseau à mémoire apprend : plus que ce qui [doit être retenu](../tutorials/storm-lstm.md#7-régler-jusquoù-remonte-lapprentissage) |
+| `sequence_length` | 16 | 1 à 4096 | nombre de pas sur lesquels un réseau à mémoire apprend : il en faut plus que ce qui [doit être retenu](../tutorials/storm-lstm.md#7-régler-jusquoù-remonte-lapprentissage) |
 | `actor_learning_rate` | 3e-4 | 1e-7 à 0.1 | pas d'Adam pour l'acteur |
 | `critic_learning_rate` | 1e-3 | 1e-7 à 0.1 | pas d'Adam pour le critique |
 | `clip` | 0.2 | 0.01 à 1 | plage d'écrêtage de PPO |
@@ -130,12 +130,12 @@ Les clés de `ppo`, avec leur valeur par défaut et la plage acceptée. Une clé
 | `value_normalization` | `none` | `none`, `running` | |
 | `value_clip` | 0 (désactivé) | 0 à 100 | |
 | `max_gradient_norm` | 0 (désactivé) | 0 à 100 | borne de la norme globale du gradient |
-| `initial_log_std` | -0.5 | -5 à 2 | logarithme de l'écart-type initial d'une tête gaussienne |
-| `minimum_log_std`, `maximum_log_std` | -5, 2 | -10 à 2, -10 à 5 | bornes du logarithme de l'écart-type |
+| `initial_log_std` | -0.5 | -5 à 2 | logarithme de l'écart type initial d'une tête gaussienne |
+| `minimum_log_std`, `maximum_log_std` | -5, 2 | -10 à 2, -10 à 5 | bornes du logarithme de l'écart type |
 | `seed` | 1 | 0 à 4294967295 | graine de l'entraînement |
 
 `algorithm` choisit la façon dont l'agent apprend : `ppo` (par défaut pour un seul agent), `mappo` (par défaut pour une équipe), `dqn` depuis la version 2.2, `sac` depuis la version 2.4, ou [`imitation`](#imitation-et-amélioration) depuis la version 2.5. Quand vous quittez un algorithme, Studio conserve ses réglages dans un fichier voisin de celui-ci, par exemple `training.sac.json`, et les reprend quand vous y revenez.
-[Quel algorithme choisir ?](../guides/algorithms.md) vous aide à choisir. DQN entraîne **un seul agent** qui fait **un seul choix dans une liste** (une action `categorical`), avec un réseau sans `gru` ni `lstm` et sans normalisation courante des observations. [Trier des pièces en vidéo](../tutorials/sort-parts.md#5-dqn-apprendre-du-passé) le montre à l'œuvre. Ses réglages sont dans une section `dqn`, et ceux de `ppo` sont alors ignorés :
+[Quel algorithme choisir ?](../guides/algorithms.md) vous aide à choisir. DQN entraîne **un seul agent** qui fait **un seul choix dans une liste** (une action `categorical`), avec un réseau sans `gru` ni `lstm` et sans normalisation `running` des observations. [Trier des pièces en vidéo](../tutorials/sort-parts.md#5-dqn-apprendre-du-passé) le montre à l'œuvre. Ses réglages sont dans une section `dqn`, et ceux de `ppo` sont alors ignorés :
 
 | Clé | Valeur par défaut | Plage | Signification |
 |---|---|---|---|
@@ -154,7 +154,7 @@ Les clés de `ppo`, avec leur valeur par défaut et la plage acceptée. Une clé
 | `exploration_updates` | 20 | 1 à 1e7 | mises à jour pour passer de l'une à l'autre |
 | `seed` | 1 | 0 à 4294967295 | graine de l'entraînement |
 
-SAC entraîne **un seul agent** qui règle **des quantités** (actions `gaussian` uniquement), avec un réseau sans `gru` ni `lstm` et sans normalisation courante des observations. [Réguler le niveau de quatre cuves](../tutorials/four-tanks.md) le montre à l'œuvre. Il demande trois choses à un projet, et Studio les met en place avec ses boutons **Fix** :
+SAC entraîne **un seul agent** qui règle **des quantités** (actions `gaussian` uniquement), avec un réseau sans `gru` ni `lstm` et sans normalisation `running` des observations. [Réguler le niveau de quatre cuves](../tutorials/four-tanks.md) le montre à l'œuvre. Il demande trois choses à un projet, et Studio les met en place avec ses boutons **Fix** :
 
 - `"map": "tanh"` pour chaque action de `task.json`. La commande vaut alors `low + (high - low) × (tanh(value) + 1) / 2` : elle atteint les bornes en douceur ;
 - un critique de `network.json` qui lit l'action : `{ "type": "input", "from": "action" }`, ou `"action.<group>"` ;
@@ -195,7 +195,7 @@ Depuis la version 2.5. `"algorithm": "imitation"` apprend à **un seul agent**, 
 | `validation_every` | 5 | 0 à 1000 | un épisode sur ce nombre est mis de côté, pour vérifier la copie ; 0 n'en met aucun de côté |
 | `seed` | 1 | 0 à 4294967295 | graine de l'entraînement |
 
-Trois mesures suivent la copie : `agreement` (1 : toujours ce que le professeur a fait), `imitation_loss`, et `validation_loss` sur les épisodes mis de côté. Quand la dernière monte alors que l'autre baisse, la copie apprend par cœur : enregistrez davantage de démonstrations. L'accord n'est pas le score : seuls les tests de `eval/` font jouer la copie.
+Trois mesures suivent la copie : `agreement` (1 : toujours ce que le professeur a fait), `imitation_loss`, et `validation_loss` sur les épisodes mis de côté. Quand la dernière monte alors que l'autre baisse, la copie apprend par cœur : enregistrez davantage de démonstrations. L'accord n'est pas le score : seules les suites de `eval/` font jouer la copie.
 
 Les démonstrations sont tous les fichiers `.csv` du dossier `demonstrations/`, avec une ligne par décision :
 
@@ -204,17 +204,17 @@ Les démonstrations sont tous les fichiers `.csv` du dossier `demonstrations/`, 
 | `episode` | un numéro qui change quand un épisode commence |
 | `observation.<group>.<field>` | ce que voit l'agent, à l'échelle de l'environnement. `observation.<group>[<i>]` pour un groupe sans noms de champs |
 | `action.<group>.<name>` | ce que fait le professeur, dans l'unité de l'environnement ; pour un choix, son numéro à partir de 0 |
-| `reward`, `end` | seulement pour améliorer la copie avec SAC : la récompense totale de la décision, et 1 si elle a terminé la partie, 0 sinon (0 aussi quand une limite de temps l'a interrompue) |
+| `reward`, `end` | seulement pour améliorer la copie avec SAC : la récompense totale de la décision, et 1 si elle a terminé l'épisode, 0 sinon (0 aussi quand une limite de temps l'a interrompu) |
 
 Le séparateur est une virgule, un point-virgule ou une tabulation. L'ordre des colonnes est libre, et les autres colonnes sont ignorées. Une cellule vide, une valeur qui n'est pas un nombre ou une commande hors de ses bornes est refusée, et sa ligne est indiquée.
 
-La section `improve` fait partir un entraînement d'une copie. **Improve the copy** dans Studio et [`ppokit-run improve`](cli.md#improve) l'écrivent pour vous, pour SAC ou PPO :
+Avec la section `improve`, l'entraînement démarre à partir d'une copie. **Improve the copy** dans Studio et [`ppokit-run improve`](cli.md#improve) l'écrivent pour vous, pour SAC ou PPO :
 
 | Clé | Valeur par défaut | Signification |
 |---|---|---|
 | `policy` | aucune | le fichier de politique dont l'entraînement part. Mêmes `task.json` et `network.json` que ce projet |
 | `demonstrations` | `false` | SAC seulement : les démonstrations sont les premiers pas de la mémoire de rejeu. Conservez leur dossier |
-| `deviation` | 0.2 | jusqu'où l'agent essaie autour des décisions de la copie, en proportion de la moitié de la plage d'une commande |
+| `deviation` | 0.2 | jusqu'où l'agent explore autour des décisions de la copie, en proportion de la moitié de la plage d'une commande |
 | `critic_updates` | 5 | mises à jour pendant lesquelles le critique apprend d'abord seul : il ne sait encore rien, et abîmerait la copie |
 
 ### Optimiseur et sondes
@@ -258,7 +258,7 @@ Une clé mal orthographiée est signalée avec une suggestion, par exemple
 
 Une clé mal orthographiée, une valeur hors de sa plage ou une suite absente de `eval/` est refusée avant le début de l'entraînement, et le message nomme l'étape. Pour vos propres notes, utilisez `comment`, `note`, `description`, `author`, ou toute clé qui commence par `_`.
 
-L'environnement applique le `payload` d'une étape ; PPOKit ne le lit jamais. Une étape est validée quand une fenêtre d'épisodes d'entraînement atteint le seuil (`"source": "episode"`), par une suite d'évaluation, ou par un budget de mises à jour. `"auto_advance": false` retient l'entraînement sur une étape (une dernière étape qui doit continuer à s'entraîner). Entraînez avec `--until-curriculum` pour vous arrêter quand la dernière étape est validée : avec `--until-passed` seul, Pong s'est arrêté à la mise à jour 180, encore dans sa première étape, et a échoué à sa confirmation.
+L'environnement applique le `payload` d'une étape ; PPOKit ne le lit jamais. Une étape est validée par une fenêtre d'épisodes d'entraînement qui atteint le seuil (`"source": "episode"`), par une suite d'évaluation ou par un budget de mises à jour. `"auto_advance": false` retient l'entraînement sur une étape (une dernière étape sur laquelle l'entraînement doit continuer). Entraînez avec `--until-curriculum` pour vous arrêter quand la dernière étape est validée : avec `--until-passed` seul, Pong s'est arrêté à la mise à jour 180, encore dans sa première étape, et a échoué à sa confirmation.
 
 Les rappels gardent les étapes précédentes dans l'entraînement. `"block_updates"` (à la racine du fichier, 20 par défaut) découpe l'entraînement en blocs ; les `"rehearsal_weights"` d'une étape attribuent à chaque étape un nombre de blocs, elle-même comprise, répartis par un tour de rôle pondéré et lissé. Un poids est un nombre entier de 0 à 4294967295 ; il porte le nom de l'étape elle-même (au moins 1) ou d'une étape précédente (0 ou plus, 0 quand il est absent). Un poids négatif, fractionnaire ou non numérique, un nom inconnu ou une étape ultérieure est refusé à la lecture du curriculum, et le message nomme l'étape et la valeur :
 
@@ -267,7 +267,7 @@ Les rappels gardent les étapes précédentes dans l'entraînement. `"block_upda
   "promotion": { "source": "evaluation", "suite": "hard_validation", "metric": "success.rate", "threshold": 0.9 } }
 ```
 
-`"rehearsal_clock"` (à la racine du fichier) indique à partir d'où les blocs sont comptés. `"stage"`, la valeur par défaut, relance le cycle à chaque changement d'étape : une étape validée pendant ses premiers blocs n'atteint jamais les rappels placés tard dans son cycle, et des étapes validées rapidement l'une après l'autre peuvent s'entraîner longtemps sans aucun rappel. `"run"` compte les blocs depuis le début de l'entraînement : le cycle se poursuit donc d'une étape à l'autre, et chaque rappel garde sa part, quelle que soit la vitesse à laquelle les étapes sont validées ; les mises à jour entraînées avec le curriculum désactivé ne sont pas comptées. Changer d'horloge change le plan, et un entraînement ne reprend que sous le plan avec lequel il a commencé : pour en changer, repartez d'une sauvegarde passée par `transfer` (`train --resume --curriculum-stage NAME`).
+`"rehearsal_clock"` (à la racine du fichier) indique à partir d'où les blocs sont comptés. `"stage"`, la valeur par défaut, relance le cycle à chaque changement d'étape : une étape validée pendant ses premiers blocs n'atteint jamais les rappels placés tard dans son cycle, et des étapes validées rapidement l'une après l'autre peuvent s'entraîner longtemps sans aucun rappel. `"run"` compte les blocs depuis le début de l'entraînement : le cycle se poursuit donc d'une étape à l'autre, et chaque rappel garde sa part, quelle que soit la vitesse à laquelle les étapes sont validées ; les mises à jour entraînées avec le curriculum désactivé ne sont pas comptées. Changer d'horloge change le plan, et un entraînement ne reprend qu'avec le plan qu'il avait au départ : pour en changer, repartez d'une sauvegarde passée par `transfer` (`train --resume --curriculum-stage NAME`).
 
 Il en va de même pour toute modification du fichier (un seuil, une fenêtre, un `payload`) : la progression enregistrée avec une sauvegarde appartient au curriculum tel qu'il était, et un `train` repris la refuse (`saved state belongs to another curriculum plan`). `train --restart-curriculum` garde l'agent entraîné et reprend le curriculum modifié à l'étape que l'entraînement avait atteinte (d'après son nom ; à l'étape qui la suit quand c'était la dernière et qu'elle était validée ; à la première étape quand ce nom a disparu), ou à `--curriculum-stage NAME`. Studio le fait au **Train** suivant, après une modification du curriculum. La progression conservée pendant que le curriculum est désactivé suit la même règle quand il est réactivé.
 
@@ -285,7 +285,7 @@ Les adversaires d'un jeu à deux camps, lus par `train --competition competition
 |---|---|---|
 | `every` | mises à jour entre deux copies de l'agent ajoutées aux adversaires | 10 |
 | `keep` | copies conservées, de 1 à 64 | 8 |
-| `scripted` | part des parties jouées contre le script, de 0 à 1 | 0.2 |
+| `scripted` | proportion des parties jouées contre le script, de 0 à 1 | 0.2 |
 | `script` | nom du script, parmi ceux que le jeu connaît | `default` |
 
 Une modification de ce fichier demande un nouvel entraînement (`--fresh`).

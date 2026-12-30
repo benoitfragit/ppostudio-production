@@ -284,12 +284,27 @@ summary {
   font-size: 17px;
   font-weight: 600;
 }
-summary small {
-  float: right;
-  color: var(--muted);
-}
 details p {
   margin: 16px 0;
+}
+/* The reference: one heading per category, over a plain list. */
+.category {
+  margin-top: 44px;
+}
+.category h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(21px, 2vw, 24px);
+}
+.category details {
+  padding: 8px 0;
+}
+.category details[open] {
+  padding-bottom: 18px;
+}
+.nothing {
+  margin-top: 28px;
 }
 @media (max-width: 850px) {
   .cards {
@@ -320,10 +335,6 @@ details p {
   }
   progress {
     flex-shrink: 0;
-  }
-  summary small {
-    float: none;
-    margin-top: 6px;
   }
 }
 @media (max-width: 550px) {

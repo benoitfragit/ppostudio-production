@@ -307,7 +307,7 @@ double const push = std::clamp(static_cast<double>(action[0]), -1.0, 1.0);
 **Après un changement de ce que l'agent voit ou décide**, l'ancien agent ne convient plus. Dans **Launch settings...**,
 réglez **Start** sur **From scratch**, puis cliquez sur **Train**.
 
-**À chaque compilation :** arrêtez d'abord l'entraînement et fermez le lecteur, puis rouvrez le projet dans Studio.
+**À chaque compilation :** arrêtez d'abord l'entraînement et fermez le Viewer, puis rouvrez le projet dans Studio.
 Seuls les poids des récompenses se changent sans compiler, dans **Environment → Task**.
 
 **Votre jeu ou votre simulateur existe déjà en C++ ?** Gardez-le. La classe se contente alors de l'appeler : `Reset` le redémarre, `Step` lui donne

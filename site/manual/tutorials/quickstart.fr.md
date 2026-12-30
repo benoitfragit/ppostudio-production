@@ -31,15 +31,15 @@ Vérifiez que tout fonctionne : `ppokit-run --help` doit afficher la liste de se
 
 | Étape | Commande | Vous allez |
 |---|---|---|
-| [1](#1-créer-votre-propre-projet-pong-et-compiler-sa-tâche) | `ppokit-new` | créer un projet et compiler son jeu |
+| [1](#1-créer-votre-projet-pong-et-compiler-son-jeu) | `ppokit-new` | créer un projet et compiler son jeu |
 | [2](#2-entraîner) | `ppokit-run train` | entraîner l'agent |
-| [3](#3-le-vérifier-sur-des-graines-quil-na-jamais-rencontrées) | `ppokit-run eval` | le vérifier sur des parties qu'il n'a jamais rencontrées |
+| [3](#3-vérifier-lagent-sur-des-parties-quil-na-jamais-jouées) | `ppokit-run eval` | le vérifier sur des parties qu'il n'a jamais jouées |
 | [4](#4-regarder-comment-il-a-appris) | `ppokit-run timeline` | remonter le temps et le regarder apprendre |
 | [5](#5-lire-le-rapport) | `ppokit-run report` | lire le rapport de l'entraînement |
 
-## 1. Créer votre propre projet Pong et compiler sa tâche
+## 1. Créer votre projet Pong et compiler son jeu
 
-Un projet est un dossier. Sa tâche est une petite bibliothèque C++, compilée une seule fois, dans ce dossier. Vous avez déjà créé un `mypong` dans Studio ? Utilisez ici un autre nom, par exemple `mypong2`, à chaque ligne. Si la première ligne répond que le dossier `agents` existe, continuez : ce n'est pas un problème.
+Un projet est un dossier. Son jeu est une petite bibliothèque C++, compilée une seule fois, dans ce dossier. Vous avez déjà créé un `mypong` dans Studio ? Utilisez ici un autre nom, par exemple `mypong2`, à chaque ligne. Si la première ligne répond que le dossier `agents` existe, continuez : ce n'est pas un problème.
 
 ```sh
 mkdir "$HOME/agents"
@@ -86,7 +86,7 @@ Cela a pris 2 secondes sur la machine qui a servi à écrire cette page. Vos num
 
 `--until-passed` arrête l'entraînement dès que la suite de validation est réussie. `new BEST` : le projet garde son meilleur agent dans `checkpoints/best/`. `--history-every 10` garde une copie de la politique (la façon de jouer de l'agent) toutes les 10 mises à jour, pour l'étape 4. Les lignes après `Next:` sont prêtes à être copiées : la première est l'étape 3.
 
-## 3. Le vérifier sur des graines qu'il n'a jamais rencontrées
+## 3. Vérifier l'agent sur des parties qu'il n'a jamais jouées
 
 ```sh
 ppokit-run eval --project . --suite mypong_confirmation
@@ -158,7 +158,7 @@ La commande affiche `./checkpoints/report.html` : une page autonome avec le verd
 ## Et ensuite ?
 
 - [PPO pas à pas sur Pong](ppo-step-by-step.md) explique ce que vous venez de lancer.
-- [Partir de zéro](from-scratch.md) écrit un projet entier, ligne par ligne.
+- [Partir de zéro](from-scratch.md) vous fait écrire un projet entier, ligne par ligne.
 - [Ligne de commande](../reference/cli.md) liste toutes les commandes.
 
 ---

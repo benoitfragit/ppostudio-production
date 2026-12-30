@@ -143,10 +143,11 @@ const json = async (path) => {
   }
   return files[path];
 };
-const chips = {
-  cli: "CLI",
-  files: t("Fichiers", "Files"),
-  cpp: "C++ / CMake",
+// The categories of the reference, in the order of the page.
+const categories = {
+  cli: t("Commandes", "Commands"),
+  files: t("Fichiers du projet", "Project files"),
+  cpp: t("C++ et CMake", "C++ and CMake"),
   troubleshooting: t("Dépannage", "Troubleshooting"),
 };
 function heading(parent, title, sub) {
@@ -818,12 +819,16 @@ async function reference(parent, focus) {
   );
   const search = node(parent, "input");
   search.type = "search";
-  search.placeholder =
-    t("Rechercher…", "Search…") + "   ppokit-run, task.json, CMake";
-  search.setAttribute("aria-label", search.placeholder);
-  const filters = node(parent, "div", "", "actions");
+  // Short enough to fit on a phone with enlarged text.
+  search.placeholder = t(
+    "Exemple : task.json, CMake",
+    "Example: task.json, CMake",
+  );
+  search.setAttribute(
+    "aria-label",
+    t("Rechercher dans la référence", "Search the reference"),
+  );
   const list = node(parent, "div");
-  let filter = "all";
   // Accents, capitals and the kind of apostrophe do not matter.
   const plain = (text) =>
     text
@@ -838,39 +843,41 @@ async function reference(parent, focus) {
       .map((word) => word.replace(/^[.\-/]+|[.\-/]+$/g, ""))
       .filter(Boolean);
     list.replaceChildren();
-    filters
-      .querySelectorAll("button")
-      .forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.value === filter)),
-      );
-    for (const entry of entries) {
-      if (filter !== "all" && entry.group !== filter) continue;
-      const text = plain(
-        [
-          local(entry.title),
-          local(entry.body),
-          entry.code,
-          entry.keywords,
-        ].join(" "),
-      );
-      if (!wanted.every((word) => text.includes(word))) continue;
-      const panel = node(list, "details");
-      const summary = node(panel, "summary", local(entry.title));
-      node(summary, "small", chips[entry.group]);
-      node(panel, "p", local(entry.body));
-      if (entry.code) snippet(panel, entry.code, chips[entry.group]);
-      if (entry.more) {
-        const more = node(panel, "div", "", "actions");
-        for (const [label, href] of entry.more) {
-          const url = new URL(href, location.href);
-          if (url.origin === location.origin)
-            url.searchParams.set("lang", lang);
-          link(more, local(label), url.href);
+    // One heading per category; a category with nothing found is left out.
+    for (const [group, title] of Object.entries(categories)) {
+      const found = entries.filter((entry) => {
+        if (entry.group !== group) return false;
+        const text = plain(
+          [
+            local(entry.title),
+            local(entry.body),
+            entry.code,
+            entry.keywords,
+          ].join(" "),
+        );
+        return wanted.every((word) => text.includes(word));
+      });
+      if (!found.length) continue;
+      const section = node(list, "section", "", "category");
+      node(section, "h2", title);
+      for (const entry of found) {
+        const panel = node(section, "details");
+        node(panel, "summary", local(entry.title));
+        node(panel, "p", local(entry.body));
+        if (entry.code) snippet(panel, entry.code, title);
+        if (entry.more) {
+          const more = node(panel, "div", "", "actions");
+          for (const [label, href] of entry.more) {
+            const url = new URL(href, location.href);
+            if (url.origin === location.origin)
+              url.searchParams.set("lang", lang);
+            link(more, local(label), url.href);
+          }
         }
-      }
-      if (entry.id === focus) {
-        panel.open = true;
-        panel.id = "selected";
+        if (entry.id === focus) {
+          panel.open = true;
+          panel.id = "selected";
+        }
       }
     }
     if (!list.children.length)
@@ -881,21 +888,9 @@ async function reference(parent, focus) {
           "Aucun résultat. Essayez avec un ou deux mots du message, ou consultez la page « Messages d’erreur » du manuel.",
           "No results. Try one or two words of the message, or read the “Troubleshooting” page of the manual.",
         ),
+        "nothing",
       );
   }
-  for (const [key, title] of Object.entries({
-    all: t("Tout", "All"),
-    ...chips,
-  }))
-    button(
-      filters,
-      title,
-      () => {
-        filter = key;
-        draw();
-      },
-      "outline",
-    ).value = key;
   search.oninput = draw;
   draw();
 }

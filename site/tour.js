@@ -83,6 +83,7 @@ const pages = {
     ),
     parts: [
       {
+        group: "describe",
         name: t("Préparer", "Prepare"),
         title: t("Décrire le problème", "Describe the problem"),
         scenes: [
@@ -141,6 +142,7 @@ const pages = {
         ],
       },
       {
+        group: "monitor",
         name: t("Entraîner", "Train"),
         title: t("Suivre l’entraînement", "Monitor training"),
         scenes: [
@@ -171,6 +173,7 @@ const pages = {
         ],
       },
       {
+        group: "analyse",
         name: t("Comprendre", "Understand"),
         title: t("Analyser les résultats", "Analyse results"),
         scenes: [
@@ -219,6 +222,7 @@ const pages = {
         ],
       },
       {
+        group: "debug",
         name: t("Déboguer", "Debug"),
         title: t("Trouver ce qui bloque l’IA", "Find what holds the AI back"),
         scenes: [
@@ -650,6 +654,9 @@ if (page.step) {
   for (const [question, label, href] of page.aside)
     link(node(main, "p", question + " ", "either"), [label, href]);
 }
+// A page whose steps do not fit on a phone names its groups: there, they replace the bar as a short numbered list.
+const groups =
+  page.parts.some((part) => part.group) && node(main, "ol", "", "journey groups");
 const hop = node(main, "nav", "", "hop");
 hop.hidden = Boolean(page.step);
 hop.setAttribute("aria-label", t("Sur cette page", "On this page"));
@@ -659,6 +666,10 @@ for (const part of page.parts) {
   if (part.id) {
     section.id = part.id;
     link(hop, [part.name || part.title, "#" + part.id]);
+  }
+  if (part.group) {
+    section.id = part.group;
+    node(link(node(groups, "li"), ["", "#" + part.group]), "strong", part.title);
   }
   if (page.step) Journey.label(section, page.step);
   node(section, "h2", part.title);

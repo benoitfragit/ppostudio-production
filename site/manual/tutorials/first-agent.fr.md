@@ -62,7 +62,7 @@ Le premier dossier est celui du projet, le second celui où PPOStudio est instal
 
 ## 3. Entraîner
 
-Cliquez sur **Train**. Si le bouton est grisé, le jeu n'est pas encore compilé : faites l'étape 2. Le projet Pong s'entraîne pendant 800 mises à jour et garde une copie de l'agent toutes les 10 mises à jour, pour l'étape 4. Une seconde fenêtre, le lecteur, montre l'agent qui joue pendant qu'il apprend.
+Cliquez sur **Train**. Si le bouton est grisé, le jeu n'est pas encore compilé : faites l'étape 2. Le projet Pong s'entraîne pendant 800 mises à jour et garde une copie de l'agent toutes les 10 mises à jour, pour l'étape 4. Une seconde fenêtre, le Viewer, montre l'agent qui joue pendant qu'il apprend.
 
 Studio ouvre **Training → Progress**. La courbe est la récompense par partie : 5 signifie cinq balles renvoyées, une partie parfaite.
 
@@ -79,15 +79,15 @@ evaluation 'mypong_validation' at update 800: 32 episodes, passed  [success.rate
 
 ## 4. Regarder comment il a appris
 
-Ouvrez **Training → Time machine** et cliquez sur **Build timeline**. Les mêmes parties sont rejouées par l'agent tel qu'il était à chaque moment de son entraînement. Déplacez le curseur, puis cliquez sur **Play** : le lecteur s'ouvre.
+Ouvrez **Training → Time machine** et cliquez sur **Build timeline**. Les mêmes parties sont rejouées par l'agent tel qu'il était à chaque moment de son entraînement. Déplacez le curseur, puis cliquez sur **Play** : le Viewer s'ouvre.
 
-![Time machine : un point par sauvegarde, et la phrase It clicked at update 240](../images/first-agent/time-machine.png)
+![Time machine : un point par instantané, et la phrase It clicked at update 240](../images/first-agent/time-machine.png)
 
-Dans le lecteur, appuyez sur **Page suivante** pour passer à la sauvegarde suivante et sur **X** pour voir dans la tête de l'agent :
+Dans le Viewer, appuyez sur **Page suivante** pour passer à l'instantané suivant et sur **X** pour voir dans la tête de l'agent :
 
 ![Le panneau X-ray à côté du jeu : la probabilité de chaque coup, ce que voit l'agent, ses récompenses](../images/first-agent/xray.png)
 
-`move = 0`, `1` et `2` signifient gauche, immobile et droite. Les barres montrent à quel point l'agent est sûr de chacun. L'image montre la dernière sauvegarde. Les plus anciennes ont moins de courbes, car seule la partie qui décide des coups est gardée.
+`move = 0`, `1` et `2` signifient gauche, immobile et droite. Les barres montrent à quel point l'agent est sûr de chacun. L'image montre le dernier instantané. Les plus anciens ont moins de courbes, car seule la partie qui décide des coups est gardée.
 
 ## 5. Changer le jeu
 

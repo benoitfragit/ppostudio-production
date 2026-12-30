@@ -686,7 +686,7 @@ Cette classe est un nouveau bloc pour `network.json`, comme **MLP** ou **Concat*
 - `Describe` la présente : son nom `starbot_watch`, sa version 1, et une entrée, `scene`, avec les 6 valeurs de `world`.
 - `Observer` veut dire qu'elle ne fait que regarder : elle ne change rien à l'entraînement.
 - Elle a deux réglages. `port` est la porte qu'elle utilise sur votre ordinateur : 47000 si vous ne dites rien d'autre, de 1024 à 65535. `rate` est le nombre d'images par seconde : 30, de 1 à 240.
-- PPOStudio appelle `Forward` à chaque pas, et `sender_` envoie les valeurs au *lecteur*, une fenêtre séparée.
+- PPOStudio appelle `Forward` à chaque pas, et `sender_` envoie les valeurs au *Viewer*, une fenêtre séparée.
 
 ### Morceau 2 : préparer le dessin
 
@@ -792,11 +792,11 @@ cmake --build build --config Release
 
 Dans Studio, cliquez sur **Play**. Une fenêtre s'ouvre, et votre agent joue, partie après partie :
 
-![Le lecteur : le robot va droit vers l'étoile, partie après partie, dans une pièce sans mur](../images/from-scratch/play-open.gif)
+![Le Viewer : le robot va droit vers l'étoile, partie après partie, dans une pièce sans mur](../images/from-scratch/play-open.gif)
 
-Cliquez sur **Stop** quand vous en avez assez vu. Désormais, le lecteur s'ouvre aussi pendant un entraînement : vous voyez l'agent apprendre.
+Cliquez sur **Stop** quand vous en avez assez vu. Désormais, le Viewer s'ouvre aussi pendant un entraînement : vous voyez l'agent apprendre.
 
-Sans Studio, ouvrez le lecteur dans un terminal, et faites jouer l'agent dans un autre :
+Sans Studio, ouvrez le Viewer dans un terminal, et faites jouer l'agent dans un autre :
 
 ```sh
 ppokit-viewer --view starbot_visualiser
@@ -985,7 +985,7 @@ La page **Evaluation** affiche alors ce résultat avec *stage medium*, jusqu'à 
 
 Cliquez maintenant sur **Play** :
 
-![Le lecteur : le robot s'aligne sur la porte étroite, la franchit, puis va jusqu'à l'étoile](../images/from-scratch/play-narrow.gif)
+![Le Viewer : le robot s'aligne sur la porte étroite, la franchit, puis va jusqu'à l'étoile](../images/from-scratch/play-narrow.gif)
 
 Personne ne lui a dit de s'aligner d'abord sur la porte. **Même jeu, même cerveau, mêmes réglages : seul l'ordre des leçons a changé.**
 
@@ -1068,7 +1068,7 @@ Vous avez commencé avec un dossier vide. Vous avez écrit un jeu, dessiné un a
 | le compilateur donne des erreurs et des numéros de ligne | regardez seulement la première erreur, et comparez cette ligne et celle du dessus avec cette page. Sont-elles identiques ? Alors il manque un `}` plus haut : comparez chaque morceau |
 | `invalid JSON`, `parse error at line 4`, ou CMake qui ne peut pas lire `task.json` | il manque une virgule, ou il y en a une de trop. Regardez la fin de la ligne **avant** celle qu'il nomme |
 | `compiled task contract differs from task.json`, ou `rebuild the libraries` | vous avez changé `task.json` : compilez de nouveau |
-| sous Windows, la compilation ne peut pas écrire une `.dll` en cours d'utilisation | cliquez sur **Stop**, fermez le lecteur et Studio, puis compilez de nouveau |
+| sous Windows, la compilation ne peut pas écrire une `.dll` en cours d'utilisation | cliquez sur **Stop**, fermez le Viewer et Studio, puis compilez de nouveau |
 | `network.json changed on disk` | votre dessin et votre fichier diffèrent. Cliquer de nouveau sur **Save** garde le dessin, **Open the file and lose this drawing** garde le fichier |
 | *Former agent, evaluate again* | le résultat est celui d'un entraînement précédent : cliquez sur **Evaluate** |
 | `door_width must be two numbers` | corrigez l'étape qu'il nomme dans `curriculum.json` |
@@ -1082,7 +1082,7 @@ Vous avez commencé avec un dossier vide. Vous avez écrit un jeu, dessiné un a
 | le curriculum s'arrête à sa troisième étape | il lui faut plus de mises à jour : `1500` dans `project.json`, ou `--updates 1500` |
 | il a appris avec les réglages de l'étape 7, et n'apprend plus rien après l'étape 12 | relisez les nombres dans **Training → Settings** : un zéro de trop le rend dix fois plus lent |
 | `task.json changed its shapes or names` | l'agent précédent ne correspond plus à ce jeu : **Launch settings...**, **From scratch** |
-| **Play** n'affiche rien, ou dit qu'il attend une image | les lignes de `network.json` de l'étape 10 manquent, ou un autre lecteur est déjà ouvert |
+| **Play** n'affiche rien, ou dit qu'il attend une image | les lignes de `network.json` de l'étape 10 manquent, ou un autre Viewer est déjà ouvert |
 | **Progress** affiche *Worth a look: skipped actor steps* | normal de temps en temps, surtout avec un grand `actor_learning_rate` : `target_kl` fait son travail (étape 7). Ne baissez le taux d'apprentissage que si la courbe ne monte pas |
 | un autre message | [Messages d'erreur](../guides/troubleshooting.md) |
 

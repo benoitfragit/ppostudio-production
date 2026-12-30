@@ -30,7 +30,7 @@ Trois fichiers sont écrits. Votre programme n'a besoin que du premier :
 | Option | Signification |
 |---|---|
 | `--output FILE.h` | l'en-tête à écrire (obligatoire) |
-| `--model BEST\|LATEST` | la politique à exporter ; par défaut, la BEST si le projet en a une, sinon la dernière |
+| `--model BEST\|LATEST` | la politique à exporter ; par défaut, le BEST si le projet en a un, sinon la dernière |
 | `--policy FILE` | un autre fichier de politique, par exemple un instantané de `checkpoints/history/` |
 | `--name PREFIX` | le préfixe des noms générés (par défaut `policy`) : `--name pong` donne `pong_act`, `PONG_IMPLEMENTATION` ; gardez-le court, car certains compilateurs embarqués ne lisent que 31 lettres d'un nom |
 
