@@ -100,7 +100,6 @@ function gallery(data, speed) {
   sections.setAttribute("aria-label", t("Sur cette page", "On this page"));
   link(sections, t("Durées d’entraînement", "Training times"), "#timings");
   link(sections, t("Essayer une IA exportée", "Try an exported AI"), "#export");
-  link(sections, t("Entraîner dans votre programme", "Train inside your program"), "#hosted");
   const choice = node(root, "div", "", "games");
   const card = node(root, "div", "", "model");
   card.setAttribute("aria-live", "polite");
@@ -417,107 +416,24 @@ int main(void)
   });
 }
 
-async function training() {
-  const hosted = section(
+// The SDK and the editor have their own pages: this one ends on the way to them.
+function training() {
+  const part = section(
     "hosted",
+    t("Entraîner vos propres IA", "Train your own AIs"),
     t(
-      "Entraîner l’IA dans votre propre programme",
-      "Train the AI inside your own program",
-    ),
-    t(
-      "Votre programme conserve sa boucle principale. Il appelle Act pour obtenir l’action de l’IA, puis Learn pour lui transmettre le résultat.",
-      "Your program keeps its main loop. It calls Act to get the action of the AI, then Learn to give it the result.",
+      "Ces IA ont été entraînées de deux façons. Chacune a sa page.",
+      "These AIs were trained in two ways. Each has its own page.",
     ),
   );
-  let pair = node(hosted, "div", "", "pair turned stage");
-  let words = node(pair, "div");
-  let list = node(words, "ul", "", "ideas");
-  for (const text of [
-    t(
-      "Vous ajoutez une bibliothèque C++ à votre programme, sans lancer d’autre logiciel.",
-      "You add a C++ library to your program, without starting any other software.",
-    ),
-    t(
-      "Studio peut s’y connecter pour afficher les courbes, mettre l’entraînement en pause et régler les récompenses.",
-      "Studio can connect to it to show the curves, pause training and adjust the rewards.",
-    ),
-    t(
-      "Après l’entraînement, l’IA continue de fonctionner dans la même boucle.",
-      "After training, the AI keeps running in the same loop.",
-    ),
-  ])
-    node(list, "li", text);
-  let actions = node(words, "div", "", "actions");
+  const ways = node(part, "nav", "", "model-links");
+  ways.setAttribute("aria-label", t("Pour continuer", "To go on"));
   link(
-    actions,
-    t("Essayer avec l’exemple Catch", "Try it with the Catch example"),
-    at("example", "&game=catch"),
-    "outline",
-  );
-  link(
-    actions,
-    t("Voir la documentation du SDK", "See the SDK documentation"),
+    ways,
+    t("Entraîner une IA dans votre programme, avec le SDK", "Train an AI inside your program, with the SDK"),
     at("api", "#agent"),
-    "outline",
   );
-  const files = await kitFiles("catch", "examples/");
-  codeBlock(
-    pair,
-    excerpt(
-      files["main.cpp"],
-      "agent.Act(game.Look()",
-      "StepEnd::Running, game.Look()",
-    ),
-    "main.cpp",
-    lang === "fr",
-  );
-
-  const editor = section(
-    "editor",
-    t("Construire un réseau dans Studio", "Build a network in Studio"),
-    t(
-      "Ajoutez des blocs, reliez-les, puis lancez l’entraînement. L’éditeur vous signale ce qui manque.",
-      "Add blocks, connect them, then start training. The editor tells you what is missing.",
-    ),
-  );
-  pair = node(editor, "div", "", "pair stage");
-  words = node(pair, "div");
-  list = node(words, "ul", "", "ideas");
-  for (const text of [
-    t(
-      "Les réseaux de ces exemples ont été construits dans l’éditeur, sans écrire de code.",
-      "The networks of these examples were built in the editor, without writing code.",
-    ),
-    t(
-      "Vous voyez l’IA jouer pendant qu’elle apprend, dans la même fenêtre.",
-      "You see the AI play while it learns, in the same window.",
-    ),
-    t(
-      "Vous pouvez revenir à n’importe quelle sauvegarde de l’entraînement.",
-      "You can go back to any version saved during training.",
-    ),
-  ])
-    node(list, "li", text);
-  actions = node(words, "div", "", "actions");
-  link(
-    actions,
-    t("Construire un réseau", "Build a network"),
-    at("example", "&game=starteam#build"),
-    "outline",
-  );
-  link(
-    actions,
-    t("Voir l’éditeur en vidéo", "See the editor on video"),
-    at("studio"),
-    "outline",
-  );
-  show(
-    film(
-      node(pair, "div", "", "film"),
-      t("Construction d’un réseau dans Studio", "Building a network in Studio"),
-    ),
-    "replays/net-starteam",
-  );
+  link(ways, t("Construire un réseau dans l’éditeur", "Build a network in the editor"), at("studio"));
 }
 
 (async () => {
@@ -530,7 +446,7 @@ async function training() {
   gallery(data, speed.examples);
   timings(speed);
   await independent();
-  await training();
+  training();
   // The sections did not exist when the browser looked for the one of the address.
   if (!Object.hasOwn(games, location.hash.slice(1)))
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
