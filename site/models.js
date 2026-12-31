@@ -301,16 +301,16 @@ function timings(speed) {
       part,
       "p",
       t(
-        `Nous simulons deux PC sur la même machine, avec ${cores} cœurs chacun. Le deuxième prend une partie du travail. Entre deux vrais PC, le réseau est plus lent : le gain peut être plus faible.`,
-        `We simulate two PCs on the same machine, with ${cores} cores each. The second one takes a part of the work. Between two real PCs, the network is slower: the gain can be smaller.`,
+        `Nous simulons deux PC sur la même machine, avec ${cores} cœurs chacun. Le deuxième prend une partie du travail : d’abord l’entraînement de la voiture de course pendant 10 mises à jour, puis la recherche de bons réglages pour le booster. Entre deux vrais PC, le réseau est plus lent : le gain peut être plus faible.`,
+        `We simulate two PCs on the same machine, with ${cores} cores each. The second one takes a part of the work: first the training of the racing car for 10 updates, then the search of good settings for the booster. Between two real PCs, the network is slower: the gain can be smaller.`,
       ),
     );
     table(
       part,
       [t("Travail", "Work"), t("Un PC", "One PC"), t("Deux PC", "Two PCs"), t("Gain", "Gain")],
       [
-        [t("Entraîner la voiture de course, 10 mises à jour", "Train the racing car, 10 updates"), train],
-        [t("Chercher de bons réglages pour le booster", "Find good settings for the booster"), tune],
+        [t("Entraînement", "Training"), train],
+        [t("Réglages", "Settings"), tune],
       ].map(([work, { alone, shared }]) => [
         work,
         duration(alone),
