@@ -4,12 +4,12 @@
   216
  ],
  "booster/network-actor": [
-  1050,
-  590
+  960,
+  538
  ],
  "booster/network-critic": [
-  1050,
-  590
+  960,
+  538
  ],
  "car-racing/before-after": [
   1230,
@@ -17,99 +17,99 @@
  ],
  "computers/add": [
   960,
-  539
+  540
  ],
  "computers/train": [
   960,
-  539
+  540
  ],
  "computers/tune": [
   960,
-  539
+  540
  ],
  "computers/unplug": [
   960,
-  539
+  540
  ],
  "debug/again": [
   960,
-  539
+  540
  ],
  "debug/check": [
   960,
-  539
+  540
  ],
  "debug/curriculum": [
   960,
-  539
+  540
  ],
  "debug/export": [
   960,
-  539
+  540
  ],
  "debug/fixed": [
   960,
-  539
+  540
  ],
  "debug/forget": [
   960,
-  539
+  540
  ],
  "debug/onnx": [
   960,
-  539
+  540
  ],
  "debug/passed": [
   960,
-  539
+  540
  ],
  "debug/rehearsals": [
   960,
-  539
+  540
  ],
  "debug/remembered": [
   960,
-  539
+  540
  ],
  "debug/self-play": [
   960,
-  539
+  540
  ],
  "debug/stage-one": [
   960,
-  539
+  540
  ],
  "debug/team": [
   960,
-  539
+  540
  ],
  "debug/train": [
   960,
-  539
+  540
  ],
  "debug/watch": [
   960,
-  539
+  540
  ],
  "edit/add-observation": [
   960,
-  539
+  540
  ],
  "edit/add-reward": [
   960,
-  539
+  540
  ],
  "edit/edit-action": [
   960,
-  539
+  540
  ],
  "edit/train": [
   960,
-  539
+  540
  ],
  "edit/weight": [
   960,
-  539
+  540
  ],
  "first-agent/before-after": [
   900,
@@ -129,15 +129,15 @@
  ],
  "from-scratch/curriculum": [
   960,
-  638
+  540
  ],
  "from-scratch/network-actor": [
-  900,
-  592
+  960,
+  538
  ],
  "from-scratch/network-critic": [
-  900,
-  592
+  960,
+  538
  ],
  "from-scratch/play-narrow": [
   400,
@@ -149,15 +149,15 @@
  ],
  "from-scratch/settings": [
   960,
-  389
+  540
  ],
  "from-scratch/starbot-before-after": [
   832,
   444
  ],
  "from-scratch/train": [
-  860,
-  573
+  960,
+  540
  ],
  "from-scratch-team/team-before-after": [
   884,
@@ -172,12 +172,12 @@
   430
  ],
  "from-scratch-team/team-network-actor": [
-  900,
-  519
+  960,
+  538
  ],
  "from-scratch-team/team-network-critic": [
-  900,
-  506
+  960,
+  538
  ],
  "from-scratch-team/team-play": [
   420,
@@ -188,8 +188,8 @@
   464
  ],
  "from-scratch-team/team-training": [
-  860,
-  526
+  960,
+  540
  ],
  "gallery/flappy": [
   460,
@@ -220,8 +220,8 @@
   404
  ],
  "python-games/flappy-studio": [
-  900,
-  563
+  960,
+  540
  ],
  "python-games/flappy-two-birds": [
   588,
@@ -244,12 +244,12 @@
   332
  ],
  "storm/network-actor": [
-  800,
-  450
+  960,
+  538
  ],
  "storm/network-critic": [
-  800,
-  450
+  960,
+  538
  ],
  "storm/transplant": [
   520,
@@ -259,9 +259,13 @@
   680,
   212
  ],
+ "studio/new-project": [
+  960,
+  540
+ ],
  "studio/select-by-name": [
-  900,
-  650
+  960,
+  540
  ],
  "walking-robot/robot-limps": [
   520,
