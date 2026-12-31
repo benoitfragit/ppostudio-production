@@ -61,7 +61,7 @@ for the catalog contract. The version history at `index.html#versions` is in sit
 ## Content
 
 Screenshots and gallery animations are from the PPOStudio documentation at a6a4d05.
-Guides and lessons cover PPOStudio 2.9. The guides are in English; one that also has a French file, such as algorithms.fr.md, is listed in `translated` in site/manual.js. They only rely on the published downloads: the build repository is private.
+Guides and lessons cover PPOStudio 2.10. Each guide exists in English and in French (name.md and name.fr.md, same code blocks) and is listed in `translated` in site/manual.js. They only rely on the published downloads: the build repository is private.
 See site/LICENSE.txt for the original licence and copyright notice.
 
 The six replays use local, silent VP9 versions of the original gallery animations.
@@ -79,7 +79,8 @@ They show what a user of the SDK needs, never the inside of the engine.
 ## Trained models
 
 The times come from site/speed.json. `python tools/speed.py --sdk sdk --out speed.json` measures them: the training of each
-example, the decision of its exported C file, and a simulation made slower on purpose. The workflow speed.yml does it for each
+example, the decision of its exported C file, a simulation made slower on purpose, and the same work alone then shared between
+two computers simulated on one machine, half of the cores each. The films of site/manual/images/computers show two computers simulated in the same way. The workflow speed.yml does it for each
 new version and publishes the file. Never write a time measured elsewhere in it: the page describes the machine and links the run.
 
 site/models.html shows eleven examples trained from nothing with SDK 2.0.1 (storm: 2.0.2) on a 4-core Intel Xeon (Linux, no graphics card).

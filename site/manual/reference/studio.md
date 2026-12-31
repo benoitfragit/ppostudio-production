@@ -88,7 +88,8 @@ says, continue, or from scratch: the former run is archived, and the next Train 
 one), **Length** (more updates, or up to an
 update; by default the length written in `project.json`, else 100 more updates) and **History**
 (**Keep learning history**, `--history-every`, needed by the Time machine; already ticked when
-the project asks for it, as Pong does). Behind **Show N advanced settings**: probes, threads, the
+the project asks for it, as Pong does). **Computers** lists the PCs that help this one, and **Add computer...** adds one
+([Share the work between several PCs](../tutorials/several-computers.md)). Behind **Show N advanced settings**: probes, threads, the
 policy evaluated and played (BEST, LATEST, a custom file) and how long Studio waits for a stopped
 training. A team adds [**MAPPO diagnostics**](../guides/team-diagnostics.md), and a game that supports it adds
 [**Self-play and opponents**](../tutorials/self-play.md).
@@ -145,14 +146,15 @@ a team it adds what MAPPO changes.
 reward never received. It works on a copy and never blocks a training. It also reports an action without effect. **Not enough play to tell** means that
 too few episodes ended in the two seconds of the check. See [Debug your AI](../tutorials/debug-your-ai.md).
 
-**Task** shows `task.json`: what the agent sees, what it controls, what it is rewarded for (a table:
-**Reward**, **Name**, **Weight**, [**Seen from the start**](#what-each-reward-is-worth)) and the metrics it is judged on. Type a new weight: it is saved in
+**Task** shows `task.json` in three tabs: **Observations** (what the agent sees, and the metrics it is judged on), **Actions** (what it controls) and **Rewards** (what it is rewarded for, in a table:
+**Reward**, **Name**, **Weight**, [**Seen from the start**](#what-each-reward-is-worth)). Type a new weight: it is saved in
 `task.json`, and the next **Train** takes it, even when it continues a training. No rebuild is needed.
 The line under the table says what the next Train takes, or which other weight the training keeps (one changed
 live in **Progress**, for example).
 **Try a change...** and **Find good settings** train copies, with the weights of the library.
-For the rest, the environment library sets the task: click **Open task.json**, change it, then rebuild. **Change a kind** changes the type of an action here;
-it needs a rebuild and a new training too. **Show details** gives the files and, when the project
+Since version 2.10, **+ Add observation**, **+ Add action**, **+ Add reward**, **Edit** and **Delete** change the task with the mouse. Before it saves, Studio says
+what this changes, and which saved models will no longer fit. Only `task.json` is changed: adapt the code of the game too, rebuild it if it is in C++, then check **Network**.
+**Open task.json** opens the file. **Show details** gives the files and, when the project
 has a curriculum, the scenario parameters a stage can set.
 
 #### What each reward is worth
@@ -184,7 +186,7 @@ environment allows it.
 scenario parameters, **+ Add curriculum** at the bottom of **Task** creates one. The tab holds
 the switch **Use a curriculum** (`"curriculumEnabled"` in `project.json`), then where the training
 stands ("Stage 1 of 2: pair", with the share of its last episodes that succeed, or "Completed: all 2
-stages passed") and the stages of `curriculum.json` as a row of buttons. Switching it off keeps both.
+stages passed") and the list of the stages of `curriculum.json`. Switching it off keeps both.
 
 A stage shows its rule as one sentence, "Moves on when 80 % of 50 episodes succeed." (for the last
 stage, "The curriculum is completed when ..."), and what it sets in the environment. The numbers of
@@ -195,7 +197,7 @@ the environment draws between them; the tooltip of the name says what the task a
 writes the file, Save reads it with the reader of `ppokit-run` and compares the values you changed
 with what `task.json` lets a stage set (`"scenario"`): a file a training would refuse is not
 written, and the page says why ("Not saved: Stage 'pair' sets Team size from 2 to 5: the task
-allows 2 to 3."). **Add stage**, **Duplicate**, **Earlier**, **Later**, **Rename** and **Delete** change the list of the
+allows 2 to 3."). **Add stage**, **Duplicate** and **More actions** (**Rename**, **Earlier**, **Later**, **Delete**) change the list of the
 stages, **Promotion and evaluation** the rule, **Rehearsals** the return of earlier stages:
 [Build a curriculum in Studio](../tutorials/curriculum-in-studio.md). **Open the file**, at the bottom of the page, opens
 `curriculum.json` itself, which the page reads again once it is written. A file that
@@ -382,9 +384,7 @@ do not change. See [Spot a forgotten skill](../tutorials/debug-your-ai.md).
 
 One tab per suite of `eval/`, and **+ Add suite**. A suite is a test: games the agent never trained
 on, and what it must reach. **Evaluate now** plays the suite shown; **Evaluate** in the top bar plays
-them all and opens this page.
-
-The rules are a table:
+them all and opens this page. **Results** shows the results, **Suite settings** the rules:
 
 | Rule | What you choose |
 |---|---|
@@ -394,7 +394,7 @@ The rules are a table:
 | **Keep as BEST** | the criteria that decide whether a passing agent replaces the BEST. A new project has two, on the suite that runs during training; a suite without any says **Never**, until you add one with **Change** |
 | **Name** | the name of the suite and of its file, with **Duplicate** and **Remove** |
 
-The results are below: the BEST, the last evaluation on demand (until a later campaign replaces it; it says
+**Results** shows the BEST, the last evaluation on demand (until a later campaign replaces it; it says
 *Former agent, evaluate again* once the project has another agent), then the campaigns of the training, newest first,
 with "passed" or the first condition that failed. A suite that `ppokit-run` would refuse is never saved.
 
@@ -402,7 +402,7 @@ Under a result, Studio lists the episodes that missed a yes or no condition, or 
 **Watch** opens one of them in the Viewer; when there is no replay of this agent, **Record replay** makes it first. A game in Python shows
 the list without **Watch**. See [Watch the failed flights](../tutorials/debug-your-ai.md).
 
-**Export C99** writes the trained actor as a C file: [Export an AI to C from Studio](../tutorials/export-from-studio.md).
+**Export** writes the trained actor as a C99 file ([Export an AI to C from Studio](../tutorials/export-from-studio.md)) or an ONNX file. **Import ONNX** checks an ONNX model, then saves it as a separate policy ([ONNX](onnx.md)).
 
 In BEST results, **termination rate** is the built-in `success_rate`, the fraction of
 episodes that ended by termination instead of truncation. A missed ball ends a

@@ -33,6 +33,11 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.9 to 2.10
+
+Nothing to change or rebuild: models, projects, journals and replays keep their formats. Version 2.10 can [share the work between several PCs](../tutorials/several-computers.md).
+All these PCs must have the same version. A project that writes [`"random": "per_environment"`](project-files.md#share-a-training) does not open in 2.9.
+
 ## From 2.8 to 2.9
 
 Nothing to change or build again: models, projects, journals and replays keep their formats. Version 2.9 adds the

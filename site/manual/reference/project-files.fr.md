@@ -180,6 +180,20 @@ Ses réglages sont dans une section `sac` :
 | `entropy_per_action` | -1 | -10 à 2 | la part de hasard que la température apprise conserve à chaque action ; une valeur plus basse donne des actions plus précises |
 | `seed` | 1 | 0 à 4294967295 | graine de l'entraînement |
 
+### Partager un entraînement
+
+Depuis la version 2.10. `"random": "per_environment"`, à la racine de `training.json`, donne à chaque environnement son propre tirage au hasard. Le résultat ne dépend alors plus du PC qui joue chaque partie, et l'entraînement peut être [partagé entre plusieurs PC](../tutorials/several-computers.md). Dans Studio, **Make it shareable** l'écrit pour vous.
+
+```json
+{
+  "schema": "ppokit.train/1",
+  "random": "per_environment",
+  "ppo": { "environments": 8 }
+}
+```
+
+Cette clé vaut pour PPO et MAPPO. Elle change les tirages : l'IA obtenue n'est pas identique à celle d'avant, mais elle est la même avec un ou plusieurs PC. Une sauvegarde faite avec la clé ne se reprend qu'avec elle.
+
 ### Imitation et amélioration
 
 Depuis la version 2.5. `"algorithm": "imitation"` apprend à **un seul agent**, sans `gru` ni `lstm`, à copier les décisions enregistrées dans `demonstrations/`.

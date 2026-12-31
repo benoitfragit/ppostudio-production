@@ -27,6 +27,7 @@ ppokit-run <command> --project DIR [options]
 | [`tune`](#tune) | searches for better settings around `training.json` |
 | [`export`](#export) | writes the trained actor as one C99 header |
 | [`bench`](#bench) | measures collection, update and inference speed |
+| [`computers`](#computers) | adds other PCs, which take a part of the work |
 
 Exit codes: 0 success; 1 error (the message starts with `ppokit-run:`); 2 wrong command
 line (the usage follows); 3 an evaluation gate failed (`eval`), or `--until-passed` was not
@@ -57,6 +58,7 @@ Every output below comes from the `mypong` project of the [quickstart](../tutori
 | `--policy FILE` | eval, play, export | a policy file, relative to the project folder |
 | `--curriculum-stage NAME` | train, eval, play | play or start at a stage of `curriculum.json` |
 | `--threads auto\|N` | train, bench | threads for environments and updates; changes speed, never results |
+| `--computers` | train, eval, sweep, tune, bench | shares the work with the PCs added by [`computers`](#computers); changes speed, never results |
 | `--control PORT/SESSION` | train, eval, play, timeline | used by the Studio to supervise the run; not for you |
 
 `eval` and `play` without a selection use what `project.json` declares, else: `eval` the
@@ -70,7 +72,7 @@ ppokit-run train --project DIR [--updates N | --until-update N] [--save-every N]
                  [--until-passed SUITE] [--evaluate-every N] [--max-seconds S] [--threads auto|N] [--probe-every N]
                  [--reward-weights FILE] [--no-curriculum | --curriculum FILE] [--history-every N [--history-keep K]]
                  [--until-curriculum | --curriculum-stage NAME --one-curriculum-stage] [--restart-curriculum]
-                 [--competition FILE] [--team-diagnostics-every N [--team-roles A,B] [--team-identities X,Y]]
+                 [--computers] [--competition FILE] [--team-diagnostics-every N [--team-roles A,B] [--team-identities X,Y]]
 ```
 
 | Option | Meaning |
@@ -182,6 +184,7 @@ Also accepted, for projects that predate the current curriculum files:
 ```
 ppokit-run eval --project DIR [--suite NAME] [--best | --model ROLE | --policy FILE] [--environment-state FILE]
                 [--curriculum-stage NAME] [--replay [--xray] | --report-file NEW_FILE] [--teacher] [--opponent FILE]
+                [--computers]
 ```
 
 Plays the deterministic policy on the suite's seeds (every suite of `eval/` without
@@ -744,7 +747,7 @@ Default output: `report.html` beside the journal. It prints the path:
 ## sweep
 
 ```
-ppokit-run sweep --project DIR --spec FILE [--parallel N] [--resume]
+ppokit-run sweep --project DIR --spec FILE [--parallel N] [--resume] [--computers]
 ```
 
 Trains a **copy** of the project for every combination of settings × weights × seeds,
@@ -921,6 +924,7 @@ compare that column with a sweep ranked by a score.
 
 ```
 ppokit-run tune --project DIR [--budget-updates N] [--parallel P] [--seeds S] [--suite NAME] [--rank-by METRIC]
+                [--computers]
 ppokit-run tune --project DIR --apply
 ```
 
@@ -1108,7 +1112,7 @@ How to use it, and what it cannot export: [Ship your agent](../guides/ship-your-
 ## bench
 
 ```
-ppokit-run bench --project DIR [--updates N] [--threads auto|N] [--json FILE]
+ppokit-run bench --project DIR [--updates N] [--threads auto|N] [--json FILE] [--computers]
 ```
 
 Trains N updates (default 10) on a temporary copy of the project and reports medians.
@@ -1132,6 +1136,53 @@ Measures written to /home/me/mypong/bench.json.
 
 What the figures mean and how to act on them: [Performance](../guides/performance.md).
 
+## computers
+
+Since version 2.10. Other PCs of the network can take a part of the work. Start with the tutorial [Share the work between several PCs](../tutorials/several-computers.md).
+
+```
+ppokit-run computers <command>
+```
+
+| Command | What it does |
+|---|---|
+| `list` | shows the PCs added, and those that announce themselves on the network |
+| `add CODE [--name NAME]` | adds the PC that shows this code |
+| `remove NAME`, `rename NAME NEW_NAME` | removes a PC, or changes its name |
+| `enable NAME`, `disable NAME` | uses it or not |
+| `threads NAME N`, `threads NAME all` | the most threads used on this PC |
+| `test NAME` | measures the connection |
+| `estimate --project DIR [--json]` | plays a little on each PC, then says what they would bring to the training |
+| `check [--project DIR] [--report FILE] [--seconds N]` | compares one PC with several on copies of the project (Pong without `--project`), then writes `two-computers-report.txt` |
+| `watch [--json]` | shows the list again at each change, until Ctrl+C |
+
+What `--computers` does depends on the command:
+
+| Command | What is shared |
+|---|---|
+| `train` | the environments; learning stays on this PC. PPO and MAPPO only, with [`"random": "per_environment"`](project-files.md#share-a-training) in `training.json` |
+| `eval`, and the evaluations of a training | the episodes, except for a game in Python |
+| `sweep`, `tune` | whole trials |
+| `bench` | nothing: it measures this PC alone, then with one more PC each time |
+
+Without this option, nothing is sent. With it and no other PC there, the command says so and works alone. A PC that is turned off, or that says nothing for 60 seconds, is left out: the training goes on from the last completed update.
+
+### ppokit-worker
+
+`ppokit-worker` runs on the other PC and shows its code.
+
+| Option | What it does |
+|---|---|
+| `--name NAME`, `--threads N` | the name of this PC and the threads it lends (0: all), kept for the next times |
+| `--connect ADDRESS` | calls the main PC at this address, when the two do not find each other |
+| `--new-code` | draws another code; this PC must then be added again |
+| `--allow-project ask` | asks before it runs a project (the default) |
+| `--allow-project always` | runs all that a PC with the code sends, without asking. For a PC without a screen, on a network you trust |
+| `--no-window` | on Windows, the terminal instead of the window |
+| `--config DIR` | another folder for the code, the permissions and the projects received |
+
+The code is a secret: do not publish it. The main PC uses ports 47810 to 47813, in TCP and UDP.
+
 ## Other programs
 
 `ppokit-run`, `ppokit-new` and `ppokit-viewer` print their version with `--version`.
@@ -1142,6 +1193,7 @@ What the figures mean and how to act on them: [Performance](../guides/performanc
 | `ppokit-studio` | `ppokit-studio` (start screen), `ppokit-studio <project folder>`, `ppokit-studio --check <task.json> <network.json>` (validate a network, no window); see [Studio](studio.md) |
 | `ppokit-viewer` | see [eval](#eval) above |
 | `ppokit-artifact` | `ppokit-artifact inspect <checkpoint>` (what it was trained for), `ppokit-artifact check <checkpoint> <task.json> <network.json>` (loads the whole file: a copy cut short is refused) |
+| `ppokit-worker` | lends this PC to another one; see [computers](#computers) |
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
