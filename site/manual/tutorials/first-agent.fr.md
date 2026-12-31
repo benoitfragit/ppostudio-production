@@ -36,17 +36,17 @@ Cinq mots suffisent pour lire cette page :
 
 ## D'abord, regardez
 
-Lancez `ppokit-studio` et cliquez sur **Watch an AI learn Pong**. Il n'y a rien à remplir ni à compiler. L'agent part de zéro et joue à droite pendant que sa courbe monte à gauche. Il apprend en quelques secondes ; ensuite, c'est son BEST qui joue.
+Lancez `ppokit-studio` et cliquez sur **Watch an AI learn**. Il n'y a rien à remplir ni à compiler. L'agent part de zéro et joue à droite pendant que sa courbe monte à gauche. Il apprend en quelques secondes ; ensuite, c'est son BEST qui joue.
 
-![La démo de Pong : à gauche la courbe monte jusqu'à 5, à droite le meilleur agent joue](../images/first-agent/demo.png)
+![La démo de Pong : l'objectif est atteint, à gauche la courbe monte jusqu'à 5, à droite le meilleur agent joue](../images/first-agent/demo.png)
 
 Cliquez de nouveau sur le bouton pour le voir apprendre encore une fois. La démo est un projet ordinaire, `PPOStudio/pong_demo` dans votre dossier personnel (`pong_demo_2` si vous avez déjà un `pong_demo` à vous) : ouvrez ses pages, changez ses réglages, utilisez sa **Time machine**. Les étapes suivantes créent un Pong à vous, dont vous pouvez changer les règles.
 
 ## 1. Créer le projet
 
-Lancez `ppokit-studio` et cliquez sur **New project**. Choisissez **Pong** et tapez le nom `mypong`. Dans **Folder**, remplacez le dernier mot, PPOStudio, par `agents` : sous Windows, PPOStudio est le dossier du programme lui-même. Cliquez ensuite sur **Create**.
+Lancez `ppokit-studio` et cliquez sur **From a template**. Choisissez **Pong** et tapez le nom `mypong`. Dans **Folder**, remplacez le dernier mot, PPOStudio, par `agents` : sous Windows, PPOStudio est le dossier du programme lui-même. Cliquez ensuite sur **Create**.
 
-![Le formulaire New project : la carte Pong est sélectionnée, le nom est mypong](../images/first-agent/create.png)
+![From a template : la carte Pong est sélectionnée, le nom est mypong](../images/first-agent/create.png)
 
 ## 2. Compiler le jeu une fois
 
@@ -66,9 +66,9 @@ Cliquez sur **Train**. Si le bouton est grisé, le jeu n'est pas encore compilé
 
 Studio ouvre **Training → Progress**. La courbe est la récompense par partie : 5 signifie cinq balles renvoyées, une partie parfaite.
 
-![L'onglet Progress : la courbe part d'en dessous de 0 et monte jusqu'à 5, et le verdict indique Going well](../images/first-agent/run.png)
+![L'onglet Progress : la courbe part d'en dessous de 0 et monte jusqu'à 5, et la première ligne indique Goal reached](../images/first-agent/run.png)
 
-La courbe saute beaucoup, et c'est normal : l'agent essaie des coups au hasard pour en découvrir de meilleurs. Pour connaître son vrai niveau, cliquez sur **Evaluate**. Il joue des parties qui n'ont jamais servi à l'entraînement, sans les coups au hasard. La page **Evaluation** s'ouvre et indique *passed*. La **Console** affiche une ligne par série de parties :
+La courbe saute beaucoup, et c'est normal : l'agent essaie des coups au hasard pour en découvrir de meilleurs. Pour connaître son vrai niveau, cliquez sur **Evaluate**. Il joue des parties qui n'ont jamais servi à l'entraînement, sans les coups au hasard. La page **Evaluation** indique ensuite *Passed*. La **Console** affiche une ligne par série de parties :
 
 ```
 evaluation 'mypong_confirmation' at update 800: 64 episodes, passed  [success.rate 1 ok]
@@ -136,13 +136,13 @@ Ensuite :
 
 1. compilez de nouveau, dans le dossier `mypong`, sans entraînement en cours : `cmake --build build --config Release` ;
 2. dans Studio, revenez en arrière avec la flèche en haut à gauche et rouvrez `mypong` ;
-3. ouvrez **Launch settings...** et réglez **Start** sur **From scratch**. Les récompenses ont changé,
+3. ouvrez **Launch settings** et réglez **Start** sur **Start from scratch**. Les récompenses ont changé,
    donc l'ancien agent ne peut pas continuer ; ses fichiers sont archivés, pas perdus ;
 4. cliquez sur **Train**.
 
 **Progress** montre maintenant le prix des déplacements. Une partie parfaite vaut un peu moins de 5 :
 
-![L'onglet Progress : trois canaux de récompense, Paddle moved coûte 0,53 par partie](../images/first-agent/rewards.png)
+![L'onglet Progress : trois récompenses, Paddle moved coûte 0,5 par partie](../images/first-agent/rewards.png)
 
 | Récompense pour un déplacement | Il bouge pendant | Parties gagnées (sur 1000) |
 |---|---|---|
@@ -152,7 +152,7 @@ Ensuite :
 
 La dernière ligne est le piège classique. Un agent débutant paie chaque déplacement tout de suite et touche rarement la balle. Il apprend donc à rester immobile avant de découvrir que jouer rapporte davantage. **Changez une récompense par petites touches**, et regardez ce que fait l'agent, pas seulement son score.
 
-Pour essayer un autre prix, inutile de compiler de nouveau : dans **Environment → Task → Rewards**, changez le **Weight** de *Paddle moved*, puis cliquez sur **Train**. Un poids de 0.5 divise par deux le prix de chaque déplacement. L'entraînement reprend là où il en était ; choisissez **From scratch** pour comparer équitablement.
+Pour essayer un autre prix, inutile de compiler de nouveau : dans **Environment → Rewards**, changez le **Weight** de *Paddle moved*, puis cliquez sur **Train**. Un poids de 0.5 divise par deux le prix de chaque déplacement. L'entraînement reprend là où il en était ; choisissez **Start from scratch** pour comparer équitablement.
 
 Chaque ligne vient d'un seul entraînement, avec la graine du modèle de projet, sous Linux, et les parties sont comptées par le programme C de l'étape 7. Une autre graine ou une autre machine donne d'autres chiffres, et le score de l'agent calme monte et descend encore à la fin de son entraînement. L'étape suivante s'en occupe.
 
@@ -162,27 +162,27 @@ Chaque ligne vient d'un seul entraînement, avec la graine du modèle de projet,
 
 Un agent peut devenir moins bon pendant un moment, et l'entraînement peut s'arrêter juste à cet instant. Avec une autre graine (3), notre agent calme a fini dans un tel creux : le dernier agent n'a gagné que 452 parties sur 1000. Le meilleur du même entraînement en a gagné 957.
 
-Votre projet garde déjà le meilleur. Dans **Evaluation**, sélectionnez `mypong_validation`, ouvrez **Suite settings** et repérez **Keep as BEST** : un agent qui réussit l'évaluation remplace le BEST s'il gagne une plus grande part de ses parties (`success.rate`), puis s'il marque davantage (`mean_return`). Cliquez sur **Change** pour voir ces critères, en ajouter un ou changer leur ordre, puis sur **Save**.
+Votre projet garde déjà le meilleur. Dans **Evaluation**, choisissez **validation**, ouvrez **Suite settings** et repérez **Keep as BEST** : un agent qui réussit l'évaluation remplace le BEST s'il gagne une plus grande part de ses parties (`success.rate`), puis s'il marque davantage (`mean_return`). Vous pouvez ajouter un critère ou changer leur ordre, puis cliquer sur **Save**.
 
-![Suite settings, dans la page Evaluation : Keep as BEST, avec ses deux critères ouverts par Change](../images/first-agent/best.png)
+![Suite settings, dans la page Evaluation : Keep as BEST, avec ses deux critères](../images/first-agent/best.png)
 
 **Play** et l'export de l'étape 7 utilisent le meilleur agent, dès qu'une évaluation a été réussie pendant l'entraînement. **Evaluate** juge le dernier. Le premier agent de cette page a obtenu une évaluation parfaite à la mise à jour 150 et aucun n'a fait mieux ensuite : son BEST est donc cet agent, obtenu tôt. L'agent calme n'a réussi l'évaluation qu'à sa dernière mise à jour : son BEST est son dernier agent.
 
 ### Changer le cerveau sans code
 
-Dans **Network**, cliquez sur **+ Add block** et faites glisser un bloc sur un fil : il est branché pour vous. La ligne du bas dit aussitôt si le réseau peut s'entraîner. La molette de la souris zoome et **Ctrl+Z** annule. Si vous enregistrez un nouveau réseau, entraînez **From scratch** : l'ancien agent avait un autre cerveau. Pour suivre l'étape 7 maintenant, annulez ce changement.
+Dans **Network**, cliquez sur **Add block** et faites glisser un bloc sur un fil : il est branché pour vous. La ligne du bas dit aussitôt si le réseau peut s'entraîner. La molette de la souris zoome et **Ctrl+Z** annule. Si vous enregistrez un nouveau réseau, entraînez avec **Start from scratch** : l'ancien agent avait un autre cerveau. Pour suivre l'étape 7 maintenant, annulez ce changement.
 
 ![La page Network : un bloc Layer norm déposé entre deux blocs](../images/first-agent/network.png)
 
 ### Ce réglage est-il meilleur, ou était-ce de la chance ?
 
-Dans **Training → Settings**, cliquez sur **Try a change...** sous les réglages, puis sur **Try it on 8 seeds**. Studio entraîne des agents avec la valeur actuelle et avec la vôtre, plusieurs fois chacune, puis donne la réponse en une phrase. Vos réglages ne changent pas. Voici le résultat pour le premier agent, avant le changement des récompenses ; le vôtre affichera peut-être *no difference shown*.
+Dans **Training → Settings**, cliquez sur **Try a change...** en bas de la page, puis sur **Try it on 8 seeds**. Studio entraîne des agents avec la valeur actuelle et avec la vôtre, plusieurs fois chacune, puis donne la réponse en une phrase. Vos réglages ne changent pas. Voici le résultat pour le premier agent, avant le changement des récompenses ; le vôtre affichera peut-être *no difference shown*.
 
 ![La réponse : le taux d'apprentissage 0.0006 est moins bon que 0.0003, sur 8 graines](../images/first-agent/trial.png)
 
 ### Demander pourquoi il n'apprend pas
 
-Dans **Training → Progress**, ouvrez **Learning**. L'assistant dit ce qui semble anormal et ce qu'il faut essayer. [Mon agent n'apprend pas](../guides/why-not-learning.md) détaille la démarche, étape par étape.
+Dans **Training → Progress**, choisissez **Learning**. L'assistant dit ce qui semble anormal et ce qu'il faut essayer. [Mon agent n'apprend pas](../guides/why-not-learning.md) détaille la démarche, étape par étape.
 
 ![L'onglet Learning : l'assistant n'a trouvé aucun problème connu, la politique change à un rythme sûr](../images/first-agent/assistant.png)
 

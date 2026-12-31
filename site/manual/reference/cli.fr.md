@@ -363,7 +363,7 @@ La deuxième fois : `ppokit-run: nothing is overwritten: transfer destination is
 ppokit-run check --project DIR
 ```
 
-Joue quelques parties avec des actions au hasard, sur une copie temporaire, et dit ce qui semble anormal dans le jeu. Lancez cette commande avant le premier entraînement et après chaque modification des observations ou des récompenses. Dans Studio : **Environment → Task → Check environment**.
+Joue quelques parties avec des actions au hasard, sur une copie temporaire, et dit ce qui semble anormal dans le jeu. Lancez cette commande avant le premier entraînement et après chaque modification des observations ou des récompenses. Dans Studio : **Environment → Check environment**.
 
 ```
 Check: vz  Never changed. Check where the game updates it.
@@ -748,7 +748,7 @@ Le code est un secret : ne le publiez pas. Le PC principal utilise les ports 478
 
 | Programme | Utilisation |
 |---|---|
-| `ppokit-new` | `ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]`, `ppokit-new --list-templates` ; voir [Modèles de projet](templates.md) |
+| `ppokit-new` | `ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]`, `ppokit-new <name> [--into DIR] --task FILE`, `ppokit-new --list-templates` ; voir [Modèles de projet](templates.md) |
 | `ppokit-studio` | `ppokit-studio` (écran d'accueil), `ppokit-studio <project folder>`, `ppokit-studio --check <task.json> <network.json>` (valide un réseau, sans fenêtre) ; voir [Studio](studio.md) |
 | `ppokit-viewer` | voir [eval](#eval) plus haut |
 | `ppokit-artifact` | `ppokit-artifact inspect <checkpoint>` (ce pour quoi elle a été entraînée), `ppokit-artifact check <checkpoint> <task.json> <network.json>` (charge le fichier entier : une copie tronquée est refusée) |

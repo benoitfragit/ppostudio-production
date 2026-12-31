@@ -4,7 +4,7 @@
 
 An AI that does not learn prints no error message: the training ends and the score stays bad. This tutorial teaches you to find the cause. You start from a drone whose code holds **three deliberate mistakes**, and you fix them one at a time with the tools of Studio.
 
-![In Evaluation, Studio lists the failed flights. A click on Watch opens a flight in the Viewer: the wind pushes the drone off the target.](../images/debug/watch.gif)
+![In Evaluation, Studio lists the failed flights. A click on the arrow of a flight opens it in the Viewer: the wind pushes the drone off the target.](../images/debug/watch.gif)
 
 *Part 6 of this tutorial: Studio lists the failed flights, and you watch them to understand what happens.*
 
@@ -72,7 +72,7 @@ This terminal stays busy while Studio is open. Open a second one in the same fol
 
 1. Click **Train**, at the top right.
 2. Wait for the end of the 100 updates, about ten seconds. At each update, the AI plays 4,096 steps of the simulation, then corrects its neural network several times. The network is the part that chooses the actions.
-3. Read the status line, under the name of the project.
+3. Read the message at the top, beside the name of the project.
 
 Studio says `Goal not reached: 'drone_validation' at 2 % of 95 %`. During the evaluation, the AI made 64 flights and only one succeeded. The goal was 95 %. Studio suggests pressing **Train** to continue: do not do it yet.
 
@@ -82,7 +82,7 @@ At this point, many people train longer or change the settings. **Check the game
 
 ![In Environment, a click on Check environment shows two lines: vz never changed and OnTarget was never received.](../images/debug/check.gif)
 
-1. Click **Environment** in the menu on the left, then the **Task** tab.
+1. Click **Environment** in the menu on the left.
 2. Click **Check environment**, at the top right.
 
 Studio plays a few games with random actions and looks at what the game returns. It works on a copy: your project and your AI do not change. Two orange lines appear. They start with **Watch**, which here means “keep an eye on this”:
@@ -155,40 +155,38 @@ rewards[0] = weights_[0] * (after < 0.5 ? 0.05 : 0.0);
 cmake --build build --config Release
 ```
 
-3. Go back to Studio, to **Environment**, then **Task**.
+3. Go back to Studio, to **Environment**.
 4. Click **Check environment** again.
 
 Studio now shows **No problem found**. You do not need to close and reopen Studio after a build.
 
 ## 5. Train again
 
-![In Launch settings, From scratch is chosen, then Train is started. The curve rises and the evaluation reaches 66 %.](../images/debug/again.gif)
+![In Launch settings, Start from scratch is chosen, then Train is started. The curve rises and the evaluation reaches 66 %.](../images/debug/again.gif)
 
 The previous AI learned without seeing its vertical speed. Start again from zero:
 
-1. Click **Launch settings...**, at the top right.
-2. In **Start**, choose **From scratch**. The former training is kept in `checkpoints/archive`.
+1. Click **Launch settings**, at the top right.
+2. In **Start**, choose **Start from scratch**. The former training is kept in `checkpoints/archive`.
 3. Click **Done**.
 4. Click **Train** and wait for the end.
 
 The success rate goes from 2 % to 66 %. The progress is clear, but the goal of 95 % is still not reached. Yet **Check environment** no longer reports anything. So you have to look at what the AI does.
 
-Studio notices that the score was still rising and suggests training longer (`train longer`). This is good advice in general, but not here. We tried: after 500 updates instead of 100, the success rate is 67 %.
+Studio suggests training longer, or checking the rewards. This is good advice in general, but not here. We tried: after 500 updates instead of 100, the success rate is 67 %.
 
 ## 6. Watch the failed flights
 
-![Evaluate now shows 22 failed flights out of 64. Record replay records them, then Watch opens a flight: the drone is carried away by the wind.](../images/debug/watch.gif)
+![Evaluate now shows 22 failed flights out of 64. The arrow of a flight opens it in the Viewer: the drone is carried away by the wind.](../images/debug/watch.gif)
 
 1. Click **Evaluation** in the menu on the left.
-2. Choose the **drone_validation** tab, then click **Evaluate now**. The AI makes its 64 flights again.
-3. Under the result, Studio shows `22 failed out of 64` and the list of the failed flights. `held = no` means that the drone was not on the target at the end of the flight.
-4. Click **Watch** beside a flight. Studio answers `This evaluation has no replay`: the pictures have not been recorded yet.
-5. Click **Record replay**. The evaluation is played again and recorded.
-6. Click **Watch** again, for example beside flight 2, then beside flight 7.
+2. Choose **validation**, then click **Evaluate now**. The AI makes its 64 flights again.
+3. Under the result, **Episodes** says `22 failed out of 64` and lists the failed flights. `held = no` means that the drone was not on the target at the end of the flight. **Show all 64** opens the whole list.
+4. Click the arrow in front of flight 2, then the one of flight 6. The first time, Studio plays the evaluation again to record it.
 
 In the window that opens, the circle is the target. The wind and the distance are written at the top. The Space key pauses. The left and right arrows move back or forward by one frame.
 
-Look at flight 2. The drone reaches the target, then slowly drifts away from it, always in the direction of the wind. In flight 7, it does not even reach the target. The failed flights have one thing in common: **their wind is stronger**.
+Look at flight 2. The drone reaches the target, then slowly drifts away from it, always in the direction of the wind. In flight 6, it does not even reach the target. The failed flights have one thing in common: **their wind is stronger**.
 
 | Wind, in m/s² | In our 64 flights |
 |---|---|
@@ -221,7 +219,7 @@ cmake --build build --config Release
 
 ![A new training from scratch: the curve reaches its maximum near update 25 and stays there.](../images/debug/passed.gif)
 
-In Studio, open **Launch settings...** and choose **From scratch** again, because this choice only holds for one training. Click **Done**, then **Train**. This time, the curve reaches its maximum near update 25 and stays there. At the end, open **Overview**: the last evaluation says `passed`.
+In Studio, open **Launch settings** and choose **Start from scratch** again, because this choice only holds for one training. Click **Done**, then **Train**. This time, the curve reaches its maximum near update 25 and stays there. At the end, open **Overview**: the last evaluation says `passed`.
 
 Finish with the confirmation, which uses flights never seen during the training:
 
@@ -250,7 +248,7 @@ There is a quieter problem: an AI can lose what it could do. This happens when y
 
 1. Click **Environment**, then the **Curriculum** tab.
 2. Tick **Use a curriculum**.
-3. Click **Launch settings...**. In **Start**, choose **From scratch**. In **Length**, choose **More updates** and type `20`. Click **Done**.
+3. Click **Launch settings**. In **Start**, choose **Start from scratch**. In **Length**, type `20`. Click **Done**.
 4. Click **Train** and wait for the end.
 5. Go back to **Environment**, then **Curriculum**. The first stage is passed and the second one begins.
 6. Click **Check earlier stages**, at the bottom of the page. Studio evaluates the AI on the stage already passed and adds a column to the table: `wind-left` is at 100 %.
@@ -259,7 +257,7 @@ There is a quieter problem: an AI can lose what it could do. This happens when y
 
 ![After 10 more updates, the curriculum is completed, but the check says that stage 1 dropped from 100 % to 0 %.](../images/debug/forget.gif)
 
-1. Open **Launch settings...**. In **Start**, choose **Continue** this time, then click **Done**.
+1. Open **Launch settings**. In **Start**, choose **Continue the last training** this time, then click **Done**.
 2. Click **Train**. The training stops by itself at update 30, with the message `Curriculum completed`.
 3. Go back to **Environment**, then **Curriculum**, and click **Check earlier stages**.
 
@@ -271,21 +269,21 @@ During the second stage, the wind always pushed to the right. The network adapte
 
 The solution is to go back regularly to the stages already passed. PPOStudio calls this **rehearsals**.
 
-![In the stage wind-right, the Rehearsals part is open. Updates per block is 1, Every N blocks is 2, then Save is clicked.](../images/debug/rehearsals.gif)
+![In the stage wind-right, the Rehearsals part is open. Updates per block is 1, Rehearse every is 2 blocks, then Save is clicked.](../images/debug/rehearsals.gif)
 
-1. In **Curriculum**, click **2 wind-right** in the list **Stages**.
-2. Open **Rehearsals**, under **Scenario parameters**.
+1. In **Curriculum**, click **wind-right** in the list **Stages**.
+2. Open **Rehearsals**, at the bottom of the stage.
 3. In **Updates per block**, type `1`. The training is cut into blocks, and each block lasts a single update.
-4. In **Every N blocks**, type `2`. One block in two goes back to an earlier stage. Both settings apply to the whole curriculum.
+4. In **Rehearse every**, type `2`. One block in two goes back to an earlier stage. Both settings apply to the whole curriculum.
 5. Click **Save**, at the top right.
 
 ![A new training from scratch ends at update 90. The check shows 100 % for both stages.](../images/debug/remembered.gif)
 
-6. Open **Launch settings...**. Choose **From scratch**, then **More updates** with `200`, and click **Done**.
+6. Open **Launch settings**. Choose **Start from scratch**, type `200` in **Length**, and click **Done**.
 7. Click **Train**. The training stops as soon as the second stage is passed, here at update 90.
 8. Click **Check earlier stages** one last time.
 
-Both stages are at 100 %. The curve goes up and down at each update: this is expected, because the AI switches from one wind to the other. For the same reason, Studio says **Inconclusive**: it cannot compare two different stages. The training takes longer, but nothing is lost. We did it seven times with different random draws: both stages always end between 95 and 100 %.
+Both stages are at 100 %. The curve goes up and down at each update: this is expected, because the AI switches from one wind to the other. The training takes longer, but nothing is lost. We did it seven times with different random draws: both stages always end between 95 and 100 %.
 
 For this drone, there is a simpler solution: mix both winds from the start, as in part 7. A curriculum is useful when the complete task is too hard to begin with.
 
@@ -295,9 +293,9 @@ Start from what you notice:
 
 | You notice | Open in Studio | What you look for |
 |---|---|---|
-| The score does not rise at all | **Environment → Task → Check environment** | an observation that never changes, a reward never received |
+| The score does not rise at all | **Environment → Check environment** | an observation that never changes, a reward never received |
 | The score rises, but the AI does something else | **Training → Progress → Rewards** | a reward that dominates the others |
-| The score stops before the goal | **Evaluation → Watch** | what the failed episodes have in common |
+| The score stops before the goal | **Evaluation → Episodes** | what the failed episodes have in common |
 | An earlier skill disappears | **Environment → Curriculum → Check earlier stages** | a stage in orange, or a low percentage |
 | You want to know when the behaviour changed | **Training → Time machine** | the first snapshot where the behaviour is different |
 | In a team, one agent seems useless | [**MAPPO diagnostics**](../guides/team-diagnostics.md) | an agent that is hardly active, or no longer varies its actions |
@@ -314,8 +312,8 @@ Keep this order too, from the quickest to the longest:
 
 - **Check environment** plays at random. A reward that is very hard to get can be reported although nothing is wrong. Conversely, it does not see a wrong value that varies, as in part 7.
 - If the game is slow or its episodes are long, Studio can answer `Not enough play to tell`: too few episodes ended during the check.
-- The list of failed flights uses the yes or no measures, such as `held`. If your evaluation has none, Studio lists the lowest scores under **Lowest scores**.
-- The **Watch** button needs a project with a display. For a game in Python, Studio shows the list without this button.
+- The list of failed flights uses the yes or no measures, such as `held`. If your evaluation has none, Studio lists the flights with the lowest scores first.
+- The arrow of a flight needs a project with a display. For a game in Python, Studio shows the list without it.
 
 ### The same checks in a terminal
 
@@ -323,7 +321,7 @@ Keep this order too, from the quickest to the longest:
 |---|---|
 | **Check environment** | `ppokit-run check --project .` |
 | **Evaluate now** | `ppokit-run eval --project . --suite drone_validation` |
-| **Record replay** | `ppokit-run eval --replay --project . --suite drone_validation` |
+| the arrow of a flight | `ppokit-run eval --replay --project . --suite drone_validation` |
 | **Check earlier stages**, for one stage | `ppokit-run eval --project . --model LATEST --suite drone_validation --curriculum-stage wind-left --report-file stage-1.json` |
 | **Training → Progress → Rewards** | `ppokit-run rewards --project .` |
 

@@ -4,7 +4,7 @@
 
 In a game with two sides, who should the AI train against? Since version 2.7, it can face its own earlier versions: this is **self-play**. This tutorial uses Duel, an example that comes with PPOStudio. There is nothing to build, and the training takes a few seconds.
 
-![In Launch settings, the Self-play and opponents part is open. After the training it shows the wins, draws and losses, then the evaluation passes.](../images/debug/self-play.gif)
+![In Launch settings, the self-play settings are open. After the training the window shows the wins, draws and losses, then the evaluation passes.](../images/debug/self-play.gif)
 
 ## 1. Understand the game
 
@@ -25,25 +25,25 @@ The earlier versions are **frozen**: they play, but no longer learn.
 
 ## 3. Read the settings
 
-1. Click **Launch settings...**, at the top right.
-2. The box **Train against frozen opponents** is already ticked.
-3. Open **Advanced** to see the settings:
+1. Click **Launch settings**, at the top right.
+2. On the line **Self-play**, the box **Train against frozen opponents** is already ticked.
+3. Open **Self-play settings** to see the values:
 
 | Setting | Value in Duel | What it decides |
 |---|---|---|
-| **Snapshot every (updates)** | 8 | a copy of the AI joins the opponents every 8 updates |
+| **Snapshot every** | 8 updates | a copy of the AI joins the opponents every 8 updates |
 | **Policies kept** | 32 | the largest number of copies kept |
-| **Script share (0 to 1)** | 0.750 | the share of the games played against the script |
+| **Script share** | 0.75 | the share of the games played against the script |
 | **Script name** | `practice` | the script used, among those the game knows |
 
 4. Click **Done** without changing anything.
 
-If you change a value later, click **Save self-play settings**, then choose **From scratch** in **Start** for the next training.
+If you change a value later, click **Save self-play settings**, then choose **Start from scratch** in **Start** for the next training.
 
 ## 4. Train and read the scores
 
 1. Click **Train**. The 200 updates finish in a few seconds.
-2. Open **Launch settings...** again. Studio shows the results under **Wins / draws / losses**:
+2. Open **Launch settings** again. The line **Training matches** shows the results, under **Wins / draws / losses**:
 
 | Line | Our result | What it counts |
 |---|---|---|
@@ -54,25 +54,25 @@ These numbers cover the whole training, including the start, when the AI played 
 
 ## 5. Evaluate the AI
 
-1. Click **Evaluate**. Studio opens the **Evaluation** page.
+1. Click **Evaluate**, then open the **Evaluation** page.
 2. The AI plays three games against the script, which starts with a different move each time. It must win all three.
 
-The expected result is `passed`, with `win.rate 1`.
+The expected result is **Passed**, with 100 % of wins.
 
 ## 6. Face an earlier version
 
-1. In **Launch settings...**, fill in **Evaluation opponent (optional)** with the file of a trained AI, for example `checkpoints/policy.ppokit`. The grey text of the field is only an example: really type the path.
+1. In **Launch settings**, fill in **Evaluation opponent** with the file of a trained AI, for example `checkpoints/policy.ppokit`.
 2. Click **Done**, then **Evaluate**.
-3. The line **Fixed opponent** gives the score of this match.
+3. In **Evaluation**, the card **Fixed opponent** gives the score of this match.
 4. Clear the field to return to the script.
 
 With `checkpoints/policy.ppokit`, the AI plays against itself. You then get three draws and the evaluation does not pass: this is expected, since nobody wins.
 
-The earlier versions kept during the training are in `checkpoints/opponents`. Their names are codes: in **Launch settings...**, scroll the list under **Wins / draws / losses** to see the update of each one and the start of its name. Try several. An AI can beat a recent version and lose to an older one.
+The earlier versions kept during the training are in `checkpoints/opponents`. Their names are codes: in **Launch settings**, scroll the list under **Wins / draws / losses** to see the update of each one and the start of its name. Try several. An AI can beat a recent version and lose to an older one.
 
 ## 7. Use self-play in your game
 
-The part **Self-play and opponents** only appears if the game can host an opponent. Your game must handle four requests:
+The line **Self-play** only appears if the game can host an opponent. Your game must handle four requests:
 
 | Request from PPOStudio | What your game does |
 |---|---|

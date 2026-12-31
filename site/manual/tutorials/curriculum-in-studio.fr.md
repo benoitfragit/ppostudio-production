@@ -26,9 +26,9 @@ Deux étapes apparaissent : `slow`, où la balle est lente, et `fast`, où elle 
 
 ## 3. Ajouter une étape intermédiaire
 
-1. Dans la liste **Stages**, cliquez sur **1 slow** pour sélectionner cette étape.
-2. Cliquez sur **Duplicate**. Une copie, `slow-2`, est placée juste après.
-3. Cliquez sur **More actions**, puis sur **Rename**, écrivez `medium`, puis cliquez sur **Apply name**.
+1. Dans la liste **Stages**, cliquez sur **slow** pour sélectionner cette étape. Cinq icônes se trouvent en haut à droite de l'étape : leur nom apparaît quand le pointeur est dessus.
+2. Cliquez sur **Duplicate**, les deux feuilles. Une copie, `slow-2`, est placée juste après.
+3. Cliquez sur **Rename**, le crayon, écrivez `medium`, puis cliquez sur **Rename**.
 4. Dans **Ball speed**, écrivez `0.018` puis `0.028`.
 5. Cliquez sur **Save**, en haut à droite.
 
@@ -38,14 +38,14 @@ Les autres boutons fonctionnent de la même façon :
 
 | Bouton | Ce qu'il fait |
 |---|---|
-| **Add stage** | ajoute une étape avec les valeurs par défaut du jeu |
-| **More actions**, puis **Earlier** ou **Later** | déplace l'étape |
-| **More actions**, puis **Delete** | supprime l'étape, après confirmation |
+| **Add**, au-dessus de la liste | ajoute une étape avec les valeurs par défaut du jeu |
+| **Move up** et **Move down**, les deux flèches | déplacent l'étape |
+| **Remove**, la corbeille | supprime l'étape, après confirmation |
 
 ## 4. Entraîner
 
 1. Cliquez sur **Train**.
-2. Suivez l'étape en cours au-dessus de la courbe, par exemple `Stage 2 of 3: medium`.
+2. Suivez l'étape en cours dans **Progress**, au-dessus de la courbe, par exemple `Stage 2 of 3: medium`.
 
 L'entraînement s'arrête de lui-même quand la dernière étape est réussie. Chez nous, c'était à la mise à jour 379. Studio affiche alors `Curriculum completed`.
 
@@ -62,17 +62,17 @@ Le tutoriel [Déboguer votre IA](debug-your-ai.md#8-repérer-une-compétence-oub
 
 ## 6. Choisir comment passer à l'étape suivante
 
-Ouvrez **Promotion and evaluation** dans une étape :
+Ouvrez **Promotion and evaluation** dans une étape. **Judged on** donne trois choix :
 
-| Règle | Ce qu'elle demande |
+| Judged on | Ce que cela demande |
 |---|---|
-| **episode** | l'IA réussit assez de ses parties d'entraînement. C'est la règle la plus simple |
-| **evaluation** | l'IA doit réussir une évaluation séparée, plus fiable, réglée sur la page **Evaluation** avec **During training** |
-| **updates** | l'étape dure un nombre fixe de mises à jour, sans condition de réussite |
+| **Episodes** | l'IA réussit assez de ses parties d'entraînement. C'est la règle la plus simple |
+| **Evaluation** | l'IA doit réussir une évaluation séparée, plus fiable. Ce choix apparaît quand une suite est activée pour l'entraînement, dans **Evaluation → Suite settings → During training** |
+| **Updates** | l'étape dure un nombre fixe de mises à jour, sans condition de réussite |
 
 ## 7. Partir d'un projet sans curriculum
 
-Studio propose **+ Add curriculum** en bas de l'onglet **Task**, à une condition : `task.json` doit déclarer au moins un réglage du jeu qu'une étape peut changer. Voici celui de Pong :
+Dans **Environment**, le menu **...** propose **Add a curriculum**, à une condition : `task.json` doit déclarer au moins un réglage du jeu qu'une étape peut changer. Voici celui de Pong :
 
 ```json
 "scenario": {
@@ -80,7 +80,7 @@ Studio propose **+ Add curriculum** en bas de l'onglet **Task**, à une conditio
 }
 ```
 
-Un clic crée la première étape. Ouvrez ensuite **Scenario parameters** pour choisir les réglages que cette étape modifie. Regardez aussi **Promotion and evaluation** : si votre jeu n'a pas de mesure nommée `success`, l'étape est validée après 20 mises à jour, quel que soit le score. Il en va de même avec **Add stage**.
+Un clic crée la première étape. Ouvrez ensuite **Choose parameters** pour choisir les réglages que cette étape modifie. Regardez aussi **Promotion and evaluation** : si votre jeu n'a pas de mesure nommée `success`, l'étape est validée après 20 mises à jour, quel que soit le score. Il en va de même avec une étape créée par **Add**.
 
 Votre jeu doit aussi appliquer ces valeurs. En C++, c'est le rôle de la fonction `ApplyCurriculumStage`, expliquée dans [Brancher votre simulation](connect-your-simulation.md#10-monter-la-difficulté-par-niveaux).
 

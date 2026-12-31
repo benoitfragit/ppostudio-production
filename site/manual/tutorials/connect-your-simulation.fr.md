@@ -599,11 +599,11 @@ Cliquez sur **Train**. L'entraînement reprend là où il s'était arrêté, et 
 |---|---|
 | **Train**, **Evaluate**, **Play** | entraîner, évaluer sur les suites de `eval`, regarder l'IA voler |
 | **Training → Progress** | suivre la courbe et la part de chaque récompense, et changer un poids pendant l'entraînement |
-| **Environment → Task** | lire ce que l'IA voit, fait et gagne, changer le poids d'une récompense sans recompiler, et [ajouter un élément à la souris](edit-the-task.md) |
+| **Environment** | lire ce que l'IA voit, fait et gagne, changer le poids d'une récompense sans recompiler, et [ajouter un élément à la souris](edit-the-task.md) |
 | **Network** | voir et modifier le réseau à la souris |
 | **Evaluation** | lire les résultats et régler les seuils |
 
-![L'onglet Rewards de la page Task : les trois récompenses du drone avec leur poids](../images/connect/studio-task.png)
+![L'onglet Rewards de la page Environment : les trois récompenses du drone avec leur poids](../images/connect/studio-task.png)
 
 ### Vous avez changé quelque chose
 
@@ -956,7 +956,9 @@ Le drone rejoint la cible dans les 1 000 vols, sans PPOStudio. Pour un microcont
 
 ## 12. Passer à votre simulation
 
-Copiez le dossier `drone` et supprimez-y `build`, `checkpoints` et `agent.h`. Avancez ensuite dans cet ordre, en vérifiant chaque étape avant de passer à la suivante :
+Le plus court : laissez Studio écrire les fichiers avec vos noms. [Partez d'un projet vide](empty-project.md), puis reliez votre simulation dans son `environment.cpp`, comme à l'[étape 5](#5-écrire-environmentcpp).
+
+Pour garder l'affichage et les niveaux du drone, partez plutôt de son dossier. Copiez le dossier `drone` et supprimez-y `build`, `checkpoints` et `agent.h`. Avancez ensuite dans cet ordre, en vérifiant chaque étape avant de passer à la suivante :
 
 1. Remplacez `drone` par le nom de votre projet dans tous les fichiers. Utilisez des minuscules, des chiffres et `_`.
 2. Remplacez `drone.hpp` par votre simulation et ajoutez vos fichiers dans `CMakeLists.txt`.
@@ -1007,7 +1009,7 @@ Toutes les commandes et leurs options sont dans [Les commandes](../reference/cli
 | choisir entre PPO, DQN et SAC | [Quel algorithme choisir ?](../guides/algorithms.md) |
 | faire imiter votre règle par l'IA avant de l'entraîner | [Copier un régulateur](copy-a-controller.md) |
 
-Toutes les commandes de cette page ont été exécutées avec le SDK 2.5.2 sous Linux, et les captures viennent de Studio 2.5.2. Rien n'a été essayé sous Windows.
+Toutes les commandes de cette page ont été exécutées avec le SDK 2.5.2 sous Linux, et les captures viennent de Studio 2.11.1. Rien n'a été essayé sous Windows.
 
 ---
 

@@ -592,7 +592,7 @@ avant de viser le point suivant.
 
 ![Dans Studio, l'acteur est construit depuis une page vide : trois entrées, un concat, un MLP et une categorical head](../images/from-scratch-team/team-network-actor.gif)
 
-1. Cliquez sur **+ Add block**. Faites glisser trois blocs **Input** : nommez-les `me`, `mate` et `room`, avec les groupes
+1. Cliquez sur **Add block**. Faites glisser trois blocs **Input** : nommez-les `me`, `mate` et `room`, avec les groupes
    `observation.me`, `observation.mate` et `observation.room`.
 2. Faites glisser **Concat**, nommez-le `features`. Reliez `me` à `in1`, `mate` à `in2`, `room` à `in3` : 2 + 2 + 6 = 10 nombres.
    **Gardez ce nom** : le critique utilisera ce bloc.
@@ -617,19 +617,19 @@ rien ne dit encore ce qu'il reçoit de l'équipe. Vous le choisissez maintenant.
 
 ### Dire au critique ce qu'il doit voir de l'équipe
 
-Toujours dans l'onglet **Critic**, cliquez sur **Team critic**, à côté de **Remove** (Studio 2.6.1 ou plus récent). Un panneau s'ouvre à droite. Choisissez, de haut en
+Toujours dans l'onglet **Critic**, cliquez sur **Team critic**, au-dessus du dessin. Un panneau s'ouvre à droite. Choisissez, de haut en
 bas :
 
 | Dans le panneau | Choisissez | Ce que le critique reçoit |
 |---|---|---|
-| **Block that describes an agent** | `features` | le bloc de l'acteur qui décrit un robot : votre Concat de 10 nombres |
+| **Block** | `features` | le bloc de l'acteur qui décrit un robot : votre Concat de 10 nombres |
 | **Agent** | `own` | les 10 nombres du robot jugé |
 | **Mean** | `team_mean` | la moyenne de ces 10 nombres sur l'équipe |
 | **Maximum** | `team_max` | le plus grand de chacun |
 | **In play** | `living` | la part de l'équipe qui joue encore : 1 pour les deux robots, 0,5 pour un seul. Toujours 1 ici |
 | **Team size** | `team` | la part de la plus grande équipe possible qui est dans cette partie. Toujours 1 ici : nous jouons toujours à 2 |
 
-Laissez **Complete with zeros** vide. Ctrl+Z annule un choix, comme n'importe quel autre changement du dessin. Cliquez sur **Save** : la
+Laissez **Add zeros** vide. Ctrl+Z annule un choix, comme n'importe quel autre changement du dessin. Cliquez sur **Save** : la
 ligne du bas dit maintenant **Ready to train**.
 
 Chaque choix remplit un groupe de `critic` dans `task.json`, et les cinq doivent être présents. Nous n'avons relié que `own` et `mean` : avec
@@ -837,7 +837,7 @@ leçons 3 et 4.) Les robots connaissent déjà le chemin de l'étoile quand ils 
 ## 8. Entraîner l'équipe
 
 Dans Studio, ouvrez **Environment → Curriculum** : vos cinq leçons y sont, et plus aucune page n'a de point orange. Cliquez sur
-**Train**. Le Viewer s'ouvre à côté.
+**Train**. Le Viewer s'ouvre à côté de la courbe.
 
 ![Dans Studio, les leçons passent l'une après l'autre, et dans le Viewer les deux robots apprennent à se partager le travail](../images/from-scratch-team/team-training.gif)
 
@@ -926,7 +926,7 @@ sans une première étoile, rien ne permet d'apprendre.
 ### Un critique qui voit un seul robot
 
 L'entraîneur ne regarde maintenant que le robot qu'il juge. Dans Studio, **Network → Critic**, cliquez sur le bloc `mean`, puis sur
-**Remove**, et sur **Save**. Ensuite **Launch settings… → Start → From scratch → Done**, et **Train**.
+la corbeille au-dessus du dessin, et sur **Save**. Ensuite **Launch settings → Start → Start from scratch → Done**, et **Train**.
 
 Une surprise : ici, cela change peu. Notre entraînement a réussi sa dernière leçon à la mise à jour 370 au lieu de 270, et avec d'autres graines
 les deux sont proches. La raison est au morceau 7 : chaque robot voit déjà son coéquipier, donc le critique d'un robot sait déjà
@@ -934,7 +934,7 @@ presque tout. Le critique de l'équipe compte quand **un robot ne voit pas tout 
 mur, ou très loin. Il ne coûte rien quand la partie se joue, alors gardez-le.
 
 Pour remettre le bloc, cliquez sur la flèche **Undo** et sur **Save**. Vos fichiers sont de nouveau ceux de la bonne équipe, mais l'agent
-est celui du dernier test. Entraînez encore une fois **From scratch**, une minute, pour retrouver votre équipe.
+est celui du dernier test. Entraînez encore une fois avec **Start from scratch**, une minute, pour retrouver votre équipe.
 
 ### Le tableau
 
@@ -972,7 +972,7 @@ l'équipe :
 | `team_critic.features: 'features' must be a vector block of the actor` | le Concat de l'acteur a un autre nom : renommez-le `features` |
 | `critic.own must be a vector of ... values` | il manque un bloc Input à l'acteur (`me`, `mate` ou `room`), ou les tailles de `critic` dans `task.json` ne valent pas 10 |
 | `output is not used by any node`, ou `has no port 'in3'` | il manque un fil : regardez le bloc que le message nomme |
-| `trained for another network` | l'agent a été entraîné avant que vous changiez le réseau : entraînez **From scratch** |
+| `trained for another network` | l'agent a été entraîné avant que vous changiez le réseau : entraînez avec **Start from scratch** |
 | le retour reste près de -0.5 et **Star caught** vaut 0 | l'entraînement tourne sans ses leçons : vérifiez les deux dernières lignes de `project.json`, et `curriculum.json` |
 | l'entraînement s'arrête à `medium-button`, et un robot n'aide jamais | regardez `mine[0]` au morceau 4 : cette ligne doit interroger `caught_`. Regardez ensuite `mate` au morceau 7 : un robot doit voir son coéquipier |
 | les deux robots vont au bouton, ou les deux à la porte | c'est normal au début d'une leçon. Si cela dure, vérifiez les signes au morceau 7 : c'est toujours *la chose* moins `me` |

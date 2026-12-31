@@ -428,9 +428,9 @@ Start Studio on this folder:
 ppokit-studio .
 ```
 
-Click **Environment**. The page **Task** shows your game as the agent knows it, in three tabs: **Observations**, **Actions** and **Rewards**.
+Click **Environment**. This page shows your game as the agent knows it, in three tabs: **Observations**, **Actions** and **Rewards**.
 
-![The Rewards tab: the three rewards of Starbot, with their weight and what they are worth from the start](../images/from-scratch/starbot-task.png)
+![The Rewards tab: the three rewards of Starbot, with their weight and what each one is worth seen from the start](../images/from-scratch/starbot-task.png)
 
 The amber dots in the menu say what is missing: the brain, the training and the evaluation. These are the next three
 steps.
@@ -471,11 +471,11 @@ line at the bottom says what is missing.
 
 ![In Studio, the actor is built from an empty page: three inputs, a concat, an MLP and a categorical head, wired one by one](../images/from-scratch/network-actor.gif)
 
-1. Click **+ Add block**: the list of blocks opens on the right. You can close it and open it again with the same
+1. Click **Add block**: the list of blocks opens on the right. You can close it and open it again with the same
    button. On a small screen, turn the mouse wheel to zoom out first: the whole network then fits.
 2. **What it sees.** Drag **Input** onto the page. Double-click it: its settings open on the right. In **Group**,
    choose `observation.robot`. Double-click the text in **Name** to select it, type `robot`, then press Enter. Click
-   the button with an arrow, **← Blocks**, to come back to the list. If it names another block, click it again.
+   the arrow beside the title of these settings to come back to the list.
 3. Do the same twice: an input `star` with the group `observation.star`, and an input `door` with `observation.door`.
 4. **Put it together.** Type `con` in the search box, drag **Concat** onto the page and name it `features`. Now the
    wires: press the mouse on the
@@ -500,7 +500,7 @@ Two layers of 32 are plenty for a small game. A larger brain is slower, and not 
 
 ### Draw the critic
 
-Click **Critic**, at the top, then **+ Add block** if the list is closed. Clear the search box, then build the same
+Click **Critic**, at the top, then **Add block** if the list is closed. Clear the search box, then build the same
 network with **one difference**: the last block is **Value** (type `value` in the search box), named `value`.
 
 ![The critic is built the same way, and ends with a Value block. The line at the bottom says Ready to train](../images/from-scratch/network-critic.gif)
@@ -599,7 +599,7 @@ start from.
 
 In Studio, **Training → Settings** now shows the same values. **Learning rate** is `actor_learning_rate`, **Data per
 update** is `rollout_steps`, and **Exploration** is `entropy_coefficient`. Point at a **?** to read what a setting
-does. **Reset**, beside a value, puts back the default of Studio: leave it alone, the values above suit this game.
+does. The curved arrow beside a value puts back the default of Studio: leave it alone, the values above suit this game.
 
 ## 8. Decide what "good" means: eval/
 
@@ -677,12 +677,12 @@ Click **Train**. That is all: 200 updates take a few seconds.
 - it **climbs** when the robot discovers the star, and that the star pays;
 - it stays **near 0.8**: +1 for the star, minus 0.005 for each step on the way.
 
-The number beside the title is the average of the last five updates; the table under the curve is the last update
-alone. They differ a little. **Has it already caught a star?** Click **Show the reward curves per channel** (a channel
-is one line of `rewards`), then **Cumulative**, and scroll down: the line **Star caught** leaves 0 at the first star.
+The number at the top is the average of the last five updates; the table under the curve is the last update alone.
+They differ a little. **Has it already caught a star?** Scroll down, open **Curve of each reward**, then choose
+**Cumulative**: the line **Star caught** leaves 0 at the first star.
 
-*Going well* speaks of the learning itself: the numbers of PPO are healthy. Only the evaluation says that the agent
-plays well.
+*Goal reached* means that the validation of step 8 passed at the last update. During the training, this first line
+speaks of the learning itself: *Going well* says that the numbers of PPO are healthy.
 
 Then click **Evaluate**, and open **Console** in the menu to read the result:
 
@@ -914,14 +914,14 @@ Stop everything that runs, and build:
 cmake --build build --config Release
 ```
 
-The previous agent learned in a room without a wall. Let a new one try: in Studio, open **Launch settings...**, set
-**Start** to **From scratch**, click **Done**, then click **Train**. **From scratch** is for one training: choose it
+The previous agent learned in a room without a wall. Let a new one try: in Studio, open **Launch settings**, set
+**Start** to **Start from scratch**, click **Done**, then click **Train**. This choice is for one training: make it
 again each time you want a new agent. In a terminal: `ppokit-run train --project . --updates 200 --fresh
 --history-every 10`.
 
 ![Without a curriculum the reward goes up to -0.5 and stays there: the robot learned to avoid the wall, and never found the star](../images/from-scratch/stuck.png)
 
-The curve goes up to -0.5, then stays there. Under it, **Star caught** is 0. Click **Play**: the robot does not cross
+The curve goes up to -0.5, then stays there. At the top, **Caught** is at 0 %. Click **Play**: the robot does not cross
 any more. Click **Evaluate**: `caught.rate 0`.
 
 **Why?** Put yourself in its place. It moves at random. Going to the right almost always ends in the wall: -1. Moving
@@ -1064,7 +1064,7 @@ In Studio, **Environment → Curriculum** now shows your four stages:
 
 ![The Curriculum page: four stages, and the rule of the first one](../images/from-scratch/curriculum-page.png)
 
-In **Launch settings...**, set **Start** to **From scratch** again, click **Done**, then click **Train**. In a
+In **Launch settings**, set **Start** to **Start from scratch** again, click **Done**, then click **Train**. In a
 terminal: `ppokit-run train --project . --updates 1500 --fresh --history-every 10`.
 
 ![The same training with the curriculum: the agent passes the four stages one after the other, and the door closes](../images/from-scratch/curriculum.gif)
@@ -1118,14 +1118,14 @@ It works, so now you can improve it. **Change one thing at a time, and always co
 measure is the update at which the last stage is passed.
 
 In Studio, open **Training → Settings**: click **once** in a number, which selects it, type the new one, press Enter,
-check it, then click **Save**. The buttons **/2** and **x2** halve it and double it. Or edit `training.json`. First,
+check it, then click **Save**. The signs **-** and **+** halve it and double it. Or edit `training.json`. First,
 bigger corrections of the actor (**Learning rate**):
 
 ```json
     "actor_learning_rate": 0.001,
 ```
 
-![In Settings: click in Learning rate, type 0.001, press Enter, click Save; then choose From scratch in Launch settings, and click Train](../images/from-scratch/settings.gif)
+![In Settings: click in Learning rate, type 0.001, press Enter, click Save; then choose Start from scratch in Launch settings, and click Train](../images/from-scratch/settings.gif)
 
 Then keep it, and ask for more games before the corrections (**Data per update**):
 
@@ -1133,7 +1133,7 @@ Then keep it, and ask for more games before the corrections (**Data per update**
     "rollout_steps": 2048,
 ```
 
-After each change, choose **From scratch** and click **Train**. We finished at update 630 after the first change, and
+After each change, choose **Start from scratch** and click **Train**. We finished at update 630 after the first change, and
 at update 270 with both. To know what each change is worth, we also tried the second one alone, and each line with 4
 seeds (`"seed"` in `training.json`):
 
@@ -1203,18 +1203,18 @@ means, saw a training fail, understood why, and fixed it with a curriculum.
 | `compiled task contract differs from task.json`, or `rebuild the libraries` | you changed `task.json`: build again |
 | on Windows, the build cannot write a `.dll` that is in use | click **Stop**, close the player and Studio, then build again |
 | `network.json changed on disk` | your drawing and your file differ. **Save** again keeps the drawing, **Open the file and lose this drawing** keeps the file |
-| *Former agent, evaluate again* | the result is the one of a previous training: click **Evaluate** |
+| in **Evaluation**, an update older than your last training | the result is the one of a previous agent: click **Evaluate** |
 | `door_width must be two numbers` | correct the stage it names in `curriculum.json` |
 | `has no snapshot`, or an empty **Time machine** | the training ran without `--history-every 10`: train again with it |
 | the curriculum is completed, and the confirmation is `not passed` | see the end of step 11 |
 | **Train** is dimmed | the two libraries are not in your folder: build again (step 4) |
 | a page of Studio has an amber dot | hover over it: it names the file and the line |
 | `training.json was not saved`, or `Not saved: the file changed on disk` | you changed it in Studio and in your editor: open **Training → Settings** and click **Revert** to keep the file |
-| no **Curriculum** page | the two lines of `project.json` in step 11 are missing, or Studio has unsaved changes: click **Save** |
-| in step 11, the agent still catches some stars without a curriculum | you continued the previous agent: **Launch settings...**, **From scratch** |
+| no **Curriculum** tab in **Environment** | the two lines of `project.json` in step 11 are missing, or Studio has unsaved changes: click **Save** |
+| in step 11, the agent still catches some stars without a curriculum | you continued the previous agent: **Launch settings**, **Start from scratch** |
 | the curriculum stops at the third stage | it needs more updates: `1500` in `project.json`, or `--updates 1500` |
 | it learned with the settings of step 7, and learns nothing after step 12 | read the numbers again in **Training → Settings**: one zero too many makes it ten times slower |
-| `task.json changed its shapes or names` | the previous agent does not fit this game: **Launch settings...**, **From scratch** |
+| `task.json changed its shapes or names` | the previous agent does not fit this game: **Launch settings**, **Start from scratch** |
 | **Play** shows nothing, or says that it waits for a frame | the lines of `network.json` in step 10 are missing, or another player is already open |
 | **Progress** says *Worth a look: skipped actor steps* | normal from time to time, above all with a large `actor_learning_rate`: `target_kl` does its job (step 7). Lower the learning rate only if the curve does not climb |
 | another message | [Troubleshooting](../guides/troubleshooting.md) |

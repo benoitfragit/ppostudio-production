@@ -294,7 +294,7 @@ reward analysis: [PPO step by step, section 6](../tutorials/ppo-step-by-step.md#
 
 **I changed a reward weight in `task.json` and nothing changed.** The weights are compiled
 into the environment library, and a resumed run keeps the ones it was trained with. In the Studio,
-change the weight in **Environment → Task**: the next Train takes it, without a rebuild. From a
+change the weight in **Environment → Rewards**: the next Train takes it, without a rebuild. From a
 terminal, give it to the run: `train --reward-weights FILE` (`{"Channel": weight}`), which is what
 the `weights` variants of `sweep` use. During a training, **Training → Progress → Rewards** changes the weights live.
 

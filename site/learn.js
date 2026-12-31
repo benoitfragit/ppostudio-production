@@ -306,9 +306,9 @@ const goals = [
     ["pong", "starbot", "from-scratch"],
   ],
   [
-    t("Brancher votre programme", "Connect your program"),
-    t("Choisissez selon le langage de votre simulation : C++ ou Python.", "Choose by the language of your simulation: C++ or Python."),
-    ["connect-your-simulation", "flappy"],
+    t("Créer votre projet", "Make your own project"),
+    t("Partez d’un projet vide, ou reliez une simulation que vous avez déjà, en C++ ou en Python.", "Start from an empty project, or connect a simulation you already have, in C++ or in Python."),
+    ["empty-project", "connect-your-simulation", "flappy"],
   ],
   [
     t("Donner une nouvelle capacité à l’IA", "Give the AI a new ability"),
@@ -334,6 +334,15 @@ function art(card, src) {
 }
 // The complete guides of manual/, listed with the lessons: kind, title, text, picture.
 const guides = {
+  "empty-project": [
+    t("Alunisseur  ·  Studio + C++  ·  guide court", "Lander  ·  Studio + C++  ·  short guide"),
+    t("Partir d’un projet vide", "Start from an empty project"),
+    t(
+      "Vous dites à Studio ce que l’IA voit, ce qui rapporte des points et ce qu’elle peut faire. Il écrit le projet, et vous complétez le jeu.",
+      "You tell Studio what the AI sees, what earns points and what it can do. It writes the project, and you fill in the game.",
+    ),
+    "manual/images/studio/new-project.jpg",
+  ],
   "debug-your-ai": [
     t("Drone  ·  C++ + Studio  ·  guide complet", "Drone  ·  C++ + Studio  ·  complete guide"),
     t("Déboguer votre IA", "Debug your AI"),

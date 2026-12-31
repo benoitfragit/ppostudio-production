@@ -4,7 +4,7 @@
 
 Une IA qui n'apprend pas n'affiche aucun message d'erreur : l'entraînement se termine et le score reste mauvais. Ce tutoriel vous apprend à trouver la cause. Vous partez d'un drone dont le code contient **trois erreurs volontaires**, et vous les corrigez une par une avec les outils de Studio.
 
-![Dans Evaluation, Studio liste les vols ratés. Un clic sur Watch ouvre un vol dans le Viewer : le vent pousse le drone hors de la cible.](../images/debug/watch.gif)
+![Dans Evaluation, Studio liste les vols ratés. Un clic sur la flèche d'un vol l'ouvre dans le Viewer : le vent pousse le drone hors de la cible.](../images/debug/watch.gif)
 
 *La partie 6 de ce tutoriel : Studio liste les vols ratés, et vous les regardez pour comprendre ce qui se passe.*
 
@@ -72,7 +72,7 @@ Ce terminal reste occupé tant que Studio est ouvert. Ouvrez-en un second dans l
 
 1. Cliquez sur **Train**, en haut à droite.
 2. Attendez la fin des 100 mises à jour, soit une dizaine de secondes. À chaque mise à jour, l'IA joue 4 096 pas de simulation, puis corrige plusieurs fois son réseau de neurones, la partie qui choisit les actions.
-3. Lisez la ligne d'état, sous le nom du projet.
+3. Lisez le message en haut, à côté du nom du projet.
 
 Studio annonce `Goal not reached: 'drone_validation' at 2 % of 95 %`. Pendant l'évaluation, l'IA a fait 64 vols et n'en a réussi qu'un seul. L'objectif était de 95 %. Studio propose de cliquer sur **Train** pour continuer : ne le faites pas encore.
 
@@ -82,7 +82,7 @@ Studio annonce `Goal not reached: 'drone_validation' at 2 % of 95 %`. Pendant l'
 
 ![Dans Environment, un clic sur Check environment affiche deux lignes : vz n'a jamais changé et OnTarget n'a jamais été reçue.](../images/debug/check.gif)
 
-1. Cliquez sur **Environment** dans le menu de gauche, puis sur l'onglet **Task**.
+1. Cliquez sur **Environment** dans le menu de gauche.
 2. Cliquez sur **Check environment**, en haut à droite.
 
 Studio joue quelques parties avec des actions prises au hasard et observe ce que le jeu renvoie. Il travaille sur une copie : votre projet et votre IA ne changent pas. Deux lignes orange apparaissent. Elles commencent par **Watch**, qui signifie ici « à surveiller » :
@@ -155,40 +155,38 @@ rewards[0] = weights_[0] * (after < 0.5 ? 0.05 : 0.0);
 cmake --build build --config Release
 ```
 
-3. Revenez dans Studio, sur **Environment**, puis **Task**.
+3. Revenez dans Studio, sur **Environment**.
 4. Cliquez de nouveau sur **Check environment**.
 
 Studio affiche maintenant **No problem found**. Vous n'avez pas besoin de fermer ni de rouvrir Studio après une compilation.
 
 ## 5. Entraîner de nouveau
 
-![Dans Launch settings, From scratch est choisi, puis Train est lancé. La courbe monte et l'évaluation atteint 66 %.](../images/debug/again.gif)
+![Dans Launch settings, Start from scratch est choisi, puis Train est lancé. La courbe monte et l'évaluation atteint 66 %.](../images/debug/again.gif)
 
 L'IA précédente a appris sans voir sa vitesse verticale. Repartez de zéro :
 
-1. Cliquez sur **Launch settings...**, en haut à droite.
-2. Dans **Start**, choisissez **From scratch**. L'ancien entraînement est conservé dans `checkpoints/archive`.
+1. Cliquez sur **Launch settings**, en haut à droite.
+2. Dans **Start**, choisissez **Start from scratch**. L'ancien entraînement est conservé dans `checkpoints/archive`.
 3. Cliquez sur **Done**.
 4. Cliquez sur **Train** et attendez la fin.
 
 La réussite passe de 2 % à 66 %. Le progrès est net, mais l'objectif de 95 % n'est toujours pas atteint. **Check environment** ne signale pourtant plus rien. Il faut donc regarder ce que fait l'IA.
 
-Studio remarque que le score montait encore et propose d'entraîner plus longtemps (`train longer`). C'est un bon réflexe en général, mais pas ici. Nous avons essayé : après 500 mises à jour au lieu de 100, la réussite est de 67 %.
+Studio propose d'entraîner plus longtemps, ou de vérifier les récompenses. C'est un bon réflexe en général, mais pas ici. Nous avons essayé : après 500 mises à jour au lieu de 100, la réussite est de 67 %.
 
 ## 6. Regarder les vols ratés
 
-![Evaluate now affiche 22 vols ratés sur 64. Record replay les enregistre, puis Watch ouvre un vol : le drone est emporté par le vent.](../images/debug/watch.gif)
+![Evaluate now affiche 22 vols ratés sur 64. La flèche d'un vol l'ouvre dans le Viewer : le drone est emporté par le vent.](../images/debug/watch.gif)
 
 1. Cliquez sur **Evaluation** dans le menu de gauche.
-2. Choisissez l'onglet **drone_validation**, puis cliquez sur **Evaluate now**. L'IA refait ses 64 vols.
-3. Sous le résultat, Studio affiche `22 failed out of 64` et la liste des vols ratés. `held = no` signifie que le drone n'était pas sur la cible à la fin du vol.
-4. Cliquez sur **Watch** devant un vol. Studio répond `This evaluation has no replay` : les images n'ont pas encore été enregistrées.
-5. Cliquez sur **Record replay**. L'évaluation est rejouée et enregistrée.
-6. Cliquez de nouveau sur **Watch**, par exemple devant le vol 2, puis devant le vol 7.
+2. Choisissez **validation**, puis cliquez sur **Evaluate now**. L'IA refait ses 64 vols.
+3. Sous le résultat, **Episodes** affiche `22 failed out of 64` et la liste des vols ratés. `held = no` signifie que le drone n'était pas sur la cible à la fin du vol. **Show all 64** ouvre la liste entière.
+4. Cliquez sur la flèche devant le vol 2, puis sur celle du vol 6. La première fois, Studio rejoue l'évaluation pour l'enregistrer.
 
 Dans la fenêtre qui s'ouvre, le cercle est la cible. Le vent et la distance sont écrits en haut. La touche Espace met la lecture en pause. Les flèches gauche et droite reculent ou avancent d'une image.
 
-Regardez le vol 2. Le drone arrive sur la cible, puis il s'en éloigne lentement, toujours dans le sens du vent. Au vol 7, il n'arrive même pas à la cible. Les vols ratés ont un point commun : **le vent y est plus fort**.
+Regardez le vol 2. Le drone arrive sur la cible, puis il s'en éloigne lentement, toujours dans le sens du vent. Au vol 6, il n'arrive même pas à la cible. Les vols ratés ont un point commun : **le vent y est plus fort**.
 
 | Vent, en m/s² | Dans nos 64 vols |
 |---|---|
@@ -221,7 +219,7 @@ cmake --build build --config Release
 
 ![Un nouvel entraînement depuis zéro : la courbe atteint son maximum vers la mise à jour 25 et y reste.](../images/debug/passed.gif)
 
-Dans Studio, ouvrez **Launch settings...** et choisissez de nouveau **From scratch**, car ce choix ne vaut que pour un entraînement. Cliquez sur **Done**, puis sur **Train**. Cette fois, la courbe atteint son maximum vers la mise à jour 25 et y reste. À la fin, ouvrez **Overview** : la dernière évaluation indique `passed`.
+Dans Studio, ouvrez **Launch settings** et choisissez de nouveau **Start from scratch**, car ce choix ne vaut que pour un entraînement. Cliquez sur **Done**, puis sur **Train**. Cette fois, la courbe atteint son maximum vers la mise à jour 25 et y reste. À la fin, ouvrez **Overview** : la dernière évaluation indique `passed`.
 
 Terminez par l'évaluation de confirmation, qui utilise des vols jamais vus pendant l'entraînement :
 
@@ -250,7 +248,7 @@ Il existe un problème plus discret : une IA peut perdre ce qu'elle savait faire
 
 1. Cliquez sur **Environment**, puis sur l'onglet **Curriculum**.
 2. Cochez **Use a curriculum**.
-3. Cliquez sur **Launch settings...**. Dans **Start**, choisissez **From scratch**. Dans **Length**, choisissez **More updates** et écrivez `20`. Cliquez sur **Done**.
+3. Cliquez sur **Launch settings**. Dans **Start**, choisissez **Start from scratch**. Dans **Length**, écrivez `20`. Cliquez sur **Done**.
 4. Cliquez sur **Train** et attendez la fin.
 5. Revenez dans **Environment**, puis **Curriculum**. La première étape est réussie et la deuxième commence.
 6. Cliquez sur **Check earlier stages**, en bas de la page. Studio évalue l'IA sur l'étape déjà réussie et ajoute une colonne au tableau : `wind-left` est à 100 %.
@@ -259,7 +257,7 @@ Il existe un problème plus discret : une IA peut perdre ce qu'elle savait faire
 
 ![Après 10 mises à jour de plus, le curriculum est terminé, mais la vérification annonce que l'étape 1 est tombée de 100 % à 0 %.](../images/debug/forget.gif)
 
-1. Ouvrez **Launch settings...**. Dans **Start**, choisissez cette fois **Continue**, puis cliquez sur **Done**.
+1. Ouvrez **Launch settings**. Dans **Start**, choisissez cette fois **Continue the last training**, puis cliquez sur **Done**.
 2. Cliquez sur **Train**. L'entraînement s'arrête de lui-même à la mise à jour 30, avec le message `Curriculum completed`.
 3. Revenez dans **Environment**, puis **Curriculum**, et cliquez sur **Check earlier stages**.
 
@@ -271,21 +269,21 @@ Pendant la deuxième étape, le vent poussait toujours vers la droite. Le résea
 
 La solution consiste à revoir régulièrement les étapes déjà réussies. PPOStudio appelle cela des **rehearsals**, des rappels.
 
-![Dans l'étape wind-right, la partie Rehearsals est ouverte. Updates per block vaut 1, Every N blocks vaut 2, puis Save est cliqué.](../images/debug/rehearsals.gif)
+![Dans l'étape wind-right, la partie Rehearsals est ouverte. Updates per block vaut 1, Rehearse every vaut 2 blocs, puis Save est cliqué.](../images/debug/rehearsals.gif)
 
-1. Dans **Curriculum**, cliquez sur **2 wind-right** dans la liste **Stages**.
-2. Ouvrez **Rehearsals**, sous **Scenario parameters**.
+1. Dans **Curriculum**, cliquez sur **wind-right** dans la liste **Stages**.
+2. Ouvrez **Rehearsals**, en bas de l'étape.
 3. Dans **Updates per block**, écrivez `1`. L'entraînement est découpé en blocs, et chaque bloc dure une seule mise à jour.
-4. Dans **Every N blocks**, écrivez `2`. Un bloc sur deux revient à une étape précédente. Ces deux réglages valent pour tout le curriculum.
+4. Dans **Rehearse every**, écrivez `2`. Un bloc sur deux revient à une étape précédente. Ces deux réglages valent pour tout le curriculum.
 5. Cliquez sur **Save**, en haut à droite.
 
 ![Un nouvel entraînement depuis zéro se termine à la mise à jour 90. La vérification affiche 100 % pour les deux étapes.](../images/debug/remembered.gif)
 
-6. Ouvrez **Launch settings...**. Choisissez **From scratch**, puis **More updates** avec `200`, et cliquez sur **Done**.
+6. Ouvrez **Launch settings**. Choisissez **Start from scratch**, écrivez `200` dans **Length**, et cliquez sur **Done**.
 7. Cliquez sur **Train**. L'entraînement s'arrête dès que la deuxième étape est réussie, ici à la mise à jour 90.
 8. Cliquez une dernière fois sur **Check earlier stages**.
 
-Les deux étapes sont à 100 %. La courbe monte et descend à chaque mise à jour : c'est normal, car l'IA passe d'un vent à l'autre. Pour la même raison, Studio écrit **Inconclusive** : il ne peut pas comparer deux étapes différentes. L'entraînement est plus long, mais rien n'est perdu. Nous l'avons refait sept fois avec des tirages différents : les deux étapes finissent toujours entre 95 et 100 %.
+Les deux étapes sont à 100 %. La courbe monte et descend à chaque mise à jour : c'est normal, car l'IA passe d'un vent à l'autre. L'entraînement est plus long, mais rien n'est perdu. Nous l'avons refait sept fois avec des tirages différents : les deux étapes finissent toujours entre 95 et 100 %.
 
 Pour ce drone, il existe une solution plus simple : mélanger les deux vents dès le départ, comme dans la partie 7. Un curriculum est utile quand la tâche complète est trop difficile pour commencer.
 
@@ -295,9 +293,9 @@ Partez de ce que vous constatez :
 
 | Vous constatez | Ouvrez dans Studio | Ce que vous cherchez |
 |---|---|---|
-| Le score ne monte pas du tout | **Environment → Task → Check environment** | une observation qui ne change jamais, une récompense jamais reçue |
+| Le score ne monte pas du tout | **Environment → Check environment** | une observation qui ne change jamais, une récompense jamais reçue |
 | Le score monte, mais l'IA fait autre chose que prévu | **Training → Progress → Rewards** | une récompense qui domine les autres |
-| Le score s'arrête avant l'objectif | **Evaluation → Watch** | le point commun des épisodes ratés |
+| Le score s'arrête avant l'objectif | **Evaluation → Episodes** | le point commun des épisodes ratés |
 | Une ancienne compétence disparaît | **Environment → Curriculum → Check earlier stages** | une étape en orange, ou un pourcentage faible |
 | Vous voulez savoir quand le comportement a changé | **Training → Time machine** | la première sauvegarde où le comportement est différent |
 | Dans une équipe, un agent semble inutile | [**MAPPO diagnostics**](../guides/team-diagnostics.md) | un agent peu actif ou qui ne varie plus ses actions |
@@ -314,8 +312,8 @@ Gardez aussi cet ordre, du plus rapide au plus long :
 
 - **Check environment** joue au hasard. Une récompense très difficile à obtenir peut être signalée sans qu'il y ait d'erreur. À l'inverse, il ne voit pas une valeur fausse qui varie, comme dans la partie 7.
 - Si le jeu est lent ou si ses épisodes sont longs, Studio peut répondre `Not enough play to tell` : trop peu d'épisodes se sont terminés pendant la vérification.
-- La liste des vols ratés utilise les mesures de type oui ou non, comme `held`. Si votre évaluation n'en a pas, Studio liste les scores les plus bas sous **Lowest scores**.
-- Le bouton **Watch** demande un projet avec un affichage. Pour un jeu en Python, Studio affiche la liste sans ce bouton.
+- La liste des vols ratés utilise les mesures de type oui ou non, comme `held`. Si votre évaluation n'en a pas, Studio liste d'abord les vols au score le plus bas.
+- La flèche d'un vol demande un projet avec un affichage. Pour un jeu en Python, Studio affiche la liste sans elle.
 
 ### Les mêmes vérifications dans un terminal
 
@@ -323,7 +321,7 @@ Gardez aussi cet ordre, du plus rapide au plus long :
 |---|---|
 | **Check environment** | `ppokit-run check --project .` |
 | **Evaluate now** | `ppokit-run eval --project . --suite drone_validation` |
-| **Record replay** | `ppokit-run eval --replay --project . --suite drone_validation` |
+| la flèche d'un vol | `ppokit-run eval --replay --project . --suite drone_validation` |
 | **Check earlier stages**, pour une étape | `ppokit-run eval --project . --model LATEST --suite drone_validation --curriculum-stage wind-left --report-file stage-1.json` |
 | **Training → Progress → Rewards** | `ppokit-run rewards --project .` |
 

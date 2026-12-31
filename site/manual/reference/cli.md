@@ -548,7 +548,7 @@ ppokit-run check --project DIR
 ```
 
 Plays a few games with random actions, on a temporary copy, and says what looks wrong in the game. Run it before the first
-training and after each change of the observations or the rewards. In Studio: **Environment → Task → Check environment**.
+training and after each change of the observations or the rewards. In Studio: **Environment → Check environment**.
 
 ```
 Check: vz  Never changed. Check where the game updates it.
@@ -592,7 +592,7 @@ ppokit-run rewards --project DIR --probe
 
 Plays the environment at random, for two seconds at most, and prints one line of JSON: for each
 reward, the points it gave without its weight, how many steps and episodes gave them and how many of those
-steps ended the episode of the agent, then the longest episode. The Task page of the Studio makes its
+steps ended the episode of the agent, then the longest episode. The Rewards tab of the Studio makes its
 [estimates](studio.md#what-each-reward-is-worth) from it. The environment is built; no network and no
 checkpoint is needed, and nothing is written in the project.
 
@@ -1029,7 +1029,7 @@ The search lives in `checkpoints/tune/` (`summary.json`, `ppokit.tune/1`, `base/
 `runs/`); a new search replaces it. `summary.json` is rewritten after each rung; a write
 that fails then (a full disk, say) is reported and the search goes on, since the next rung
 writes it whole again. Only a failure of the last write ends the search with an error. The
-Studio shows it in Training → Settings, under **Find good settings**.
+Studio shows it in Training → Settings, under **Find better settings**.
 
 Before the first run, the project is copied once into `checkpoints/tune/base/`; the search
 reads its settings, task and suites there, and every run copies that snapshot. Editing the
@@ -1189,7 +1189,7 @@ The code is a secret: do not publish it. The main PC uses ports 47810 to 47813, 
 
 | Program | Usage |
 |---|---|
-| `ppokit-new` | `ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]`, `ppokit-new --list-templates`; see [Templates](templates.md) |
+| `ppokit-new` | `ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]`, `ppokit-new <name> [--into DIR] --task FILE`, `ppokit-new --list-templates`; see [Templates](templates.md) |
 | `ppokit-studio` | `ppokit-studio` (start screen), `ppokit-studio <project folder>`, `ppokit-studio --check <task.json> <network.json>` (validate a network, no window); see [Studio](studio.md) |
 | `ppokit-viewer` | see [eval](#eval) above |
 | `ppokit-artifact` | `ppokit-artifact inspect <checkpoint>` (what it was trained for), `ppokit-artifact check <checkpoint> <task.json> <network.json>` (loads the whole file: a copy cut short is refused) |

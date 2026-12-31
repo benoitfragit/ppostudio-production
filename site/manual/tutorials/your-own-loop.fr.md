@@ -154,8 +154,8 @@ Ouvrez le dossier dans Studio (`$HOME/ppostudio/bin/ppokit-studio`). Pendant que
 
 Pour le mettre en pause, l'arrêter ou changer une récompense pendant qu'il tourne, connectez-le :
 
-1. Dans l'onglet Progress, choisissez **Connect a terminal run** (dans le menu **...** une fois que des courbes sont affichées).
-2. Cliquez sur **Copy --control argument**.
+1. Dans l'onglet Progress, choisissez **Connect a terminal run** (dans le menu **...** une fois que des courbes sont affichées). La carte **Terminal run** apparaît.
+2. Dans cette carte, cliquez sur **Copy --control argument**.
 3. Lancez votre programme avec cet argument : `./catch . --endless --control ...`. Avec `--endless`, ce jeu apprend jusqu'à ce que vous
    l'arrêtiez : l'option met `options.updates` à 0.
 
@@ -170,13 +170,13 @@ Pour le mettre en pause, l'arrêter ou changer une récompense pendant qu'il tou
 |---|---|---|
 | **Pause** | est suspendu | continue avec les meilleures actions connues à ce moment |
 | **Resume** | reprend | continue |
-| **Stop attached run** | est sauvegardé, et se termine | continue avec ce qui a été appris |
+| **Stop the run** | est sauvegardé, et se termine | continue avec ce qui a été appris |
 | Fermeture de Studio | continue | continue |
 
 Un nouveau poids de récompense compte dès le pas suivant, même pendant une pause.
 
 Le bouton **Train** fonctionne aussi : il lance la commande `train` de `project.json`. Après Stop, Studio attend que votre programme
-se termine tout seul, puis le ferme. **Launch settings > Wait when stopping** fixe la durée de cette attente. Lancez votre programme vous-même
+se termine tout seul, puis le ferme. **Launch settings → Advanced settings → Wait when stopping** fixe la durée de cette attente. Lancez votre programme vous-même
 s'il doit continuer après son entraînement.
 
 ## 5. Ce qu'il faut savoir avant de l'utiliser

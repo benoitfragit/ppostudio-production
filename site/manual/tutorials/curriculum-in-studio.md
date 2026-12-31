@@ -26,9 +26,9 @@ Two stages appear: `slow`, where the ball is slow, and `fast`, where it is fast.
 
 ## 3. Add a middle stage
 
-1. In the list **Stages**, click **1 slow** to select it.
-2. Click **Duplicate**. A copy, `slow-2`, is placed just after it.
-3. Click **More actions**, then **Rename**, type `medium`, then click **Apply name**.
+1. In the list **Stages**, click **slow** to select it. Five icons are at the top right of the stage: their names appear when the pointer is over them.
+2. Click **Duplicate**, the two sheets. A copy, `slow-2`, is placed just after it.
+3. Click **Rename**, the pencil, type `medium`, then click **Rename**.
 4. In **Ball speed**, type `0.018` then `0.028`.
 5. Click **Save**, at the top right.
 
@@ -38,14 +38,14 @@ The other buttons work the same way:
 
 | Button | What it does |
 |---|---|
-| **Add stage** | adds a stage with the default values of the game |
-| **More actions**, then **Earlier** or **Later** | moves the stage |
-| **More actions**, then **Delete** | removes the stage, after a confirmation |
+| **Add**, above the list | adds a stage with the default values of the game |
+| **Move up** and **Move down**, the two arrows | move the stage |
+| **Remove**, the bin | removes the stage, after a confirmation |
 
 ## 4. Train
 
 1. Click **Train**.
-2. Follow the current stage above the curve, for example `Stage 2 of 3: medium`.
+2. Follow the current stage in **Progress**, above the curve, for example `Stage 2 of 3: medium`.
 
 The training stops by itself when the last stage is passed. Here, that was at update 379. Studio then shows `Curriculum completed`.
 
@@ -62,17 +62,17 @@ The tutorial [Debug your AI](debug-your-ai.md#8-spot-a-forgotten-skill) shows a 
 
 ## 6. Choose how to move on to the next stage
 
-Open **Promotion and evaluation** in a stage:
+Open **Promotion and evaluation** in a stage. **Judged on** gives three choices:
 
-| Rule | What it requires |
+| Judged on | What it requires |
 |---|---|
-| **episode** | the AI succeeds in enough of its training games. This is the simplest rule |
-| **evaluation** | the AI must pass a separate evaluation, more reliable, set on the **Evaluation** page with **During training** |
-| **updates** | the stage lasts a fixed number of updates, whatever the success |
+| **Episodes** | the AI succeeds in enough of its training games. This is the simplest rule |
+| **Evaluation** | the AI must pass a separate evaluation, more reliable. This choice appears once a suite is switched on for the training, in **Evaluation → Suite settings → During training** |
+| **Updates** | the stage lasts a fixed number of updates, whatever the success |
 
 ## 7. Start from a project without a curriculum
 
-Studio offers **+ Add curriculum** at the bottom of the **Task** tab, on one condition: `task.json` must declare at least one setting of the game that a stage can change. Here is the one of Pong:
+In **Environment**, the menu **...** offers **Add a curriculum**, on one condition: `task.json` must declare at least one setting of the game that a stage can change. Here is the one of Pong:
 
 ```json
 "scenario": {
@@ -80,7 +80,7 @@ Studio offers **+ Add curriculum** at the bottom of the **Task** tab, on one con
 }
 ```
 
-One click creates the first stage. Then open **Scenario parameters** to choose the settings that this stage changes. Look at **Promotion and evaluation** too: if your game has no measure named `success`, the stage is passed after 20 updates, whatever the score. The same goes for **Add stage**.
+One click creates the first stage. Then open **Choose parameters** to choose the settings that this stage changes. Look at **Promotion and evaluation** too: if your game has no measure named `success`, the stage is passed after 20 updates, whatever the score. The same goes for a stage made with **Add**.
 
 Your game must also apply these values. In C++, this is the role of the function `ApplyCurriculumStage`, explained in [Connect your simulation](connect-your-simulation.md#10-raise-the-difficulty-level-by-level).
 

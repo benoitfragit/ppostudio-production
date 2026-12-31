@@ -134,7 +134,7 @@ cmake -E rename network.json finished_network.json
 ppokit-studio .
 ```
 
-Click **Environment**. The page **Task** shows the game as the AI knows it, in three tabs: **Observations**, **Actions** and **Rewards**.
+Click **Environment**. This page shows the game as the AI knows it, in four tabs: **Observations**, **Actions**, **Rewards** and **Curriculum**.
 
 ![The Rewards tab: three rewards, their weight and what they are worth from the start](../images/booster/task.png)
 
@@ -154,9 +154,9 @@ Click **Network**. The page is blank.
 
 ![In Studio, the actor is built from an empty page: three inputs, a concat, an MLP and a categorical head](../images/booster/network-actor.gif)
 
-1. Click **+ Add block**: the list of blocks opens on the right. If your screen is small, turn the mouse wheel to zoom out.
+1. Click **Add block**: the list of blocks opens on the right. If your screen is small, turn the mouse wheel to zoom out.
 2. **What it sees.** Drag **Input** onto the page and double-click it. In **Name**, type `position`, then press Enter. In **Group**, choose
-   `observation.position`. Click **← Blocks** to come back to the list.
+   `observation.position`. Click the arrow beside the title of these settings to come back to the list.
 3. Do the same for `speed` (group `observation.speed`) and `body` (group `observation.body`).
 4. **Put it together.** Drag **Concat** and name it `features`. Pull a wire from the dot at the right of `position` to the dot `in1` of
    `features`, then `speed` to `in2` and `body` to `in3`.

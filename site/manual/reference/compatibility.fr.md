@@ -33,6 +33,14 @@ n'est chargé au jugé. Il suffit de recompiler votre bibliothèque avec les nou
 Les [en-têtes publics](cpp-api.md#en-têtes-publics) sont les seuls installés. Un programme écrit pour une version 2.x se compile avec toutes
 les versions 2.x suivantes. Un en-tête public, ou un nom qu'il déclare, disparaît dans une version majeure, pas avant.
 
+## De la 2.10 à la 2.11
+
+Rien à modifier ni à recompiler : les modèles, les projets, les journaux et les enregistrements gardent leurs formats. Trois choses à savoir :
+
+- **Plusieurs PC** : installez la même version sur chacun. La version 2.11 ne partage pas son travail avec la 2.10.
+- **Les options sans effet** sont maintenant refusées, avec la raison. Par exemple `--evaluate-every` quand aucune suite ne tourne pendant l'entraînement.
+- **Le nom `ppokit`** n'est plus accepté pour un nouveau projet : c'est celui des bibliothèques que le projet utilise.
+
 ## De la 2.9 à la 2.10
 
 Rien à modifier ni à recompiler : les modèles, les projets, les journaux et les enregistrements gardent leurs formats. La version 2.10 permet de [partager le travail entre plusieurs PC](../tutorials/several-computers.md).

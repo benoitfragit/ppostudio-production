@@ -541,7 +541,7 @@ The other files of the project (`project.json`, `network.json`, `training.json` 
 
 | You change | Where | Rebuild? | Start the training again? |
 |---|---|---|---|
-| the **weight** of a reward | Studio, **Environment → Task**, or **Progress** during the training | no | no |
+| the **weight** of a reward | Studio, **Environment → Rewards**, or **Progress** during the training | no | no |
 | the network | Studio, **Network** | no | yes |
 | the training settings | Studio, **Training → Settings** | no | no, except to change the algorithm |
 | the conditions of an evaluation | Studio, **Evaluation** | no | no |
@@ -554,7 +554,7 @@ The other files of the project (`project.json`, `network.json`, `training.json` 
 | adding or removing a metric | `task.json` **and** `environment.cpp` | **yes** | no |
 
 - **Rebuild**: `cmake --build build --config Release`. Close the training and the game window first, because Windows refuses to replace a library in use.
-- **Start the training again**: in Studio, **Launch settings...**, then **Start** on **From scratch**. On the command line: `ppokit-run train --fresh --project .`. The former training is kept in `checkpoints/archive/`.
+- **Start the training again**: in Studio, **Launch settings**, then **Start** on **Start from scratch**. On the command line: `ppokit-run train --fresh --project .`. The former training is kept in `checkpoints/archive/`.
 
 **The weights on the command line.** Studio takes the weights of `task.json`. `ppokit-run train` takes the ones compiled in the library. After changing `task.json` by hand, rebuild and start again, or give the weights in a file, for example `{"Closer": 2.0}`, with `--reward-weights weights.json`.
 

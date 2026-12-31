@@ -45,11 +45,11 @@ The **teacher** is what the AI will copy. In this example it is the PID, already
 
 1. In Studio, open **Training**, tab **Settings**.
 2. On the first line, **Learning algorithm**, choose **Imitation**.
-3. Click **Record the teacher**.
+3. Under **Demonstrations**, click **Record the teacher**.
 
-![Imitation is chosen. Under "Demonstrations", the number of episodes and the button "Record the teacher"](../images/copy-a-controller/record.png)
+![Imitation is chosen. Under Demonstrations, the number of episodes and the button Record the teacher](../images/copy-a-controller/record.png)
 
-**You should see** "The teacher is recorded: Train copies it." at the top, and "100 episodes, 13200 decisions": 80 to learn from, 20 kept aside to check the copy.
+**You should see** "The teacher is recorded: Train copies it." at the top, and under **Demonstrations** 100 episodes, or 13200 decisions: 80 to learn from, 20 kept aside to check the copy.
 These decisions are in `demonstrations/teacher.csv`, which you can open in a spreadsheet.
 
 ## 3. Copy
@@ -58,7 +58,7 @@ Click **Train**. It is over in a few seconds: the AI does not play, it reads the
 
 ![The curve of the copy, just above the line of the teacher](../images/copy-a-controller/copy.png)
 
-**You should see** the curve of the copy near the line "teacher". It is the level error in centimetres: lower is better. Ours is
+**You should see** *Going well* on the first line, and the curve of the copy near the line "teacher". It is the level error in centimetres: lower is better. Ours is
 4 % behind.
 
 For the final exam, on 200 episodes never seen, leave Studio open and type in another terminal (with the line of the beginning):
@@ -76,7 +76,7 @@ The first command scores the copy: about 0.97 cm. The second scores the PID: 0.9
 A copy is at best as good as its teacher. But it is a good place to start from.
 
 1. Go back to **Training**, tab **Settings**.
-2. At the bottom, click **Improve the copy**. The algorithm is SAC again, with its former settings.
+2. At the bottom, under **Go further**, click **Improve the copy**. The algorithm is SAC again, with its former settings.
 3. Click **Train**. It takes one to two minutes.
 
 ![The curve goes below the line of the teacher and stays there](../images/copy-a-controller/improve.png)

@@ -16,11 +16,11 @@ For a C program without any library, use the [C99 export](../tutorials/export-fr
 2. Select **Check compatibility**. Studio runs the same command as the terminal on the saved files.
    **Save file** then writes the checked model. The default name is `export/agent.onnx`.
    **Copy file path** and **Open folder** help you find it.
-3. To bring a model back, choose **Evaluation → Import ONNX**. **Use last export** takes the file you have just
+3. To bring a model back, open the **...** menu of **Evaluation** and choose **Import ONNX**. **Use last export** takes the file you have just
    written. For another file, enter its path. Choose **Check compatibility**, read the message, then **Save file**.
    The default name is `import/agent.ppokit`.
 4. **Use for Play** selects the imported file for the **Play** button of this window.
-   To go back, choose **Launch settings → Show advanced settings → Play with → Project default**.
+   To go back, choose **Launch settings → Advanced settings → Play with → BEST, else LATEST**.
 
 An imported AI can play and be evaluated. It cannot resume training: **Train** still uses the checkpoint of the
 project. An import never changes LATEST or BEST, and no existing file is replaced. Studio suggests the first free

@@ -4,11 +4,11 @@
 
 Suivez ces étapes dans l'ordre : chacune prend plus de temps que la précédente, et la plupart des problèmes s'arrêtent aux deux premières. Les commandes utilisent le projet `mypong` du [démarrage rapide](../tutorials/quickstart.md), dans un terminal qui trouve `ppokit-run` (le début du démarrage rapide explique comment faire). Lancez-les depuis le dossier qui **contient** `mypong` : si vous êtes encore dedans, faites d'abord `cd ..`.
 
-**Vérifiez d'abord le jeu lui-même** : `ppokit-run check --project mypong`, ou **Environment → Task → Check environment** dans Studio. Cette vérification nomme les observations qui ne changent jamais et les récompenses jamais reçues. [Déboguer votre IA](../tutorials/debug-your-ai.md) montre un exemple complet, pas à pas, sur un projet qui contient trois erreurs.
+**Vérifiez d'abord le jeu lui-même** : `ppokit-run check --project mypong`, ou **Environment → Check environment** dans Studio. Cette vérification nomme les observations qui ne changent jamais et les récompenses jamais reçues. [Déboguer votre IA](../tutorials/debug-your-ai.md) montre un exemple complet, pas à pas, sur un projet qui contient trois erreurs.
 
 | Étape | Question | Outil | Dans Studio |
 |---|---|---|---|
-| 1 | À quoi ressemble l'entraînement ? | `report` | Training → Progress → Open report |
+| 1 | À quoi ressemble l'entraînement ? | `report` | Training → Progress → ... → Open report |
 | 2 | La récompense dit-elle ce que je veux ? | `rewards` | Training → Progress → Rewards |
 | 3 | Une couche du réseau est-elle bloquée ? | `train --probe-every` | Training → Progress → Probes |
 | 4 | Mon changement a-t-il aidé cet entraînement ? | `compare` | Training → Progress → Compare |
@@ -21,7 +21,7 @@ Suivez ces étapes dans l'ordre : chacune prend plus de temps que la précédent
 ppokit-run report --project mypong
 ```
 
-**Dans Studio**, cliquez sur **Training → Progress → Open report**. Les deux écrivent une seule page, `mypong/checkpoints/report.html` : un verdict, les courbes avec la signification de chacune, et le **Learning assistant**. Cet assistant cherche des schémas connus dans les dernières mises à jour. Sur un entraînement sans problème, comme devrait l'être celui de `mypong`, il n'en trouve aucun. Voici ce qu'il a dit d'un entraînement réel d'un autre projet, un avion qui restait à 15 % d'atterrissages réussis :
+**Dans Studio**, ouvrez **Training → Progress**, puis le menu **...** et **Open report**. Les deux écrivent une seule page, `mypong/checkpoints/report.html` : un verdict, les courbes avec la signification de chacune, et le **Learning assistant**. Cet assistant cherche des schémas connus dans les dernières mises à jour. Sur un entraînement sans problème, comme devrait l'être celui de `mypong`, il n'en trouve aucun. Voici ce qu'il a dit d'un entraînement réel d'un autre projet, un avion qui restait à 15 % d'atterrissages réussis :
 
 ```
 1. Narrow action distribution may limit exploration. [...] Suite validation failed stopped.rate >= 0.92
@@ -58,7 +58,7 @@ ppokit-run train --project mypong --updates 50 --probe-every 10
 
 Toutes les 10 mises à jour, l'entraînement mesure aussi chaque bloc : la taille de ses sorties, le nombre de sorties saturées, la quantité de gradient qui lui parvient. Ouvrez le projet dans Studio, puis **Training → Progress → Probes**. Une couche presque entièrement saturée, ou qui ne reçoit presque aucun gradient, a cessé d'apprendre.
 
-Quand vous entraînez depuis Studio, un projet créé avec `ppokit-new` enregistre déjà ces sondes. Pour un projet plus ancien, cochez **Launch settings → Show N advanced settings → Probes**. Une équipe n'accepte pas `--probe-every` : cochez plutôt **Training → Settings → Show N advanced settings → Probe the network blocks**.
+Quand vous entraînez depuis Studio, un projet créé avec `ppokit-new` enregistre déjà ces sondes. Pour un projet plus ancien, cochez **Launch settings → Advanced settings → Probes**. Une équipe n'accepte pas `--probe-every` : cochez plutôt **Training → Settings → Advanced settings → Probe the network blocks**.
 
 ## 4. Changer une seule chose et comparer
 

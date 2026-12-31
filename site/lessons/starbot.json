@@ -229,8 +229,8 @@
           "In the terminal, type ppokit-studio . (with the space and the dot): Studio opens on the project. Open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
-          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
+          "Cliquez sur « Add block » et faites glisser chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
+          "Click “Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
         ],
         [
           "Reliez les blocs : faites glisser la souris du point situé à droite d’un bloc jusqu’au point situé à gauche du suivant.",
@@ -353,8 +353,8 @@
           "In the command, --updates 1500 sets the longest duration and --history-every 10 keeps a copy of the agent every ten updates. --fresh starts from zero; a former training is moved to checkpoints/archive."
         ],
         [
-          "Suivez « mean return », la moyenne des points par partie, dans le terminal ou dans « Training → Progress ». Elle baisse à chaque nouvelle étape du curriculum : c’est normal, car le jeu devient plus difficile.",
-          "Follow “mean return”, the average points per game, in the terminal or in “Training → Progress”. It drops at each new curriculum stage: the game has just become harder."
+          "Suivez la moyenne des points par partie : « mean return » dans le terminal, « Return per episode » dans « Training → Progress ». Elle baisse à chaque nouvelle étape du curriculum : c’est normal, car le jeu devient plus difficile.",
+          "Follow the average points per game: “mean return” in the terminal, “Return per episode” in “Training → Progress”. It drops at each new curriculum stage: the game has just become harder."
         ]
       ],
       "words": [

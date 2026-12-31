@@ -244,8 +244,8 @@ function drawing(id, it) {
     [
       t("Ajouter un bloc", "Add a block"),
       t(
-        "Cliquez sur « + Add block », puis faites glisser un bloc sur la grille.",
-        "Click “+ Add block”, then drag a block onto the grid.",
+        "Cliquez sur « Add block », puis faites glisser un bloc sur la grille.",
+        "Click “Add block”, then drag a block onto the grid.",
       ),
     ],
     [
@@ -310,14 +310,12 @@ function drawing(id, it) {
       "Keep the names and the order of the blocks if you want to reuse an AI that is already trained. Otherwise, it cannot be loaded.",
     ),
   );
-  const drawn =
-    { storm: "2.0.2", booster: "2.5.1", starteam: "2.6.1", flappyteam: "2.6.1", copilot: "2.6.1" }[id] || "2.0.1";
   node(
     part,
     "div",
     t(
-      `Dessiné à la souris dans Studio ${drawn}, puis comparé : identique au réseau de l’exemple.`,
-      `Drawn with the mouse in Studio ${drawn}, then compared: identical to the network of the example.`,
+      "Dessiné à la souris dans Studio 2.11.1, puis comparé : identique au réseau de l’exemple.",
+      "Drawn with the mouse in Studio 2.11.1, then compared: identical to the network of the example.",
     ),
     "proof",
   );

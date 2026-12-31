@@ -543,7 +543,7 @@ more slowly.
 
 ![In Studio, the actor is built from an empty page: three inputs, a concat, the LSTM, a second concat, an MLP and a categorical head](../images/storm/network-actor.gif)
 
-1. **What it sees.** Click **+ Add block**, and drag **Input** onto the page. Double-click it: in **Group**, choose
+1. **What it sees.** Click **Add block**, and drag **Input** onto the page. Double-click it: in **Group**, choose
    `observation.ship`, and name it `ship`. Press Enter after each name. Do the same for `wall`, with `observation.wall`,
    and `flash`, with `observation.flash`.
 2. **What is worth keeping.** Drag **Concat** and name it `seen`. Wire `flash` to `in1` and `wall` to `in2`.

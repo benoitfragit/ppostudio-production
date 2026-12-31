@@ -39,11 +39,11 @@ Five words are enough to read this page:
 
 ## First, just watch
 
-Start `ppokit-studio` and click **Watch an AI learn Pong**. There is nothing to fill in or build.
+Start `ppokit-studio` and click **Watch an AI learn**. There is nothing to fill in or build.
 The agent starts from zero and plays on the right while its curve climbs on the left. It learns in a
 few seconds; then its BEST plays.
 
-![The Pong demo: the curve climbs to 5 on the left, the best agent plays on the right](../images/first-agent/demo.png)
+![The Pong demo: the goal is reached, the curve climbs to 5 on the left, the best agent plays on the right](../images/first-agent/demo.png)
 
 Click the button again to see it learn again. The demo is an ordinary project, `PPOStudio/pong_demo`
 in your home folder (`pong_demo_2` if you already have a `pong_demo` of your own): open its pages, change its settings, use its **Time machine**. The steps below make
@@ -51,11 +51,11 @@ a Pong of your own, whose rules you can change.
 
 ## 1. Create the project
 
-Start `ppokit-studio` and click **New project**. Choose **Pong** and type the name `mypong`.
+Start `ppokit-studio` and click **From a template**. Choose **Pong** and type the name `mypong`.
 In **Folder**, replace the last word, PPOStudio, with `agents`: on Windows, PPOStudio is the folder of the program
 itself. Then click **Create**.
 
-![The New project form: the Pong card is selected, the name is mypong](../images/first-agent/create.png)
+![From a template: the Pong card is selected, the name is mypong](../images/first-agent/create.png)
 
 ## 2. Build the game once
 
@@ -81,11 +81,11 @@ A second window, the player, shows the agent playing while it learns.
 The Studio opens **Training → Progress**. The curve is the reward per game: 5 means five balls
 returned, a perfect game.
 
-![The Progress tab: the curve climbs from below 0 to 5, and the verdict says Going well](../images/first-agent/run.png)
+![The Progress tab: the curve climbs from below 0 to 5, and the first line says Goal reached](../images/first-agent/run.png)
 
 The curve jumps a lot, and that is normal: the agent tries random moves to discover better ones.
 To know how good it really is, click **Evaluate**. It plays games never used for training,
-without the random moves. The **Evaluation** page opens and says *passed*. The **Console** shows one
+without the random moves. The **Evaluation** page then says *Passed*. The **Console** shows one
 line per series of games:
 
 ```
@@ -157,13 +157,13 @@ Then:
 
 1. build again, in the `mypong` folder, with no training running: `cmake --build build --config Release`;
 2. in the Studio, go back with the arrow at the top left and reopen `mypong`;
-3. open **Launch settings...** and set **Start** to **From scratch**. The rewards changed,
+3. open **Launch settings** and set **Start** to **Start from scratch**. The rewards changed,
    so the former agent cannot continue; its files are archived, not lost;
 4. click **Train**.
 
 **Progress** now shows the price of moving. A perfect game is worth a little less than 5:
 
-![The Progress tab: three reward channels, Paddle moved costs 0.53 per game](../images/first-agent/rewards.png)
+![The Progress tab: three rewards, Paddle moved costs 0.5 per game](../images/first-agent/rewards.png)
 
 | Reward for a move | Moves on | Games won (of 1000) |
 |---|---|---|
@@ -175,9 +175,9 @@ The last line is the classic trap. A beginner agent pays for each move at once a
 ball, so it learns to stand still before it discovers that playing pays more. **Change a reward in
 small steps**, and look at what the agent does, not only at its score.
 
-To try another price, you do not need to build again: in **Environment → Task → Rewards**, change the **Weight** of
+To try another price, you do not need to build again: in **Environment → Rewards**, change the **Weight** of
 *Paddle moved*, then click **Train**. A weight of 0.5 halves the price of each move. The training goes on from
-where it was; choose **From scratch** to compare fairly.
+where it was; choose **Start from scratch** to compare fairly.
 
 These are single trainings with the seed of the template, on Linux, counted with the C program of
 step 7. Another seed or another machine gives other numbers, and the score of the calm agent still
@@ -190,12 +190,11 @@ goes up and down at the end of its training. The next step deals with that.
 An agent can get worse for a moment, and training may stop just then. With another seed (3), our calm agent
 ended on such a dip: the last agent won only 452 games of 1000. The best one of the same training won 957.
 
-Your project already keeps the best one. In **Evaluation**, select `mypong_validation`, open **Suite settings** and find
+Your project already keeps the best one. In **Evaluation**, choose **validation**, open **Suite settings** and find
 **Keep as BEST**: an agent that passes replaces the BEST when it wins more of its games (`success.rate`),
-then when it scores more (`mean_return`). Click **Change** to see these criteria, add one or change their
-order, then **Save**.
+then when it scores more (`mean_return`). You can add a criterion or change their order, then click **Save**.
 
-![Suite settings, in the Evaluation page: Keep as BEST, with its two criteria opened by Change](../images/first-agent/best.png)
+![Suite settings, in the Evaluation page: Keep as BEST, with its two criteria](../images/first-agent/best.png)
 
 **Play** and the export of step 7 use the best agent, as soon as one evaluation has passed during
 training. **Evaluate** looks at the last one. The first agent of this page reached a perfect evaluation at
@@ -204,16 +203,16 @@ last update: its BEST is its last agent.
 
 ### Change the brain without code
 
-In **Network**, click **+ Add block** and drag a block onto a wire: it is connected for you. The
+In **Network**, click **Add block** and drag a block onto a wire: it is connected for you. The
 line at the bottom says at once whether the network can train. The mouse wheel zooms and **Ctrl+Z**
 undoes. If you save a new
-network, train **From scratch**: the former agent had another brain. To follow step 7 now, undo it.
+network, train with **Start from scratch**: the former agent had another brain. To follow step 7 now, undo it.
 
 ![The Network page: a Layer norm block dropped between two blocks](../images/first-agent/network.png)
 
 ### Is this setting better, or was it luck?
 
-In **Training → Settings**, click **Try a change...** under the settings, then **Try it on 8
+In **Training → Settings**, click **Try a change...** at the bottom of the page, then **Try it on 8
 seeds**. The Studio trains agents with the current value and with yours, several times each, then
 gives the answer in one sentence. Your settings do not change. Here it is on the first agent, before
 we changed the rewards; yours may say *no difference shown*.
@@ -222,7 +221,7 @@ we changed the rewards; yours may say *no difference shown*.
 
 ### Ask why it does not learn
 
-In **Training → Progress**, open **Learning**. The assistant says what looks wrong and what to try.
+In **Training → Progress**, choose **Learning**. The assistant says what looks wrong and what to try.
 [My agent does not learn](../guides/why-not-learning.md) goes through it step by step.
 
 ![The Learning tab: the assistant found no known problem, the policy changes at a safe pace](../images/first-agent/assistant.png)

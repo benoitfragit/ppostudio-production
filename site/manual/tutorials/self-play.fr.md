@@ -4,7 +4,7 @@
 
 Dans un jeu à deux camps, contre qui l'IA doit-elle s'entraîner ? Depuis la version 2.7, elle peut affronter ses propres versions précédentes : c'est le **self-play**. Ce tutoriel utilise Duel, un exemple fourni avec PPOStudio. Il n'y a rien à compiler, et l'entraînement dure quelques secondes.
 
-![Dans Launch settings, la section Self-play and opponents est ouverte. Après l'entraînement, elle affiche les victoires, les nuls et les défaites, puis l'évaluation est réussie.](../images/debug/self-play.gif)
+![Dans Launch settings, les réglages du self-play sont ouverts. Après l'entraînement, la fenêtre affiche les victoires, les nuls et les défaites, puis l'évaluation est réussie.](../images/debug/self-play.gif)
 
 ## 1. Comprendre le jeu
 
@@ -25,25 +25,25 @@ Les anciennes versions sont **figées** : elles jouent, mais n'apprennent plus.
 
 ## 3. Lire les réglages
 
-1. Cliquez sur **Launch settings...**, en haut à droite.
-2. La case **Train against frozen opponents** est déjà cochée.
-3. Ouvrez **Advanced** pour voir les réglages :
+1. Cliquez sur **Launch settings**, en haut à droite.
+2. À la ligne **Self-play**, la case **Train against frozen opponents** est déjà cochée.
+3. Ouvrez **Self-play settings** pour voir les valeurs :
 
 | Réglage | Valeur dans Duel | Ce qu'il décide |
 |---|---|---|
-| **Snapshot every (updates)** | 8 | une copie de l'IA est ajoutée aux adversaires toutes les 8 mises à jour |
+| **Snapshot every** | 8 mises à jour | une copie de l'IA est ajoutée aux adversaires toutes les 8 mises à jour |
 | **Policies kept** | 32 | le nombre maximal de copies conservées |
-| **Script share (0 to 1)** | 0.750 | la part des parties jouées contre le script |
+| **Script share** | 0.75 | la part des parties jouées contre le script |
 | **Script name** | `practice` | le script utilisé, parmi ceux que le jeu connaît |
 
 4. Cliquez sur **Done** sans rien changer.
 
-Si vous modifiez une valeur plus tard, cliquez sur **Save self-play settings**, puis choisissez **From scratch** dans **Start** pour l'entraînement suivant.
+Si vous modifiez une valeur plus tard, cliquez sur **Save self-play settings**, puis choisissez **Start from scratch** dans **Start** pour l'entraînement suivant.
 
 ## 4. Entraîner et lire les scores
 
 1. Cliquez sur **Train**. Les 200 mises à jour se terminent en quelques secondes.
-2. Ouvrez de nouveau **Launch settings...**. Studio affiche les résultats sous **Wins / draws / losses** (victoires, nuls, défaites) :
+2. Ouvrez de nouveau **Launch settings**. La ligne **Training matches** affiche les résultats, sous **Wins / draws / losses** (victoires, nuls, défaites) :
 
 | Ligne | Notre résultat | Ce qu'elle compte |
 |---|---|---|
@@ -54,25 +54,25 @@ Ces chiffres couvrent tout l'entraînement, y compris le début où l'IA jouait 
 
 ## 5. Évaluer l'IA
 
-1. Cliquez sur **Evaluate**. Studio ouvre la page **Evaluation**.
+1. Cliquez sur **Evaluate**, puis ouvrez la page **Evaluation**.
 2. L'IA joue trois parties contre le script, qui commence chaque fois par un coup différent. Elle doit gagner les trois.
 
-Le résultat attendu est `passed`, avec `win.rate 1`.
+Le résultat attendu est **Passed**, avec 100 % de victoires.
 
 ## 6. Affronter une ancienne version
 
-1. Dans **Launch settings...**, remplissez **Evaluation opponent (optional)** avec le fichier d'une IA entraînée, par exemple `checkpoints/policy.ppokit`. Le texte gris du champ n'est qu'un exemple : écrivez vraiment le chemin.
+1. Dans **Launch settings**, remplissez **Evaluation opponent** avec le fichier d'une IA entraînée, par exemple `checkpoints/policy.ppokit`.
 2. Cliquez sur **Done**, puis sur **Evaluate**.
-3. La ligne **Fixed opponent** donne le score de ce match.
+3. Dans **Evaluation**, la carte **Fixed opponent** donne le score de ce match.
 4. Videz le champ pour revenir au script.
 
 Avec `checkpoints/policy.ppokit`, l'IA joue contre elle-même. Vous obtenez alors trois nuls et l'évaluation n'est pas réussie : c'est normal, puisque personne ne gagne.
 
-Les anciennes versions gardées pendant l'entraînement sont dans `checkpoints/opponents`. Leurs noms sont des codes : dans **Launch settings...**, faites défiler la liste sous **Wins / draws / losses** pour voir la mise à jour de chacune et le début de son nom. Essayez-en plusieurs. Une IA peut battre une version récente et perdre contre une plus ancienne.
+Les anciennes versions gardées pendant l'entraînement sont dans `checkpoints/opponents`. Leurs noms sont des codes : dans **Launch settings**, faites défiler la liste sous **Wins / draws / losses** pour voir la mise à jour de chacune et le début de son nom. Essayez-en plusieurs. Une IA peut battre une version récente et perdre contre une plus ancienne.
 
 ## 7. Utiliser le self-play dans votre jeu
 
-La section **Self-play and opponents** n'apparaît que si le jeu sait faire jouer un adversaire. Votre jeu doit répondre à quatre demandes :
+La ligne **Self-play** n'apparaît que si le jeu sait faire jouer un adversaire. Votre jeu doit répondre à quatre demandes :
 
 | Demande de PPOStudio | Ce que fait votre jeu |
 |---|---|

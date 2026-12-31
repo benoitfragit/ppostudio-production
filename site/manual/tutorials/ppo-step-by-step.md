@@ -44,7 +44,7 @@ The two do not share weights here. The actor decides; the critic only helps it l
 
 ## 3. One update, step by step
 
-The Studio draws it with the numbers of your project, in **Overview → Show how it learns**:
+The Studio draws it with the numbers of your project, in **Overview → How it learns**:
 
 ![One update of PPO: collect 512 steps, compute the advantages, update the policy, update the critic, repeat](../images/studio/studio-ppo-update.png)
 
@@ -177,7 +177,7 @@ Here "dominant" is expected: a good paddle rarely misses. Other verdicts are "ne
 active", "saturated", "high variance", "contradictory" and "non-finite"
 ([details](../guides/training-stability.md#the-reward-analyzer-ppokit-run-rewards)).
 
-In the Studio, change a weight in **Environment → Task**: the next **Train** takes it, without a rebuild.
+In the Studio, change a weight in **Environment → Rewards**: the next **Train** takes it, without a rebuild.
 **Training → Progress → Rewards** changes the weights of a running training live. On the command line, the
 weights of `task.json` are compiled into the environment library: rebuild after changing one
 (`cmake --build build --config Release` in the project's folder), or give them to the run with [`--reward-weights`](../reference/cli.md).

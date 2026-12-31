@@ -32,8 +32,8 @@ On Windows, `ppokit-worker` opens a small window. On Linux, it writes in the ter
 
 ![In Launch settings, the code of SecondPC is typed in the window Add a computer. The project is made shareable, then SecondPC accepts to help it.](../images/computers/add.gif)
 
-1. On your PC, open your project in Studio and click **Launch settings...**.
-2. Click **Add computer...**, type the code, then click **Add**. You type it only once.
+1. On your PC, open your project in Studio and click **Launch settings**.
+2. Click **Add a computer**, type the code, then click **Add**. You type it only once.
 3. If Studio shows **This project cannot share its trainings yet**, click **Make it shareable**. This adds a line to `training.json`.
 4. On the other PC, a question asks whether your project may run there. Answer **Allow** in the window, or type `a` in the terminal so that the question does not come back.
 5. Studio measures what the other PC brings, then shows it. In our film: “With SecondPC: about 1.9x faster.” It is an estimate, made before the training.
@@ -70,7 +70,7 @@ Click **Evaluate**. The seeds of the evaluation are shared between the PCs, and 
 
 You can turn the other PC off at any time. PPOStudio drops the update in progress, goes back to the last completed one and continues on your PC. If the other PC comes back, it helps again from the next save.
 
-To leave a PC alone without turning it off, uncheck **Use** in **Launch settings...**. To keep some of its cores, open **Details** and set **Threads**.
+To leave a PC alone without turning it off, uncheck its box in **Launch settings**. To keep some of its cores, click the pencil on its line and set **Threads**.
 
 ## In a terminal
 

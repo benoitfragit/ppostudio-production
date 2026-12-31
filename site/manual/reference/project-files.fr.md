@@ -86,7 +86,7 @@ Ce fichier décrit la forme de ce que l'agent voit et de ce qu'il fait. L'en-tê
 | `critic` | les groupes que lit le critique centralisé d'une équipe (une `size` chacun) ; voir [MAPPO pas à pas](../tutorials/mappo-step-by-step.md) |
 | `world` | les groupes que seuls le Viewer et les observateurs lisent ; la politique ne les voit jamais |
 | `actions` | les groupes, chacun avec une `head` : `gaussian` (`bounds`, `map` : `clip`, `none` ou, depuis la version 2.4, `tanh`), `bernoulli` (`on_zero`), `categorical` (`categories`, `mask` facultatif : un groupe d'observation ordinaire avec un indicateur par catégorie). `names` ou `size`. `active`, facultatif : `{"brake": {"when": "rollout", "above": 0.5}}` (ou `at_most`). Une composante inactive n'est pas échantillonnée et ne participe pas à la perte |
-| `rewards` | les canaux, dans l'ordre : `label`, `weight` par défaut (compilé dans une bibliothèque d'environnement C++ : recompilez après une modification, ou changez-le sur la page Task de Studio), `potential` (façonnage, voir [Stabiliser l'entraînement](../guides/training-stability.md#canal-fondé-sur-un-potentiel)) |
+| `rewards` | les canaux, dans l'ordre : `label`, `weight` par défaut (compilé dans une bibliothèque d'environnement C++ : recompilez après une modification, ou changez-le dans **Environment → Rewards** de Studio), `potential` (façonnage, voir [Stabiliser l'entraînement](../guides/training-stability.md#canal-fondé-sur-un-potentiel)) |
 | `metrics` | les valeurs que l'environnement fournit pour chaque épisode : `kind` vaut `flag` (donne `<m>.rate` dans les évaluations) ou `number` (donne `<m>.mean`) ; `label` et `unit` sont facultatifs |
 | `scenario` | les réglages qu'un curriculum peut modifier : `type` `float`, `int` (`range`, `default`), `bool`, `enum` (`values`) |
 | `contract` | nom facultatif de l'environnement dans lequel les réseaux sont entraînés (par exemple un avion et sa version) ; une sauvegarde d'un autre contrat a besoin de [`transfer`](cli.md#transfer) |
@@ -233,7 +233,7 @@ Avec la section `improve`, l'entraînement démarre à partir d'une copie. **Imp
 
 ### Optimiseur et sondes
 
-`optimizer` : `adam` vaut `reference` (par défaut) ou `rltools`, avec un `epsilon` facultatif (1e-8 par défaut, ou 1e-7 pour `rltools`). `probes.every` : mesure les blocs du réseau d'une **équipe** toutes les N mises à jour (onglet Probes de Studio) ; désactivé sans cette section. Un agent seul entraîné par `ppokit-run` l'ignore : utilisez `train --probe-every N`, ou **Launch settings → Probes** dans Studio. Un agent dans [votre propre boucle](../tutorials/your-own-loop.md) en tient compte. Un curriculum ne se déclare pas ici : il se trouve dans `curriculum.json`.
+`optimizer` : `adam` vaut `reference` (par défaut) ou `rltools`, avec un `epsilon` facultatif (1e-8 par défaut, ou 1e-7 pour `rltools`). `probes.every` : mesure les blocs du réseau d'une **équipe** toutes les N mises à jour (onglet Probes de Studio) ; désactivé sans cette section. Un agent seul entraîné par `ppokit-run` l'ignore : utilisez `train --probe-every N`, ou **Launch settings → Advanced settings → Probes** dans Studio. Un agent dans [votre propre boucle](../tutorials/your-own-loop.md) en tient compte. Un curriculum ne se déclare pas ici : il se trouve dans `curriculum.json`.
 
 Une clé mal orthographiée est signalée avec une suggestion, par exemple
 `training.json: ppo.gama: unknown PPO parameter (did you mean 'gamma'?)`.
@@ -348,8 +348,8 @@ Ce dossier est écrit par `ppokit-run`. Vous pouvez le supprimer pour repartir d
 | `environment_state/<update>.json` | l'état de l'environnement et du curriculum enregistré avec une sauvegarde (`ppokit.environment_state/1`) | train |
 | `metrics.jsonl` | le journal de l'entraînement, une ligne JSON par événement (`ppokit.run/1`) | train |
 | `metrics.kept-<n>.jsonl` | un ancien journal qu'une reprise n'a pas pu poursuivre ; supprimez-le quand vous n'en avez plus besoin | train |
-| `reward_weights.json` | les récompenses dont le poids a été modifié sur la page Task et qu'aucun entraînement n'a encore prises en compte | Studio, jusqu'au prochain Train |
-| `reward_estimate.json` | l'épisode le plus long saisi sur la page Task, pour l'estimation de chaque récompense ; `train --fresh` n'y touche pas | Studio |
+| `reward_weights.json` | les récompenses dont le poids a été modifié dans **Environment → Rewards** et qu'aucun entraînement n'a encore prises en compte | Studio, jusqu'au prochain Train |
+| `reward_estimate.json` | l'épisode le plus long saisi dans **Environment → Rewards**, pour l'estimation de chaque récompense ; `train --fresh` n'y touche pas | Studio |
 | `curriculum-status.json` | la progression du curriculum (`ppokit.curriculum-status/1`) | train avec un curriculum |
 | `best/` | le BEST : `policy.ppokit`, `training.ppokit`, et le manifeste `<suite>.json` (`ppokit.best/2`) ; `best/stages/<stage>/` garde le BEST de chaque étape de curriculum déjà quittée, et `best/stages/standard.training/` celui de l'entraînement sans curriculum | une campagne réussie qui se classe au-dessus de lui |
 | `evaluation_<suite>.json` | le dernier rapport d'évaluation d'une suite | eval |

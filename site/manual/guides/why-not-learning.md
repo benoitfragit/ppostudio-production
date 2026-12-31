@@ -7,13 +7,13 @@ at the first two. The commands use the `mypong` project of the
 [quickstart](../tutorials/quickstart.md), in a terminal that finds `ppokit-run` (the start of the quickstart says how). Run them from the folder that **holds** `mypong`: if you are still
 inside it, `cd ..` first.
 
-**First, check the game itself**: `ppokit-run check --project mypong`, or **Environment → Task → Check environment** in Studio. It names the
+**First, check the game itself**: `ppokit-run check --project mypong`, or **Environment → Check environment** in Studio. It names the
 observations that never change and the rewards never received. [Debug your AI](../tutorials/debug-your-ai.md) shows a complete example, step
 by step, on a project that holds three mistakes.
 
 | Step | Question | Tool | In Studio |
 |---|---|---|---|
-| 1 | What does the run look like? | `report` | Training → Progress → Open report |
+| 1 | What does the run look like? | `report` | Training → Progress → ... → Open report |
 | 2 | Does the reward say what I want? | `rewards` | Training → Progress → Rewards |
 | 3 | Is a layer of the network stuck? | `train --probe-every` | Training → Progress → Probes |
 | 4 | Did my change help this run? | `compare` | Training → Progress → Compare |
@@ -26,7 +26,7 @@ by step, on a project that holds three mistakes.
 ppokit-run report --project mypong
 ```
 
-**In Studio**, click **Training → Progress → Open report**. Both write one page,
+**In Studio**, open **Training → Progress**, then the **...** menu and **Open report**. Both write one page,
 `mypong/checkpoints/report.html`: a verdict, the curves with what each one means, and the **Learning assistant**. The assistant looks for known patterns in the last
 updates. On a run without problems, as `mypong` should be, it finds none. Here is what it said
 about a real run of another project, an aircraft that stayed at 15 % of successful landings:
@@ -75,8 +75,8 @@ saturated, how much gradient reaches it. Open the project in Studio, **Training 
 Probes**. A layer that is mostly saturated or receives almost no gradient has stopped learning.
 
 When you train from Studio, a project created with `ppokit-new` already records probes. For an older
-one, tick **Launch settings → Show N advanced settings → Probes**. A team does not take `--probe-every`: tick
-**Training → Settings → Show N advanced settings → Probe the network blocks** instead.
+one, tick **Launch settings → Advanced settings → Probes**. A team does not take `--probe-every`: tick
+**Training → Settings → Advanced settings → Probe the network blocks** instead.
 
 ## 4. Change one thing and compare
 

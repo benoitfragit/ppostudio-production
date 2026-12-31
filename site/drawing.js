@@ -35,7 +35,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    13.5,
+    15.3,
     t("Regarder les adversaires", "Look at the opponents"),
     t(
       "Entity encoder résume chaque ligne de la liste. Masked attention choisit qui regarder, deux Masked pool gardent la moyenne et le maximum.",
@@ -43,7 +43,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    19.6,
+    23.6,
     t("Regarder les équipiers", "Look at the mates"),
     t(
       "Les cinq mêmes blocs, branchés sur la liste des équipiers.",
@@ -51,7 +51,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    26.0,
+    31.2,
     t("Les objectifs", "The objectives"),
     t(
       "La même idée en plus court : un Entity encoder et deux Masked pool.",
@@ -59,7 +59,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    30.2,
+    36.4,
     t("Les distances tout autour", "The distances all around"),
     t(
       "Deux Conv 2D lisent le radar de distances comme une petite image, puis un Dense en garde 32 nombres.",
@@ -67,7 +67,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    37.4,
+    43.3,
     t("La décision", "The decision"),
     t(
       "Un Concat réunit les dix branches. Un MLP de 2 × 128 décide : Gaussian head donne le but du pilote, Bernoulli head le bouton.",
@@ -75,7 +75,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    45.3,
+    51.8,
     t("Le Critic", "The Critic"),
     t(
       "Onglet Critic : cinq entrées sur toute l’équipe, un MLP de 2 × 256 et un bloc Value. Il ne sert que pendant l’entraînement.",
@@ -83,7 +83,7 @@ const copilotStages = () => [
     ),
   ],
   [
-    55.6,
+    62.4,
     t("Ce que le Critic reçoit de l’équipe", "What the Critic receives from the team"),
     t(
       "Le panneau « Team critic » : le bloc « features » décrit un avion, et chaque entrée du Critic se choisit dans une liste.",
@@ -101,7 +101,7 @@ function networkFilm(parent, id) {
     "replays/net-" + id,
     t("Le réseau dessiné dans Studio", "The network drawn in Studio"),
   );
-  [video.width, video.height] = [1050, 590];
+  [video.width, video.height] = [1076, 604];
   onScreen.observe(video);
   const keys = node(box, "div", "", "keys");
   const toggle = node(keys, "button");

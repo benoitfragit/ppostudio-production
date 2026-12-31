@@ -18,11 +18,11 @@ Pour un programme en C sans aucune bibliothèque, utilisez plutôt l'[export en 
 2. Cliquez sur **Check compatibility**. Studio lance la même commande que le terminal sur les fichiers enregistrés.
    **Save file** écrit ensuite le modèle vérifié. Le nom proposé est `export/agent.onnx`.
    **Copy file path** et **Open folder** vous aident à le retrouver.
-3. Pour relire un modèle, choisissez **Evaluation → Import ONNX**. **Use last export** reprend le fichier que vous
+3. Pour relire un modèle, ouvrez le menu **...** de la page **Evaluation** et choisissez **Import ONNX**. **Use last export** reprend le fichier que vous
    venez d'écrire. Pour un autre fichier, saisissez son chemin. Cliquez sur **Check compatibility**, lisez le
    message, puis sur **Save file**. Le nom proposé est `import/agent.ppokit`.
 4. **Use for Play** choisit le fichier importé pour le bouton **Play** de cette fenêtre.
-   Pour revenir en arrière, choisissez **Launch settings → Show advanced settings → Play with → Project default**.
+   Pour revenir en arrière, choisissez **Launch settings → Advanced settings → Play with → BEST, else LATEST**.
 
 Une IA importée peut jouer et être évaluée. Elle ne permet pas de reprendre l'entraînement : **Train** utilise
 toujours la sauvegarde du projet. Un import ne modifie jamais LATEST ni BEST, et aucun fichier existant n'est
