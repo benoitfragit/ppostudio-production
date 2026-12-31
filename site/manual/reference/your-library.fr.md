@@ -541,7 +541,7 @@ Les autres fichiers du projet (`project.json`, `network.json`, `training.json` e
 
 | Vous changez | Où | Recompiler ? | Recommencer l'entraînement ? |
 |---|---|---|---|
-| le **poids** d'une récompense | Studio, **Environment → Task**, ou **Progress** pendant l'entraînement | non | non |
+| le **poids** d'une récompense | Studio, **Environment → Rewards**, ou **Progress** pendant l'entraînement | non | non |
 | le réseau | Studio, **Network** | non | oui |
 | les réglages de l'entraînement | Studio, **Training → Settings** | non | non, sauf pour changer d'algorithme |
 | les conditions d'une évaluation | Studio, **Evaluation** | non | non |
@@ -554,7 +554,7 @@ Les autres fichiers du projet (`project.json`, `network.json`, `training.json` e
 | ajouter ou retirer une mesure | `task.json` **et** `environment.cpp` | **oui** | non |
 
 - **Recompiler** : `cmake --build build --config Release`. Fermez d'abord l'entraînement et la fenêtre du jeu, car Windows refuse de remplacer une bibliothèque en cours d'utilisation.
-- **Recommencer l'entraînement** : dans Studio, **Launch settings...**, puis **Start** sur **From scratch**. En ligne de commande : `ppokit-run train --fresh --project .`. L'ancien entraînement est gardé dans `checkpoints/archive/`.
+- **Recommencer l'entraînement** : dans Studio, **Launch settings**, puis **Start** sur **Start from scratch**. En ligne de commande : `ppokit-run train --fresh --project .`. L'ancien entraînement est gardé dans `checkpoints/archive/`.
 
 **Les poids en ligne de commande.** Studio prend les poids de `task.json`. `ppokit-run train`, lui, prend ceux qui ont été compilés dans la bibliothèque. Après avoir changé `task.json` à la main, recompilez et recommencez, ou donnez les poids dans un fichier, par exemple `{"Closer": 2.0}`, avec `--reward-weights poids.json`.
 

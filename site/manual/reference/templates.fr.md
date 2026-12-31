@@ -2,10 +2,11 @@
 
 [Documentation](../README.md) › Reference
 
-`ppokit-new` écrit un projet qui s'entraîne déjà. Choisissez un modèle de projet avec `--template` ; `ppokit-new --list-templates` les décrit, et Studio les présente sous forme de cartes sous **New project**.
+`ppokit-new` écrit un projet qui s'entraîne déjà. Choisissez un modèle de projet avec `--template` ; `ppokit-new --list-templates` les décrit, et Studio les présente sous forme de cartes sous **From a template**. Pour un jeu à vous, partez plutôt d'un [projet vide](#un-projet-vide-à-partir-de-votre-tâche).
 
 ```
 ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]
+ppokit-new <name> [--into DIR] --task FILE
 ppokit-new --list-templates
 ```
 
@@ -56,7 +57,7 @@ Chaque modèle de projet garde son meilleur agent dans `checkpoints/best/` : la 
 ppokit-run eval --project . --best --suite squad_validation
 ```
 
-Modifiez les critères dans **Evaluation → Keep as BEST** dans Studio, ou dans le fichier de la suite ([fichiers du projet](project-files.md)).
+Modifiez les critères dans Studio, sous **Evaluation → Suite settings → Keep as BEST**, ou dans le fichier de la suite ([fichiers du projet](project-files.md)).
 
 ## reach
 
@@ -94,6 +95,36 @@ Trois agents doivent couvrir chacun une cible différente, avec des canaux de r�
 Une lampe, allumée au premier pas seulement, indique quelle porte prendre au bout d'un couloir. Devant les portes, l'observation est la même des deux côtés : la politique doit donc se souvenir. L'acteur et le critique ont chacun un bloc `gru` de 16 ; l'entraînement utilise des séquences de `sequence_length` 16 pas.
 
 Mesures : quand le GRU est remplacé par une couche dense de même largeur, l'agent ne réussit jamais en 500 mises à jour et la confirmation reste à 0,46 / 0,46 / 0,54 : autant tirer à pile ou face. Avec un `lstm` à la place du `gru`, il réussit à 40 / 80 / 110 mises à jour. Une politique à mémoire s'exporte en C (`ppokit-run export`), état compris. [Donner une mémoire à une IA](../tutorials/storm-lstm.md) va plus loin : ce tutoriel ouvre cet état et lit ce dont l'agent se souvient.
+
+## Un projet vide à partir de votre tâche
+
+Depuis la version 2.11, `--task FILE` prend votre propre `task.json` à la place d'un modèle. Le projet se compile et s'entraîne, et son jeu est laissé vide : `task.cpp` a une ligne à remplir pour chaque observation, action et récompense du fichier, avec son nom. **New project** fait la même chose dans Studio, après quatre questions : voir [Partir d'un projet vide](../tutorials/empty-project.md).
+
+```sh
+ppokit-new lander --task task.json
+```
+
+Par exemple, avec ce `task.json` :
+
+```json
+{
+  "schema": "ppokit.task/1",
+  "name": "lander",
+  "observation": { "ship": { "fields": ["height", "speed"] } },
+  "actions": { "engine": { "head": "bernoulli", "names": ["engine"] } },
+  "rewards": { "landed": { "weight": 1.0 }, "crashed": { "weight": -1.0 } },
+  "metrics": { "success": { "kind": "flag" } }
+}
+```
+
+| La tâche peut avoir | Elle ne peut pas avoir |
+|---|---|
+| des observations, chaque valeur avec son nom | un ensemble d'entités, ou des valeurs sans nom |
+| des actions de toute sorte : `gaussian`, `bernoulli`, `categorical` | plusieurs agents, ou une partie `critic` |
+| des récompenses | un monde (`world`), ou des paramètres `scenario` |
+| une mesure, `success`, qui dit si l'épisode est gagné | une autre mesure |
+
+Quand la tâche a une partie de la colonne de droite, `ppokit-new` la nomme et n'écrit rien : partez d'un modèle, ou ajoutez cette partie une fois le projet écrit. Le projet nomme chaque valeur de `task.json` dans le C++, dans `lander_layout.hpp`, un fichier que chaque compilation réécrit.
 
 ## Curriculums
 

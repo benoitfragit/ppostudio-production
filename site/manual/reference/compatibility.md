@@ -33,6 +33,14 @@ is loaded on a guess. Rebuilding your library against the new headers is enough.
 The [public headers](cpp-api.md#public-headers) are the only ones installed. A program written for 2.x compiles with every later
 2.x. A public header, or a name it declares, leaves in a major version, not before.
 
+## From 2.10 to 2.11
+
+Nothing to change or rebuild: models, projects, journals and replays keep their formats. Three things to know:
+
+- **Several PCs**: install the same version on each of them. Version 2.11 does not share its work with 2.10.
+- **Options that did nothing** are now refused, with the reason. For example `--evaluate-every` when no suite runs during a training.
+- **The name `ppokit`** is no longer accepted for a new project: it is the name of the libraries that the project uses.
+
 ## From 2.9 to 2.10
 
 Nothing to change or rebuild: models, projects, journals and replays keep their formats. Version 2.10 can [share the work between several PCs](../tutorials/several-computers.md).

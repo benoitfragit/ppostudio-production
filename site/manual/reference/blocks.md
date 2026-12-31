@@ -201,7 +201,7 @@ In Studio, you choose them by name:
 
 ![In Studio, a Select block lists the values of its input by name: a search, boxes to tick, and the order changed by dragging](../images/studio/select-by-name.gif)
 
-1. Click **+ Add block** and drag **Select** onto the grid.
+1. Click **Add block** and drag **Select** onto the grid.
 2. Wire its input first. The names come from the `fields` of the group in `task.json`.
 3. Tick the values to keep. The search field shortens a long list.
 4. Under **Order of the … kept**, drag a name, or use the arrows, to change the order.
@@ -455,8 +455,8 @@ part, and offers only the blocks and the groups that fit:
 
 | In the panel | In the file |
 |---|---|
-| **Block that describes an agent** | `features` |
-| **Complete with zeros** | `pad_features`: accepts a block with fewer values than the critic groups, the places left hold zeros |
+| **Block** | `features` |
+| **Add zeros** | `pad_features`: accepts a block with fewer values than the critic groups, the places left hold zeros |
 | **Agent**, **Mean**, **Maximum** | `own`, `mean`, `max` |
 | **In play**, **Team size** | `living_fraction`, `team_fraction` |
 
@@ -509,7 +509,7 @@ Limits today: one float output per component in a graph, and no stateful compone
 component is called once per row (`batch = 1`), with one cache per row; all `forward` calls
 of a batch precede its `backward` calls, so what `backward` needs must be in the cache.
 
-In the Studio, components are the "Custom" family of the Blocks panel; "Add a DLL..."
+In Studio, components are the "Custom" family of the list of blocks; "Add a library..."
 copies a library into the project's `components/` folder.
 
 ## What is checked when the file is loaded

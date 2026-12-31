@@ -4,10 +4,12 @@
 
 `ppokit-new` writes a project that already trains. Pick a template with `--template`;
 `ppokit-new --list-templates` describes them, and the Studio shows them as cards under
-**New project**.
+**From a template**. For a game of your own, start from an
+[empty project](#an-empty-project-from-your-own-task) instead.
 
 ```
 ppokit-new <name> [--into DIR] [--template NAME] [--curriculum]
+ppokit-new <name> [--into DIR] --task FILE
 ppokit-new --list-templates
 ```
 
@@ -76,7 +78,7 @@ there is one; `eval` uses the last agent. To evaluate the BEST:
 ppokit-run eval --project . --best --suite squad_validation
 ```
 
-Change the criteria in **Evaluation → Keep as BEST** in the Studio, or in the suite's file
+Change the criteria in the Studio, in **Evaluation → Suite settings → Keep as BEST**, or in the suite's file
 ([project files](project-files.md)).
 
 ## reach
@@ -132,6 +134,36 @@ updates and the confirmation stays at 0.46 / 0.46 / 0.54, a coin toss. With an `
 instead of the `gru` it passes at 40 / 80 / 110 updates. A policy with memory exports to C
 (`ppokit-run export`), its state included. [Give an AI a memory](../tutorials/storm-lstm.md) goes further: it opens this state
 and reads what the agent remembers.
+
+## An empty project from your own task
+
+Since version 2.11, `--task FILE` takes your own `task.json` instead of a template. The project builds and trains, and its game is left empty: `task.cpp` has one line to fill in for each observation, action and reward of the file, with its name. **New project** does the same in the Studio, after four questions: see [Start from an empty project](../tutorials/empty-project.md).
+
+```sh
+ppokit-new lander --task task.json
+```
+
+For example, with this `task.json`:
+
+```json
+{
+  "schema": "ppokit.task/1",
+  "name": "lander",
+  "observation": { "ship": { "fields": ["height", "speed"] } },
+  "actions": { "engine": { "head": "bernoulli", "names": ["engine"] } },
+  "rewards": { "landed": { "weight": 1.0 }, "crashed": { "weight": -1.0 } },
+  "metrics": { "success": { "kind": "flag" } }
+}
+```
+
+| The task may have | It may not have |
+|---|---|
+| observations, each value with its name | a set of entities, or values without a name |
+| actions of any kind: `gaussian`, `bernoulli`, `categorical` | several agents, or a `critic` part |
+| rewards | a `world`, or `scenario` parameters |
+| one metric, `success`, that says whether the episode was won | another metric |
+
+When the task has a part of the right column, `ppokit-new` names it and writes nothing: start from a template, or add this part once the project is written. The project names each value of `task.json` in the C++, in `lander_layout.hpp`, a file that each build writes again.
 
 ## Curricula
 

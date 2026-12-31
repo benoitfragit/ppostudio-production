@@ -205,7 +205,7 @@ Dans Studio, vous les choisissez par leur nom :
 
 ![Dans Studio, un bloc Select liste les valeurs de son entrée par leur nom : une recherche, des cases à cocher, et l'ordre que l'on change en faisant glisser](../images/studio/select-by-name.gif)
 
-1. Cliquez sur **+ Add block** et faites glisser **Select** sur la grille.
+1. Cliquez sur **Add block** et faites glisser **Select** sur la grille.
 2. Reliez d'abord son entrée. Les noms viennent des `fields` du groupe, dans `task.json`.
 3. Cochez les valeurs à garder. Le champ de recherche raccourcit une longue liste.
 4. Sous **Order of the … kept**, faites glisser un nom, ou utilisez les flèches, pour changer l'ordre.
@@ -465,8 +465,8 @@ partie, et ne propose que les blocs et les groupes qui conviennent :
 
 | Dans le panneau | Dans le fichier |
 |---|---|
-| **Block that describes an agent** | `features` |
-| **Complete with zeros** | `pad_features` : accepte un bloc qui a moins de valeurs que les groupes du critique, les places restantes contiennent des zéros |
+| **Block** | `features` |
+| **Add zeros** | `pad_features` : accepte un bloc qui a moins de valeurs que les groupes du critique, les places restantes contiennent des zéros |
 | **Agent**, **Mean**, **Maximum** | `own`, `mean`, `max` |
 | **In play**, **Team size** | `living_fraction`, `team_fraction` |
 
@@ -520,7 +520,7 @@ composant à état. Un composant est appelé une fois par ligne (`batch = 1`), a
 ligne ; tous les appels `forward` d'un lot précèdent ses appels `backward` : ce dont `backward` a
 besoin doit donc se trouver dans le cache.
 
-Dans Studio, les composants forment la famille « Custom » du panneau Blocks ; « Add a DLL... »
+Dans Studio, les composants forment la famille « Custom » de la liste des blocs ; « Add a library... »
 copie une bibliothèque dans le dossier `components/` du projet.
 
 ## Ce qui est vérifié au chargement du fichier
