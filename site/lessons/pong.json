@@ -27,8 +27,8 @@
           "Start Studio: double-click ppokit-studio.exe in ppostudio\\bin on Windows; on Linux, open a terminal (Ctrl+Alt+T on Ubuntu), paste the command below with Ctrl+Shift+V and press Enter."
         ],
         [
-          "Cliquez sur « Watch an AI learn Pong ». L’entraînement commence aussitôt.",
-          "Click “Watch an AI learn Pong”. The training starts by itself."
+          "Cliquez sur « Watch an AI learn ». L’entraînement commence aussitôt.",
+          "Click “Watch an AI learn”. The training starts by itself."
         ],
         [
           "Regardez la courbe à gauche : elle donne les points gagnés par partie. À droite, l’agent déplace la raquette.",
@@ -74,8 +74,8 @@
       ],
       "instructions": [
         [
-          "Revenez à l’accueil avec la flèche en haut à gauche, puis cliquez sur « New project ».",
-          "Go back to the start screen with the arrow at the top left, then click “New project”."
+          "Revenez à l’accueil avec la flèche en haut à gauche, puis cliquez sur « From a template ».",
+          "Go back to the start screen with the arrow at the top left, then click “From a template”."
         ],
         [
           "Choisissez la carte « Pong » et tapez mypong dans « Name ».",
@@ -86,8 +86,8 @@
           "In “Folder”, replace the last word, PPOStudio, with agents. The path becomes for example /home/your-name/agents or C:\\Users\\your-name\\agents. Studio creates that folder."
         ],
         [
-          "Laissez « Use a curriculum » décoché et cliquez sur « Create ».",
-          "Leave “Use a curriculum” unticked and click “Create”."
+          "Cliquez sur « Create ».",
+          "Click “Create”."
         ]
       ],
       "words": [
@@ -302,8 +302,8 @@
           "In Studio, open the “Network” page. In the “Critic” tab, draw a box around all the blocks with the mouse and press Delete. Do the same in “Actor”."
         ],
         [
-          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
-          "Click “+ Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
+          "Cliquez sur « Add block » et faites glisser chaque bloc sur la grille. Un double-clic ouvre ses réglages : effacez le nom dans « Name », tapez le sien, puis appuyez sur Entrée. Pour un bloc Input, choisissez aussi « Group » ; pour un bloc MLP, réglez aussi « Width ».",
+          "Click “Add block” and drag each block onto the grid. Double-click it to open its settings: clear the name in “Name”, type its own, then press Enter. For an Input block, also choose “Group”; for an MLP block, also set “Width”."
         ],
         [
           "Reliez les blocs : faites glisser la souris du point situé à droite d’un bloc jusqu’au point situé à gauche du suivant.",
@@ -385,8 +385,8 @@
           "Read “Return per episode”: it is the average number of points per game."
         ],
         [
-          "Attendez « Train finished. » en haut à gauche. Comptez une dizaine de secondes sur un ordinateur récent, plus sur un ancien.",
-          "Wait for “Train finished.” at the top left. Allow about ten seconds on a recent computer, more on an old one."
+          "Attendez « Goal reached. » en haut de la page. Comptez une dizaine de secondes sur un ordinateur récent, plus sur un ancien.",
+          "Wait for “Goal reached.” at the top of the page. Allow about ten seconds on a recent computer, more on an old one."
         ]
       ],
       "words": [
@@ -456,12 +456,12 @@
           "Click “Evaluate”, at the top right. The “Evaluation” page opens."
         ],
         [
-          "Ouvrez l’onglet mypong_validation, puis mypong_confirmation. Dans « Results », lisez « Last evaluation on demand ».",
-          "Open the mypong_validation tab, then mypong_confirmation. Under “Results”, read “Last evaluation on demand”."
+          "Choisissez confirmation, puis validation, et lisez la carte « Last evaluation ».",
+          "Choose confirmation, then validation, and read the “Last evaluation” card."
         ],
         [
-          "Dans mypong_validation, lisez aussi la ligne BEST : elle dit à quelle mise à jour le meilleur agent a été gardé.",
-          "In mypong_validation, also read the BEST line: it says at which update the best agent was kept."
+          "Dans validation, lisez aussi la carte « During training » : BEST y donne la mise à jour à laquelle le meilleur agent a été gardé.",
+          "In validation, also read the “During training” card: BEST gives the update at which the best agent was kept."
         ]
       ],
       "words": [

@@ -223,8 +223,8 @@
           "Start Studio with the command below and open the page “Network”. Start from an empty place of the drawing and pull a box around all the blocks, then press Delete. Do it in “Actor”, then in “Critic”."
         ],
         [
-          "Cliquez sur « + Add block » et faites glisser chaque bloc sur la grille. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs indiqués dans la vidéo. Reliez ensuite les points avec la souris.",
-          "Click “+ Add block” and drag each block onto the drawing. Double-click a block to open its settings: give it the name and the values of the film. Then pull the wires from one dot to the other."
+          "Cliquez sur « Add block » et faites glisser chaque bloc sur la grille. Un double-clic sur un bloc ouvre ses réglages : donnez-lui le nom et les valeurs indiqués dans la vidéo. Reliez ensuite les points avec la souris.",
+          "Click “Add block” and drag each block onto the drawing. Double-click a block to open its settings: give it the name and the values of the film. Then pull the wires from one dot to the other."
         ],
         [
           "Le jeu envoie deux groupes de nombres, road et car. Le bloc Concat, nommé features, les met bout à bout.",

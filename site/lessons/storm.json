@@ -175,8 +175,8 @@
           "Start Studio with the command below and open the page “Network”. Start from an empty place of the drawing, pull a box around all the blocks and press Delete, in “Actor” then in “Critic”. Leave “Observers” as it is: it sends the picture to the window of the game."
         ],
         [
-          "Faites glisser les blocs depuis « + Add block » ; un double-clic ouvre leurs réglages. Dans le LSTM, nommé memory, ne faites entrer que flash et wall : c’est tout ce qui mérite d’être retenu.",
-          "Drag the blocks from “+ Add block”; a double-click opens their settings. Into the LSTM, named memory, feed only flash and wall: this is all that is worth keeping."
+          "Faites glisser les blocs depuis « Add block » ; un double-clic ouvre leurs réglages. Dans le LSTM, nommé memory, ne faites entrer que flash et wall : c’est tout ce qui mérite d’être retenu.",
+          "Drag the blocks from “Add block”; a double-click opens their settings. Into the LSTM, named memory, feed only flash and wall: this is all that is worth keeping."
         ],
         [
           "Reliez ship directement au Concat nommé now, un bloc qui met des nombres bout à bout. Ce qui se voit toujours n’a pas besoin de passer par la mémoire.",
