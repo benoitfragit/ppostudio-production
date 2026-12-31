@@ -446,8 +446,8 @@ const examples = {
     ],
     run: "ppokit-studio",
     runText: t(
-      "Ouvrez Studio et cliquez sur « Watch an AI learn Pong ». L’entraînement démarre aussitôt.",
-      "Open Studio and click “Watch an AI learn Pong”. Training starts right away.",
+      "Ouvrez Studio et cliquez sur « Watch an AI learn ». L’entraînement démarre aussitôt.",
+      "Open Studio and click “Watch an AI learn”. Training starts right away.",
     ),
     proof: t(
       "L’IA gagne les 64 parties de test, qu’elle n’avait jamais vues pendant l’entraînement.",
