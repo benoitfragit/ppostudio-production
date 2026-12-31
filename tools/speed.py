@@ -5,7 +5,8 @@
 
 Each example trains from nothing for the number of updates that its page shows, three times; the median is kept. Its agent
 is then exported, and the C file is timed alone on one core, on numbers drawn at random. Conveyor, longer, trains once. The last measure adds 1, 5 or 20 ms of computation to each
-step of the Cart example: a stand-in for a heavy simulation. README.md says what the numbers mean.
+step of the Cart example: a stand-in for a heavy simulation. Last, two computers are simulated on this one, half of the
+cores each: the same work alone, then shared. README.md says what the numbers mean.
 """
 
 import argparse
@@ -19,6 +20,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -187,6 +189,69 @@ def slow(sdk, work, run):
     return rows
 
 
+def computers(sdk, work, run):
+    """Two computers simulated on this one: half of the cores for the main program, the other half for ppokit-worker. The same
+    training, then the same search of settings, alone and shared. The two halves talk through this machine, faster than a real network."""
+    cores = sorted(os.sched_getaffinity(0))
+    half = len(cores) // 2
+    if not (sdk / "bin/ppokit-worker").exists() or half < 1:
+        return None
+    home = work / "computers"
+    helper = home / "helper"
+    helper.mkdir(parents=True)
+    # Ports and folders of its own, on this machine only. The games in Python open no window.
+    environment = dict(os.environ, PPOKIT_COMPUTERS_LOOPBACK="23456", PPOKIT_COMPUTERS_DIR=str(home / "main"),
+                       PPOSTUDIO_PYTHON=sys.executable, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+
+    def on(some, *command):
+        return ["taskset", "-c", ",".join(map(str, some)), *map(str, command)]
+
+    def timed(folder, *command):
+        start = time.monotonic()
+        told = call(on(cores[:half], run, *command, "--project", "."), folder, env=environment)
+        seconds = time.monotonic() - start
+        if "--computers" in command and "PC-2 helps" not in told:
+            raise RuntimeError(f"the other computer did not help\n{told[-3000:]}")
+        return seconds
+
+    def policy(folder):
+        # The first line of a model holds its date.
+        return (folder / "checkpoints/policy.ppokit").read_bytes().split(b"\n", 1)[1]
+
+    apex = project("apex", sdk, work / "shared-training")
+    shutil.rmtree(apex / "eval")
+    settings = json.loads((apex / "training.json").read_text(encoding="utf-8"))
+    (apex / "training.json").write_text(json.dumps({**settings, "random": "per_environment"}), encoding="utf-8")
+    booster = project("booster", sdk, work / "shared-search")
+    jobs = {"train": (apex, "train", "--updates", 10, "--fresh"), "tune": (booster, "tune", "--budget-updates", 90, "--parallel", half)}
+    rows = {}
+    with open(home / "helper.log", "wb") as log:
+        worker = subprocess.Popen(on(cores[half:2 * half], sdk / "bin/ppokit-worker", "--no-window", "--allow-project", "always", "--name", "PC-2",
+                                     "--threads", half, "--config", helper), env=environment, stdin=subprocess.DEVNULL, stdout=log, stderr=log)
+        try:
+            state = helper / "worker.json"
+            for _ in range(100):
+                if state.exists() and state.stat().st_size:
+                    break
+                time.sleep(0.1)
+            call([run, "computers", "add", json.loads(state.read_text(encoding="utf-8"))["code"]], home, env=environment)
+            for name, (folder, *command) in jobs.items():
+                alone, shared, models = [], [], set()
+                for _ in range(3):
+                    for seconds, option in ((alone, []), (shared, ["--computers"])):
+                        seconds.append(timed(folder, *command, *option))
+                        if name == "train":
+                            models.add(policy(folder))
+                if len(models) > 1:
+                    raise RuntimeError("the shared training gave another agent")
+                rows[name] = {"alone": round(statistics.median(alone), 1), "shared": round(statistics.median(shared), 1)}
+                print(name, rows[name], flush=True)
+        finally:
+            worker.terminate()
+            worker.wait()
+    return {"cores": half, **rows}
+
+
 def processor():
     for line in pathlib.Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines():
         if line.startswith("model name"):
@@ -203,6 +268,7 @@ def main():
     lengths.update(conveyor=60, tanks=100)
     parser.add_argument("--examples", nargs="+", choices=lengths, default=list(lengths), metavar="NAME")
     parser.add_argument("--repeat", type=int, default=3, help="trainings of each example")
+    parser.add_argument("--only-computers", action="store_true", help="two simulated computers only: a trial of this measure")
     parser.add_argument("--run", default="", help="the address of the run that measures")
     options = parser.parse_args()
     sdk = options.sdk.resolve(strict=True)
@@ -212,6 +278,9 @@ def main():
               "run": options.run, "processor": processor(), "cores": os.cpu_count(), "examples": {}}
     with tempfile.TemporaryDirectory() as temporary:
         work = pathlib.Path(temporary)
+        if options.only_computers:
+            print(json.dumps(computers(sdk, work, run)))
+            return
         for name in options.examples:
             folder = project(name, sdk, work)
             # Conveyor and Tanks take minutes, not seconds: once is enough.
@@ -221,6 +290,9 @@ def main():
                                         "runs": [round(seconds, 2) for seconds, _ in runs], **decision(folder, run)}
             print(name, result["examples"][name], flush=True)
         result["slow"] = slow(sdk, work, run)
+        shared = computers(sdk, work, run)
+        if shared:
+            result["computers"] = shared
     text = json.dumps(result, indent=1) + "\n"
     options.out.write_text(text, encoding="utf-8")
     # In the log too: the file of a pull request is kept a few weeks only.

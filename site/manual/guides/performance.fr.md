@@ -40,6 +40,8 @@ Benchmark of 'squad' (.): 3 updates, 1 environment, nothing is written into the 
 | update | les passages de PPO sur la séance | `--threads`, moins d'`epochs`, un `minibatch` plus grand |
 | inference | une décision de la politique déterministe, ce que paierait votre programme | |
 
+Quand `environment` domine, un autre PC peut aussi aider : voir [Partager le travail entre plusieurs PC](../tutorials/several-computers.md). `bench --computers` mesure alors le gain.
+
 Studio affiche la même répartition en direct dans **Training → Progress → Speed**.
 
 ## `--threads`

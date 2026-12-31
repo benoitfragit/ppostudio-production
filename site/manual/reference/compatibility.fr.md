@@ -33,6 +33,11 @@ n'est chargé au jugé. Il suffit de recompiler votre bibliothèque avec les nou
 Les [en-têtes publics](cpp-api.md#en-têtes-publics) sont les seuls installés. Un programme écrit pour une version 2.x se compile avec toutes
 les versions 2.x suivantes. Un en-tête public, ou un nom qu'il déclare, disparaît dans une version majeure, pas avant.
 
+## De la 2.9 à la 2.10
+
+Rien à modifier ni à recompiler : les modèles, les projets, les journaux et les enregistrements gardent leurs formats. La version 2.10 permet de [partager le travail entre plusieurs PC](../tutorials/several-computers.md).
+Tous ces PC doivent avoir la même version. Un projet qui écrit [`"random": "per_environment"`](project-files.md#partager-un-entraînement) ne s'ouvre pas dans la 2.9.
+
 ## De la 2.8 à la 2.9
 
 Rien à modifier ni à recompiler : les modèles, les projets, les journaux et les enregistrements gardent leurs formats. La version 2.9 ajoute

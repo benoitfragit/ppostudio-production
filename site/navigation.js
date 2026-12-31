@@ -55,7 +55,7 @@
         ["studio", "", t("L’éditeur", "The editor"), t("Créer un réseau, l’entraîner et le déboguer", "Build a network, train it and debug it")],
         ["api", "", t("SDK C++ et Python", "C++ and Python SDK"), t("Ajouter une IA à votre programme", "Add an AI to your program")],
         ["index", "#benchmarks", t("Résultats de référence", "Benchmarks"), t("Les scores, à côté de ceux d’autres outils", "The scores, beside those of other tools")],
-        ["news", "", t("Nouveautés", "What’s new"), t("Export ONNX, débogage, self-play, curriculum", "ONNX export, debugging, self-play, curriculum")],
+        ["news", "", t("Nouveautés", "What’s new"), t("Plusieurs PC, export ONNX, débogage, self-play", "Several PCs, ONNX export, debugging, self-play")],
       ],
     ],
     [

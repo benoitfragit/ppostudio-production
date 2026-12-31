@@ -28,7 +28,7 @@ Deux étapes apparaissent : `slow`, où la balle est lente, et `fast`, où elle 
 
 1. Cliquez sur l'étape **1 slow** pour la sélectionner.
 2. Cliquez sur **Duplicate**. Une copie, `slow-2`, est placée juste après.
-3. Cliquez sur **Rename**, écrivez `medium`, puis cliquez sur **Apply name**.
+3. Cliquez sur **More actions**, puis sur **Rename**, écrivez `medium`, puis cliquez sur **Apply name**.
 4. Dans **Ball speed**, écrivez `0.018` puis `0.028`.
 5. Cliquez sur **Save**, en haut à droite.
 
@@ -39,8 +39,8 @@ Les autres boutons fonctionnent de la même façon :
 | Bouton | Ce qu'il fait |
 |---|---|
 | **Add stage** | ajoute une étape avec les valeurs par défaut du jeu |
-| **Earlier**, **Later** | déplace l'étape |
-| **Delete** | supprime l'étape, après confirmation |
+| **More actions**, puis **Earlier** ou **Later** | déplace l'étape |
+| **More actions**, puis **Delete** | supprime l'étape, après confirmation |
 
 ## 4. Entraîner
 

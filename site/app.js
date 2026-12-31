@@ -404,6 +404,11 @@ for (const field of document.querySelectorAll(".field")) {
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.10.0",
+    "Un autre PC de votre réseau peut aider à entraîner une IA, à l’évaluer ou à chercher de bons réglages. Dans Studio, vous modifiez aussi les observations, les actions et les récompenses à la souris. Vous n’avez rien à recompiler.",
+    "Another PC on your network can help to train an AI, to evaluate it or to find good settings. In Studio, you also edit the observations, actions and rewards with the mouse. Nothing to build again.",
+  ],
+  [
     "2.9.0",
     "Studio exporte une IA entraînée au format ONNX, pour l’utiliser en Python ou dans tout outil qui lit ce format. Il importe aussi un modèle ONNX compatible pour le faire jouer dans votre jeu. Vous n’avez rien à recompiler.",
     "Studio exports a trained AI to ONNX, to use it from Python or from any tool that reads this format. It also imports a compatible ONNX model to play it in your game. Nothing to build again.",

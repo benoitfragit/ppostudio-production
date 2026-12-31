@@ -192,6 +192,20 @@ Its settings are in a `sac` section:
 | `entropy_per_action` | -1 | -10 to 2 | how random the learned temperature keeps each action; lower is more precise |
 | `seed` | 1 | 0 to 4294967295 | seed of the run |
 
+### Share a training
+
+Since version 2.10. `"random": "per_environment"`, at the root of `training.json`, gives each environment its own random draws. The result then no longer depends on which PC plays each game, and the training can be [shared between several PCs](../tutorials/several-computers.md). In Studio, **Make it shareable** writes it for you.
+
+```json
+{
+  "schema": "ppokit.train/1",
+  "random": "per_environment",
+  "ppo": { "environments": 8 }
+}
+```
+
+This key is for PPO and MAPPO. It changes the draws: the AI you get is not identical to the former one, but it is the same with one or several PCs. A checkpoint made with the key resumes only with it.
+
 ### Imitation and improve
 
 Since version 2.5. `"algorithm": "imitation"` teaches **one agent**, without `gru` or `lstm`, to copy the decisions recorded in `demonstrations/`.

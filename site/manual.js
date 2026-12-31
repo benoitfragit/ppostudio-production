@@ -50,6 +50,7 @@ const sections = [
       ["curriculum-in-studio", t("Créer un curriculum dans Studio", "Build a curriculum in Studio")],
       ["self-play", t("Entraîner une IA contre elle-même", "Train an AI against itself")],
       ["export-from-studio", t("Exporter une IA en C depuis Studio", "Export an AI to C from Studio")],
+      ["several-computers", t("Partager le travail entre plusieurs PC", "Share the work between several PCs")],
     ],
   ],
   [
@@ -124,6 +125,7 @@ const translated = [
   "tutorials/curriculum-in-studio",
   "tutorials/self-play",
   "tutorials/export-from-studio",
+  "tutorials/several-computers",
   "guides/team-diagnostics",
   "tutorials/connect-your-simulation",
   "reference/your-library",
@@ -215,6 +217,7 @@ const questions = [
     t("#6-regarder-les-vols-ratés", "#6-watch-the-failed-flights"),
   ],
   [t("Comment entraîner une IA contre elle-même ?", "How do I train an AI against itself?"), "tutorials/self-play"],
+  [t("Comment entraîner une IA sur plusieurs PC ?", "How do I train an AI on several PCs?"), "tutorials/several-computers"],
   [t("Comment mettre l’IA dans mon programme ?", "How do I put the AI in my program?"), "guides/ship-your-agent"],
   [t("Comment utiliser mon IA en Python, avec ONNX ?", "How do I use my AI from Python, with ONNX?"), "reference/onnx", t("#essayer-pong-en-python", "#try-pong-with-python")],
 ];
@@ -335,6 +338,7 @@ function contents() {
     "debug-your-ai": "deboguer debogage debug bug erreur check environment watch replay oubli forgetting rehearsals curriculum drone",
     "curriculum-in-studio": "niveaux levels stages etapes pong rehearsals promotion",
     "self-play": "duel adversaire opponent competition.json ppokit_opponent",
+    "several-computers": "reseau network worker ppokit-worker distribue distributed ordinateur computer partager share deporter",
     "export-from-studio": "c99 agent.h export policy_act",
     onnx: "onnxruntime pytorch python export-onnx import-onnx exporter importer stable-baselines3",
     "team-diagnostics": "mappo equipe entropy entropie role cosine starteam",

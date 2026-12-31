@@ -317,8 +317,8 @@ const goals = [
   ],
   [
     t("Déboguer et améliorer une IA", "Debug and improve an AI"),
-    t("Trouver pourquoi elle n’apprend pas, augmenter la difficulté, puis l’exporter.", "Find why it does not learn, raise the difficulty, then export it."),
-    ["debug-your-ai", "curriculum-in-studio", "self-play", "export-from-studio"],
+    t("Trouver pourquoi elle n’apprend pas, augmenter la difficulté, entraîner sur plusieurs PC, puis l’exporter.", "Find why it does not learn, raise the difficulty, train on several PCs, then export it."),
+    ["debug-your-ai", "curriculum-in-studio", "self-play", "several-computers", "export-from-studio"],
   ],
   [
     t("Réaliser un projet complet", "Make a complete project"),
@@ -360,6 +360,15 @@ const guides = {
       "In a game with two sides, the AI faces its own earlier versions.",
     ),
     "manual/images/debug/self-play.jpg",
+  ],
+  "several-computers": [
+    t("Voiture de course et booster  ·  Studio, sans code  ·  guide court", "Racing car and booster  ·  Studio, no code  ·  short guide"),
+    t("Partager le travail entre plusieurs PC", "Share the work between several PCs"),
+    t(
+      "Un autre PC de la maison joue une partie des essais. L’IA obtenue est la même, et vous l’attendez moins longtemps.",
+      "Another PC at home plays a part of the trials. You get the same AI, and you wait less.",
+    ),
+    "manual/images/computers/train.jpg",
   ],
   "export-from-studio": [
     t("Drone  ·  Studio, sans code  ·  guide court", "Drone  ·  Studio, no code  ·  short guide"),

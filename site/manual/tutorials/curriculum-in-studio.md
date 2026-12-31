@@ -28,7 +28,7 @@ Two stages appear: `slow`, where the ball is slow, and `fast`, where it is fast.
 
 1. Click the stage **1 slow** to select it.
 2. Click **Duplicate**. A copy, `slow-2`, is placed just after it.
-3. Click **Rename**, type `medium`, then click **Apply name**.
+3. Click **More actions**, then **Rename**, type `medium`, then click **Apply name**.
 4. In **Ball speed**, type `0.018` then `0.028`.
 5. Click **Save**, at the top right.
 
@@ -39,8 +39,8 @@ The other buttons work the same way:
 | Button | What it does |
 |---|---|
 | **Add stage** | adds a stage with the default values of the game |
-| **Earlier**, **Later** | moves the stage |
-| **Delete** | removes the stage, after a confirmation |
+| **More actions**, then **Earlier** or **Later** | moves the stage |
+| **More actions**, then **Delete** | removes the stage, after a confirmation |
 
 ## 4. Train
 

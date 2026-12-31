@@ -15,6 +15,22 @@
   1230,
   400
  ],
+ "computers/add": [
+  960,
+  539
+ ],
+ "computers/train": [
+  960,
+  539
+ ],
+ "computers/tune": [
+  960,
+  539
+ ],
+ "computers/unplug": [
+  960,
+  539
+ ],
  "debug/again": [
   960,
   539

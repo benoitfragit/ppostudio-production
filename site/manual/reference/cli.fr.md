@@ -25,6 +25,7 @@ ppokit-run <command> --project DIR [options]
 | [`tune`](#tune) | cherche de meilleurs réglages autour de `training.json` |
 | [`export`](#export) | écrit l'acteur entraîné dans un seul en-tête C99 |
 | [`bench`](#bench) | mesure la vitesse de la collecte, de la mise à jour et de l'inférence |
+| [`computers`](#computers) | ajoute d'autres PC, qui prennent une partie du travail |
 
 Codes de sortie : 0, succès ; 1, erreur (le message commence par `ppokit-run:`) ; 2, ligne de commande incorrecte (le mode d'emploi suit) ; 3, un seuil d'évaluation n'est pas atteint (`eval`), ou `--until-passed` n'a pas été atteint (`train`, y compris quand l'entraînement a été arrêté avant).
 
@@ -45,6 +46,7 @@ Toutes les sorties ci-dessous viennent du projet `mypong` du [démarrage rapide]
 | `--policy FILE` | eval, play, export | un fichier de politique, relatif au dossier du projet |
 | `--curriculum-stage NAME` | train, eval, play | jouer ou commencer à une étape de `curriculum.json` |
 | `--threads auto\|N` | train, bench | le nombre de threads pour les environnements et les mises à jour ; change la vitesse, jamais les résultats |
+| `--computers` | train, eval, sweep, tune, bench | partager le travail avec les PC ajoutés par [`computers`](#computers) ; change la vitesse, jamais les résultats |
 | `--control PORT/SESSION` | train, eval, play, timeline | sert à Studio pour superviser l'exécution ; vous n'en avez pas besoin |
 
 Sans sélection, `eval` et `play` utilisent ce que `project.json` déclare. À défaut, `eval` prend la dernière politique (`checkpoints/policy.ppokit`), et `play` le BEST s'il y en a un, sinon la dernière politique.
@@ -56,7 +58,7 @@ ppokit-run train --project DIR [--updates N | --until-update N] [--save-every N]
                  [--until-passed SUITE] [--evaluate-every N] [--max-seconds S] [--threads auto|N] [--probe-every N]
                  [--reward-weights FILE] [--no-curriculum | --curriculum FILE] [--history-every N [--history-keep K]]
                  [--until-curriculum | --curriculum-stage NAME --one-curriculum-stage] [--restart-curriculum]
-                 [--competition FILE] [--team-diagnostics-every N [--team-roles A,B] [--team-identities X,Y]]
+                 [--computers] [--competition FILE] [--team-diagnostics-every N [--team-roles A,B] [--team-identities X,Y]]
 ```
 
 | Option | Signification |
@@ -134,6 +136,7 @@ Sont aussi acceptées, pour les projets antérieurs aux fichiers de curriculum a
 ```
 ppokit-run eval --project DIR [--suite NAME] [--best | --model ROLE | --policy FILE] [--environment-state FILE]
                 [--curriculum-stage NAME] [--replay [--xray] | --report-file NEW_FILE] [--teacher] [--opponent FILE]
+                [--computers]
 ```
 
 Joue la politique déterministe sur les graines de la suite (toutes les suites de `eval/` sans `--suite`), vérifie les seuils et écrit `checkpoints/evaluation_<suite>.json`. La commande ne change jamais le BEST : seules le font les campagnes qu'une suite dotée de `"best"` joue pendant un entraînement. `--best` évalue le BEST sur la suite qui le garde : dans un projet à plusieurs suites, nommez cette suite avec `--suite`, sinon la première autre suite s'arrête avec « no BEST policy yet ».
@@ -478,7 +481,7 @@ Sortie par défaut : `report.html`, à côté du journal. La commande affiche le
 ## sweep
 
 ```
-ppokit-run sweep --project DIR --spec FILE [--parallel N] [--resume]
+ppokit-run sweep --project DIR --spec FILE [--parallel N] [--resume] [--computers]
 ```
 
 Entraîne une **copie** du projet pour chaque combinaison réglages × poids × graines, évalue chaque copie sur une suite et classe les configurations. Les réglages du projet ne sont jamais modifiés (voir [Copies d'un projet](#copies-dun-projet), que `tune` partage). Pour essayer une valeur d'un réglage sans écrire de fichier, utilisez **Training → Settings → Try a change...** dans Studio. Le fichier de description (`ppokit.sweep/1`) :
@@ -584,6 +587,7 @@ Cela ne fonctionne pas encore avec un curriculum : pendant l'entraînement, la s
 
 ```
 ppokit-run tune --project DIR [--budget-updates N] [--parallel P] [--seeds S] [--suite NAME] [--rank-by METRIC]
+                [--computers]
 ppokit-run tune --project DIR --apply
 ```
 
@@ -672,7 +676,7 @@ Comment l'utiliser, et ce qu'il ne peut pas exporter : [Exporter et distribuer v
 ## bench
 
 ```
-ppokit-run bench --project DIR [--updates N] [--threads auto|N] [--json FILE]
+ppokit-run bench --project DIR [--updates N] [--threads auto|N] [--json FILE] [--computers]
 ```
 
 Entraîne N mises à jour (10 par défaut) sur une copie temporaire du projet et donne des médianes. Rien n'est écrit dans le projet. La copie est faite comme celles de `sweep` et de `tune` ([Copies d'un projet](#copies-dun-projet)) : sans le dossier des sauvegardes, ni les dossiers cachés (`.git`...) et les dossiers de compilation (`build`, `build-*`, `build_*`, `cmake-build-*`) qui ne contiennent aucun fichier nommé par `project.json`. Elle est supprimée à la fin, y compris après Ctrl+C. `--json` écrit les chiffres (`ppokit.bench/1`).
@@ -691,6 +695,53 @@ Measures written to /home/me/mypong/bench.json.
 
 Le sens de ces chiffres et ce qu'il faut en faire : [Accélérer l'entraînement](../guides/performance.md).
 
+## computers
+
+Depuis la version 2.10. D'autres PC du réseau peuvent prendre une partie du travail. Commencez par le tutoriel [Partager le travail entre plusieurs PC](../tutorials/several-computers.md).
+
+```
+ppokit-run computers <command>
+```
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `list` | affiche les PC ajoutés, et ceux qui se signalent sur le réseau |
+| `add CODE [--name NAME]` | ajoute le PC qui affiche ce code |
+| `remove NAME`, `rename NAME NEW_NAME` | retire un PC, ou change son nom |
+| `enable NAME`, `disable NAME` | l'utiliser ou non |
+| `threads NAME N`, `threads NAME all` | le nombre maximal de threads utilisés sur ce PC |
+| `test NAME` | mesure la connexion |
+| `estimate --project DIR [--json]` | joue un peu sur chaque PC, puis dit ce qu'ils apporteraient à l'entraînement |
+| `check [--project DIR] [--report FILE] [--seconds N]` | compare un PC et plusieurs sur des copies du projet (Pong sans `--project`), puis écrit `two-computers-report.txt` |
+| `watch [--json]` | affiche de nouveau la liste à chaque changement, jusqu'à Ctrl+C |
+
+Ce que fait `--computers` dépend de la commande :
+
+| Commande | Ce qui est partagé |
+|---|---|
+| `train` | les environnements ; l'apprentissage reste sur ce PC. PPO et MAPPO seulement, avec [`"random": "per_environment"`](project-files.md#partager-un-entraînement) dans `training.json` |
+| `eval`, et les évaluations d'un entraînement | les épisodes, sauf pour un jeu en Python |
+| `sweep`, `tune` | des essais entiers |
+| `bench` | rien : il mesure ce PC seul, puis avec un PC de plus à chaque fois |
+
+Sans cette option, rien n'est envoyé. Quand elle est là mais qu'aucun autre PC ne répond, la commande le dit et travaille seule. Un PC qui s'éteint, ou qui ne répond plus pendant 60 secondes, est mis de côté : l'entraînement repart de la dernière mise à jour terminée.
+
+### ppokit-worker
+
+`ppokit-worker` se lance sur l'autre PC et affiche son code.
+
+| Option | Ce qu'elle fait |
+|---|---|
+| `--name NAME`, `--threads N` | le nom de ce PC et les threads qu'il prête (0 : tous), gardés pour les fois suivantes |
+| `--connect ADDRESS` | appelle le PC principal à cette adresse, quand les deux ne se trouvent pas |
+| `--new-code` | tire un autre code ; il faut ensuite ajouter ce PC de nouveau |
+| `--allow-project ask` | demande avant de lancer un projet (par défaut) |
+| `--allow-project always` | lance tout ce qu'envoie un PC qui a le code, sans demander. Pour un PC sans écran, sur un réseau de confiance |
+| `--no-window` | sous Windows, le terminal au lieu de la fenêtre |
+| `--config DIR` | un autre dossier pour le code, les autorisations et les projets reçus |
+
+Le code est un secret : ne le publiez pas. Le PC principal utilise les ports 47810 à 47813, en TCP et en UDP.
+
 ## Autres programmes
 
 `ppokit-run`, `ppokit-new` et `ppokit-viewer` affichent leur version avec `--version`.
@@ -701,6 +752,7 @@ Le sens de ces chiffres et ce qu'il faut en faire : [Accélérer l'entraînement
 | `ppokit-studio` | `ppokit-studio` (écran d'accueil), `ppokit-studio <project folder>`, `ppokit-studio --check <task.json> <network.json>` (valide un réseau, sans fenêtre) ; voir [Studio](studio.md) |
 | `ppokit-viewer` | voir [eval](#eval) plus haut |
 | `ppokit-artifact` | `ppokit-artifact inspect <checkpoint>` (ce pour quoi elle a été entraînée), `ppokit-artifact check <checkpoint> <task.json> <network.json>` (charge le fichier entier : une copie tronquée est refusée) |
+| `ppokit-worker` | prête ce PC à un autre ; voir [computers](#computers) |
 
 <!-- SPDX-FileCopyrightText: 2026 benoitfragit
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->

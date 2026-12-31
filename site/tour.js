@@ -281,12 +281,69 @@ const pages = {
     },
   },
   news: {
-    title: t("Nouveautés des versions 2.7 à 2.9", "What is new in versions 2.7 to 2.9"),
+    title: t("Nouveautés des versions 2.7 à 2.10", "What is new in versions 2.7 to 2.10"),
     intro: t(
-      "La version 2.9 exporte vos IA au format ONNX, pour les utiliser en Python. La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
-      "Version 2.9 exports your AIs to ONNX, to use them from Python. Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
+      "Avec la version 2.10, un autre PC de votre réseau vous aide à entraîner vos IA. La version 2.9 exporte vos IA au format ONNX, pour les utiliser en Python. La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
+      "With version 2.10, another PC on your network helps you train your AIs. Version 2.9 exports your AIs to ONNX, to use them from Python. Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
     ),
     parts: [
+      {
+        id: "computers",
+        name: t("Plusieurs PC", "Several PCs"),
+        title: t("Partager le travail entre plusieurs PC", "Share the work between several PCs"),
+        intro: t(
+          "Un autre PC joue une partie des essais, et l’IA apprend sur le vôtre. Dans ces vidéos, les deux PC sont simulés sur une seule machine : votre PC est à gauche, l’autre à droite.",
+          "Another PC plays a part of the trials, and the AI learns on yours. In these videos, the two PCs are simulated on one machine: your PC is on the left, the other one on the right.",
+        ),
+        scenes: [
+          {
+            id: "add-computer",
+            title: t("Ajouter un PC avec un code", "Add a PC with a code"),
+            text: t(
+              "Lancez « ppokit-worker » sur l’autre PC : il affiche un code. Tapez-le une fois dans Studio, puis acceptez le projet sur l’autre PC.",
+              "Start “ppokit-worker” on the other PC: it shows a code. Type it once in Studio, then accept the project on the other PC.",
+            ),
+            list: [
+              t("Studio mesure aussitôt ce que ce PC apporte à votre projet.", "Studio measures at once what this PC brings to your project."),
+            ],
+            film: "computers/add",
+            link: [t("Voir l’étape 2 du tutoriel", "See step 2 of the tutorial"), guide("tutorials/several-computers", t("#2-lajouter-dans-studio", "#2-add-it-in-studio"))],
+          },
+          {
+            id: "share-training",
+            title: t("Entraîner une voiture de course à deux PC", "Train a racing car with two PCs"),
+            text: t(
+              "La simulation de la voiture demande beaucoup de calcul. Chaque PC en joue la moitié, et Studio affiche le gain pendant l’entraînement.",
+              "The simulation of the car takes a lot of computation. Each PC plays half of it, and Studio shows the gain during the training.",
+            ),
+            list: [
+              t("Avec un ou deux PC, vous obtenez exactement la même IA.", "With one or two PCs, you get exactly the same AI."),
+            ],
+            film: "computers/train",
+            link: [t("Voir l’étape 3 du tutoriel", "See step 3 of the tutorial"), guide("tutorials/several-computers", t("#3-entraîner-à-plusieurs", "#3-train-with-several-pcs"))],
+          },
+          {
+            id: "share-search",
+            title: t("Chercher de bons réglages à deux PC", "Find good settings with two PCs"),
+            text: t(
+              "Pour comparer 15 réglages, Studio entraîne 30 petites IA. L’autre PC en prend une partie : ses essais se terminent par « on SecondPC ».",
+              "To compare 15 settings, Studio trains 30 small AIs. The other PC takes some of them: its trials end with “on SecondPC”.",
+            ),
+            film: "computers/tune",
+            link: [t("Voir l’étape 4 du tutoriel", "See step 4 of the tutorial"), guide("tutorials/several-computers", t("#4-chercher-de-bons-réglages-à-plusieurs", "#4-find-good-settings-with-several-pcs"))],
+          },
+          {
+            id: "unplug",
+            title: t("Éteindre l’autre PC en plein entraînement", "Turn the other PC off during a training"),
+            text: t(
+              "L’entraînement continue sur votre PC à partir de la dernière mise à jour terminée. Quand l’autre PC revient, il aide de nouveau.",
+              "The training continues on your PC from the last completed update. When the other PC comes back, it helps again.",
+            ),
+            film: "computers/unplug",
+            link: [t("Voir l’étape 6 du tutoriel", "See step 6 of the tutorial"), guide("tutorials/several-computers", t("#6-débrancher-un-pc-pendant-lentraînement", "#6-unplug-a-pc-during-the-training"))],
+          },
+        ],
+      },
       {
         id: "debug",
         name: t("Déboguer", "Debug"),
@@ -547,6 +604,25 @@ Object.assign(focus, {
     [10.5, 0.4, 0.3, 1.4],
     [12.1, 0.8, 0.55, 1.5],
     [24, 0.42, 0.7, 1.7],
+  ],
+  "computers/add": [
+    [0, 0.84, 0.25, 1.9],
+    [4.5, 0.45, 0.3, 1.6],
+    [16.5, 0.84, 0.25, 1.9],
+    [19.5, 0.45, 0.4, 1.6],
+  ],
+  "computers/train": [
+    [0, 0.45, 0.25, 1.6],
+    [4, 0.4, 0.35, 1.5],
+  ],
+  "computers/tune": [
+    [0, 0.4, 0.4, 1.5],
+  ],
+  "computers/unplug": [
+    [0, 0.84, 0.3, 1.9],
+    [2, 0.35, 0.3, 1.6],
+    [8.5, 0.84, 0.35, 1.9],
+    [12, 0.35, 0.3, 1.6],
   ],
   "debug/self-play": [
     [0, 0.4, 0.3, 1.6],

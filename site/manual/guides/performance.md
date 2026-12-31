@@ -42,6 +42,8 @@ Benchmark of 'squad' (.): 3 updates, 1 environment, nothing is written into the 
 | update | PPO epochs over the rollout | `--threads`, fewer `epochs`, a larger `minibatch` |
 | inference | one decision of the deterministic policy, what your program would pay | |
 
+When `environment` dominates, another PC can help too: see [Share the work between several PCs](../tutorials/several-computers.md). `bench --computers` then measures the gain.
+
 The Studio shows the same split live in **Training → Progress → Speed**.
 
 ## `--threads`

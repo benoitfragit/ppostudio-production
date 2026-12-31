@@ -293,6 +293,37 @@ function timings(speed) {
       "A program that computes one step per displayed frame is limited to 60 steps per second. During training, let it run without waiting for the display.",
     ),
   );
+  // Measured since version 2.10 only.
+  if (speed.computers) {
+    const { cores, train, tune } = speed.computers;
+    node(part, "h3", t("Avec un deuxième PC", "With a second PC")).id = "computers";
+    node(
+      part,
+      "p",
+      t(
+        `Nous simulons deux PC sur la même machine, avec ${cores} cœurs chacun. Le deuxième prend une partie du travail. Entre deux vrais PC, le réseau est plus lent : le gain peut être plus faible.`,
+        `We simulate two PCs on the same machine, with ${cores} cores each. The second one takes a part of the work. Between two real PCs, the network is slower: the gain can be smaller.`,
+      ),
+    );
+    table(
+      part,
+      [t("Travail", "Work"), t("Un PC", "One PC"), t("Deux PC", "Two PCs"), t("Gain", "Gain")],
+      [
+        [t("Entraîner la voiture de course, 10 mises à jour", "Train the racing car, 10 updates"), train],
+        [t("Chercher de bons réglages pour le booster", "Find good settings for the booster"), tune],
+      ].map(([work, { alone, shared }]) => [
+        work,
+        duration(alone),
+        duration(shared),
+        "× " + decimal(alone / shared, 1),
+      ]),
+    );
+    link(
+      node(part, "p"),
+      t("Partager le travail entre plusieurs PC, pas à pas", "Share the work between several PCs, step by step"),
+      at("manual", "&page=tutorials/several-computers"),
+    );
+  }
   const cpu = speed.processor && ", " + speed.processor;
   const machine = node(
     part,
