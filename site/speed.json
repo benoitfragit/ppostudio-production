@@ -1,219 +1,219 @@
 {
  "schema": "ppostudio.speed/1",
- "version": "2.9.0",
- "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52674296716",
- "processor": "AMD EPYC 9V74 80-Core Processor",
+ "version": "2.10.0",
+ "run": "https://github.com/benoitfragit/ppostudio-production/actions/runs/52944107116",
+ "processor": "AMD EPYC 7763 64-Core Processor",
  "cores": 4,
  "examples": {
   "walker": {
    "updates": 200,
    "steps": 819200,
-   "seconds": 116.06,
+   "seconds": 134.14,
    "runs": [
-    116.06,
-    113.31,
-    116.59
+    134.14,
+    134.03,
+    134.37
    ],
    "bytes": 23895,
-   "ns": 7052,
-   "ns99": 7491
+   "ns": 7836,
+   "ns99": 9387
   },
   "catch": {
    "updates": 100,
    "steps": 51200,
-   "seconds": 0.52,
+   "seconds": 0.62,
    "runs": [
-    0.52,
-    0.54,
-    0.52
+    0.62,
+    0.62,
+    0.62
    ],
    "bytes": 18188,
-   "ns": 2260,
-   "ns99": 2935
+   "ns": 3182,
+   "ns99": 3757
   },
   "cart": {
    "updates": 100,
    "steps": 102400,
-   "seconds": 1.19,
+   "seconds": 1.56,
    "runs": [
-    1.19,
-    1.2,
-    1.19
+    1.56,
+    1.56,
+    1.56
    ],
    "bytes": 4744,
-   "ns": 1348,
-   "ns99": 1782
+   "ns": 1806,
+   "ns99": 2064
   },
   "lander": {
    "updates": 100,
    "steps": 102400,
-   "seconds": 1.26,
+   "seconds": 1.51,
    "runs": [
-    1.19,
-    1.26,
-    1.26
+    1.52,
+    1.51,
+    1.51
    ],
    "bytes": 5004,
-   "ns": 1663,
-   "ns99": 1913
+   "ns": 2025,
+   "ns99": 2475
   },
   "pong": {
    "updates": 150,
    "steps": 76800,
-   "seconds": 1.29,
+   "seconds": 1.5,
    "runs": [
-    1.24,
-    1.46,
-    1.29
+    1.5,
+    1.5,
+    1.5
    ],
    "bytes": 5392,
-   "ns": 1965,
-   "ns99": 2263
+   "ns": 2217,
+   "ns99": 2515
   },
   "starbot": {
    "updates": 270,
    "steps": 552960,
-   "seconds": 9.34,
+   "seconds": 10.13,
    "runs": [
-    8.46,
-    9.34,
-    12.37
+    10.15,
+    10.1,
+    10.13
    ],
    "bytes": 5524,
-   "ns": 1931,
-   "ns99": 2273
+   "ns": 2358,
+   "ns99": 2585
   },
   "starteam": {
    "updates": 270,
    "steps": 2211840,
-   "seconds": 55.28,
+   "seconds": 68.63,
    "runs": [
-    55.28,
-    55.38,
-    55.23
+    68.55,
+    68.63,
+    68.92
    ],
    "bytes": 6296,
-   "ns": 2274,
-   "ns99": 2614
+   "ns": 2551,
+   "ns99": 2765
   },
   "flappy": {
    "updates": 60,
    "steps": 245760,
-   "seconds": 9.29,
+   "seconds": 12.23,
    "runs": [
-    9.29,
-    8.97,
-    9.43
+    12.23,
+    12.19,
+    12.24
    ],
    "bytes": 20840,
-   "ns": 3058,
-   "ns99": 3966
+   "ns": 3967,
+   "ns99": 4689
   },
   "flappyteam": {
    "updates": 140,
    "steps": 1146880,
-   "seconds": 44.88,
+   "seconds": 55.62,
    "runs": [
-    45.1,
-    44.88,
-    43.53
+    54.65,
+    56.25,
+    55.62
    ],
    "bytes": 21410,
-   "ns": 3320,
-   "ns99": 3926
+   "ns": 4128,
+   "ns99": 4779
   },
   "apex": {
    "updates": 60,
    "steps": 245760,
-   "seconds": 119.03,
+   "seconds": 159.77,
    "runs": [
-    117.59,
-    119.03,
-    121.26
+    159.8,
+    158.96,
+    159.77
    ],
    "bytes": 12512,
-   "ns": 3827,
-   "ns99": 4427
+   "ns": 4250,
+   "ns99": 5060
   },
   "storm": {
    "updates": 40,
    "steps": 655360,
-   "seconds": 19.17,
+   "seconds": 23.19,
    "runs": [
-    19.62,
-    19.17,
-    18.7
+    23.15,
+    23.19,
+    23.22
    ],
    "bytes": 29968,
-   "ns": 6541,
-   "ns99": 8552
+   "ns": 7711,
+   "ns99": 10489
   },
   "booster": {
    "updates": 300,
    "steps": 1228800,
-   "seconds": 17.32,
+   "seconds": 20.2,
    "runs": [
-    17.32,
-    17.33,
-    16.71
+    20.2,
+    20.31,
+    20.19
    ],
    "bytes": 20512,
-   "ns": 2994,
-   "ns99": 3746
+   "ns": 3987,
+   "ns99": 4529
   },
   "conveyor": {
    "updates": 60,
    "steps": 245760,
-   "seconds": 301.75,
+   "seconds": 358.22,
    "runs": [
-    301.75
+    358.22
    ],
    "bytes": 550808,
-   "ns": 427182,
-   "ns99": 455862
+   "ns": 464336,
+   "ns99": 515764
   },
   "tanks": {
    "updates": 100,
    "steps": 160000,
-   "seconds": 75.64,
+   "seconds": 94.84,
    "runs": [
-    75.64
+    94.84
    ],
    "bytes": 73744,
-   "ns": 11719,
-   "ns99": 17596
+   "ns": 13187,
+   "ns99": 19938
   }
  },
  "slow": [
   {
    "milliseconds": 1,
    "environments": 1,
-   "per_second": 965.2
+   "per_second": 985.7
   },
   {
    "milliseconds": 1,
    "environments": 4,
-   "per_second": 2136.8
+   "per_second": 2158.6
   },
   {
    "milliseconds": 5,
    "environments": 1,
-   "per_second": 201.1
+   "per_second": 199.8
   },
   {
    "milliseconds": 5,
    "environments": 4,
-   "per_second": 448.1
+   "per_second": 447.4
   },
   {
    "milliseconds": 20,
    "environments": 1,
-   "per_second": 48.6
+   "per_second": 50.0
   },
   {
    "milliseconds": 20,
    "environments": 4,
-   "per_second": 116.4
+   "per_second": 115.8
   }
  ]
 }
