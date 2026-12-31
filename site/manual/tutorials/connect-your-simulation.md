@@ -599,11 +599,11 @@ Click **Train**. The training resumes where it stopped, and the drone flies besi
 |---|---|
 | **Train**, **Evaluate**, **Play** | train, evaluate on the suites of `eval`, watch the AI fly |
 | **Training → Progress** | follow the curve and the share of each reward, and change a weight during training |
-| **Environment → Task** | read what the AI sees, does and earns, and change the weight of a reward without a rebuild |
+| **Environment → Task** | read what the AI sees, does and earns, change the weight of a reward without a rebuild, and [add an entry with the mouse](edit-the-task.md) |
 | **Network** | see and edit the network with the mouse |
 | **Evaluation** | read the results and set the pass marks |
 
-![The Task page of Studio: the four numbers seen, the two commands and the three rewards with their weight](../images/connect/studio-task.png)
+![The Rewards tab of the Task page: the three rewards of the drone with their weight](../images/connect/studio-task.png)
 
 ### You changed something
 

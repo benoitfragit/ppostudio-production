@@ -4,14 +4,14 @@
 
 Once the AI is trained, you can put it in your program as a single C file, without installing PPOStudio on the final machine. Since version 2.7, Studio creates this file and checks it: you do not need a terminal.
 
-![In Evaluation, Export C99 opens a window. After the check, the local test has passed and three files are saved.](../images/debug/export.gif)
+![In Evaluation, Export then C99 opens a window. After the check, the local test has passed and three files are saved.](../images/debug/export.gif)
 
 The example is the drone of the tutorial [Debug your AI](debug-your-ai.md). The steps are the same for any trained project.
 
 ## 1. Open the export window
 
 1. Open your project in Studio and wait for the end of any running training.
-2. Click **Evaluation**, then **Export C99**.
+2. Click **Evaluation**, then **Export** and choose **C99**.
 
 ## 2. Choose the AI and the names
 

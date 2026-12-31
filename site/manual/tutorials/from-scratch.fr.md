@@ -395,9 +395,9 @@ Lancez Studio sur ce dossier :
 ppokit-studio .
 ```
 
-Cliquez sur **Environment**. La page **Task** montre votre jeu tel que l'agent le connaît :
+Cliquez sur **Environment**. La page **Task** montre votre jeu tel que l'agent le connaît, en trois onglets : **Observations**, **Actions** et **Rewards**.
 
-![La page Task de Studio : ce que l'agent voit, ce qu'il commande, et ce qui lui vaut une récompense](../images/from-scratch/starbot-task.png)
+![L'onglet Rewards : les trois récompenses de Starbot, avec leur poids et ce qu'elles valent depuis le départ](../images/from-scratch/starbot-task.png)
 
 Les points orange du menu disent ce qui manque : le cerveau, l'entraînement et l'évaluation. Ce sont les trois étapes suivantes.
 

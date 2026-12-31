@@ -205,9 +205,9 @@ Les 6 mêmes entraînements ont alors tous appris, en 30 mises à jour ou moins.
 | `metrics` : `landed`, `touchdown_speed` | `metrics[0]`, `[1]` |
 | `world` : `height`, `speed`, `fuel`, `motor` | `world[0]` à `[3]` : seulement pour l'image, l'agent ne le voit jamais |
 
-Studio affiche le résultat dans **Environment → Task** :
+Studio affiche le résultat dans **Environment → Task**, en trois onglets, **Observations**, **Actions** et **Rewards** :
 
-![La page Task : ce que l'agent voit, ce qu'il commande, ce qui est récompensé et ce sur quoi il est jugé](../images/your-own-game/task.png)
+![L'onglet Rewards : les trois récompenses du jeu avec leur poids, puis ce sur quoi l'agent est jugé](../images/your-own-game/task.png)
 
 Une mesure est un `flag` (oui ou non) ou un `number`. L'évaluation les appelle ainsi :
 
@@ -262,7 +262,7 @@ Il y a deux évaluations, sur des parties différentes :
 2. Dans `environment.cpp`, mettez `MetricCount` à 3 et ajoutez dans `EpisodeMetrics` : `metrics[2] = fuel_;`
 3. Compilez de nouveau : `cmake --build build --config Release`
 4. Dans Studio, revenez en arrière avec la flèche en haut à gauche et rouvrez le projet.
-5. Dans **Evaluation**, cliquez sur `mygame_validation`. Sur la ligne **Pass if**, cliquez sur **+ condition**, choisissez `fuel_left.mean`,
+5. Dans **Evaluation**, cliquez sur `mygame_validation`, puis sur **Suite settings**. Sur la ligne **Pass if**, cliquez sur **+ condition**, choisissez `fuel_left.mean`,
    gardez **is at least** et remplacez `0.9` par `0.5` : il doit rester la moitié du carburant.
 6. Cliquez sur **Evaluate now**. Studio enregistre le fichier et indique *passed* ou *failed*.
 
@@ -308,7 +308,8 @@ double const push = std::clamp(static_cast<double>(action[0]), -1.0, 1.0);
 réglez **Start** sur **From scratch**, puis cliquez sur **Train**.
 
 **À chaque compilation :** arrêtez d'abord l'entraînement et fermez le Viewer, puis rouvrez le projet dans Studio.
-Seuls les poids des récompenses se changent sans compiler, dans **Environment → Task**.
+Seuls les poids des récompenses se changent sans compiler, dans **Environment → Task → Rewards**. Vous pouvez aussi y déclarer une observation, une action ou une récompense : voir
+[Modifier les récompenses, les observations et les actions dans Studio](edit-the-task.md).
 
 **Votre jeu ou votre simulateur existe déjà en C++ ?** Gardez-le. La classe se contente alors de l'appeler : `Reset` le redémarre, `Step` lui donne
 l'action et lit son état.

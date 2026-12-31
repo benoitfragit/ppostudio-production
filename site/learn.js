@@ -317,8 +317,8 @@ const goals = [
   ],
   [
     t("Déboguer et améliorer une IA", "Debug and improve an AI"),
-    t("Trouver pourquoi elle n’apprend pas, augmenter la difficulté, entraîner sur plusieurs PC, puis l’exporter.", "Find why it does not learn, raise the difficulty, train on several PCs, then export it."),
-    ["debug-your-ai", "curriculum-in-studio", "self-play", "several-computers", "export-from-studio"],
+    t("Trouver pourquoi elle n’apprend pas, modifier ses récompenses, augmenter la difficulté, entraîner sur plusieurs PC, puis l’exporter.", "Find why it does not learn, edit its rewards, raise the difficulty, train on several PCs, then export it."),
+    ["debug-your-ai", "edit-the-task", "curriculum-in-studio", "self-play", "several-computers", "export-from-studio"],
   ],
   [
     t("Réaliser un projet complet", "Make a complete project"),
@@ -342,6 +342,15 @@ const guides = {
       "The code of the drone holds three mistakes. You find them with Studio, and the success rate goes from 2 % to 100 %.",
     ),
     "tour/studio-debug.jpg",
+  ],
+  "edit-the-task": [
+    t("Starbot  ·  Studio + C++  ·  guide court", "Starbot  ·  Studio + C++  ·  short guide"),
+    t("Modifier les récompenses, les observations et les actions", "Edit rewards, observations and actions"),
+    t(
+      "Vous changez un poids, puis vous ajoutez une récompense, une observation et une action à la souris.",
+      "You change a weight, then add a reward, an observation and an action with the mouse.",
+    ),
+    "tour/studio-task.jpg",
   ],
   "curriculum-in-studio": [
     t("Pong  ·  Studio, sans code  ·  guide court", "Pong  ·  Studio, no code  ·  short guide"),

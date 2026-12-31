@@ -94,7 +94,7 @@ policy evaluated and played (BEST, LATEST, a custom file) and how long Studio wa
 training. A team adds [**MAPPO diagnostics**](../guides/team-diagnostics.md), and a game that supports it adds
 [**Self-play and opponents**](../tutorials/self-play.md).
 
-![The panel of the launch settings: Start, Length and History](../images/studio/studio-launch-settings.png)
+![The panel of the launch settings: Start, Length, History and Computers](../images/studio/studio-launch-settings.png)
 
 For a single-agent project that trains with `ppokit-run` and `ppokit_graph_network`,
 check **Launch settings → Show N advanced settings → Probes** and choose the interval in updates (initially 10).
@@ -140,20 +140,21 @@ a team it adds what MAPPO changes.
 
 ### Environment
 
-![The Task tab: five values seen, one choice, two rewards with their weights and what they are worth](../images/studio/studio-task.png)
+![The Task tab, open on Rewards: each reward with its weight, Edit, Delete and what it is worth](../images/studio/studio-task.png)
 
 **Check environment**, at the top right, plays a few games at random and names each observation that never changed and each
 reward never received. It works on a copy and never blocks a training. It also reports an action without effect. **Not enough play to tell** means that
 too few episodes ended in the two seconds of the check. See [Debug your AI](../tutorials/debug-your-ai.md).
 
 **Task** shows `task.json` in three tabs: **Observations** (what the agent sees, and the metrics it is judged on), **Actions** (what it controls) and **Rewards** (what it is rewarded for, in a table:
-**Reward**, **Name**, **Weight**, [**Seen from the start**](#what-each-reward-is-worth)). Type a new weight: it is saved in
+**Reward** with its **ID**, **Weight**, [**Seen from the start**](#what-each-reward-is-worth)). Type a new weight: it is saved in
 `task.json`, and the next **Train** takes it, even when it continues a training. No rebuild is needed.
 The line under the table says what the next Train takes, or which other weight the training keeps (one changed
 live in **Progress**, for example).
 **Try a change...** and **Find good settings** train copies, with the weights of the library.
 Since version 2.10, **+ Add observation**, **+ Add action**, **+ Add reward**, **Edit** and **Delete** change the task with the mouse. Before it saves, Studio says
-what this changes, and which saved models will no longer fit. Only `task.json` is changed: adapt the code of the game too, rebuild it if it is in C++, then check **Network**.
+what this changes, and which saved models will no longer fit. Only `task.json` is changed: adapt the code of the game too, rebuild it if it is in C++, then check **Network**. The tutorial
+[Edit rewards, observations and actions in Studio](../tutorials/edit-the-task.md) shows it with films.
 **Open task.json** opens the file. **Show details** gives the files and, when the project
 has a curriculum, the scenario parameters a stage can set.
 
@@ -380,7 +381,7 @@ do not change. See [Spot a forgotten skill](../tutorials/debug-your-ai.md).
 
 ### Evaluation
 
-![The Evaluation page: 8 seeds of 4 games, pass if success.rate is at least 0.95, and the results of the training](../images/studio/studio-evaluation.png)
+![The Evaluation page, open on Results: the last score, the target, the curve and the evaluations of the training](../images/studio/studio-evaluation.png)
 
 One tab per suite of `eval/`, and **+ Add suite**. A suite is a test: games the agent never trained
 on, and what it must reach. **Evaluate now** plays the suite shown; **Evaluate** in the top bar plays

@@ -26,7 +26,7 @@ Deux étapes apparaissent : `slow`, où la balle est lente, et `fast`, où elle 
 
 ## 3. Ajouter une étape intermédiaire
 
-1. Cliquez sur l'étape **1 slow** pour la sélectionner.
+1. Dans la liste **Stages**, cliquez sur **1 slow** pour sélectionner cette étape.
 2. Cliquez sur **Duplicate**. Une copie, `slow-2`, est placée juste après.
 3. Cliquez sur **More actions**, puis sur **Rename**, écrivez `medium`, puis cliquez sur **Apply name**.
 4. Dans **Ball speed**, écrivez `0.018` puis `0.028`.

@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Tutorials
 
-Une IA qui n'apprend pas n'affiche aucun message d'erreur : l'entraînement se termine et le score reste mauvais. Ce tutoriel vous apprend à trouver la cause. Vous partez d'un drone dont le code contient **trois erreurs volontaires**, et vous les corrigez une par une avec les outils de Studio 2.8.
+Une IA qui n'apprend pas n'affiche aucun message d'erreur : l'entraînement se termine et le score reste mauvais. Ce tutoriel vous apprend à trouver la cause. Vous partez d'un drone dont le code contient **trois erreurs volontaires**, et vous les corrigez une par une avec les outils de Studio.
 
 ![Dans Evaluation, Studio liste les vols ratés. Un clic sur Watch ouvre un vol dans le Viewer : le vent pousse le drone hors de la cible.](../images/debug/watch.gif)
 
@@ -253,7 +253,7 @@ Il existe un problème plus discret : une IA peut perdre ce qu'elle savait faire
 3. Cliquez sur **Launch settings...**. Dans **Start**, choisissez **From scratch**. Dans **Length**, choisissez **More updates** et écrivez `20`. Cliquez sur **Done**.
 4. Cliquez sur **Train** et attendez la fin.
 5. Revenez dans **Environment**, puis **Curriculum**. La première étape est réussie et la deuxième commence.
-6. Cliquez sur **Check earlier stages**. Studio évalue l'IA sur l'étape déjà réussie et ajoute une colonne au tableau : `wind-left` est à 100 %.
+6. Cliquez sur **Check earlier stages**, en bas de la page. Studio évalue l'IA sur l'étape déjà réussie et ajoute une colonne au tableau : `wind-left` est à 100 %.
 
 ### Apprendre la deuxième étape
 
@@ -273,8 +273,8 @@ La solution consiste à revoir régulièrement les étapes déjà réussies. PPO
 
 ![Dans l'étape wind-right, la partie Rehearsals est ouverte. Updates per block vaut 1, Every N blocks vaut 2, puis Save est cliqué.](../images/debug/rehearsals.gif)
 
-1. Dans **Curriculum**, cliquez sur l'étape **2 wind-right**.
-2. Ouvrez **Rehearsals**, en bas de la page.
+1. Dans **Curriculum**, cliquez sur **2 wind-right** dans la liste **Stages**.
+2. Ouvrez **Rehearsals**, sous **Scenario parameters**.
 3. Dans **Updates per block**, écrivez `1`. L'entraînement est découpé en blocs, et chaque bloc dure une seule mise à jour.
 4. Dans **Every N blocks**, écrivez `2`. Un bloc sur deux revient à une étape précédente. Ces deux réglages valent pour tout le curriculum.
 5. Cliquez sur **Save**, en haut à droite.

@@ -4,14 +4,14 @@
 
 Une fois l'IA entraînée, vous pouvez la mettre dans votre programme sous la forme d'un seul fichier C, sans installer PPOStudio sur la machine finale. Depuis la version 2.7, Studio crée ce fichier et le vérifie : vous n'avez pas besoin de terminal.
 
-![Dans Evaluation, Export C99 ouvre une fenêtre. Après la vérification, le test local a réussi et trois fichiers sont enregistrés.](../images/debug/export.gif)
+![Dans Evaluation, Export puis C99 ouvre une fenêtre. Après la vérification, le test local a réussi et trois fichiers sont enregistrés.](../images/debug/export.gif)
 
 L'exemple est le drone du tutoriel [Déboguer votre IA](debug-your-ai.md). Les étapes sont les mêmes pour tout projet entraîné.
 
 ## 1. Ouvrir la fenêtre d'export
 
 1. Ouvrez votre projet dans Studio et attendez la fin de l'entraînement en cours.
-2. Cliquez sur **Evaluation**, puis sur **Export C99**.
+2. Cliquez sur **Evaluation**, puis sur **Export**, et choisissez **C99**.
 
 ## 2. Choisir l'IA et les noms
 

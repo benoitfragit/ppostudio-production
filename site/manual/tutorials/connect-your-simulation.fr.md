@@ -599,11 +599,11 @@ Cliquez sur **Train**. L'entraînement reprend là où il s'était arrêté, et 
 |---|---|
 | **Train**, **Evaluate**, **Play** | entraîner, évaluer sur les suites de `eval`, regarder l'IA voler |
 | **Training → Progress** | suivre la courbe et la part de chaque récompense, et changer un poids pendant l'entraînement |
-| **Environment → Task** | lire ce que l'IA voit, fait et gagne, et changer le poids d'une récompense sans recompiler |
+| **Environment → Task** | lire ce que l'IA voit, fait et gagne, changer le poids d'une récompense sans recompiler, et [ajouter un élément à la souris](edit-the-task.md) |
 | **Network** | voir et modifier le réseau à la souris |
 | **Evaluation** | lire les résultats et régler les seuils |
 
-![La page Task de Studio : les quatre nombres vus, les deux commandes et les trois récompenses avec leur poids](../images/connect/studio-task.png)
+![L'onglet Rewards de la page Task : les trois récompenses du drone avec leur poids](../images/connect/studio-task.png)
 
 ### Vous avez changé quelque chose
 

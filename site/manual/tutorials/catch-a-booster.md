@@ -134,9 +134,9 @@ cmake -E rename network.json finished_network.json
 ppokit-studio .
 ```
 
-Click **Environment**. The page **Task** shows the game as the AI knows it.
+Click **Environment**. The page **Task** shows the game as the AI knows it, in three tabs: **Observations**, **Actions** and **Rewards**.
 
-![The Task page: three groups of numbers seen, two choices, three rewards](../images/booster/task.png)
+![The Rewards tab: three rewards, their weight and what they are worth from the start](../images/booster/task.png)
 
 **You must see** eight numbers seen, two actions of three choices, and three rewards. In the menu, an amber dot beside **Network** says
 that something is missing: the brain.

@@ -47,6 +47,7 @@ const sections = [
     t("Déboguer et améliorer une IA", "Debug and improve an AI"),
     [
       ["debug-your-ai", t("Déboguer votre IA", "Debug your AI")],
+      ["edit-the-task", t("Modifier récompenses, observations et actions", "Edit rewards, observations and actions")],
       ["curriculum-in-studio", t("Créer un curriculum dans Studio", "Build a curriculum in Studio")],
       ["self-play", t("Entraîner une IA contre elle-même", "Train an AI against itself")],
       ["export-from-studio", t("Exporter une IA en C depuis Studio", "Export an AI to C from Studio")],
@@ -122,6 +123,7 @@ const pages = sections.flatMap(([folder, , list]) =>
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
 const translated = [
   "tutorials/debug-your-ai",
+  "tutorials/edit-the-task",
   "tutorials/curriculum-in-studio",
   "tutorials/self-play",
   "tutorials/export-from-studio",
@@ -336,6 +338,7 @@ function contents() {
     "connect-your-simulation": "drone task.json environment.cpp sdk c++ reset step teacher agent.h viewer visualiser curriculum niveaux levels studio",
     quickstart: "pong",
     "debug-your-ai": "deboguer debogage debug bug erreur check environment watch replay oubli forgetting rehearsals curriculum drone",
+    "edit-the-task": "modifier editer changer ajouter supprimer recompense reward poids weight observation action task.json tache starbot",
     "curriculum-in-studio": "niveaux levels stages etapes pong rehearsals promotion",
     "self-play": "duel adversaire opponent competition.json ppokit_opponent",
     "several-computers": "reseau network worker ppokit-worker distribue distributed ordinateur computer partager share deporter",
