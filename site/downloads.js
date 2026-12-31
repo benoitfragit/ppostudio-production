@@ -209,8 +209,8 @@ async function start() {
     step(
       t("Entraîner", "Train"),
       t(
-        "Cliquez sur <b>Watch an AI learn Pong</b>. L’IA apprend à jouer en quelques secondes.",
-        "Click <b>Watch an AI learn Pong</b>. The AI learns to play in a few seconds.",
+        "Cliquez sur <b>Watch an AI learn</b>. L’IA apprend à jouer en quelques secondes.",
+        "Click <b>Watch an AI learn</b>. The AI learns to play in a few seconds.",
       ),
     );
     add(

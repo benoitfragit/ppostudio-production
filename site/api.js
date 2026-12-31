@@ -198,7 +198,7 @@ const topics = [
           "Studio during training: the curve of the points per flight, the three rewards and the drone flying to the target",
         ),
         1280,
-        790,
+        720,
       ),
       head(t("Mettre l’IA dans un programme", "Put the AI in a program")),
       say(

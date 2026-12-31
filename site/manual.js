@@ -26,6 +26,7 @@ const sections = [
     "tutorials",
     t("Brancher votre programme", "Connect your program"),
     [
+      ["empty-project", t("Partir d’un projet vide", "Start from an empty project")],
       ["connect-your-simulation", t("Brancher votre simulation", "Connect your simulation")],
       ["write-your-own-game", t("Écrire votre projet", "Write your own project")],
       ["your-own-loop", t("Utiliser votre propre boucle", "Use your own loop")],
@@ -122,6 +123,7 @@ const pages = sections.flatMap(([folder, , list]) =>
 );
 // The guides that also have a French file, beside the English one: algorithms.fr.md.
 const translated = [
+  "tutorials/empty-project",
   "tutorials/debug-your-ai",
   "tutorials/edit-the-task",
   "tutorials/curriculum-in-studio",
@@ -173,6 +175,7 @@ const translated = [
 // What readers ask first, and the title that answers.
 const library = "reference/your-library";
 const questions = [
+  [t("Comment créer un projet vide, à mes noms ?", "How do I make an empty project, with my names?"), "tutorials/empty-project"],
   [t("Comment brancher ma simulation, étape par étape ?", "How do I connect my simulation, step by step?"), "tutorials/connect-your-simulation"],
   [t("Que doit fournir ma DLL ?", "What must my DLL provide?"), library],
   [

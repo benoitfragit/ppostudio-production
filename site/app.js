@@ -404,6 +404,11 @@ for (const field of document.querySelectorAll(".field")) {
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
   [
+    "2.11.1",
+    "Studio est redessiné : des pages plus simples, qui se ressemblent toutes. « New project » vous guide pour créer un projet à partir de rien. Les équipes d’IA s’entraînent plus vite. Vous n’avez rien à recompiler. Si vous utilisez plusieurs PC, installez la même version sur chacun.",
+    "Studio is drawn again: simpler pages, all alike. “New project” guides you to create a project from nothing. Teams of AIs train faster. Nothing to build again. If you use several PCs, install the same version on each of them.",
+  ],
+  [
     "2.10.0",
     "Un autre PC de votre réseau peut aider à entraîner une IA, à l’évaluer ou à chercher de bons réglages. Dans Studio, vous modifiez aussi les observations, les actions et les récompenses à la souris. Vous n’avez rien à recompiler.",
     "Another PC on your network can help to train an AI, to evaluate it or to find good settings. In Studio, you also edit the observations, actions and rewards with the mouse. Nothing to build again.",
