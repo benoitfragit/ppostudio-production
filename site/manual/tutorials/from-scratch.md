@@ -428,9 +428,9 @@ Start Studio on this folder:
 ppokit-studio .
 ```
 
-Click **Environment**. The page **Task** shows your game as the agent knows it:
+Click **Environment**. The page **Task** shows your game as the agent knows it, in three tabs: **Observations**, **Actions** and **Rewards**.
 
-![The Task page of Studio: what the agent sees, controls, and is rewarded for](../images/from-scratch/starbot-task.png)
+![The Rewards tab: the three rewards of Starbot, with their weight and what they are worth from the start](../images/from-scratch/starbot-task.png)
 
 The amber dots in the menu say what is missing: the brain, the training and the evaluation. These are the next three
 steps.

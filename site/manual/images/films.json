@@ -91,6 +91,26 @@
   960,
   539
  ],
+ "edit/add-observation": [
+  960,
+  539
+ ],
+ "edit/add-reward": [
+  960,
+  539
+ ],
+ "edit/edit-action": [
+  960,
+  539
+ ],
+ "edit/train": [
+  960,
+  539
+ ],
+ "edit/weight": [
+  960,
+  539
+ ],
  "first-agent/before-after": [
   900,
   485

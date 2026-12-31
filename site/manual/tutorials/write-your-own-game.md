@@ -212,9 +212,9 @@ The same 6 trainings then all learned, in 30 updates or fewer.
 | `metrics`: `landed`, `touchdown_speed` | `metrics[0]`, `[1]` |
 | `world`: `height`, `speed`, `fuel`, `motor` | `world[0]` to `[3]`: only for the picture, the agent never sees it |
 
-Studio shows the result in **Environment → Task**:
+Studio shows the result in **Environment → Task**, in three tabs, **Observations**, **Actions** and **Rewards**:
 
-![The Task page: what the agent sees, controls, is rewarded for and is judged on](../images/your-own-game/task.png)
+![The Rewards tab: the three rewards of the game with their weight, then what the agent is judged on](../images/your-own-game/task.png)
 
 A metric is a `flag` (yes or no) or a `number`. The evaluation calls them:
 
@@ -269,7 +269,7 @@ There are two evaluations, on different games:
 2. In `environment.cpp`, set `MetricCount` to 3 and add in `EpisodeMetrics`: `metrics[2] = fuel_;`
 3. Build again: `cmake --build build --config Release`
 4. In Studio, go back with the arrow at the top left and open the project again.
-5. In **Evaluation**, click `mygame_validation`. On the line **Pass if**, click **+ condition**, choose `fuel_left.mean`,
+5. In **Evaluation**, click `mygame_validation`, then **Suite settings**. On the line **Pass if**, click **+ condition**, choose `fuel_left.mean`,
    keep **is at least**, and replace `0.9` with `0.5`: half of the fuel must remain.
 6. Click **Evaluate now**. It saves the file and says *passed* or *failed*.
 
@@ -316,7 +316,8 @@ double const push = std::clamp(static_cast<double>(action[0]), -1.0, 1.0);
 set **Start** to **From scratch**, then click **Train**.
 
 **Each time you build:** stop the training and close the player first, then open the project again in Studio.
-Only the weights of the rewards change without a build, in **Environment → Task**.
+Only the weights of the rewards change without a build, in **Environment → Task → Rewards**. You can also declare a new observation, action or reward there: see
+[Edit rewards, observations and actions in Studio](edit-the-task.md).
 
 **Your game or simulator already exists in C++?** Keep it. The class then only calls it: `Reset` starts it again, `Step` gives it
 the action and reads its state.

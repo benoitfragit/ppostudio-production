@@ -132,9 +132,9 @@ cmake -E rename network.json finished_network.json
 ppokit-studio .
 ```
 
-Cliquez sur **Environment**. La page **Task** montre le jeu tel que l'IA le connaît.
+Cliquez sur **Environment**. La page **Task** montre le jeu tel que l'IA le connaît, en trois onglets : **Observations**, **Actions** et **Rewards**.
 
-![La page Task : trois groupes de nombres vus, deux choix, trois récompenses](../images/booster/task.png)
+![L'onglet Rewards : trois récompenses, leur poids et ce qu'elles valent depuis le départ](../images/booster/task.png)
 
 **Vous devez voir** huit nombres vus, deux actions de trois choix, et trois récompenses. Dans le menu, un point orange à côté de **Network** dit
 que le réseau de neurones manque.

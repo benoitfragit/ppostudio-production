@@ -152,7 +152,7 @@ Ensuite :
 
 La dernière ligne est le piège classique. Un agent débutant paie chaque déplacement tout de suite et touche rarement la balle. Il apprend donc à rester immobile avant de découvrir que jouer rapporte davantage. **Changez une récompense par petites touches**, et regardez ce que fait l'agent, pas seulement son score.
 
-Pour essayer un autre prix, inutile de compiler de nouveau : dans **Environment → Task**, changez le **Weight** de *Paddle moved*, puis cliquez sur **Train**. Un poids de 0.5 divise par deux le prix de chaque déplacement. L'entraînement reprend là où il en était ; choisissez **From scratch** pour comparer équitablement.
+Pour essayer un autre prix, inutile de compiler de nouveau : dans **Environment → Task → Rewards**, changez le **Weight** de *Paddle moved*, puis cliquez sur **Train**. Un poids de 0.5 divise par deux le prix de chaque déplacement. L'entraînement reprend là où il en était ; choisissez **From scratch** pour comparer équitablement.
 
 Chaque ligne vient d'un seul entraînement, avec la graine du modèle de projet, sous Linux, et les parties sont comptées par le programme C de l'étape 7. Une autre graine ou une autre machine donne d'autres chiffres, et le score de l'agent calme monte et descend encore à la fin de son entraînement. L'étape suivante s'en occupe.
 
@@ -162,9 +162,9 @@ Chaque ligne vient d'un seul entraînement, avec la graine du modèle de projet,
 
 Un agent peut devenir moins bon pendant un moment, et l'entraînement peut s'arrêter juste à cet instant. Avec une autre graine (3), notre agent calme a fini dans un tel creux : le dernier agent n'a gagné que 452 parties sur 1000. Le meilleur du même entraînement en a gagné 957.
 
-Votre projet garde déjà le meilleur. Dans **Evaluation**, sélectionnez `mypong_validation` et repérez **Keep as BEST** : un agent qui réussit l'évaluation remplace le BEST s'il gagne une plus grande part de ses parties (`success.rate`), puis s'il marque davantage (`mean_return`). Cliquez sur **Change** pour voir ces critères, en ajouter un ou changer leur ordre, puis sur **Save**.
+Votre projet garde déjà le meilleur. Dans **Evaluation**, sélectionnez `mypong_validation`, ouvrez **Suite settings** et repérez **Keep as BEST** : un agent qui réussit l'évaluation remplace le BEST s'il gagne une plus grande part de ses parties (`success.rate`), puis s'il marque davantage (`mean_return`). Cliquez sur **Change** pour voir ces critères, en ajouter un ou changer leur ordre, puis sur **Save**.
 
-![La page Evaluation : Keep as BEST, avec ses deux critères ouverts par Change](../images/first-agent/best.png)
+![Suite settings, dans la page Evaluation : Keep as BEST, avec ses deux critères ouverts par Change](../images/first-agent/best.png)
 
 **Play** et l'export de l'étape 7 utilisent le meilleur agent, dès qu'une évaluation a été réussie pendant l'entraînement. **Evaluate** juge le dernier. Le premier agent de cette page a obtenu une évaluation parfaite à la mise à jour 150 et aucun n'a fait mieux ensuite : son BEST est donc cet agent, obtenu tôt. L'agent calme n'a réussi l'évaluation qu'à sa dernière mise à jour : son BEST est son dernier agent.
 

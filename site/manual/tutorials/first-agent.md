@@ -175,7 +175,7 @@ The last line is the classic trap. A beginner agent pays for each move at once a
 ball, so it learns to stand still before it discovers that playing pays more. **Change a reward in
 small steps**, and look at what the agent does, not only at its score.
 
-To try another price, you do not need to build again: in **Environment → Task**, change the **Weight** of
+To try another price, you do not need to build again: in **Environment → Task → Rewards**, change the **Weight** of
 *Paddle moved*, then click **Train**. A weight of 0.5 halves the price of each move. The training goes on from
 where it was; choose **From scratch** to compare fairly.
 
@@ -190,12 +190,12 @@ goes up and down at the end of its training. The next step deals with that.
 An agent can get worse for a moment, and training may stop just then. With another seed (3), our calm agent
 ended on such a dip: the last agent won only 452 games of 1000. The best one of the same training won 957.
 
-Your project already keeps the best one. In **Evaluation**, select `mypong_validation` and find
+Your project already keeps the best one. In **Evaluation**, select `mypong_validation`, open **Suite settings** and find
 **Keep as BEST**: an agent that passes replaces the BEST when it wins more of its games (`success.rate`),
 then when it scores more (`mean_return`). Click **Change** to see these criteria, add one or change their
 order, then **Save**.
 
-![The Evaluation page: Keep as BEST, with its two criteria opened by Change](../images/first-agent/best.png)
+![Suite settings, in the Evaluation page: Keep as BEST, with its two criteria opened by Change](../images/first-agent/best.png)
 
 **Play** and the export of step 7 use the best agent, as soon as one evaluation has passed during
 training. **Evaluate** looks at the last one. The first agent of this page reached a perfect evaluation at

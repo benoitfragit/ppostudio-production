@@ -26,7 +26,7 @@ Two stages appear: `slow`, where the ball is slow, and `fast`, where it is fast.
 
 ## 3. Add a middle stage
 
-1. Click the stage **1 slow** to select it.
+1. In the list **Stages**, click **1 slow** to select it.
 2. Click **Duplicate**. A copy, `slow-2`, is placed just after it.
 3. Click **More actions**, then **Rename**, type `medium`, then click **Apply name**.
 4. In **Ball speed**, type `0.018` then `0.028`.

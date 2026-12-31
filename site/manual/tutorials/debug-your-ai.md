@@ -2,7 +2,7 @@
 
 [Documentation](../README.md) › Tutorials
 
-An AI that does not learn prints no error message: the training ends and the score stays bad. This tutorial teaches you to find the cause. You start from a drone whose code holds **three deliberate mistakes**, and you fix them one at a time with the tools of Studio 2.8.
+An AI that does not learn prints no error message: the training ends and the score stays bad. This tutorial teaches you to find the cause. You start from a drone whose code holds **three deliberate mistakes**, and you fix them one at a time with the tools of Studio.
 
 ![In Evaluation, Studio lists the failed flights. A click on Watch opens a flight in the Viewer: the wind pushes the drone off the target.](../images/debug/watch.gif)
 
@@ -253,7 +253,7 @@ There is a quieter problem: an AI can lose what it could do. This happens when y
 3. Click **Launch settings...**. In **Start**, choose **From scratch**. In **Length**, choose **More updates** and type `20`. Click **Done**.
 4. Click **Train** and wait for the end.
 5. Go back to **Environment**, then **Curriculum**. The first stage is passed and the second one begins.
-6. Click **Check earlier stages**. Studio evaluates the AI on the stage already passed and adds a column to the table: `wind-left` is at 100 %.
+6. Click **Check earlier stages**, at the bottom of the page. Studio evaluates the AI on the stage already passed and adds a column to the table: `wind-left` is at 100 %.
 
 ### Learn the second stage
 
@@ -273,8 +273,8 @@ The solution is to go back regularly to the stages already passed. PPOStudio cal
 
 ![In the stage wind-right, the Rehearsals part is open. Updates per block is 1, Every N blocks is 2, then Save is clicked.](../images/debug/rehearsals.gif)
 
-1. In **Curriculum**, click the stage **2 wind-right**.
-2. Open **Rehearsals**, at the bottom of the page.
+1. In **Curriculum**, click **2 wind-right** in the list **Stages**.
+2. Open **Rehearsals**, under **Scenario parameters**.
 3. In **Updates per block**, type `1`. The training is cut into blocks, and each block lasts a single update.
 4. In **Every N blocks**, type `2`. One block in two goes back to an earlier stage. Both settings apply to the whole curriculum.
 5. Click **Save**, at the top right.

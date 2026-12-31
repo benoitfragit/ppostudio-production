@@ -108,7 +108,12 @@ const pages = {
                 "Si vous modifiez le poids d’une récompense, le changement s’applique au prochain entraînement.",
                 "If you change the weight of a reward, the change applies to the next training run.",
               ),
+              t(
+                "« + Add reward » ajoute une récompense. Vous complétez ensuite le code du jeu.",
+                "“+ Add reward” adds a reward. You then complete the code of the game.",
+              ),
             ],
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/edit-the-task")],
             film: "studio-task",
           },
           {
@@ -449,8 +454,8 @@ const pages = {
             id: "export",
             title: t("Exporter en C depuis Studio", "Export to C from Studio"),
             text: t(
-              "« Export C99 » crée un fichier C qui contient l’IA. Studio peut aussi le compiler et comparer ses décisions avec celles du modèle.",
-              "“Export C99” creates a C file that holds the AI. Studio can also compile it and compare its decisions with those of the model.",
+              "« Export », puis « C99 », crée un fichier C qui contient l’IA. Studio peut aussi le compiler et comparer ses décisions avec celles du modèle.",
+              "“Export”, then “C99”, creates a C file that holds the AI. Studio can also compile it and compare its decisions with those of the model.",
             ),
             film: "debug/export",
             link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/export-from-studio")],
@@ -541,13 +546,14 @@ const focus = {
     [5.5, 0.4, 0.3, 1.7],
   ],
   "studio-task": [
-    [0, 0.42, 0.4, 1.5],
-    [1.8, 0.4, 0.35, 1.7],
-    [4.6, 0.6, 0.65, 1.7],
+    [0, 0.4, 0.4, 1.3],
+    [2, 0.57, 0.4, 1.3],
+    [10.3, 0.5, 0.5, 1.8],
+    [18.6, 0.57, 0.45, 1.3],
   ],
   "studio-curriculum": [
-    [0, 0.42, 0.4, 1.5],
-    [1.4, 0.42, 0.33, 1.8],
+    [0, 0.4, 0.4, 1.3],
+    [2, 0.57, 0.45, 1.3],
   ],
   "studio-settings": [
     [0, 0.42, 0.4, 1.5],
@@ -560,9 +566,8 @@ const focus = {
     [10, 0.55, 0.55, 1.4],
   ],
   "studio-evaluation": [
-    [0, 0.42, 0.4, 1.5],
-    [2, 0.45, 0.35, 1.7],
-    [5.5, 0.45, 0.82, 1.8],
+    [0, 0.4, 0.5, 1.3],
+    [2, 0.57, 0.4, 1.3],
   ],
   "studio-play": [
     [0, 0.36, 0.5, 1.4],
@@ -583,20 +588,19 @@ const focus = {
 };
 Object.assign(focus, {
   "debug/check": [
-    [0, 0.2, 0.25, 1.7],
-    [2.4, 0.75, 0.22, 1.7],
-    [3.5, 0.4, 0.22, 1.7],
+    [0, 0.4, 0.5, 1.3],
+    [2, 0.57, 0.35, 1.3],
+    [4, 0.4, 0.3, 1.7],
   ],
   "debug/watch": [
-    [0, 0.6, 0.3, 1.5],
-    [3.1, 0.36, 0.6, 1.7],
-    [12, 0.72, 0.55, 1.6],
+    [0, 0.4, 0.5, 1.3],
+    [2, 0.57, 0.4, 1.3],
+    [12.4, 0.74, 0.65, 1.8],
   ],
   "debug/forget": [
-    [0, 0.4, 0.3, 1.6],
-    [1.6, 0.76, 0.2, 1.7],
-    [5.2, 0.4, 0.35, 1.4],
-    [9.5, 0.4, 0.3, 1.8],
+    [0, 0.7, 0.3, 1.5],
+    [6.6, 0.57, 0.4, 1.3],
+    [12.5, 0.45, 0.7, 1.6],
   ],
   "debug/team": [
     [0, 0.76, 0.3, 1.8],
