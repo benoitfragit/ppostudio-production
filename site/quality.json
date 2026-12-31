@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "2.10.0",
+ "version": "2.11.1",
  "date": "2026-12-31",
  "passed": true,
  "checks": {
@@ -10,8 +10,8 @@
    "largest_distance": 7.402143620799986e-06,
    "limit": 0.0001,
    "distances": {
-    "PPO, continuous actions": 2.34620136131554e-06,
-    "PPO, a list of choices": 2.1226105034387176e-06,
+    "PPO, continuous actions": 2.400209644490248e-06,
+    "PPO, a list of choices": 2.1094476885088824e-06,
     "DQN": 1.9298367628378726e-06,
     "imitation, commands": 1.4844049974490564e-06,
     "imitation, a list of choices": 1.9382559229588376e-06,
@@ -82,7 +82,7 @@
   "kills": {
    "passed": true,
    "kills": 120,
-   "updates": 1342,
+   "updates": 1053,
    "damaged": []
   },
   "damaged_files": {
@@ -92,9 +92,9 @@
   },
   "memory": {
    "passed": true,
-   "updates": 5060,
-   "early_kilobytes": 10908,
-   "late_kilobytes": 10912
+   "updates": 4860,
+   "early_kilobytes": 10900,
+   "late_kilobytes": 10904
   }
  }
 }
