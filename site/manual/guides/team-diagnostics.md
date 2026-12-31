@@ -22,9 +22,9 @@ ppokit-studio .
 
 ## 2. Switch the measures on
 
-1. Click **Launch settings...**, then **Show 5 advanced settings**.
+1. Click **Launch settings**, then open **Advanced settings**.
 2. On the line **MAPPO diagnostics**, tick **Record**.
-3. In **Every N updates**, type `2`. Studio will take a sample every two updates.
+3. On the same line, type `2` after **every**. Studio will take a sample every two updates.
 4. In **Roles**, type `first,second`. Roles are used to compare groups of members.
 5. In **Identities**, type `A,B`. These are the names shown in the tables.
 6. Click **Done**, then **Train**.
@@ -36,38 +36,38 @@ The names are only there to read the results. The AI does not see them and they 
 
 Open **Training → Progress → Probes**, then choose a sample in the list. Here is the one we got at update 100:
 
-| Slot | Active / present | Reward | Value | GAE |
-|---|---|---|---|---|
-| 0 (A) | 4096 / 4096 | -0.0055 | -0.049 | 0.061 |
-| 1 (B) | 4096 / 4096 | -0.0055 | -0.024 | 0.055 |
+| Agent | Name | Active steps | Reward | Critic value | Advantage |
+|---|---|---|---|---|---|
+| 0 | A | 4096 / 4096 | -0.0055 | -0.049 | 0.061 |
+| 1 | B | 4096 / 4096 | -0.0055 | -0.024 | 0.055 |
 
-**Slot** is the place of the member in the team, from 0. The table of Studio also holds **Role** and **Share %**, the share of each one in the rewards.
+**Agent** is the place of the member in the team, from 0. The table of Studio also holds **Role** and **Share**, the share of each one in the rewards.
 
 | Column | What it measures | What should alert you |
 |---|---|---|
-| **Active / present** | the steps where the member could act, out of those where it was there | a member much less active than the others |
+| **Active steps** | the steps where the member could act, out of those where it was there | a member much less active than the others |
 | **Reward** | its average reward per step | a gap, if the rewards are individual |
-| **Value** | the future rewards predicted by the critic, a network used only during the training | a member whose value is far from the others |
-| **GAE** | whether its actions did better than the critic predicted | compare it over several samples |
+| **Critic value** | the future rewards predicted by the critic, a network used only during the training | a member whose value is far from the others |
+| **Advantage** | whether its actions did better than the critic predicted (GAE) | compare it over several samples |
 
 Here, both robots act as much as each other. Their rewards are identical because Starteam rewards the whole team: this column does not say which one was the most useful.
 
-Then open **Action heads by slot**:
+Then open **Actions of each agent**, at the bottom of the page:
 
 | Measure | What it means |
 |---|---|
-| **Entropy** | the variety of the actions. For a choice, a value near zero from the start means that the member always does the same thing. For a continuous action it can be negative: watch how it changes |
+| **Variety** | the entropy of the actions. For a choice, a value near zero from the start means that the member always does the same thing. For a continuous action it can be negative: watch how it changes |
 | **Saturated** | for a choice, the share of decisions that are 99 % certain or more. For a continuous action, the share of actions at the limit of their range. A high value is worrying at the start |
 
 ## 4. See whether two roles get in each other's way
 
-All the members use the same network. So two different roles can pull it in opposite directions. Scroll to the bottom of the page: under the table of the roles, a line gives the **cosine** between two roles.
+All the members use the same network. So two different roles can pull it in opposite directions. The card **Roles** compares them: its last line gives the **cosine** between two roles.
 
 | Cosine | Meaning |
 |---|---|
 | close to 1 | both roles ask for the same correction |
 | close to 0 | the corrections are independent |
-| negative | the corrections oppose each other in this sample |
+| negative | the corrections oppose each other in this sample: Studio writes **Conflict** |
 
 In our sample, it is 0.13: the two robots do not get in each other's way. A single negative value proves nothing. Look at several updates before you conclude.
 
@@ -76,7 +76,7 @@ In our sample, it is 0.13: the two robots do not get in each other's way. A sing
 | You notice | Try first |
 |---|---|
 | a member that is hardly active | check in your game the conditions that allow it to act |
-| an entropy that falls too early | raise `entropy_coefficient` in the training settings |
+| a variety that falls too early | raise **Exploration** in the training settings |
 | a cosine that is often negative | give the AI an observation that tells the role, so that it can tell the two cases apart |
 | identical rewards, without knowing who helps | watch the team play with **Play** |
 

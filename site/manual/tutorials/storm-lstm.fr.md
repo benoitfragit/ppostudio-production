@@ -521,7 +521,7 @@ C'est ici que le pilote reçoit sa mémoire. Dessinez-la à la souris : ouvrez l
 
 ![Dans Studio, l'acteur est construit à partir d'une page vide : trois entrées, un concat, le LSTM, un second concat, un MLP et une tête catégorielle](../images/storm/network-actor.gif)
 
-1. **Ce qu'il voit.** Cliquez sur **+ Add block**, et faites glisser **Input** sur la page. Double-cliquez dessus : dans **Group**, choisissez `observation.ship`, et nommez-le `ship`. Appuyez sur Entrée après chaque nom. Faites de même pour `wall`, avec `observation.wall`, et pour `flash`, avec `observation.flash`.
+1. **Ce qu'il voit.** Cliquez sur **Add block**, et faites glisser **Input** sur la page. Double-cliquez dessus : dans **Group**, choisissez `observation.ship`, et nommez-le `ship`. Appuyez sur Entrée après chaque nom. Faites de même pour `wall`, avec `observation.wall`, et pour `flash`, avec `observation.flash`.
 2. **Ce qui mérite d'être gardé.** Faites glisser **Concat** et nommez-le `seen`. Reliez `flash` à `in1` et `wall` à `in2`.
 3. **La mémoire.** Tapez `lstm` dans le champ de recherche, faites glisser **LSTM (memory)**, nommez-le `memory`, et mettez **Width** à 32. Reliez `seen` à `memory`.
 4. **La mémoire et le présent, côte à côte.** Faites glisser un autre **Concat**, nommé `now`. Reliez `ship` à `in1`, `wall` à `in2`, et `memory` à `in3`.

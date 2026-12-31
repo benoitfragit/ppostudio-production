@@ -4,6 +4,7 @@
 
 Vous avez en tête un jeu, un robot à simuler ou un autre problème, et vous voulez qu'un agent apprenne à le résoudre. Cette page montre ce qu'il faut écrire, à partir de deux petits exemples complets que vous copiez et modifiez. Ce sont deux petits jeux, la page dit donc « le jeu » : lisez « la simulation » si votre projet n'en est pas un. Vous devez savoir lire du C++ simple. Vous n'avez pas besoin de connaître l'apprentissage automatique.
 
+Aucun fichier pour l'instant ? Studio écrit le projet à votre place, avec vos noms et un jeu vide : [Partir d'un projet vide](empty-project.md).
 Pour tout écrire vous-même depuis un dossier vide, réseau et curriculum compris, suivez [Partir de zéro](from-scratch.md).
 Votre projet est en Python, ou vous préférez Python ? Consultez [Apprendre à une IA à jouer à Flappy Bird](python-games.md) : rien à compiler.
 Votre programme doit garder sa propre boucle ? Consultez [Utiliser votre propre boucle](your-own-loop.md).
@@ -205,9 +206,9 @@ Les 6 mêmes entraînements ont alors tous appris, en 30 mises à jour ou moins.
 | `metrics` : `landed`, `touchdown_speed` | `metrics[0]`, `[1]` |
 | `world` : `height`, `speed`, `fuel`, `motor` | `world[0]` à `[3]` : seulement pour l'image, l'agent ne le voit jamais |
 
-Studio affiche le résultat dans **Environment → Task**, en trois onglets, **Observations**, **Actions** et **Rewards** :
+Studio affiche le résultat dans **Environment**, en trois onglets, **Observations**, **Actions** et **Rewards** :
 
-![L'onglet Rewards : les trois récompenses du jeu avec leur poids, puis ce sur quoi l'agent est jugé](../images/your-own-game/task.png)
+![L'onglet Rewards : les trois récompenses du jeu avec leur poids](../images/your-own-game/task.png)
 
 Une mesure est un `flag` (oui ou non) ou un `number`. L'évaluation les appelle ainsi :
 
@@ -262,7 +263,7 @@ Il y a deux évaluations, sur des parties différentes :
 2. Dans `environment.cpp`, mettez `MetricCount` à 3 et ajoutez dans `EpisodeMetrics` : `metrics[2] = fuel_;`
 3. Compilez de nouveau : `cmake --build build --config Release`
 4. Dans Studio, revenez en arrière avec la flèche en haut à gauche et rouvrez le projet.
-5. Dans **Evaluation**, cliquez sur `mygame_validation`, puis sur **Suite settings**. Sur la ligne **Pass if**, cliquez sur **+ condition**, choisissez `fuel_left.mean`,
+5. Dans **Evaluation**, cliquez sur **validation**, puis sur **Suite settings**. Sous la ligne **Pass if**, cliquez sur **+ Add a condition**, choisissez `fuel_left.mean`,
    gardez **is at least** et remplacez `0.9` par `0.5` : il doit rester la moitié du carburant.
 6. Cliquez sur **Evaluate now**. Studio enregistre le fichier et indique *passed* ou *failed*.
 
@@ -304,11 +305,11 @@ Une valeur continue peut dépasser un peu ses bornes. Bornez-la toujours, comme 
 double const push = std::clamp(static_cast<double>(action[0]), -1.0, 1.0);
 ```
 
-**Après un changement de ce que l'agent voit ou décide**, l'ancien agent ne convient plus. Dans **Launch settings...**,
-réglez **Start** sur **From scratch**, puis cliquez sur **Train**.
+**Après un changement de ce que l'agent voit ou décide**, l'ancien agent ne convient plus. Dans **Launch settings**,
+réglez **Start** sur **Start from scratch**, puis cliquez sur **Train**.
 
 **À chaque compilation :** arrêtez d'abord l'entraînement et fermez le Viewer, puis rouvrez le projet dans Studio.
-Seuls les poids des récompenses se changent sans compiler, dans **Environment → Task → Rewards**. Vous pouvez aussi y déclarer une observation, une action ou une récompense : voir
+Seuls les poids des récompenses se changent sans compiler, dans **Environment → Rewards**. Vous pouvez aussi y déclarer une observation, une action ou une récompense : voir
 [Modifier les récompenses, les observations et les actions dans Studio](edit-the-task.md).
 
 **Votre jeu ou votre simulateur existe déjà en C++ ?** Gardez-le. La classe se contente alors de l'appeler : `Reset` le redémarre, `Step` lui donne
@@ -323,7 +324,7 @@ l'action et lit son état.
 | `... rebuild the libraries` | compilez de nouveau. Le message est toujours là ? `MetricCount` ou `WorldSize` n'est pas égal au nombre de noms dans `task.json` |
 | `the task has no categorical action`, ou `no Gaussian action` | `network.json` contient le mauvais bloc pour votre action : voir l'étape 6 |
 | `port 'ship' expects 4 ...` | l'image attend un autre nombre de valeurs : voir la dernière ligne du tableau de l'étape 6 |
-| `task.json changed its shapes or names` | l'ancien agent ne convient plus : **From scratch**, ou `ppokit-run train --fresh --project .` |
+| `task.json changed its shapes or names` | l'ancien agent ne convient plus : **Start from scratch**, ou `ppokit-run train --fresh --project .` |
 | L'agent s'entraîne mais n'apprend pas | vérifiez qu'une partie gagnée rapporte plus de récompense qu'une partie perdue, que `Reset` initialise chaque variable et que le jeu peut être gagné : affichez quelques pas à l'écran avec `std::printf`. Lisez ensuite [Mon agent n'apprend pas](../guides/why-not-learning.md) |
 | **Evaluate** échoue, alors que l'évaluation indiquait *passed* pendant l'entraînement | l'agent LATEST est dans un creux ; **Play** utilise le BEST. Entraînez un peu plus et évaluez de nouveau |
 | La courbe est haute mais l'évaluation n'est jamais réussie | `EpisodeMetrics` ne mesure pas ce que vous récompensez, ou un seuil ne convient pas à votre projet |

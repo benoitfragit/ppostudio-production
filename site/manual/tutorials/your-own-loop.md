@@ -154,8 +154,8 @@ Open the folder in Studio (`$HOME/ppostudio/bin/ppokit-studio`). While your prog
 
 To pause it, stop it or change a reward while it runs, connect it:
 
-1. On the Progress tab, choose **Connect a terminal run** (in the **...** menu once there are curves).
-2. Click **Copy --control argument**.
+1. On the Progress tab, choose **Connect a terminal run** (in the **...** menu once there are curves). The card **Terminal run** appears.
+2. In this card, click **Copy --control argument**.
 3. Start your program with that argument: `./catch . --endless --control ...`. With `--endless` this game learns until you stop
    it: it sets `options.updates` to 0.
 
@@ -170,13 +170,13 @@ To pause it, stop it or change a reward while it runs, connect it:
 |---|---|---|
 | **Pause** | is held | goes on with the best actions known so far |
 | **Resume** | goes on | goes on |
-| **Stop attached run** | is saved, and is over | goes on with what was learned |
+| **Stop the run** | is saved, and is over | goes on with what was learned |
 | Closing the Studio | goes on | goes on |
 
 A new reward weight counts from the next step, also during a pause.
 
 The **Train** button works too: it starts the `train` command of `project.json`. After Stop, the Studio waits for your program to
-end by itself, then closes it. **Launch settings > Wait when stopping** says how long. Start your program yourself when it must
+end by itself, then closes it. **Launch settings → Advanced settings → Wait when stopping** says how long. Start your program yourself when it must
 go on after its training.
 
 ## 5. What to know before you use it

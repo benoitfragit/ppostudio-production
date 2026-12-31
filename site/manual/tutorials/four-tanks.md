@@ -98,7 +98,7 @@ Click **Training**, then **Settings**.
 
 ![The Training page: SAC is chosen on the first line](../images/four-tanks/training.png)
 
-**You should see** `SAC` on the first line, and "These values work together" above it.
+**You should see** `SAC` on the first line. An amber line would appear above if two values did not work together.
 
 ## 4. Why SAC here
 

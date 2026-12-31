@@ -132,7 +132,7 @@ cmake -E rename network.json finished_network.json
 ppokit-studio .
 ```
 
-Cliquez sur **Environment**. La page **Task** montre le jeu tel que l'IA le connaît, en trois onglets : **Observations**, **Actions** et **Rewards**.
+Cliquez sur **Environment**. Cette page montre le jeu tel que l'IA le connaît, en quatre onglets : **Observations**, **Actions**, **Rewards** et **Curriculum**.
 
 ![L'onglet Rewards : trois récompenses, leur poids et ce qu'elles valent depuis le départ](../images/booster/task.png)
 
@@ -151,9 +151,9 @@ Cliquez sur **Network**. La page est vide.
 
 ![Dans Studio, l'acteur est construit depuis une page vide : trois entrées, un concat, un MLP et une categorical head](../images/booster/network-actor.gif)
 
-1. Cliquez sur **+ Add block** : la liste des blocs s'ouvre à droite. Si votre écran est petit, tournez la molette de la souris pour dézoomer.
+1. Cliquez sur **Add block** : la liste des blocs s'ouvre à droite. Si votre écran est petit, tournez la molette de la souris pour dézoomer.
 2. **Ajoutez les observations.** Faites glisser **Input** sur la page et double-cliquez dessus. Dans **Name**, tapez `position`, puis appuyez sur Entrée. Dans **Group**, choisissez
-   `observation.position`. Cliquez sur **← Blocks** pour revenir à la liste.
+   `observation.position`. Cliquez sur la flèche à côté du titre de ces réglages pour revenir à la liste.
 3. Faites de même pour `speed` (groupe `observation.speed`) et `body` (groupe `observation.body`).
 4. **Réunissez les observations.** Faites glisser **Concat** et nommez-le `features`. Reliez le point à droite de `position` jusqu'au point `in1` de
    `features`, puis `speed` vers `in2` et `body` vers `in3`.

@@ -4,7 +4,7 @@
 
 Une fois l'IA entraînée, vous pouvez la mettre dans votre programme sous la forme d'un seul fichier C, sans installer PPOStudio sur la machine finale. Depuis la version 2.7, Studio crée ce fichier et le vérifie : vous n'avez pas besoin de terminal.
 
-![Dans Evaluation, Export puis C99 ouvre une fenêtre. Après la vérification, le test local a réussi et trois fichiers sont enregistrés.](../images/debug/export.gif)
+![Dans Evaluation, Export puis C99 ouvre une fenêtre. Après la vérification, le test a réussi et trois fichiers sont enregistrés.](../images/debug/export.gif)
 
 L'exemple est le drone du tutoriel [Déboguer votre IA](debug-your-ai.md). Les étapes sont les mêmes pour tout projet entraîné.
 
@@ -17,17 +17,17 @@ L'exemple est le drone du tutoriel [Déboguer votre IA](debug-your-ai.md). Les �
 
 | Champ | Ce que vous mettez |
 |---|---|
-| **Trained actor** | **LATEST** pour la dernière version, **BEST** pour la meilleure à l'évaluation, ou **Policy file** pour une sauvegarde précise |
-| **Destination folder** | le dossier où enregistrer. Par défaut, `export` dans votre projet |
-| **File name without .h** | le nom du fichier, par exemple `agent` |
-| **C prefix in lowercase** | le début du nom des fonctions. Avec `policy`, vous appellerez `policy_act` |
+| **Agent** | **LATEST** pour la dernière version, **BEST** pour la meilleure à l'évaluation, ou **Policy file** pour une sauvegarde précise |
+| **Folder** | le dossier où enregistrer. Par défaut, `export` dans votre projet |
+| **File name** | le nom du fichier, par exemple `agent` |
+| **C prefix** | le début du nom des fonctions. Avec `policy`, vous appellerez `policy_act` |
 
 ## 3. Vérifier
 
-1. Cochez **Compile and run the generated test locally**, si un compilateur C est installé. Studio affiche en dessous celui qu'il a trouvé. Sous Windows, lancez Studio depuis **Developer PowerShell for VS 2022** pour qu'il trouve le compilateur de Visual Studio.
+1. À la ligne **Test**, cochez **Compile and run it here**, si un compilateur C est installé. Sous Windows, lancez Studio depuis **Developer PowerShell for VS 2022** pour qu'il trouve le compilateur de Visual Studio.
 2. Cliquez sur **Check compatibility**.
 
-Studio exporte l'IA dans un dossier temporaire, compile un petit test, puis compare les décisions du fichier C avec celles de l'IA d'origine. Voici notre résultat :
+Studio exporte l'IA dans un dossier temporaire, compile un petit test, puis compare les décisions du fichier C avec celles de l'IA d'origine. **Its test passed** apparaît, et **Details** montre notre résultat :
 
 ```text
 Memory: 5136 bytes of constants, 4 per agent, 272 of arrays on the stack.

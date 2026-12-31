@@ -395,9 +395,9 @@ Lancez Studio sur ce dossier :
 ppokit-studio .
 ```
 
-Cliquez sur **Environment**. La page **Task** montre votre jeu tel que l'agent le connaît, en trois onglets : **Observations**, **Actions** et **Rewards**.
+Cliquez sur **Environment**. Cette page montre votre jeu tel que l'agent le connaît, en trois onglets : **Observations**, **Actions** et **Rewards**.
 
-![L'onglet Rewards : les trois récompenses de Starbot, avec leur poids et ce qu'elles valent depuis le départ](../images/from-scratch/starbot-task.png)
+![L'onglet Rewards : les trois récompenses de Starbot, avec leur poids et ce qu'elles valent, vues du départ](../images/from-scratch/starbot-task.png)
 
 Les points orange du menu disent ce qui manque : le cerveau, l'entraînement et l'évaluation. Ce sont les trois étapes suivantes.
 
@@ -429,8 +429,8 @@ Vous pourriez taper ces réseaux, mais il est plus facile de les dessiner. Dans 
 
 ![Dans Studio, l'acteur est construit à partir d'une page vide : trois entrées, un concat, un MLP et une tête catégorielle, reliés un par un](../images/from-scratch/network-actor.gif)
 
-1. Cliquez sur **+ Add block** : la liste des blocs s'ouvre à droite. Vous pouvez la fermer et la rouvrir avec le même bouton. Sur un petit écran, tournez d'abord la molette de la souris pour réduire l'affichage : le réseau entier tient alors à l'écran.
-2. **Ce qu'il voit.** Faites glisser **Input** sur la page. Double-cliquez dessus : ses réglages s'ouvrent à droite. Dans **Group**, choisissez `observation.robot`. Double-cliquez sur le texte de **Name** pour le sélectionner, tapez `robot`, puis appuyez sur Entrée. Cliquez sur le bouton à flèche, **← Blocks**, pour revenir à la liste. S'il affiche le nom d'un autre bloc, cliquez encore dessus.
+1. Cliquez sur **Add block** : la liste des blocs s'ouvre à droite. Vous pouvez la fermer et la rouvrir avec le même bouton. Sur un petit écran, tournez d'abord la molette de la souris pour réduire l'affichage : le réseau entier tient alors à l'écran.
+2. **Ce qu'il voit.** Faites glisser **Input** sur la page. Double-cliquez dessus : ses réglages s'ouvrent à droite. Dans **Group**, choisissez `observation.robot`. Double-cliquez sur le texte de **Name** pour le sélectionner, tapez `robot`, puis appuyez sur Entrée. Cliquez sur la flèche à côté du titre de ces réglages pour revenir à la liste.
 3. Faites la même chose deux fois : une entrée `star` avec le groupe `observation.star`, et une entrée `door` avec `observation.door`.
 4. **Rassembler.** Tapez `con` dans le champ de recherche, faites glisser **Concat** sur la page et nommez-le `features`. Passez aux fils : enfoncez le bouton de la souris sur le point à droite de `robot`, et relâchez-le sur le point `in1` de `features`. Reliez ensuite `star` à `in2`, et `door` à `in3`. Un point libre apparaît à chaque fois. Si c'est le bloc qui se déplace, vous avez manqué le point : recommencez.
 5. **Réfléchir.** Faites glisser **MLP**, nommez-le `trunk`, et réglez **Width** sur 32. Appuyez sur Entrée après le nombre. Reliez `features` à `trunk`.
@@ -449,7 +449,7 @@ Deux couches de 32 suffisent largement pour un petit jeu. Un cerveau plus gros e
 
 ### Dessiner le critique
 
-Cliquez sur **Critic**, en haut, puis sur **+ Add block** si la liste est fermée. Videz le champ de recherche, puis construisez le même réseau avec **une différence** : le dernier bloc est **Value** (tapez `value` dans le champ de recherche), nommé `value`.
+Cliquez sur **Critic**, en haut, puis sur **Add block** si la liste est fermée. Videz le champ de recherche, puis construisez le même réseau avec **une différence** : le dernier bloc est **Value** (tapez `value` dans le champ de recherche), nommé `value`.
 
 ![Le critique se construit de la même façon, et se termine par un bloc Value. La ligne du bas indique Ready to train](../images/from-scratch/network-critic.gif)
 
@@ -538,7 +538,7 @@ Les deux dernières colonnes disent ce qui arrive le plus souvent. Un petit jeu 
 
 Ce sont de bonnes valeurs de départ pour un petit jeu. Ne les changez pas encore : un premier entraînement qui fonctionne est le meilleur point de départ.
 
-Dans Studio, **Training → Settings** affiche maintenant les mêmes valeurs. **Learning rate** correspond à `actor_learning_rate`, **Data per update** à `rollout_steps`, et **Exploration** à `entropy_coefficient`. Placez la souris sur un **?** pour lire ce que fait un réglage. **Reset**, à côté d'une valeur, remet la valeur par défaut de Studio : n'y touchez pas, les valeurs ci-dessus conviennent à ce jeu.
+Dans Studio, **Training → Settings** affiche maintenant les mêmes valeurs. **Learning rate** correspond à `actor_learning_rate`, **Data per update** à `rollout_steps`, et **Exploration** à `entropy_coefficient`. Placez la souris sur un **?** pour lire ce que fait un réglage. La flèche courbe à côté d'une valeur remet la valeur par défaut de Studio : n'y touchez pas, les valeurs ci-dessus conviennent à ce jeu.
 
 ## 8. Décider ce que « bon » veut dire : eval/
 
@@ -613,9 +613,9 @@ Cliquez sur **Train**. C'est tout : 200 mises à jour prennent quelques secondes
 - il **monte** quand le robot découvre l'étoile, et comprend qu'elle rapporte ;
 - il reste **proche de 0,8** : +1 pour l'étoile, moins 0.005 pour chaque pas du trajet.
 
-Le nombre à côté du titre est la moyenne des cinq dernières mises à jour ; le tableau sous la courbe ne donne que la dernière. Les deux diffèrent un peu. **A-t-il déjà attrapé une étoile ?** Cliquez sur **Show the reward curves per channel** (un canal est une ligne de `rewards`), puis sur **Cumulative**, et faites défiler vers le bas : la ligne **Star caught** quitte 0 à la première étoile.
+Le nombre du haut est la moyenne des cinq dernières mises à jour ; le tableau sous la courbe ne donne que la dernière. Les deux diffèrent un peu. **A-t-il déjà attrapé une étoile ?** Faites défiler vers le bas, ouvrez **Curve of each reward**, puis choisissez **Cumulative** : la ligne **Star caught** quitte 0 à la première étoile.
 
-*Going well* parle de l'apprentissage lui-même : les nombres de PPO sont sains. Seule l'évaluation dit que l'agent joue bien.
+*Goal reached* veut dire que la validation de l'étape 8 a réussi à la dernière mise à jour. Pendant l'entraînement, cette première ligne parle de l'apprentissage lui-même : *Going well* dit que les nombres de PPO sont sains.
 
 Cliquez ensuite sur **Evaluate**, et ouvrez **Console** dans le menu pour lire le résultat :
 
@@ -825,11 +825,11 @@ Arrêtez tout ce qui tourne, et compilez :
 cmake --build build --config Release
 ```
 
-L'agent précédent a appris dans une pièce sans mur. Laissez un nouvel agent essayer : dans Studio, ouvrez **Launch settings...**, réglez **Start** sur **From scratch**, cliquez sur **Done**, puis sur **Train**. **From scratch** ne vaut que pour un entraînement : choisissez-le de nouveau chaque fois que vous voulez un nouvel agent. Dans un terminal : `ppokit-run train --project . --updates 200 --fresh --history-every 10`.
+L'agent précédent a appris dans une pièce sans mur. Laissez un nouvel agent essayer : dans Studio, ouvrez **Launch settings**, réglez **Start** sur **Start from scratch**, cliquez sur **Done**, puis sur **Train**. Ce choix ne vaut que pour un entraînement : refaites-le chaque fois que vous voulez un nouvel agent. Dans un terminal : `ppokit-run train --project . --updates 200 --fresh --history-every 10`.
 
 ![Sans curriculum, la récompense monte jusqu'à -0,5 et y reste : le robot a appris à éviter le mur, et n'a jamais trouvé l'étoile](../images/from-scratch/stuck.png)
 
-La courbe monte jusqu'à -0,5, puis y reste. En dessous, **Star caught** vaut 0. Cliquez sur **Play** : le robot ne traverse plus. Cliquez sur **Evaluate** : `caught.rate 0`.
+La courbe monte jusqu'à -0,5, puis y reste. En haut, **Caught** est à 0 %. Cliquez sur **Play** : le robot ne traverse plus. Cliquez sur **Evaluate** : `caught.rate 0`.
 
 **Pourquoi ?** Mettez-vous à sa place. Il bouge au hasard. Aller vers la droite finit presque toujours dans le mur : -1. Aller et venir à gauche jusqu'à la fin du temps ne coûte que 100 × 0.005 = 0,5. Il a donc appris, à juste titre, que **rester chez soi vaut mieux qu'essayer**. Il n'a jamais atteint l'étoile, il ne peut donc pas savoir qu'elle rapporte.
 
@@ -958,7 +958,7 @@ Dans Studio, **Environment → Curriculum** affiche maintenant vos quatre étape
 
 ![La page Curriculum : quatre étapes, et la règle de la première](../images/from-scratch/curriculum-page.png)
 
-Dans **Launch settings...**, réglez de nouveau **Start** sur **From scratch**, cliquez sur **Done**, puis sur **Train**. Dans un terminal : `ppokit-run train --project . --updates 1500 --fresh --history-every 10`.
+Dans **Launch settings**, réglez de nouveau **Start** sur **Start from scratch**, cliquez sur **Done**, puis sur **Train**. Dans un terminal : `ppokit-run train --project . --updates 1500 --fresh --history-every 10`.
 
 ![Le même entraînement avec le curriculum : l'agent réussit les quatre étapes l'une après l'autre, et la porte se ferme](../images/from-scratch/curriculum.gif)
 
@@ -998,13 +998,13 @@ Personne ne lui a dit de s'aligner d'abord sur la porte. **Même jeu, même cerv
 
 Cela fonctionne, vous pouvez donc maintenant chercher à faire mieux. **Changez une seule chose à la fois, et comparez toujours la même mesure.** Ici, la mesure est la mise à jour à laquelle la dernière étape est réussie.
 
-Dans Studio, ouvrez **Training → Settings** : cliquez **une fois** dans un nombre, ce qui le sélectionne, tapez le nouveau, appuyez sur Entrée, vérifiez-le, puis cliquez sur **Save**. Les boutons **/2** et **x2** le divisent par deux et le doublent. Vous pouvez aussi modifier `training.json`. D'abord, de plus grandes corrections de l'acteur (**Learning rate**) :
+Dans Studio, ouvrez **Training → Settings** : cliquez **une fois** dans un nombre, ce qui le sélectionne, tapez le nouveau, appuyez sur Entrée, vérifiez-le, puis cliquez sur **Save**. Les signes **-** et **+** le divisent par deux et le doublent. Vous pouvez aussi modifier `training.json`. D'abord, de plus grandes corrections de l'acteur (**Learning rate**) :
 
 ```json
     "actor_learning_rate": 0.001,
 ```
 
-![Dans Settings : cliquer dans Learning rate, taper 0.001, appuyer sur Entrée, cliquer sur Save ; puis choisir From scratch dans Launch settings, et cliquer sur Train](../images/from-scratch/settings.gif)
+![Dans Settings : cliquer dans Learning rate, taper 0.001, appuyer sur Entrée, cliquer sur Save ; puis choisir Start from scratch dans Launch settings, et cliquer sur Train](../images/from-scratch/settings.gif)
 
 Gardez ensuite ce changement, et demandez plus de parties avant les corrections (**Data per update**) :
 
@@ -1012,7 +1012,7 @@ Gardez ensuite ce changement, et demandez plus de parties avant les corrections 
     "rollout_steps": 2048,
 ```
 
-Après chaque changement, choisissez **From scratch** et cliquez sur **Train**. Nous avons terminé à la mise à jour 630 après le premier changement, et à la mise à jour 270 avec les deux. Pour savoir ce que vaut chaque changement, nous avons aussi essayé le second seul, et chaque ligne avec 4 graines (`"seed"` dans `training.json`) :
+Après chaque changement, choisissez **Start from scratch** et cliquez sur **Train**. Nous avons terminé à la mise à jour 630 après le premier changement, et à la mise à jour 270 avec les deux. Pour savoir ce que vaut chaque changement, nous avons aussi essayé le second seul, et chaque ligne avec 4 graines (`"seed"` dans `training.json`) :
 
 | Réglages | Curriculum terminé à la mise à jour, avec les graines 1, 2, 3, 4 | Pas joués |
 |---|---|---|
@@ -1070,18 +1070,18 @@ Vous avez commencé avec un dossier vide. Vous avez écrit un jeu, dessiné un a
 | `compiled task contract differs from task.json`, ou `rebuild the libraries` | vous avez changé `task.json` : compilez de nouveau |
 | sous Windows, la compilation ne peut pas écrire une `.dll` en cours d'utilisation | cliquez sur **Stop**, fermez le Viewer et Studio, puis compilez de nouveau |
 | `network.json changed on disk` | votre dessin et votre fichier diffèrent. Cliquer de nouveau sur **Save** garde le dessin, **Open the file and lose this drawing** garde le fichier |
-| *Former agent, evaluate again* | le résultat est celui d'un entraînement précédent : cliquez sur **Evaluate** |
+| dans **Evaluation**, une mise à jour plus ancienne que votre dernier entraînement | le résultat est celui d'un agent précédent : cliquez sur **Evaluate** |
 | `door_width must be two numbers` | corrigez l'étape qu'il nomme dans `curriculum.json` |
 | `has no snapshot`, ou une page **Time machine** vide | l'entraînement a tourné sans `--history-every 10` : entraînez de nouveau avec cette option |
 | le curriculum est terminé, et la confirmation est `not passed` | voyez la fin de l'étape 11 |
 | **Train** est grisé | les deux bibliothèques ne sont pas dans votre dossier : compilez de nouveau (étape 4) |
 | une page de Studio a un point orange | laissez la souris dessus : il nomme le fichier et la ligne |
 | `training.json was not saved`, ou `Not saved: the file changed on disk` | vous l'avez changé dans Studio et dans votre éditeur : ouvrez **Training → Settings** et cliquez sur **Revert** pour garder le fichier |
-| pas de page **Curriculum** | les deux lignes de `project.json` de l'étape 11 manquent, ou Studio a des modifications non enregistrées : cliquez sur **Save** |
-| à l'étape 11, l'agent attrape encore quelques étoiles sans curriculum | vous avez continué l'agent précédent : **Launch settings...**, **From scratch** |
+| pas d'onglet **Curriculum** dans **Environment** | les deux lignes de `project.json` de l'étape 11 manquent, ou Studio a des modifications non enregistrées : cliquez sur **Save** |
+| à l'étape 11, l'agent attrape encore quelques étoiles sans curriculum | vous avez continué l'agent précédent : **Launch settings**, **Start from scratch** |
 | le curriculum s'arrête à sa troisième étape | il lui faut plus de mises à jour : `1500` dans `project.json`, ou `--updates 1500` |
 | il a appris avec les réglages de l'étape 7, et n'apprend plus rien après l'étape 12 | relisez les nombres dans **Training → Settings** : un zéro de trop le rend dix fois plus lent |
-| `task.json changed its shapes or names` | l'agent précédent ne correspond plus à ce jeu : **Launch settings...**, **From scratch** |
+| `task.json changed its shapes or names` | l'agent précédent ne correspond plus à ce jeu : **Launch settings**, **Start from scratch** |
 | **Play** n'affiche rien, ou dit qu'il attend une image | les lignes de `network.json` de l'étape 10 manquent, ou un autre Viewer est déjà ouvert |
 | **Progress** affiche *Worth a look: skipped actor steps* | normal de temps en temps, surtout avec un grand `actor_learning_rate` : `target_kl` fait son travail (étape 7). Ne baissez le taux d'apprentissage que si la courbe ne monte pas |
 | un autre message | [Messages d'erreur](../guides/troubleshooting.md) |

@@ -4,7 +4,7 @@
 
 The **task** says what the AI sees, what it can do and what earns points. Since version 2.10, you change it with the mouse. You then complete the code of the game, which Studio does not touch.
 
-![In Rewards, a click on + Add reward opens a window. The reward Door is worth 0.5, then Confirm saves it.](../images/edit/add-reward.gif)
+![In Rewards, a click on Add opens a window. The reward Door is worth 0.5, then Save saves it.](../images/edit/add-reward.gif)
 
 The example is Starbot: a robot must catch a star behind a wall that has a door.
 
@@ -45,17 +45,17 @@ The weight multiplies the points of the reward. Lost time now costs twice as muc
 
 Let us give points when the robot goes through the door.
 
-1. Click **+ Add reward**.
+1. Click **Add**, at the top right of the list.
 2. Fill in the window:
 
 | Field | Value | What it is for |
 |---|---|---|
-| **Project ID** | `Door` | the name used in the files |
-| **Display name** | `Door crossed` | the name shown in Studio |
+| **Name** | `Door` | the name used in the files |
+| **Shown as** | `Door crossed` | the name shown in Studio |
 | **Weight** | `0.5` | its importance |
 
-3. Click **Save**. Studio explains what this changes.
-4. Click **Confirm**.
+3. Click **Save**. Studio says what you will have to change in the project.
+4. Click **Save** again.
 
 The reward is declared, but the game does not give it yet. You write this code in part 6.
 
@@ -63,36 +63,36 @@ The reward is declared, but the game does not give it yet. You write this code i
 
 The robot sees where the door is, but not how wide it is. Let us give it this number.
 
-![In Observations, the group door is opened with Edit. The field door_width is added, then saved.](../images/edit/add-observation.gif)
+![In Observations, the pencil of the group door opens a window. The value door_width is added, then saved.](../images/edit/add-observation.gif)
 
 1. Click **Observations**.
-2. On the line **door**, click **Edit**.
-3. Click **+ Add field** and type `door_width`.
-4. Click **Save**, then **Confirm**.
+2. On the line **door**, click the pencil.
+3. Click **Add a value** and type `door_width`.
+4. Click **Save**, then **Save** again.
 
 The page now says `6 values in 3 groups`.
 
-To create a new group, use **+ Add observation**. The box **Repeat for multiple items** is for lists, for example the closest enemies.
+To create a new group, use **Add**. The box **Several items** is for lists, for example the closest enemies.
 
 ## 5. Change an action
 
 The robot chooses among four directions. Let us add a fifth choice: stay still.
 
-![In Actions, the action move is opened with Edit. The number of choices goes from 4 to 5.](../images/edit/edit-action.gif)
+![In Actions, the pencil of the action move opens a window. The number of choices goes from 4 to 5.](../images/edit/edit-action.gif)
 
-1. Click **Actions**, then **Edit** on the line **move**.
-2. In **Choices per component**, type `5`.
-3. Click **Save**, then **Confirm**.
+1. Click **Actions**, then the pencil on the line **move**.
+2. In **Choices**, type `5`.
+3. Click **Save**, then **Save** again.
 
-An action has one of three types:
+An action is of one of three kinds, chosen in **Kind**:
 
-| Type | What the AI gives | Example |
+| Kind | What the AI gives | Example |
 |---|---|---|
-| **Continuous** | a number between a minimum and a maximum | the angle of a steering wheel |
-| **On/off** | yes or no | fire an engine |
+| **Amount** | a number between a minimum and a maximum | the angle of a steering wheel |
+| **On or off** | yes or no | fire an engine |
 | **Choice** | one option in a list | a direction |
 
-If you change the type, also change the output block in **Network**. The window names the block to use.
+If you change the kind, also change the output block in **Network**. The second window names the block to use, under the question mark.
 
 ## 6. Complete the game
 
@@ -148,10 +148,11 @@ If you forget to build, the training does not start. The message ends with `rebu
 
 ## Good to know
 
-- **A trained AI no longer fits** once you confirm such a change. Only the weight of a reward and its display name leave it usable. Studio lists the models concerned before you confirm, and keeps their files. Then train again with **From scratch**, in **Launch settings...**.
+- **A trained AI no longer fits** once you save such a change. Only the weight of a reward and the name shown leave it usable. The second window says how many saved models are concerned, and keeps their files. Then train again with **Start from scratch**, in **Launch settings**.
 - A new group of observations is not connected to the network. Add its input block in **Network**, and connect it.
-- **Edit** and **Delete** are blocked while a program runs or while a page has unsaved changes.
+- The pencil and the bin are blocked while a program runs or while a page has unsaved changes.
 - In a Python game, change the task in the same way, then complete the code of the game. There is nothing to build.
+- To start a project whose names are all yours, follow [Start from an empty project](empty-project.md).
 - To go further, read how to write [observations, actions and rewards](../reference/your-library.md) in your own code.
 
 The next step is often a [curriculum](curriculum-in-studio.md): the door starts wide, then gets narrower.

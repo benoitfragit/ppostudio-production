@@ -34,7 +34,7 @@ Ici, les deux réseaux ne partagent aucun poids. L'acteur décide. Le critique l
 
 ## 3. Une mise à jour, étape par étape
 
-Studio la dessine avec les nombres de votre projet, dans **Overview → Show how it learns** :
+Studio la dessine avec les nombres de votre projet, dans **Overview → How it learns** :
 
 ![Une mise à jour de PPO : collecter 512 pas, calculer les avantages, mettre à jour la politique, mettre à jour le critique, recommencer](../images/studio/studio-ppo-update.png)
 
@@ -125,7 +125,7 @@ Updates 131-150: 10240 steps, 34 episodes
 
 Ici, « dominant » est normal : une bonne raquette manque rarement la balle. Les autres verdicts sont « never active », « saturated », « high variance », « contradictory » et « non-finite » ([détails](../guides/training-stability.md#lanalyseur-de-récompenses-ppokit-run-rewards)).
 
-Dans Studio, changez un poids dans **Environment → Task** : le prochain **Train** le prend en compte, sans recompiler. **Training → Progress → Rewards** change en direct les poids d'un entraînement en cours. En ligne de commande, les poids de `task.json` sont compilés dans la bibliothèque d'environnement : recompilez après en avoir changé un (`cmake --build build --config Release` dans le dossier du projet), ou donnez-les à l'entraînement avec [`--reward-weights`](../reference/cli.md).
+Dans Studio, changez un poids dans **Environment → Rewards** : le prochain **Train** le prend en compte, sans recompiler. **Training → Progress → Rewards** change en direct les poids d'un entraînement en cours. En ligne de commande, les poids de `task.json` sont compilés dans la bibliothèque d'environnement : recompilez après en avoir changé un (`cmake --build build --config Release` dans le dossier du projet), ou donnez-les à l'entraînement avec [`--reward-weights`](../reference/cli.md).
 
 **2. La politique change-t-elle trop, ou pas du tout ?** Lisez les verdicts ci-dessus.
 

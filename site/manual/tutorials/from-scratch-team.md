@@ -592,7 +592,7 @@ before you aim at the next dot.
 
 ![In Studio, the actor is built from an empty page: three inputs, a concat, an MLP and a categorical head](../images/from-scratch-team/team-network-actor.gif)
 
-1. Click **+ Add block**. Drag three **Input** blocks: name them `me`, `mate` and `room`, with the groups
+1. Click **Add block**. Drag three **Input** blocks: name them `me`, `mate` and `room`, with the groups
    `observation.me`, `observation.mate` and `observation.room`.
 2. Drag **Concat**, name it `features`. Wire `me` to `in1`, `mate` to `in2`, `room` to `in3`: 2 + 2 + 6 = 10 numbers.
    **Keep this name**: the critic will use this block.
@@ -617,19 +617,19 @@ nothing says yet what it receives from the team. You choose it now.
 
 ### Tell the critic what to see of the team
 
-Still on the **Critic** tab, click **Team critic**, next to **Remove** (Studio 2.6.1 or later). A panel opens on the right. Choose, from top to
+Still on the **Critic** tab, click **Team critic**, above the drawing. A panel opens on the right. Choose, from top to
 bottom:
 
 | In the panel | Choose | What the critic receives |
 |---|---|---|
-| **Block that describes an agent** | `features` | the block of the actor that describes one robot: your Concat of 10 numbers |
+| **Block** | `features` | the block of the actor that describes one robot: your Concat of 10 numbers |
 | **Agent** | `own` | the 10 numbers of the robot being judged |
 | **Mean** | `team_mean` | the average of these 10 numbers over the team |
 | **Maximum** | `team_max` | the largest of each |
 | **In play** | `living` | how much of the team still plays: 1 for both robots, 0.5 for one. Always 1 here |
 | **Team size** | `team` | how much of the largest possible team is in this game. Always 1 here: we always play with 2 |
 
-Leave **Complete with zeros** empty. Ctrl+Z undoes a choice, like any other change of the drawing. Click **Save**: the
+Leave **Add zeros** empty. Ctrl+Z undoes a choice, like any other change of the drawing. Click **Save**: the
 line at the bottom now says **Ready to train**.
 
 Each choice fills one group of `critic` in `task.json`, and all five must be there. We only wired `own` and `mean`: with
@@ -837,7 +837,7 @@ lessons 3 and 4.) The robots already know the way to the star when they have to 
 ## 8. Train the team
 
 In Studio, open **Environment → Curriculum**: your five lessons are there, and no page has an amber dot any more. Click
-**Train**. The player opens beside it.
+**Train**. The player opens beside the curve.
 
 ![In Studio the lessons pass one after the other, and in the player the two robots learn to share the work](../images/from-scratch-team/team-training.gif)
 
@@ -926,7 +926,7 @@ without a first star, there is nothing to learn from.
 ### A critic that sees one robot
 
 Now the coach looks only at the robot it judges. In Studio, **Network → Critic**, click the block `mean`, then
-**Remove**, and **Save**. Then **Launch settings… → Start → From scratch → Done**, and **Train**.
+the bin above the drawing, and **Save**. Then **Launch settings → Start → Start from scratch → Done**, and **Train**.
 
 A surprise: here, it changes little. Ours passed its last lesson at update 370 instead of 270, and with other seeds
 the two are close. The reason is in piece 7: each robot already sees its mate, so the critic of one robot already knows
@@ -934,7 +934,7 @@ nearly everything. The critic of the team matters when **a robot does not see al
 wall, or far away. It costs nothing when the game is played, so keep it.
 
 To put the block back, click the arrow **Undo** and **Save**. Your files are those of the good team again, but the agent
-is the one of the last test. Train once more **From scratch**, one minute, to get your team back.
+is the one of the last test. Train once more with **Start from scratch**, one minute, to get your team back.
 
 ### The table
 
@@ -972,7 +972,7 @@ team:
 | `team_critic.features: 'features' must be a vector block of the actor` | the Concat of the actor has another name: rename it `features` |
 | `critic.own must be a vector of ... values` | an Input block of the actor is missing (`me`, `mate` or `room`), or the sizes of `critic` in `task.json` are not 10 |
 | `output is not used by any node`, or `has no port 'in3'` | a wire is missing: look at the block it names |
-| `trained for another network` | the agent was trained before you changed the network: train **From scratch** |
+| `trained for another network` | the agent was trained before you changed the network: train with **Start from scratch** |
 | the return stays near -0.5 and **Star caught** is 0 | the training runs without its lessons: check the last two lines of `project.json`, and `curriculum.json` |
 | it stops at `medium-button`, and one robot never helps | look at `mine[0]` in piece 4: it must ask `caught_`. Then at `mate` in piece 7: a robot must see its mate |
 | both robots go to the button, or both to the door | normal at the start of a lesson. If it lasts, check the signs in piece 7: it is always *the thing* minus `me` |

@@ -5,6 +5,7 @@
 You have a game, a robot to simulate or another problem in mind, and want an agent to learn it. This page shows what to write, on two small complete
 examples that you copy and change. Both are little games, so the page says "the game": read "the simulation" if yours is not one. You need to read simple C++. You do not need to know machine learning.
 
+No file yet? Studio writes the project for you, with your names and an empty game: [Start from an empty project](empty-project.md).
 To write everything yourself from an empty folder, network and curriculum included, follow [From scratch](from-scratch.md).
 Your project is in Python, or you prefer Python? See [Teach an AI to play Flappy Bird](python-games.md): nothing to build.
 Your program must keep its own loop? See [Bring your own loop](your-own-loop.md).
@@ -212,9 +213,9 @@ The same 6 trainings then all learned, in 30 updates or fewer.
 | `metrics`: `landed`, `touchdown_speed` | `metrics[0]`, `[1]` |
 | `world`: `height`, `speed`, `fuel`, `motor` | `world[0]` to `[3]`: only for the picture, the agent never sees it |
 
-Studio shows the result in **Environment → Task**, in three tabs, **Observations**, **Actions** and **Rewards**:
+Studio shows the result in **Environment**, in three tabs, **Observations**, **Actions** and **Rewards**:
 
-![The Rewards tab: the three rewards of the game with their weight, then what the agent is judged on](../images/your-own-game/task.png)
+![The Rewards tab: the three rewards of the game with their weight](../images/your-own-game/task.png)
 
 A metric is a `flag` (yes or no) or a `number`. The evaluation calls them:
 
@@ -269,7 +270,7 @@ There are two evaluations, on different games:
 2. In `environment.cpp`, set `MetricCount` to 3 and add in `EpisodeMetrics`: `metrics[2] = fuel_;`
 3. Build again: `cmake --build build --config Release`
 4. In Studio, go back with the arrow at the top left and open the project again.
-5. In **Evaluation**, click `mygame_validation`, then **Suite settings**. On the line **Pass if**, click **+ condition**, choose `fuel_left.mean`,
+5. In **Evaluation**, click **validation**, then **Suite settings**. Under the line **Pass if**, click **+ Add a condition**, choose `fuel_left.mean`,
    keep **is at least**, and replace `0.9` with `0.5`: half of the fuel must remain.
 6. Click **Evaluate now**. It saves the file and says *passed* or *failed*.
 
@@ -312,11 +313,11 @@ A fine value can go a little past its bounds. Always clamp it, as `cart` does:
 double const push = std::clamp(static_cast<double>(action[0]), -1.0, 1.0);
 ```
 
-**After a change of what the agent sees or decides**, the former agent does not fit any more. In **Launch settings...**,
-set **Start** to **From scratch**, then click **Train**.
+**After a change of what the agent sees or decides**, the former agent does not fit any more. In **Launch settings**,
+set **Start** to **Start from scratch**, then click **Train**.
 
 **Each time you build:** stop the training and close the player first, then open the project again in Studio.
-Only the weights of the rewards change without a build, in **Environment → Task → Rewards**. You can also declare a new observation, action or reward there: see
+Only the weights of the rewards change without a build, in **Environment → Rewards**. You can also declare a new observation, action or reward there: see
 [Edit rewards, observations and actions in Studio](edit-the-task.md).
 
 **Your game or simulator already exists in C++?** Keep it. The class then only calls it: `Reset` starts it again, `Step` gives it
@@ -331,7 +332,7 @@ the action and reads its state.
 | `... rebuild the libraries` | build again. Still there? `MetricCount` or `WorldSize` is not the number of names in `task.json` |
 | `the task has no categorical action`, or `no Gaussian action` | `network.json` has the wrong block for your action: see step 6 |
 | `port 'ship' expects 4 ...` | the picture expects another number of values: see the last line of the table in step 6 |
-| `task.json changed its shapes or names` | the former agent does not fit: **From scratch**, or `ppokit-run train --fresh --project .` |
+| `task.json changed its shapes or names` | the former agent does not fit: **Start from scratch**, or `ppokit-run train --fresh --project .` |
 | It trains but does not learn | check that a won game brings more reward than a lost one, that `Reset` sets every variable, and that the game can be won: write a few steps to the screen with `std::printf`. Then [My agent does not learn](../guides/why-not-learning.md) |
 | **Evaluate** fails, but it said *passed* during the training | the LATEST agent is in a dip; **Play** uses the BEST. Train a little more and evaluate again |
 | The curve is high but the evaluation never passes | `EpisodeMetrics` does not measure what you reward, or a limit does not suit your project |

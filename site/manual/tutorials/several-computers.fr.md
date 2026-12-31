@@ -32,8 +32,8 @@ Sous Windows, `ppokit-worker` ouvre une petite fenêtre. Sous Linux, il écrit d
 
 ![Dans Launch settings, le code de SecondPC est tapé dans la fenêtre Add a computer. Le projet est rendu partageable, puis SecondPC accepte de l'aider.](../images/computers/add.gif)
 
-1. Sur votre PC, ouvrez votre projet dans Studio et cliquez sur **Launch settings...**.
-2. Cliquez sur **Add computer...**, tapez le code, puis cliquez sur **Add**. Vous ne le taperez qu'une fois.
+1. Sur votre PC, ouvrez votre projet dans Studio et cliquez sur **Launch settings**.
+2. Cliquez sur **Add a computer**, tapez le code, puis cliquez sur **Add**. Vous ne le taperez qu'une fois.
 3. Si Studio affiche **This project cannot share its trainings yet**, cliquez sur **Make it shareable**. Cela ajoute une ligne à `training.json`.
 4. Sur l'autre PC, une question demande si votre projet peut y tourner. Répondez **Allow** dans la fenêtre, ou tapez `a` dans le terminal pour ne plus avoir la question.
 5. Studio mesure ce que l'autre PC apporte, puis l'affiche. Dans notre film : « With SecondPC: about 1.9x faster. » C'est une estimation, faite avant l'entraînement.
@@ -70,7 +70,7 @@ Cliquez sur **Evaluate**. Les graines de l'évaluation sont réparties entre les
 
 Vous pouvez éteindre l'autre PC à tout moment. PPOStudio abandonne la mise à jour en cours, reprend à la dernière terminée et continue sur votre PC. Si l'autre PC revient, il aide de nouveau à partir de la sauvegarde suivante.
 
-Pour laisser un PC tranquille sans l'éteindre, décochez **Use** dans **Launch settings...**. Pour garder une partie de ses cœurs, ouvrez **Details** et réglez **Threads**.
+Pour laisser un PC tranquille sans l'éteindre, décochez sa case dans **Launch settings**. Pour garder une partie de ses cœurs, cliquez sur le crayon de sa ligne et réglez **Threads**.
 
 ## Dans un terminal
 

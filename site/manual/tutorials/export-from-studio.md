@@ -4,7 +4,7 @@
 
 Once the AI is trained, you can put it in your program as a single C file, without installing PPOStudio on the final machine. Since version 2.7, Studio creates this file and checks it: you do not need a terminal.
 
-![In Evaluation, Export then C99 opens a window. After the check, the local test has passed and three files are saved.](../images/debug/export.gif)
+![In Evaluation, Export then C99 opens a window. After the check, the test has passed and three files are saved.](../images/debug/export.gif)
 
 The example is the drone of the tutorial [Debug your AI](debug-your-ai.md). The steps are the same for any trained project.
 
@@ -17,17 +17,17 @@ The example is the drone of the tutorial [Debug your AI](debug-your-ai.md). The 
 
 | Field | What you put |
 |---|---|
-| **Trained actor** | **LATEST** for the last version, **BEST** for the best one at the evaluation, or **Policy file** for a given snapshot |
-| **Destination folder** | the folder to save in. By default, `export` in your project |
-| **File name without .h** | the name of the file, for example `agent` |
-| **C prefix in lowercase** | the start of the name of the functions. With `policy`, you will call `policy_act` |
+| **Agent** | **LATEST** for the last version, **BEST** for the best one at the evaluation, or **Policy file** for a given snapshot |
+| **Folder** | the folder to save in. By default, `export` in your project |
+| **File name** | the name of the file, for example `agent` |
+| **C prefix** | the start of the name of the functions. With `policy`, you will call `policy_act` |
 
 ## 3. Check
 
-1. Tick **Compile and run the generated test locally**, if a C compiler is installed. Studio shows below the one it found. On Windows, start Studio from **Developer PowerShell for VS 2022** so that it finds the compiler of Visual Studio.
+1. On the line **Test**, tick **Compile and run it here**, if a C compiler is installed. On Windows, start Studio from **Developer PowerShell for VS 2022** so that it finds the compiler of Visual Studio.
 2. Click **Check compatibility**.
 
-Studio exports the AI to a temporary folder, builds a small test, then compares the decisions of the C file with those of the original AI. Here is our result:
+Studio exports the AI to a temporary folder, builds a small test, then compares the decisions of the C file with those of the original AI. **Its test passed** appears, and **Details** shows our result:
 
 ```text
 Memory: 5136 bytes of constants, 4 per agent, 272 of arrays on the stack.

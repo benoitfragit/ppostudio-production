@@ -599,11 +599,11 @@ Click **Train**. The training resumes where it stopped, and the drone flies besi
 |---|---|
 | **Train**, **Evaluate**, **Play** | train, evaluate on the suites of `eval`, watch the AI fly |
 | **Training → Progress** | follow the curve and the share of each reward, and change a weight during training |
-| **Environment → Task** | read what the AI sees, does and earns, change the weight of a reward without a rebuild, and [add an entry with the mouse](edit-the-task.md) |
+| **Environment** | read what the AI sees, does and earns, change the weight of a reward without a rebuild, and [add an entry with the mouse](edit-the-task.md) |
 | **Network** | see and edit the network with the mouse |
 | **Evaluation** | read the results and set the pass marks |
 
-![The Rewards tab of the Task page: the three rewards of the drone with their weight](../images/connect/studio-task.png)
+![The Rewards tab of the Environment page: the three rewards of the drone with their weight](../images/connect/studio-task.png)
 
 ### You changed something
 
@@ -956,7 +956,9 @@ The drone reaches the target in all 1,000 flights, without PPOStudio. For a micr
 
 ## 12. Move on to your simulation
 
-Copy the folder `drone` and delete `build`, `checkpoints` and `agent.h` from the copy. Then go in this order, and check each step before the next one:
+The shortest way: let Studio write the files with your names. [Start from an empty project](empty-project.md), then connect your simulation in its `environment.cpp`, as in [step 5](#5-write-environmentcpp).
+
+To keep the display and the levels of the drone, start from its folder instead. Copy the folder `drone` and delete `build`, `checkpoints` and `agent.h` from the copy. Then go in this order, and check each step before the next one:
 
 1. Replace `drone` with the name of your project in every file. Use lowercase letters, digits and `_`.
 2. Replace `drone.hpp` with your simulation and add your files to `CMakeLists.txt`.
@@ -1007,7 +1009,7 @@ Every command and its options are in [Commands](../reference/cli.md).
 | choose between PPO, DQN and SAC | [Which algorithm?](../guides/algorithms.md) |
 | let the AI copy your rule before you train it | [Copy a controller](copy-a-controller.md) |
 
-All the commands of this page were run with SDK 2.5.2 on Linux, and the screenshots come from Studio 2.5.2. Nothing was tried on Windows.
+All the commands of this page were run with SDK 2.5.2 on Linux, and the screenshots come from Studio 2.11.1. Nothing was tried on Windows.
 
 ---
 

@@ -44,11 +44,11 @@ Le **professeur** est ce que l'IA va copier. Dans cet exemple, c'est le PID, dé
 
 1. Dans Studio, ouvrez **Training**, onglet **Settings**.
 2. Sur la première ligne, **Learning algorithm**, choisissez **Imitation**.
-3. Cliquez sur **Record the teacher** (enregistrer le professeur).
+3. Sous **Demonstrations**, cliquez sur **Record the teacher** (enregistrer le professeur).
 
-![Imitation est choisi. Sous « Demonstrations », le nombre d'épisodes et le bouton « Record the teacher »](../images/copy-a-controller/record.png)
+![Imitation est choisi. Sous Demonstrations, le nombre d'épisodes et le bouton Record the teacher](../images/copy-a-controller/record.png)
 
-**Vous devez voir** « The teacher is recorded: Train copies it. » en haut, et « 100 episodes, 13200 decisions » : 80 pour apprendre, 20 mis de côté pour vérifier la copie.
+**Vous devez voir** « The teacher is recorded: Train copies it. » en haut, et sous **Demonstrations** 100 épisodes, soit 13200 décisions : 80 pour apprendre, 20 mis de côté pour vérifier la copie.
 Ces décisions sont dans `demonstrations/teacher.csv`, que vous pouvez ouvrir dans un tableur.
 
 ## 3. Copier
@@ -57,7 +57,7 @@ Cliquez sur **Train**. L'entraînement dure quelques secondes, car l'IA étudie 
 
 ![La courbe de la copie, juste au-dessus de la ligne du professeur](../images/copy-a-controller/copy.png)
 
-**Vous devez voir** la courbe de la copie près de la ligne « teacher ». C'est l'écart de niveau en centimètres : plus il est bas, mieux c'est. Dans notre essai, l'écart de la copie est supérieur de 4 % à celui du professeur.
+**Vous devez voir** *Going well* sur la première ligne, et la courbe de la copie près de la ligne « teacher ». C'est l'écart de niveau en centimètres : plus il est bas, mieux c'est. Dans notre essai, l'écart de la copie est supérieur de 4 % à celui du professeur.
 
 Pour l'évaluation finale, sur 200 épisodes nouveaux, laissez Studio ouvert et tapez dans un autre terminal (avec la ligne du début) :
 
@@ -74,7 +74,7 @@ La première commande évalue la copie : environ 0.97 cm. La seconde évalue le 
 Une simple copie ne peut pas dépasser son professeur, mais elle constitue un bon point de départ.
 
 1. Revenez dans **Training**, onglet **Settings**.
-2. En bas, cliquez sur **Improve the copy** (améliorer la copie). L'algorithme redevient SAC, avec ses réglages d'avant.
+2. En bas, sous **Go further**, cliquez sur **Improve the copy** (améliorer la copie). L'algorithme redevient SAC, avec ses réglages d'avant.
 3. Cliquez sur **Train**. Il faut une à deux minutes.
 
 ![La courbe passe sous la ligne du professeur et y reste](../images/copy-a-controller/improve.png)
