@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "2.11.1",
- "date": "2026-12-31",
+ "version": "2.12.0",
+ "date": "2027-01-01",
  "passed": true,
  "checks": {
   "reference:Stable-Baselines3": {
@@ -10,8 +10,8 @@
    "largest_distance": 7.402143620799986e-06,
    "limit": 0.0001,
    "distances": {
-    "PPO, continuous actions": 2.400209644490248e-06,
-    "PPO, a list of choices": 2.1094476885088824e-06,
+    "PPO, continuous actions": 2.3726104750887436e-06,
+    "PPO, a list of choices": 2.1060204137700504e-06,
     "DQN": 1.9298367628378726e-06,
     "imitation, commands": 1.4844049974490564e-06,
     "imitation, a list of choices": 1.9382559229588376e-06,
@@ -82,7 +82,7 @@
   "kills": {
    "passed": true,
    "kills": 120,
-   "updates": 1053,
+   "updates": 1583,
    "damaged": []
   },
   "damaged_files": {
@@ -92,9 +92,9 @@
   },
   "memory": {
    "passed": true,
-   "updates": 4860,
-   "early_kilobytes": 10900,
-   "late_kilobytes": 10904
+   "updates": 5240,
+   "early_kilobytes": 12032,
+   "late_kilobytes": 12036
   }
  }
 }
