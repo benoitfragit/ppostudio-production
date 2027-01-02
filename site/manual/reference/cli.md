@@ -30,7 +30,7 @@ ppokit-run <command> --project DIR [options]
 | [`computers`](#computers) | adds other PCs, which take a part of the work |
 
 Exit codes: 0 success; 1 error (the message starts with `ppokit-run:`); 2 wrong command
-line (the usage follows); 3 an evaluation gate failed (`eval`), or `--until-passed` was not
+line (one more line points to `ppokit-run --help`); 3 an evaluation gate failed (`eval`), or `--until-passed` was not
 reached (`train`, also when the run was stopped before).
 
 Ctrl+C (or SIGTERM) during `train` prints `Stopping after this update (Ctrl+C again to

@@ -19,6 +19,16 @@
   stroke-width: 2;
   stroke-linejoin: round;
 }
+.curve .other {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.curve .name {
+  fill: var(--accent);
+  font-weight: 600;
+}
 .curve .area {
   fill: var(--accent);
   opacity: 0.08;

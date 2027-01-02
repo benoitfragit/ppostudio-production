@@ -1,6 +1,6 @@
 "use strict";
 // The C99 file of each trained model: its size, and what was checked on it.
-// Measured on 2026-12-25 with PPOStudio 2.0.1 (storm: 2.0.2, booster: 2.5.0): export, then cppcheck 2.13 with its MISRA addon, GCC with -std=c99
+// Measured on 2026-12-25 with PPOStudio 2.0.1 (storm: 2.0.2, booster: 2.5.0, flight and plates: 2.12.0): export, then cppcheck 2.13 with its MISRA addon, GCC with -std=c99
 // -pedantic -Wall -Wextra -Werror, and the test written by the export.
 const exported = {
   walker: 23895,
@@ -17,7 +17,8 @@ const exported = {
   booster: 20512,
   pilot: 84512,
   copilot: 187728,
-  flight: 87600,
+  flight: 85040,
+  plates: 3172020,
 };
 /** What was checked on the C99 file, with a link to the deviations. The page brings t, at, node and link. */
 function misraNote(parent, text) {

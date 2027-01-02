@@ -1,0 +1,173 @@
+/* The reader of plates: a dark band as wide as the page. */
+.reader {
+  --line: #ffffff33;
+  width: 100vw;
+  margin: 30px 0 0 calc(50% - 50vw);
+  background: var(--night);
+  color: #fff;
+}
+.reader-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 4.5vw, 64px);
+  width: var(--page);
+  margin: 0 auto;
+  padding: 40px 0 44px;
+}
+.reader canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.reader-plate {
+  aspect-ratio: 320 / 104;
+  cursor: crosshair;
+  touch-action: pan-y;
+  background: #101114;
+}
+.reader-cells {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.reader-cells li {
+  min-height: 118px;
+  padding: 6px 4px 8px;
+  border-top: 2px solid #fff;
+  text-align: center;
+}
+.reader-cells li:nth-child(4) {
+  margin-left: 8px;
+}
+.reader-cells .wrong {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.reader-cells .void strong {
+  opacity: 0.25;
+}
+.reader-cells strong {
+  display: block;
+  font-size: clamp(30px, 4.6vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.reader-cells i {
+  display: block;
+  height: 3px;
+  margin: 4px 12% 6px;
+  background: linear-gradient(currentColor, currentColor) no-repeat left / calc(var(--part, 0) * 100%) 100% #ffffff2e;
+}
+.reader-cells span,
+.reader-cells small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #d3d4d7;
+  font-variant-numeric: tabular-nums;
+}
+.reader-line {
+  min-height: 3.2em;
+  margin: 14px 0 0;
+  color: #e7e8ea;
+  font-size: 17px;
+}
+.reader-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-top: 18px;
+}
+.reader label {
+  display: block;
+}
+.reader label span {
+  display: block;
+  margin-bottom: 6px;
+  color: #d3d4d7;
+  font-size: 15px;
+}
+.reader input {
+  width: 100%;
+  height: 46px;
+  margin: 0;
+  accent-color: var(--orange);
+}
+.reader input[type="text"] {
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: #fff;
+  font: 600 20px/1 var(--sans);
+  letter-spacing: 0.08em;
+}
+.reader-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 18px;
+}
+.reader button {
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--orange);
+  border-radius: 2px;
+  background: var(--orange);
+  color: var(--night);
+  font: 600 16px/1.2 var(--sans);
+  cursor: pointer;
+}
+.reader .quiet {
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reader :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.reader h2 {
+  color: inherit;
+  margin: 0 0 18px;
+  font-size: 23px;
+}
+.reader figure {
+  margin: 0 0 20px;
+}
+.reader figure canvas {
+  image-rendering: pixelated;
+}
+.reader figcaption {
+  margin-top: 8px;
+  color: #d3d4d7;
+  font-size: 15px;
+}
+@media (max-width: 860px) {
+  .reader-in {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 0 30px;
+  }
+  .reader-cells {
+    gap: 5px;
+  }
+  .reader-cells li {
+    min-height: 100px;
+  }
+  .reader-cells span,
+  .reader-cells small {
+    font-size: 12px;
+  }
+  .reader-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .reader-form label:first-child {
+    grid-column: 1 / -1;
+  }
+}

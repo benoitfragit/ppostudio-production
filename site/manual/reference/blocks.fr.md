@@ -78,6 +78,7 @@ d'autre : mêmes poids, même état d'Adam, mêmes sauvegardes.
 | `mlp` | `vector[n]` | `vector[width]` | `layers`, `width`, `activation` | Le tronc habituel : 2 couches de 32 à 128 unités. |
 | `concat` | `in1 … inK: vector` | `vector[sum]` | aucun | Réunir plusieurs groupes ou plusieurs branches avant un tronc. |
 | `select` | `vector[n]` ou `set[c, n]` | `vector[k]` ou `set[c, k]` | `indices` | Choisir certaines caractéristiques d'un groupe, dans l'ordre indiqué. Sur un ensemble, les mêmes pour chaque entité. Voir [plus bas](#sélectionner-par-nom). |
+| `dynamic_range` | `value`, `minimum`, `maximum` : `vector[1]` | `vector[1]`, ou `vector[2]` avec `margins` | `mode` : `relative` (par défaut), `centered` ou `margins` ; `scale` (`margins` seulement) | Les limites d'une valeur changent d'une machine à l'autre ou d'un moment à l'autre. Voir [plus bas](#dynamic-range). |
 | `add` | `in1 … inK: vector[n]`, K ≥ 2 | `vector[n]` | aucun | Une connexion résiduelle autour de quelques couches. |
 | `layer_norm` | `vector[n]`, n ≥ 2 | `vector[n]` | `epsilon` (1e-5 par défaut) | Les réseaux profonds (3 couches ou plus), ou après un `add`, quand l'entraînement est instable. |
 | `embedding` | `vector[k]` de numéros de catégorie | `vector[k × width]` | `categories`, `width` | Une caractéristique est un numéro de catégorie (un type, un mode), et non une quantité. |
@@ -215,6 +216,39 @@ Une entrée dont les valeurs n'ont pas de nom (un groupe avec un `size`, ou la s
 **Sur un ensemble**, un `select` garde les mêmes valeurs de chaque entité : la position de chaque adversaire mais pas sa vitesse, par
 exemple. Les entités présentes restent les mêmes. L'entraînement, les sondes et l'export en C fonctionnent de la même façon. Un réseau qui utilise `select` sur un ensemble
 ne s'ouvre pas dans une version antérieure à la 2.6.1.
+
+## Dynamic range
+
+`dynamic_range` lit une valeur avec son minimum et son maximum du même instant, et donne sa place entre les deux. Le même réseau
+peut alors piloter des machines dont les limites diffèrent : voir [Piloter plusieurs machines avec un seul modèle](../tutorials/one-model-several-vehicles.md).
+Il faut PPOStudio 2.12. Ce bloc n'apprend rien et ne retient rien.
+
+```json
+"speed":   { "type": "select", "indices": [0] },
+"minimum": { "type": "select", "indices": [1] },
+"maximum": { "type": "select", "indices": [2] },
+"range":   { "type": "dynamic_range", "mode": "centered" }
+```
+
+```json
+["speed", "range.value"], ["minimum", "range.minimum"], ["maximum", "range.maximum"]
+```
+
+Avec la valeur `x`, le minimum `a` et le maximum `b` :
+
+| `mode` | Dans Studio | Sortie |
+|---|---|---|
+| `relative` (par défaut) | Relative [0, 1] | `(x - a) / (b - a)` |
+| `centered` | Centered [−1, 1] | `2 (x - a) / (b - a) - 1` |
+| `margins` | Margins | deux valeurs : `(x - a) / scale` et `(b - x) / scale` |
+
+- **Rien n'est coupé.** Au-delà d'une limite, le résultat sort de l'intervalle : le réseau voit de combien.
+- `scale` sert seulement à `margins`, où il est obligatoire. C'est un nombre positif, dans l'unité de la valeur.
+- Chaque port lit une valeur brute d'une observation, à travers `input`, `select` et `concat` seulement. Votre jeu écrit les deux
+  limites à chaque pas : PPOStudio ne peut pas les deviner.
+- Si le groupe est normalisé, laissez les trois valeurs de côté :
+  `"normalize": { "mode": "running", "exclude": ["speed", "minimum", "maximum"] }`.
+- Un minimum qui n'est pas inférieur au maximum, ou une valeur qui n'est pas finie, arrête l'entraînement. Le message donne les trois valeurs.
 
 ## Convolution et agrégation
 

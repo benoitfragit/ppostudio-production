@@ -32,7 +32,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
     for width in (1380, 390, 360, 320):
         page.set_viewport_size(dict(width=width, height=890))
         for lang in ('fr', 'en'):
-            for name in ('index', 'downloads', 'start', 'studio', 'news', 'booster', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
+            for name in ('index', 'downloads', 'start', 'studio', 'news', 'booster', 'plates', 'flight', 'cloudbreak', 'manual', 'api', 'models', 'example'):
                 page.goto(f'{root}{name}.html?lang={lang}')
                 assert page.locator('html').get_attribute('lang') == lang
                 assert page.evaluate('document.documentElement.scrollWidth') <= width, page.url
@@ -73,7 +73,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert 'NaN' not in page.inner_text('#timings') and 'undefined' not in page.inner_text('#timings')
                     page.goto(f'{root}models.html?lang={lang}#export')
                     page.wait_for_function('document.querySelector("#export") && Math.abs(document.querySelector("#export").getBoundingClientRect().top) < 200')
-                if name in ('booster', 'flight', 'cloudbreak'):
+                if name in ('booster', 'plates', 'flight', 'cloudbreak'):
                     page.locator('.training svg').first.wait_for()
                     count = 2 if name == 'cloudbreak' else 1
                     assert page.locator('.training svg').count() == page.locator('.bench video').count() == count
@@ -131,7 +131,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                         page.wait_for_function('document.querySelector(".arcade .keys b").textContent === "1 / 1"')
                 if name == 'example':
                     page.locator('main[data-state=ready]').wait_for()
-                    assert page.locator('.wall a').count() == 17
+                    assert page.locator('.wall a').count() == 18
                     page.locator('.example-header input').fill('MAPPO')
                     assert page.locator('.wall a:visible').count() == 3
                     page.locator('.example-header input').fill('')
@@ -171,29 +171,33 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                     assert page.locator('#ask').is_visible()
                     assert page.locator('#ask').get_attribute('href').startswith('mailto:' + page.inner_text('#address') + '?')
                     page.locator('.trail a').click()
-                    # The editor opens the page: each of its four screens is a film that loads.
-                    page.locator('.tabs button').nth(3).wait_for()
-                    assert page.locator('.hero h1').is_visible() and page.locator('.tabs button').count() == 4
-                    for tab in page.locator('.tabs button').all():
-                        tab.click()
-                        assert tab.get_attribute('aria-pressed') == 'true' and tab.locator('span').inner_text().strip()
+                    # The editor and the SDK open the page: each picture of the strip starts its film.
+                    page.locator('.strip button').nth(7).wait_for()
+                    assert page.locator('.hero h1').is_visible() and page.locator('.strip button').count() == 8
+                    for thumb in page.locator('.strip button').all():
+                        thumb.click()
+                        assert thumb.get_attribute('aria-pressed') == 'true' and page.locator('.reel .told').inner_text().strip()
                         page.wait_for_function('document.querySelector(".screen video").readyState > 0')
                         film = page.locator('.screen video').evaluate('v => new URL(v.currentSrc).pathname.split("/site/")[1]')
                         assert os.path.isfile('site/' + film) and os.path.isfile('site/' + film.rsplit('.', 1)[0] + '.jpg'), film
-                    # The SDK, then the models by category, follow on the same page.
-                    assert page.locator('#autonomous h2').is_visible() and page.locator('#gallery h2').is_visible()
+                    assert page.locator('#gallery h2').is_visible()
                     page.locator('.sitefoot a[href="#versions"]').click()
                     page.locator('#older').click()
                     assert page.locator('.history div').count() >= 10
                     page.evaluate('location.hash = "#gallery"')
                     assert page.locator('.gallery button').count() == 9
                     # The home page sorts the AIs by field, and no field is empty.
-                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [4, 3, 3, 6]
+                    assert page.locator('.field').evaluate_all('f => f.map(e => e.querySelectorAll(".gallery button, .showroom a").length)') == [3, 4, 3, 6]
+                    # One field shows at a time.
+                    for kind, field in enumerate(('advanced', 'industry', 'robotics', 'games')):
+                        page.locator('#gallery .kinds button').nth(kind).click()
+                        assert page.locator('.field:visible').evaluate_all('f => f.map(e => e.id)') == [field]
                     for name in page.locator('.gallery video').evaluate_all('v => v.map(e => e.dataset.poster.split("/").pop().slice(0, -4))'):
                         for kind in ('jpg', 'webm', 'mp4'):
                             assert os.path.isfile(f'site/replays/{name}.{kind}'), name
                     if lang == 'fr' and width == 1380:
                         for button in page.locator('.gallery button').all():
+                            page.locator('#gallery .kinds button').nth(2 if button.evaluate('b => !!b.closest("#robotics")') else 3).click()
                             button.click()
                             page.wait_for_function('document.querySelector("#replay video").currentTime > 0')
                             page.locator('#replay .play').click()
@@ -202,7 +206,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
                             page.wait_for_function('document.querySelector("#replay video").currentTime < 0.1')
                             page.keyboard.press('Escape')
                     else:
-                        page.locator('.gallery button').first.click()
+                        page.locator('.gallery button:visible').first.click()
                         page.locator('#replay .close').click()
                     assert not page.locator('#replay').is_visible()
                 if name == 'downloads':
@@ -238,7 +242,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_pl
             page.evaluate('localStorage.clear()')
             page.goto(f'{root}learn.html?lang={lang}#tutorials')
             page.wait_for_selector('.cards a')
-            assert page.locator('.card').count() == 19
+            assert page.locator('.card').count() == 21
             assert page.locator('.card.scratch').get_attribute('href').endswith('page=tutorials/from-scratch')
             page.locator('a[href="#lesson/starbot"]').click()
             page.wait_for_selector('article label input')

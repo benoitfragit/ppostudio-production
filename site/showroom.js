@@ -126,95 +126,233 @@ const showroom = (t, at) => ({
       ],
     },
   },
+  plates: {
+    title: t("Lire une plaque en une seule décision", "Reading a plate in a single decision"),
+    eyebrow: "Plates · Imitation + PPO",
+    intro: t(
+      "L’IA reçoit une image et donne sept caractères d’un coup. Écrivez une plaque, inclinez-la ou gribouillez dessus avec le doigt : le réseau entraîné la relit aussitôt, dans votre navigateur.",
+      "The AI receives a picture and gives seven characters at once. Write a plate, tilt it or scribble on it with your finger: the trained network reads it again at once, in your browser.",
+    ),
+    live: (parent) => platesDemo(parent),
+    parts: [
+      {
+        id: "new",
+        name: t("Ce que l’exemple apporte", "What the example brings"),
+        title: t("Ce que cet exemple apporte", "What this example brings"),
+        notes: [
+          [
+            t("Une image entière en entrée", "A whole picture as input"),
+            t(
+              "Dans les autres exemples, l’IA reçoit le plus souvent quelques nombres bien choisis. Ici, elle reçoit les 33 280 pixels de l’image et trouve seule où regarder : personne ne découpe les caractères.",
+              "In the other examples, the AI mostly receives a few well-chosen numbers. Here it receives the 33,280 pixels of the picture and finds by itself where to look: nobody cuts out the characters.",
+            ),
+          ],
+          [
+            t("Sept réponses dans la même décision", "Seven answers in the same decision"),
+            t(
+              "Une seule décision contient trois lettres et quatre chiffres. Chaque caractère juste rapporte un septième de la récompense.",
+              "A single decision holds three letters and four digits. Each correct character earns one seventh of the reward.",
+            ),
+          ],
+          [
+            t("Un professeur d’abord, l’expérience ensuite", "First a teacher, then experience"),
+            t(
+              "L’IA commence par copier 8 192 bonnes réponses : c’est l’imitation. Elle s’améliore ensuite avec PPO, en essayant ses propres réponses. Vous pouvez suivre la même méthode dès que vous avez des exemples à montrer.",
+              "The AI first copies 8,192 right answers: this is imitation. It then improves with PPO, by trying its own answers. You can follow the same method as soon as you have examples to show.",
+            ),
+          ],
+          [
+            t("De grandes images sans carte graphique", "Large pictures without a graphics card"),
+            t(
+              "La version 2.12 entraîne les couches de convolution avec beaucoup moins de mémoire : 238 Mo au lieu de 627 pour cet exemple. L’entraînement complet dure une minute et demie sur un processeur ordinaire.",
+              "Version 2.12 trains convolution layers with much less memory: 238 MB instead of 627 for this example. The complete training takes a minute and a half on an ordinary processor.",
+            ),
+          ],
+        ],
+      },
+      {
+        id: "how",
+        name: t("Entraînement", "Training"),
+        title: t("Pourquoi commencer par l’imitation", "Why start with imitation"),
+        intro: t(
+          "Avec PPO seul, l’IA doit deviner sept caractères au hasard avant de gagner des points : elle progresse, puis reste bloquée. Avec un professeur, elle lit presque tout en moins de deux minutes.",
+          "With PPO alone, the AI must guess seven characters at random before it earns points: it improves, then stays stuck. With a teacher, it reads almost everything in less than two minutes.",
+        ),
+        curves: [["plates", t("Le même réseau, avec et sans professeur", "The same network, with and without a teacher")]],
+        scenes: [
+          {
+            id: "learning",
+            title: t("Les premières secondes de l’imitation", "The first seconds of imitation"),
+            text: t(
+              "Les mêmes plaques sont lues après chaque mise à jour. Les erreurs sont en orange.",
+              "The same plates are read after each update. The mistakes are in orange.",
+            ),
+            list: [
+              t(
+                "Sur 4 096 plaques jamais vues, l’IA finale lit 99,7 % des caractères et 98 % des plaques entières.",
+                "On 4,096 plates never seen before, the final AI reads 99.7% of the characters and 98% of whole plates.",
+              ),
+            ],
+            film: "plates-learning",
+            below: true,
+          },
+        ],
+        networks: [
+          [
+            "plates",
+            t("Construire le réseau dans Studio", "Build the network in Studio"),
+            t(
+              "Trois couches de convolution suffisent. Touchez une étape de la liste pour voir le moment correspondant.",
+              "Three convolution layers are enough. Pick a step in the list to see the matching moment.",
+            ),
+          ],
+        ],
+      },
+      {
+        id: "tutorial",
+        name: t("Tutoriel", "Tutorial"),
+        title: t("Refaire ce projet sur votre ordinateur", "Build this project on your computer"),
+        intro: t(
+          "L’exemple complet est fourni avec le SDK. Le tutoriel vous guide à chaque étape.",
+          "The complete example comes with the SDK. The tutorial guides you at every step.",
+        ),
+        steps: [
+          [
+            t("Dessiner des plaques", "Draw plates"),
+            t(
+              "Un petit programme C++ dessine chaque plaque et garde la bonne réponse à part. Vous n’avez rien à télécharger.",
+              "A small C++ program draws each plate and keeps the right answer aside. There is nothing to download.",
+            ),
+          ],
+          [
+            t("Montrer les bonnes réponses", "Show the right answers"),
+            t(
+              "Dans Studio, vous enregistrez le professeur, puis l’IA le copie.",
+              "In Studio, you record the teacher, then the AI copies it.",
+            ),
+          ],
+          [
+            t("Améliorer la copie", "Improve the copy"),
+            t(
+              "Un clic sur « Improve the copy » passe à PPO, avec la copie comme point de départ.",
+              "A click on “Improve the copy” switches to PPO, with the copy as the starting point.",
+            ),
+          ],
+          [
+            t("Essayer vos propres images", "Try your own pictures"),
+            t(
+              "Cette IA ne connaît que nos plaques dessinées. Le tutoriel explique ce qu’il faut changer pour de vraies photos.",
+              "This AI only knows our drawn plates. The tutorial explains what to change for real photographs.",
+            ),
+          ],
+        ],
+      },
+    ],
+    next: {
+      title: t("Commencer", "Get started"),
+      text: t(
+        "Les plaques de cette page sont dessinées par un programme. Aucune photo ni aucune plaque réelle n’a servi à l’entraînement.",
+        "The plates on this page are drawn by a program. No photograph and no real plate was used in the training.",
+      ),
+      links: [
+        [t("Suivre le tutoriel", "Follow the tutorial"), at("manual", "&page=tutorials/read-plates")],
+        [t("Télécharger le SDK", "Download the SDK"), at("downloads", "&product=sdk")],
+      ],
+    },
+  },
   flight: {
-    title: t("Une IA qui apprend à atterrir", "An AI that learns to land"),
+    title: t("Un seul modèle pour six avions", "One model for six aircraft"),
     eyebrow: "FlightControl3D · PPO",
     intro: t(
-      "Dans ce jeu, un réseau de neurones contrôle le manche, les pédales, les gaz, les freins et le train d’atterrissage. Aucune règle d’atterrissage n’est programmée : l’IA apprend par essais et erreurs.",
-      "In this game, a neural network controls the stick, the pedals, the throttle, the brakes and the landing gear. No landing rule is programmed: the AI learns by trial and error.",
+      "Dans ce jeu, le même réseau de neurones pose un Cessna à 34 m/s et un jet à 84 m/s. Il ne sait pas quel avion il pilote, et aucune règle d’atterrissage n’est programmée : il apprend par essais et erreurs, en 23 minutes.",
+      "In this game, the same neural network lands a Cessna at 34 m/s and a jet at 84 m/s. It does not know which aircraft it flies, and no landing rule is programmed: it learns by trial and error, in 23 minutes.",
     ),
     parts: [
       {
         id: "demo",
         name: t("Démo", "Demo"),
-        title: t("Vidéos de vol", "Flight videos"),
+        title: t("Six avions, le même réseau", "Six aircraft, the same network"),
         scenes: [
           {
-            id: "landing",
+            id: "six",
             title: t("De l’approche à l’arrêt complet", "From the approach to a full stop"),
             text: t(
-              "L’atterrissage est réussi quand l’avion est immobile sur la piste.",
-              "The landing succeeds when the aircraft stands still on the runway.",
+              "Le film passe d’un avion à l’autre, et le réseau ne change jamais. L’atterrissage est réussi quand l’avion est immobile sur la piste.",
+              "The film moves from one aircraft to the next, and the network never changes. The landing succeeds when the aircraft stands still on the runway.",
             ),
             list: [
               t(
-                "La position et la direction de la piste changent à chaque partie.",
-                "The position and direction of the runway change in every game.",
+                "Cessna 172, PC-7, T-37, T-6, OV-10 et A-4 : leurs vitesses d’approche vont de 34 à 84 m/s.",
+                "Cessna 172, PC-7, T-37, T-6, OV-10 and A-4: their approach speeds go from 34 to 84 m/s.",
               ),
               t(
-                "L’IA réussit aussi à partir de positions qu’elle n’avait jamais vues.",
-                "The AI also succeeds from positions it had never seen.",
+                "L’IA réussit 592 atterrissages sur 600, à partir de départs qu’elle n’avait jamais vus.",
+                "The AI succeeds in 592 landings out of 600, from starting positions it had never seen.",
               ),
             ],
-            link: [
-              t(
-                "Voir la construction du réseau",
-                "See how the network is built",
-              ),
-              at("example", "&game=flight#build"),
-            ],
-            film: "flight-landing",
+            link: [t("Voir la construction du réseau", "See how the network is built"), at("example", "&game=flight#build")],
+            film: "flight-six",
+            below: true,
           },
           {
-            id: "deck",
-            title: t("L’atterrissage sur un pont en mouvement", "Landing on a moving deck"),
+            id: "together",
+            title: t("Les six en même temps", "All six at once"),
             text: t(
-              "Ici, la piste avance et bouge avec la houle. C’est l’épreuve la plus difficile : l’IA réussit 4 essais sur 7.",
-              "Here the runway moves forward and heaves with the swell. This is the hardest test: the AI succeeds in 4 attempts out of 7.",
+              "Chaque avion a sa piste, son départ et sa vitesse. Le train descend, le nez se relève juste avant le contact, puis l’avion freine : tout cela vient du même modèle.",
+              "Each aircraft has its runway, its start and its speed. The gear goes down, the nose rises just before the contact, then the aircraft brakes: all of this comes from the same model.",
             ),
-            film: "flight-deck",
+            film: "flight-together",
+            below: true,
           },
         ],
       },
       {
         id: "how",
         name: t("Explications", "How it works"),
-        title: t("Comment l’IA apprend", "How the AI learns"),
+        title: t("Comment un seul réseau pilote six avions", "How one network flies six aircraft"),
+        scenes: [
+          {
+            id: "relative",
+            title: t("La même vitesse, vue par l’avion", "The same speed, as the aircraft feels it"),
+            text: t(
+              "50 m/s, c’est rapide pour un Cessna et trop lent pour un A-4. Le bloc « Dynamic range » place donc la vitesse entre la plus lente et la plus rapide que l’avion peut tenir à cet instant : −1 pour la première, +1 pour la seconde.",
+              "50 m/s is fast for a Cessna and too slow for an A-4. The “Dynamic range” block therefore places the speed between the slowest and the fastest the aircraft can hold at that moment: −1 for the first, +1 for the second.",
+            ),
+            list: [
+              t(
+                "À gauche, les vitesses en m/s sont toutes différentes. À droite, ce que reçoit le réseau se ressemble.",
+                "On the left, the speeds in m/s are all different. On the right, what the network receives looks alike.",
+              ),
+            ],
+            film: "one-model-several-vehicles/relative-speed",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), at("manual", "&page=tutorials/one-model-several-vehicles")],
+            below: true,
+          },
+        ],
         networks: [
           [
             "flight",
-            t(
-              "Construire le réseau dans Studio",
-              "Build the network in Studio",
-            ),
+            t("Construire le réseau dans Studio", "Build the network in Studio"),
             t(
               "Cette vidéo montre la construction du réseau utilisé dans la démo. Touchez une étape de la liste pour voir le moment correspondant.",
               "This video shows how the network used in the demo is built. Pick a step in the list to see the matching moment.",
             ),
           ],
         ],
-        curves: [
-          [
-            "flight",
-            t(
-              "Treize niveaux franchis en une heure",
-              "Thirteen levels passed in one hour",
-            ),
-          ],
-        ],
+        curves: [["flight", t("Treize exercices franchis en 23 minutes", "Thirteen exercises passed in 23 minutes")]],
         notes: [
           [
             t("Observations", "Observations"),
             t(
-              "L’IA reçoit 35 nombres compris entre −1 et 1 : la position de l’avion par rapport à la piste, sa vitesse, son inclinaison et la direction à suivre.",
-              "The AI receives 35 numbers between −1 and 1: the position of the aircraft relative to the runway, its speed, its tilt and the direction to follow.",
+              "L’IA reçoit la position de l’avion par rapport à la piste, son inclinaison, la direction à suivre, l’état du train et des commandes, et sa vitesse relative. Aucune de ces valeurs ne donne le nom de l’avion.",
+              "The AI receives the position of the aircraft relative to the runway, its tilt, the direction to follow, the state of the gear and controls, and its relative speed. None of these values names the aircraft.",
             ),
           ],
           [
             t("Actions", "Actions"),
             t(
-              "Dix fois par seconde, elle règle six commandes. Un réseau pas encore entraîné donne des valeurs proches de zéro, qui font déjà descendre l’avion doucement vers la piste.",
-              "Ten times a second, it sets six controls. An untrained network gives values close to zero, which already make the aircraft descend gently towards the runway.",
+              "Dix fois par seconde, elle règle cinq commandes et décide de sortir le train. Zéro veut dire « garde les commandes d’une descente stable » : ce réglage de départ est propre à chaque avion.",
+              "Ten times a second, it sets five controls and decides whether to lower the gear. Zero means “keep the controls of a steady descent”: this starting point is specific to each aircraft.",
             ),
           ],
           [
@@ -225,10 +363,10 @@ const showroom = (t, at) => ({
             ),
           ],
           [
-            t("Étapes de l’entraînement", "Training stages"),
+            t("Entraînement", "Training"),
             t(
-              "L’entraînement compte 13 niveaux, d’une courte ligne droite à des circuits complets. L’IA change de niveau après 28 atterrissages réussis sur 30.",
-              "Training has 13 levels, from a short straight line to full circuits. The AI moves to the next level after 28 successful landings out of 30.",
+              "Les six avions volent à tour de rôle, du début à la fin. L’entraînement compte 13 niveaux, d’une courte ligne droite à des circuits complets. L’IA change de niveau après 51 atterrissages réussis sur 60.",
+              "The six aircraft fly in turn, from beginning to end. Training has 13 levels, from a short straight line to full circuits. The AI moves to the next level after 51 successful landings out of 60.",
             ),
           ],
         ],
@@ -236,55 +374,59 @@ const showroom = (t, at) => ({
       {
         id: "tutorial",
         name: t("Tutoriel", "Tutorial"),
-        title: t("Appliquer cette méthode à votre projet", "Apply this method to your project"),
+        title: t("Un seul modèle pour vos machines", "One model for your own machines"),
+        intro: t(
+          "La méthode convient à des voitures, des drones ou des robots de tailles différentes. Le tutoriel la détaille, avec les fichiers de cet exemple.",
+          "The method suits cars, drones or robots of different sizes. The tutorial details it, with the files of this example.",
+        ),
         steps: [
           [
-            t("Définissez clairement la réussite", "Define success clearly"),
+            t("Donnez la valeur et ses deux limites", "Give the value and its two limits"),
             t(
-              "Récompensez l’arrêt complet, et non le passage au-dessus de la piste. Sinon, l’IA apprend à survoler la piste rapidement sans se poser.",
-              "Reward the full stop, not the flight over the runway. Otherwise, the AI learns to fly over the runway quickly without landing.",
+              "Dans « Environment », ajoutez la vitesse, le minimum et le maximum de la machine présente.",
+              "In “Environment”, add the speed, the minimum and the maximum of the present machine.",
             ),
           ],
           [
-            t("Mesurez les distances depuis l’objectif", "Measure distances from the goal"),
+            t("Ajoutez un bloc « Dynamic range »", "Add a “Dynamic range” block"),
             t(
-              "Donnez les distances par rapport à la piste plutôt que des coordonnées absolues. L’IA pourra ainsi réutiliser partout ce qu’elle a appris.",
-              "Give distances relative to the runway rather than absolute coordinates. The AI can then reuse what it has learned everywhere.",
+              "Dans « Network », reliez-lui ces trois valeurs. Il donne au réseau la place de la vitesse entre les limites.",
+              "In “Network”, wire these three values to it. It gives the network the place of the speed between the limits.",
             ),
           ],
           [
-            t("Guidez l’IA avec de petites récompenses", "Guide the AI with small rewards"),
+            t("Rendez les commandes relatives", "Make the controls relative"),
             t(
-              "Donnez des points quand l’avion se rapproche et retirez-en autant quand il s’éloigne. Tourner en rond ne lui rapportera rien.",
-              "Give points when the aircraft gets closer and take away as many when it moves away. Flying in circles will earn nothing.",
+              "Zéro doit vouloir dire la même chose pour toutes les machines : « continue comme maintenant ».",
+              "Zero must mean the same thing for all the machines: “go on as now”.",
             ),
           ],
           [
-            t("Commencez près de l’objectif", "Start close to the goal"),
+            t("Mélangez les machines", "Mix the machines"),
             t(
-              "Dans « Curriculum », le premier niveau commence tout près de l’objectif et les suivants s’en éloignent. Les anciens niveaux continuent de revenir pendant l’entraînement.",
-              "In “Curriculum”, the first level starts very close to the goal and the next ones move away from it. Earlier levels keep coming back during training.",
+              "Changez de machine à chaque partie, pendant tout l’entraînement. Aucune n’est apprise, puis oubliée.",
+              "Change machine in every game, during the whole training. None is learned, then forgotten.",
             ),
           ],
           [
-            t("Évaluez l’IA sur des départs nouveaux", "Evaluate the AI on new starting positions"),
+            t("Évaluez chaque machine séparément", "Evaluate each machine separately"),
             t(
-              "Dans « Evaluation », réservez une série de départs qui ne sert jamais à l’entraînement.",
-              "In “Evaluation”, set aside a series of starting positions that is never used for training.",
+              "Une bonne moyenne peut cacher une machine qui échoue. Demandez un seuil pour chacune.",
+              "A good average can hide a machine that fails. Ask for a threshold for each one.",
             ),
           ],
         ],
       },
     ],
     next: {
-      title: t("Commencer par un exemple plus simple", "Start with a simpler example"),
+      title: t("Aller plus loin", "Go further"),
       text: t(
-        "Lander reprend la même idée en plus simple : un vaisseau doit freiner avant de toucher le sol.",
-        "Lander uses the same idea in a simpler form: a ship must brake before it touches the ground.",
+        "Le tutoriel reprend la méthode étape par étape, avec des animations. Lander propose une version plus simple du même problème.",
+        "The tutorial goes through the method step by step, with animations. Lander offers a simpler version of the same problem.",
       ),
       links: [
+        [t("Suivre le tutoriel", "Follow the tutorial"), at("manual", "&page=tutorials/one-model-several-vehicles")],
         [t("Ouvrir Lander", "Open Lander"), at("example", "&game=lander")],
-        [t("Découvrir Cloudbreak", "Discover Cloudbreak"), at("cloudbreak")],
       ],
     },
   },
@@ -363,8 +505,8 @@ const showroom = (t, at) => ({
             id: "patrol",
             title: t("Le vol en formation", "Flying in formation"),
             text: t(
-              "Un avion de tête suit le circuit et ses deux équipiers restent derrière lui. L’équipe réussit les 100 tours de test.",
-              "A lead aircraft follows the circuit and its two wingmen stay behind it. The team completes all 100 test laps.",
+              "Un avion de tête suit le circuit et ses deux équipiers restent derrière lui. Sur 300 tours de test, l’équipe en réussit 93 %.",
+              "A lead aircraft follows the circuit and its two wingmen stay behind it. Out of 300 test laps, the team completes 93%.",
             ),
             film: "cloudbreak-patrol",
           },
@@ -372,8 +514,8 @@ const showroom = (t, at) => ({
             id: "duel",
             title: t("Le combat à un contre un", "One against one"),
             text: t(
-              "C’est la situation la plus difficile : l’IA gagne 75 parties sur 100. À deux avions contre un, elle en gagne 96.",
-              "This is the hardest situation: the AI wins 75 games out of 100. With two aircraft against one, it wins 96.",
+              "L’IA affronte seule un adversaire qui vire et tire plus vite qu’elle : elle gagne 93 % des 300 parties de test. À deux avions contre un, elle en gagne 99 %.",
+              "Alone, the AI faces an opponent that turns and shoots faster than it does: it wins 93% of the 300 test games. With two aircraft against one, it wins 99%.",
             ),
             film: "cloudbreak-1v1",
           },

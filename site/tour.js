@@ -293,12 +293,39 @@ const pages = {
     },
   },
   news: {
-    title: t("Nouveautés des versions 2.7 à 2.11", "What is new in versions 2.7 to 2.11"),
+    title: t("Nouveautés des versions 2.7 à 2.12", "What is new in versions 2.7 to 2.12"),
     intro: t(
-      "La version 2.11 redessine tout Studio et vous guide pour créer votre propre projet. Avec la version 2.10, un autre PC de votre réseau vous aide à entraîner vos IA. La version 2.9 exporte vos IA au format ONNX, pour les utiliser en Python. La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
-      "Version 2.11 draws the whole of Studio again and guides you to create your own project. With version 2.10, another PC on your network helps you train your AIs. Version 2.9 exports your AIs to ONNX, to use them from Python. Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
+      "Avec la version 2.12, un même réseau pilote des machines différentes et l’entraînement sur de grandes images demande moins de mémoire. La version 2.11 redessine tout Studio et vous guide pour créer votre propre projet. Avec la version 2.10, un autre PC de votre réseau vous aide à entraîner vos IA. La version 2.9 exporte vos IA au format ONNX, pour les utiliser en Python. La version 2.8 vous aide à déboguer une IA qui n’apprend pas. Avec la version 2.7, une IA peut s’entraîner contre elle-même, et Studio permet de créer un curriculum à la souris et d’exporter l’IA en C. Vous gardez vos projets et vos modèles, et vous n’avez rien à recompiler.",
+      "With version 2.12, one network controls different machines and training on large images needs less memory. Version 2.11 draws the whole of Studio again and guides you to create your own project. With version 2.10, another PC on your network helps you train your AIs. Version 2.9 exports your AIs to ONNX, to use them from Python. Version 2.8 helps you debug an AI that does not learn. With version 2.7, an AI can train against itself, and Studio lets you build a curriculum with the mouse and export the AI to C. You keep your projects and models, and there is nothing to build again.",
     ),
     parts: [
+      {
+        id: "blocks",
+        name: t("Version 2.12", "Version 2.12"),
+        title: t("Un réseau pour plusieurs machines, et de grandes images", "One network for several machines, and large images"),
+        scenes: [
+          {
+            id: "dynamic-range",
+            title: t("Le bloc Dynamic range", "The Dynamic range block"),
+            text: t(
+              "Ce bloc place une valeur entre ses deux limites du moment. Le même réseau peut alors poser un Cessna à 34 m/s et un jet à 84 m/s.",
+              "This block places a value between its two limits of the moment. The same network can then land a Cessna at 34 m/s and a jet at 84 m/s.",
+            ),
+            film: "one-model-several-vehicles/relative-speed",
+            link: [t("Suivre le tutoriel", "Follow the tutorial"), guide("tutorials/one-model-several-vehicles")],
+          },
+          {
+            id: "plates",
+            title: t("Lire une image entière", "Read a whole image"),
+            text: t(
+              "Le nouvel exemple Plates lit une plaque de 320 × 104 pixels. Son entraînement occupe 238 Mo de mémoire au lieu de 627, sans carte graphique.",
+              "The new Plates example reads a plate of 320 × 104 pixels. Its training takes 238 MB of memory instead of 627, without a graphics card.",
+            ),
+            film: "plates-learning",
+            link: [t("Essayer la démo", "Try the demo"), at("plates")],
+          },
+        ],
+      },
       {
         id: "studio",
         name: t("Studio", "Studio"),
@@ -541,8 +568,10 @@ const pages = {
   },
 };
 const sizes = {
-  "flight-landing": [960, 540],
-  "flight-deck": [960, 540],
+  "flight-six": [1280, 720],
+  "flight-together": [1280, 720],
+  "plates-learning": [960, 540],
+  "one-model-several-vehicles/relative-speed": [960, 540],
   "cloudbreak-3v3": [960, 540],
   "cloudbreak-patrol": [960, 540],
   "cloudbreak-1v1": [960, 540],

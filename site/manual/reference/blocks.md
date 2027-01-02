@@ -76,6 +76,7 @@ weights, same Adam state, same checkpoints.
 | `mlp` | `vector[n]` | `vector[width]` | `layers`, `width`, `activation` | The usual trunk: 2 layers of 32 to 128 units. |
 | `concat` | `in1 … inK: vector` | `vector[sum]` | none | Join several groups or branches before a trunk. |
 | `select` | `vector[n]` or `set[c, n]` | `vector[k]` or `set[c, k]` | `indices` | Pick some features of a group, in the order given. On a set, the same ones for each entity. See [below](#select-by-name). |
+| `dynamic_range` | `value`, `minimum`, `maximum`: `vector[1]` | `vector[1]`, or `vector[2]` with `margins` | `mode`: `relative` (default), `centered` or `margins`; `scale` (`margins` only) | The limits of a value change from one machine or one moment to another. See [below](#dynamic-range). |
 | `add` | `in1 … inK: vector[n]`, K ≥ 2 | `vector[n]` | none | A residual connection around a few layers. |
 | `layer_norm` | `vector[n]`, n ≥ 2 | `vector[n]` | `epsilon` (default 1e-5) | Deep networks (3+ layers) or after an `add`, when training is unstable. |
 | `embedding` | `vector[k]` of category numbers | `vector[k × width]` | `categories`, `width` | A feature is a category number (a type, a mode), not a quantity. |
@@ -211,6 +212,39 @@ An input whose values have no name (a group with a `size`, or the output of a le
 **On a set**, a `select` keeps the same values of each entity: the position of every opponent but not its speed, for
 example. Which entities are present does not change. Training, the probes and the C export work the same way. A network that uses `select` on a set
 does not open in a version older than 2.6.1.
+
+## Dynamic range
+
+`dynamic_range` reads a value with its minimum and its maximum of the same moment, and gives its place between them. The same
+network can then control machines whose limits differ: see [Control several machines with one model](../tutorials/one-model-several-vehicles.md).
+It needs PPOStudio 2.12. The block learns nothing and remembers nothing.
+
+```json
+"speed":   { "type": "select", "indices": [0] },
+"minimum": { "type": "select", "indices": [1] },
+"maximum": { "type": "select", "indices": [2] },
+"range":   { "type": "dynamic_range", "mode": "centered" }
+```
+
+```json
+["speed", "range.value"], ["minimum", "range.minimum"], ["maximum", "range.maximum"]
+```
+
+With the value `x`, the minimum `a` and the maximum `b`:
+
+| `mode` | In Studio | Output |
+|---|---|---|
+| `relative` (default) | Relative [0, 1] | `(x - a) / (b - a)` |
+| `centered` | Centered [−1, 1] | `2 (x - a) / (b - a) - 1` |
+| `margins` | Margins | two values: `(x - a) / scale` and `(b - x) / scale` |
+
+- **Nothing is clipped.** Beyond a limit, the result leaves the range: the network sees by how much.
+- `scale` is only for `margins`, where it is required. It is a positive number, in the unit of the value.
+- Each port reads one raw value of an observation, through `input`, `select` and `concat` only. Your game writes the two limits
+  at every step: PPOStudio cannot guess them.
+- If the group is normalised, leave the three values out:
+  `"normalize": { "mode": "running", "exclude": ["speed", "minimum", "maximum"] }`.
+- A minimum that is not below the maximum, or a value that is not finite, stops the run. The message gives the three values.
 
 ## Convolution and pooling
 
