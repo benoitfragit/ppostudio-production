@@ -28,62 +28,53 @@ function make(parent, tag, txt) {
   $(parent).append(node);
   return node;
 }
-// The opening screen shows the editor at work: one film for each of its main screens.
-const views = [
-  [
-    "studio-network",
-    t("Réseau", "Network"),
-    t(
-      "Vous placez les blocs et vous les reliez à la souris. L’éditeur vous signale ce qui manque.",
-      "You place the blocks and connect them with the mouse. The editor tells you what is missing.",
-    ),
-  ],
-  [
-    "studio-train",
-    t("Entraînement", "Training"),
-    t(
-      "La courbe des récompenses et la simulation s’affichent côte à côte pendant l’entraînement.",
-      "The reward curve and the simulation are shown side by side during training.",
-    ),
-  ],
-  [
-    "studio-evaluation",
-    t("Évaluation", "Evaluation"),
-    t(
-      "Une série d’essais compare le score de l’IA à l’objectif que vous avez fixé.",
-      "A series of trials compares the score of the AI with the goal you set.",
-    ),
-  ],
-  [
-    "studio-debug",
-    t("Débogage", "Debugging"),
-    t(
-      "Studio liste les essais ratés. Vous les revoyez pour comprendre ce qui ne va pas.",
-      "Studio lists the failed trials. You watch them to understand what holds the AI back.",
-    ),
-  ],
-];
-const editorFilm = $(".screen video");
-for (const [file, title, desc] of views) {
-  const b = make(".tabs", "button", "");
-  const name = document.createElement("strong");
-  name.textContent = title;
-  const text = document.createElement("span");
-  text.textContent = desc;
-  b.append(name, text);
-  b.onclick = () => {
-    for (const tab of $(".tabs").children)
-      tab.setAttribute("aria-pressed", String(tab === b));
-    editorFilm.poster = "tour/" + file + ".jpg";
-    editorFilm.src =
-      "tour/" + file + (editorFilm.canPlayType("video/webm") ? ".webm" : ".mp4");
-    editorFilm.setAttribute(
-      "aria-label",
-      t("L’éditeur, écran ", "The editor, screen ") + title,
-    );
-    if (!still) editorFilm.play().catch(() => {});
-  };
+// The opening screen is a reel: one film for each thing the editor and the SDK do, with its text beside it.
+// It goes on by itself to the next film, until the visitor chooses one.
+const reel = $(".reel");
+const strip = $(".strip");
+const scenes = [...strip.children];
+const film = $(".screen video");
+const told = $(".told");
+function show(li) {
+  const button = li.querySelector("button");
+  for (const one of scenes) {
+    one.classList.toggle("on", one === li);
+    one.querySelector("button").setAttribute("aria-pressed", String(one === li));
+  }
+  for (const kind of reel.querySelectorAll(".kinds button"))
+    kind.setAttribute("aria-pressed", String(kind.dataset.kind === li.dataset.kind));
+  const name = button.textContent;
+  const title = document.createElement("h2");
+  title.textContent = name;
+  const words = [title, ...[...li.querySelectorAll("p, a")].map((e) => e.cloneNode(true))];
+  told.replaceChildren(...words);
+  // "name#t=6": the film starts at its sixth second, where something already happens.
+  const [file, from = ""] = button.dataset.film.split("#");
+  film.poster = "tour/" + file + ".jpg";
+  film.src =
+    "tour/" + file + (film.canPlayType("video/webm") ? ".webm" : ".mp4") + "#" + from;
+  film.setAttribute("aria-label", name);
+  if (!still) film.play().catch(() => {});
+  strip.scrollTo({
+    left: li.offsetLeft - (strip.clientWidth - li.offsetWidth) / 2,
+    behavior: still ? "auto" : "smooth",
+  });
 }
+const choose = (li) => {
+  reel.classList.add("chosen");
+  show(li);
+};
+for (const li of scenes) li.querySelector("button").onclick = () => choose(li);
+for (const kind of reel.querySelectorAll(".kinds button"))
+  kind.onclick = () => choose(scenes.find((li) => li.dataset.kind === kind.dataset.kind));
+// The line above the thumbnail fills while its film plays: when it is full, the next film comes.
+strip.addEventListener("animationend", (e) => {
+  if (e.animationName === "fill")
+    show(scenes[(scenes.indexOf(e.target.closest("li")) + 1) % scenes.length]);
+});
+new IntersectionObserver(([seen]) => reel.classList.toggle("away", !seen.isIntersecting), {
+  threshold: 0.3,
+}).observe($(".screen"));
 for (const modal of document.querySelectorAll("dialog")) {
   const close = modal.querySelector("button");
   close.setAttribute("aria-label", t("Fermer", "Close"));
@@ -356,6 +347,7 @@ function turn() {
   pause.textContent = still
     ? t("Lire les vidéos", "Play the videos")
     : t("Mettre les vidéos en pause", "Pause the videos");
+  reel.classList.toggle("still", still);
   for (const film of looping) {
     films.unobserve(film);
     if (still) film.pause();
@@ -368,9 +360,18 @@ pause.onclick = () => {
   turn();
 };
 turn();
-$(".tabs button").click();
-// Each category is one row of large thumbnails that scrolls sideways; two buttons move it for the mouse.
-for (const field of document.querySelectorAll(".field")) {
+show(scenes[0]);
+// One category of models at a time. Each one is a row of thumbnails that scrolls sideways; two buttons move it for the mouse.
+const fields = [...document.querySelectorAll(".field")];
+function category(field) {
+  for (const one of fields) one.hidden = one !== field;
+  for (const [i, b] of [...$("#gallery .kinds").children].entries())
+    b.setAttribute("aria-pressed", String(fields[i] === field));
+}
+for (const field of fields) {
+  const b = make("#gallery .kinds", "button", field.querySelector("h3").textContent);
+  b.type = "button";
+  b.onclick = () => category(field);
   const row = field.querySelector(".showroom, .gallery");
   const steps = document.createElement("div");
   steps.className = "steps";
@@ -401,8 +402,14 @@ for (const field of document.querySelectorAll(".field")) {
   row.addEventListener("scroll", room, { passive: true });
   new ResizeObserver(room).observe(row);
 }
+category(fields[0]);
 // A version published before its line is written here is listed too, with a link to its notes.
 const versions = [
+  [
+    "2.12.0",
+    "Un nouveau bloc, « Dynamic range », permet à un même réseau de piloter des machines différentes. L’entraînement sur de grandes images demande beaucoup moins de mémoire. Un nouvel exemple, Plates, lit des plaques d’immatriculation. Vous n’avez rien à recompiler.",
+    "A new block, “Dynamic range”, lets one network control different machines. Training on large images needs much less memory. A new example, Plates, reads number plates. Nothing to build again.",
+  ],
   [
     "2.11.1",
     "Studio est redessiné : des pages plus simples, qui se ressemblent toutes. « New project » vous guide pour créer un projet à partir de rien. Les équipes d’IA s’entraînent plus vite. Vous n’avez rien à recompiler. Si vous utilisez plusieurs PC, installez la même version sur chacun.",
@@ -635,10 +642,16 @@ Journey.list($("#path"));
 // Keep existing deep links while giving each destination its own reading space.
 const viewsByLink = document.querySelectorAll("main > [data-view]");
 function showDestination() {
-  const target = document.getElementById(location.hash.slice(1));
+  let target = document.getElementById(location.hash.slice(1));
   const active = target?.closest("[data-view]") || viewsByLink[0];
   for (const view of viewsByLink) view.hidden = view !== active;
   const home = active === viewsByLink[0];
+  // A link to one film of the reel, or to one category of models, opens it.
+  if (fields.includes(target)) category(target);
+  if (scenes.includes(target)) {
+    choose(target);
+    target = reel;
+  }
   const heading = active.querySelector("h1, h2");
   $(".trail").hidden = home;
   $(".trail span").textContent = heading.textContent.trim();

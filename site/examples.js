@@ -1052,8 +1052,8 @@ const examples = {
       ],
     ],
     proof: t(
-      "Sur 100 parties de test, l’équipe en gagne 86 à trois contre trois et 96 à deux contre un. À trois avions, elle réussit les 100 tours de circuit.",
-      "Out of 100 test games, the team wins 86 at three against three and 96 at two against one. With three aircraft, it completes all 100 laps.",
+      "Sur 300 parties de test, l’équipe en gagne 93 % à trois contre trois et 99 % à deux contre un. À trois avions, elle réussit 93 % des tours de circuit.",
+      "Out of 300 test games, the team wins 93% at three against three and 99% at two against one. With three aircraft, it completes 93% of the laps.",
     ),
     ideas: [
       t(
@@ -1070,37 +1070,37 @@ const examples = {
   flight: {
     name: "FlightControl3D",
     tech: t("Démo C++ · PPO", "C++ demo · PPO"),
-    film: "tour/flight-landing",
+    film: "tour/show-flight",
     lead: t(
-      "Un réseau de neurones pose un avion d’école T-6, de l’approche jusqu’à l’arrêt complet. Aucune règle d’atterrissage n’a été programmée.",
-      "A neural network lands a T-6 training aircraft, from the approach to a full stop. No landing rule was programmed.",
+      "Un seul réseau de neurones pose six avions différents, de l’approche jusqu’à l’arrêt complet. Il ne sait pas lequel il pilote, et aucune règle d’atterrissage n’a été programmée.",
+      "A single neural network lands six different aircraft, from the approach to a full stop. It does not know which one it flies, and no landing rule was programmed.",
     ),
     sees: t(
-      "L’IA reçoit 35 nombres compris entre −1 et 1 : la position de la piste vue de l’avion, la vitesse, l’inclinaison, la direction à suivre, la phase du vol et la position des commandes.",
-      "The AI receives 35 numbers between −1 and 1: the position of the runway seen from the aircraft, the speed, the tilt, the direction to follow, the flight phase and the position of the controls.",
+      "Pour décider, l’IA lit 30 nombres : la place de la piste, le mouvement et l’inclinaison de l’avion, la direction à suivre, la phase du vol, la position des commandes et la vitesse relative.",
+      "To decide, the AI reads 30 numbers: the place of the runway, the movement and the tilt of the aircraft, the direction to follow, the flight phase, the position of the controls and the relative speed.",
     ),
     does: t(
-      "Dix fois par seconde, elle règle six commandes : profondeur, ailerons, palonnier, gaz, freins et train d’atterrissage.",
-      "Ten times a second, it sets six controls: elevator, ailerons, rudder, throttle, brakes and landing gear.",
+      "Dix fois par seconde, elle règle la profondeur, les ailerons, le palonnier, les gaz et les freins, et décide de sortir le train d’atterrissage.",
+      "Ten times a second, it sets the elevator, the ailerons, the rudder, the throttle and the brakes, and decides whether to lower the landing gear.",
     ),
     earns: t(
       "L’IA gagne 10 points quand l’avion s’arrête sur la piste, et jusqu’à 5 de plus si le contact est doux. Un accident lui en retire 5. De petites récompenses l’aident pendant la descente.",
       "The AI earns 10 points when the aircraft stops on the runway, and up to 5 more for a soft touchdown. A crash removes 5. Small rewards help it during the descent.",
     ),
     net: [
-      "runway 5 · velocity 5 · attitude 8 · directions 6 · phase 6 · controls 5",
+      "runway 3 · velocity 3 · attitude 6 · directions 6 · phase 6 · controls 5 · speed_range 1",
       "2 × 128 · tanh",
       t("5 commandes, 1 levier", "5 controls, 1 lever"),
     ],
     advanced: true,
     code: [
       [
-        t("Cinq commandes continues et un levier", "Five continuous controls and a lever"),
+        t("Une vitesse relative à chaque avion", "A speed relative to each aircraft"),
         t(
-          "Le manche se règle de façon continue, alors que le train est rentré ou sorti. Le champ « active » désactive les freins en vol, ce qui évite à l’IA d’apprendre une commande inutile.",
-          "The stick is continuous, while the gear is either up or down. The “active” field disables the brakes in flight, so the AI does not have to learn a useless control.",
+          "Le jeu donne la vitesse de l’avion et ses deux limites du moment. Le bloc « dynamic_range » en fait un seul nombre : −1 à la vitesse minimale, +1 à la vitesse maximale. C’est le cœur de cet exemple.",
+          "The game gives the speed of the aircraft and its two limits of the moment. The “dynamic_range” block makes a single number of them: −1 at the minimum speed, +1 at the maximum speed. This is the heart of this example.",
         ),
-        "task.json",
+        "network.json",
       ],
       [
         t("Guider l’IA sans créer d’effet indésirable", "Guiding the AI without side effects"),
@@ -1111,25 +1111,30 @@ const examples = {
         "path_reward.cpp",
       ],
       [
+        t("Un entraînement en 13 niveaux", "Training in 13 levels"),
         t(
-          "Un entraînement en 13 niveaux",
-          "Training in 13 levels",
-        ),
-        t(
-          "Le premier départ se fait à 1,5 km, dans l’axe de la piste. L’IA doit réussir 28 atterrissages sur 30 pour passer à un départ plus éloigné. Les derniers niveaux ajoutent la houle et un pont en mouvement.",
-          "The first start is 1.5 km away, lined up with the runway. The AI must succeed in 28 landings out of 30 to move on to a more distant start. The last levels add swell and a moving deck.",
+          "Les premiers départs se font à moins de 3 km, dans l’axe de la piste. L’IA doit réussir 51 atterrissages sur 60 pour passer à un départ plus éloigné. Les derniers niveaux ajoutent la houle et un pont en mouvement.",
+          "The first starts are less than 3 km away, lined up with the runway. The AI must succeed in 51 landings out of 60 to move on to a more distant start. The last levels add swell and a moving deck.",
         ),
         "curriculum.json",
       ],
+      [
+        t("Un seuil pour chaque avion", "A threshold for each aircraft"),
+        t(
+          "L’évaluation compte chaque avion à part : une bonne moyenne ne peut pas cacher un avion qui s’écrase.",
+          "The evaluation counts each aircraft separately: a good average cannot hide an aircraft that crashes.",
+        ),
+        "confirmation.json",
+      ],
     ],
     proof: t(
-      "L’IA réussit 95 atterrissages sur 100, à partir de départs qu’elle n’avait jamais vus. Elle a encore du mal quand le pont est en mouvement : elle réussit alors 4 essais sur 7.",
-      "The AI succeeds in 95 landings out of 100, from starting positions it had never seen. It still struggles when the deck is moving: it then succeeds in 4 attempts out of 7.",
+      "L’IA réussit 592 atterrissages sur 600, à partir de départs qu’elle n’avait jamais vus : 97 à 100 sur 100 selon l’avion. Dans sept des huit échecs, elle n’a pas sorti le train.",
+      "The AI succeeds in 592 landings out of 600, from starting positions it had never seen: 97 to 100 out of 100 depending on the aircraft. In seven of the eight failures, it did not lower the gear.",
     ),
     ideas: [
       t(
-        "La même méthode convient pour garer une voiture ou accoster un bateau : définissez un objectif clair et éloignez le départ petit à petit.",
-        "The same method works for parking a car or docking a boat: define a clear goal and move the starting point away little by little.",
+        "Pour des voitures, des drones ou des robots de tailles différentes, donnez au réseau des valeurs relatives à chaque machine, puis mélangez les machines pendant l’entraînement.",
+        "For cars, drones or robots of different sizes, give the network values relative to each machine, then mix the machines during training.",
       ),
       t(
         "Commencez par Lander, une version plus simple du même problème.",

@@ -80,166 +80,116 @@
       <div data-view>
         <section class="hero">
           <div class="wrap">
+            <h1 data-en="Develop, train and debug your AIs.">Développez, entraînez et déboguez vos IA.</h1>
             <div class="intro">
-              <h1 data-en="Develop,<br>train and debug<br>your AIs.">Développez,<br>entraînez et<br>déboguez vos IA.</h1>
-              <p data-en="PPOStudio is an editor and an SDK. You build the network with the mouse, follow the training live, find what goes wrong, then export the AI as C code.">PPOStudio, c’est un éditeur et un SDK. Vous construisez le réseau à la souris, vous suivez l’entraînement en direct, vous trouvez ce qui ne va pas, puis vous exportez l’IA en langage C.</p>
-              <div class="actions">
-                <a class="button big" id="get" href="downloads.html"
-                  ><svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg
-                  ><span data-en="Download">Télécharger</span></a
-                ><a class="outline big" href="api.html" data-en="Use the SDK"
-                  >Utiliser le SDK</a
-                >
-              </div>
-              <div class="release" id="release">
-                <span data-en="For Windows and Linux computers · Free for noncommercial use"
-                  >Pour ordinateur Windows ou Linux · Gratuit pour un usage non commercial</span
-                >
-              </div>
-            </div>
-            <div class="screen">
-              <video
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                width="1120"
-                height="630"
-                poster="tour/studio-network.jpg"
-              ></video>
-            </div>
-            <div class="product" id="studio">
-              <h2 data-en="The editor">L’éditeur</h2>
-              <a class="more" href="studio.html" data-en="Discover the editor">Découvrir l’éditeur</a>
-              <a class="more" href="start.html" data-en="Get started in five steps">Débuter en cinq étapes</a>
-              <a class="more" href="news.html" data-en="What is new in 2.7 to 2.11">Nouveautés 2.7 à 2.11</a>
-            </div>
-            <div class="tabs"></div>
-            <button class="films" hidden></button>
-          </div>
-        </section>
-        <section class="wrap block split drawn" id="debug">
-          <div>
-            <h2 data-en="Understand why an AI does not learn">Comprendre pourquoi une IA n’apprend pas</h2>
-            <p
-              class="lead"
-              data-en="Studio checks your game before training, lists the failed trials so that you can watch them, and warns you when the AI forgets what it could do. The tutorial starts from a drone whose code has three mistakes and fixes them one by one."
-            >Studio vérifie votre jeu avant l’entraînement, liste les essais ratés pour que vous puissiez les revoir, et vous prévient quand l’IA oublie ce qu’elle savait faire. Le tutoriel part d’un drone dont le code contient trois erreurs et les corrige une par une.</p>
-            <div class="actions">
-              <a
-                class="outline"
-                href="manual.html?page=tutorials/debug-your-ai"
-                data-en="Debug an AI, step by step"
-                >Déboguer une IA, pas à pas</a
-              ><a class="more" href="news.html#debug" data-en="See the tools on video"
-                >Voir les outils en vidéo</a
-              >
-            </div>
-          </div>
-          <video
-            muted
-            loop
-            playsinline
-            preload="none"
-            width="1200"
-            height="674"
-            data-poster="manual/images/debug/check.jpg"
-          >
-            <source src="manual/images/debug/check.mp4" type="video/mp4" />
-          </video>
-        </section>
-        <section class="wrap block split drawn" id="computers">
-          <div>
-            <h2 data-en="Train with several PCs">Entraîner avec plusieurs PC</h2>
-            <p
-              class="lead"
-              data-en="Another PC on your network plays a part of the trials while the AI learns on yours. You type a code once, then you train as usual. The film shows two PCs simulated on one machine."
-            >Un autre PC de votre réseau joue une partie des essais pendant que l’IA apprend sur le vôtre. Vous tapez un code une seule fois, puis vous entraînez comme d’habitude. Le film montre deux PC simulés sur une seule machine.</p>
-            <div class="actions">
-              <a
-                class="outline"
-                href="manual.html?page=tutorials/several-computers"
-                data-en="Add a second PC, step by step"
-                >Ajouter un deuxième PC, pas à pas</a
-              ><a class="more" href="news.html#computers" data-en="See the examples on video"
-                >Voir les exemples en vidéo</a
-              >
-            </div>
-          </div>
-          <video
-            muted
-            loop
-            playsinline
-            preload="none"
-            width="1200"
-            height="674"
-            data-poster="manual/images/computers/train.jpg"
-          >
-            <source src="manual/images/computers/train.mp4" type="video/mp4" />
-          </video>
-        </section>
-        <section class="wrap block" id="autonomous">
-          <div class="split" id="hosted">
-            <div>
-              <h2 data-en="The C++17 SDK, with no dependency to install">Le SDK C++17, sans dépendance à installer</h2>
-              <p
-                class="lead"
-                data-en="Add an AI to an existing program without changing its main loop. Your program calls Act to get an action, then Learn to pass on the result. You can follow the training live in Studio."
-              >Ajoutez une IA à un programme existant, sans changer sa boucle principale. Votre programme appelle Act pour obtenir une action, puis Learn pour transmettre le résultat. Vous pouvez suivre l’entraînement en direct dans Studio.</p>
-              <div class="actions">
-                <a class="outline" href="api.html" data-en="Read the SDK documentation"
-                  >Lire la documentation du SDK</a
-                ><a
-                  class="more"
-                  href="manual.html?page=tutorials/connect-your-simulation"
-                  data-en="Connect your simulation, step by step"
-                  >Brancher votre simulation, pas à pas</a
-                ><a
-                  class="more"
-                  href="example.html?game=catch"
-                  data-en="See a complete example"
-                  >Voir un exemple complet</a
-                >
+              <p data-en="PPOStudio is an editor and an SDK. The editor builds and trains the AI, and the SDK puts it in your program.">PPOStudio, c’est un éditeur et un SDK. L’éditeur sert à construire et à entraîner l’IA, le SDK à la mettre dans votre programme.</p>
+              <div class="get">
+                <div class="actions">
+                  <a class="button big" id="get" href="downloads.html"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg
+                    ><span data-en="Download">Télécharger</span></a
+                  ><a class="outline big" href="api.html" data-en="Use the SDK"
+                    >Utiliser le SDK</a
+                  >
+                </div>
+                <div class="release" id="release">
+                  <span data-en="For Windows and Linux computers · Free for noncommercial use"
+                    >Pour ordinateur Windows ou Linux · Gratuit pour un usage non commercial</span
+                  >
+                </div>
               </div>
             </div>
-            <pre data-code="main.cpp"><code>using End = ppokit::host::StepEnd;
-
-agent.Act(game.Look().data(), &amp;key);
-game.Step(static_cast&lt;int&gt;(key));
-agent.Learn(game.Rewards().data(),
-    game.Over() ? End::Terminated
-                : End::Running,
-    game.Look().data());</code></pre>
+            <div class="reel" id="studio">
+              <div class="screen">
+                <video
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  width="1120"
+                  height="630"
+                  poster="tour/studio-network.jpg"
+                ></video>
+              </div>
+              <div class="caption">
+                <div class="kinds">
+                  <button type="button" data-kind="studio" data-en="The editor">L’éditeur</button>
+                  <button type="button" data-kind="sdk" data-en="The SDK">Le SDK</button>
+                </div>
+                <div class="told"></div>
+                <button class="films" hidden></button>
+              </div>
+              <ol class="strip">
+              <li data-kind="studio">
+                <button type="button" data-film="studio-network#t=10"
+                  ><img src="tour/thumb-network.jpg" width="400" height="225" alt=""><strong data-en="Build the network">Construire le réseau</strong></button
+                >
+                <p data-en="You drop blocks and connect them with the mouse. The editor tells you what is missing.">Vous posez des blocs et vous les reliez à la souris. L’éditeur vous signale ce qui manque.</p>
+                <a class="more" href="example.html?game=pong#build" data-en="Build your first network">Construire un premier réseau</a>
+              </li>
+              <li data-kind="studio">
+                <button type="button" data-film="studio-train#t=3"
+                  ><img src="tour/thumb-train.jpg" width="400" height="225" alt=""><strong data-en="Follow the training">Suivre l’entraînement</strong></button
+                >
+                <p data-en="The reward curve and the simulation are shown side by side while the AI learns.">La courbe des récompenses et la simulation s’affichent côte à côte pendant que l’IA apprend.</p>
+                <a class="more" href="studio.html" data-en="Discover the editor">Découvrir l’éditeur</a>
+              </li>
+              <li data-kind="studio">
+                <button type="button" data-film="studio-evaluation#t=2.4"
+                  ><img src="tour/thumb-evaluation.jpg" width="400" height="225" alt=""><strong data-en="Evaluate the AI">Évaluer l’IA</strong></button
+                >
+                <p data-en="A series of trials compares the score of the AI with the goal you set.">Une série d’essais compare le score de l’IA à l’objectif que vous avez fixé.</p>
+                <a class="more" href="start.html" data-en="Get started in five steps">Débuter en cinq étapes</a>
+              </li>
+              <li data-kind="studio" id="debug">
+                <button type="button" data-film="studio-debug#t=6"
+                  ><img src="tour/thumb-debug.jpg" width="400" height="225" alt=""><strong data-en="Find what holds the AI back">Trouver ce qui bloque l’IA</strong></button
+                >
+                <p data-en="You watch each failed trial to understand the mistake. Studio also warns you when the AI forgets what it could do.">Vous revoyez chaque essai raté pour comprendre l’erreur. Studio vous prévient aussi quand l’IA oublie ce qu’elle savait faire.</p>
+                <a class="more" href="manual.html?page=tutorials/debug-your-ai" data-en="Debug an AI, step by step">Déboguer une IA, pas à pas</a>
+              </li>
+              <li data-kind="studio" id="computers">
+                <button type="button" data-film="studio-computers#t=6"
+                  ><img src="tour/thumb-computers.jpg" width="400" height="225" alt=""><strong data-en="Train with several PCs">Entraîner avec plusieurs PC</strong></button
+                >
+                <p data-en="Another PC on your network plays a part of the trials. In this video, the two PCs are simulated on one machine.">Un autre PC de votre réseau joue une partie des essais. Dans cette vidéo, les deux PC sont simulés sur une seule machine.</p>
+                <a class="more" href="manual.html?page=tutorials/several-computers" data-en="Add a second PC, step by step">Ajouter un deuxième PC, pas à pas</a>
+              </li>
+              <li data-kind="sdk" id="autonomous">
+                <button type="button" data-film="sdk-loop"
+                  ><img src="tour/thumb-loop.jpg" width="400" height="225" alt=""><strong data-en="Connect your C++ program">Brancher votre programme C++</strong></button
+                >
+                <p data-en="Act gives you an action and Learn passes on the result: your main loop does not change. The SDK needs neither Python nor CUDA.">Act vous donne une action et Learn transmet le résultat : votre boucle principale ne change pas. Le SDK n’a besoin ni de Python ni de CUDA.</p>
+                <a class="more" href="manual.html?page=tutorials/connect-your-simulation" data-en="Connect your simulation, step by step">Brancher votre simulation, pas à pas</a>
+              </li>
+              <li data-kind="sdk">
+                <button type="button" data-film="sdk-python"
+                  ><img src="tour/thumb-python.jpg" width="400" height="225" alt=""><strong data-en="Train in a Python game">Entraîner dans un jeu Python</strong></button
+                >
+                <p data-en="One make() function is enough to use a game or a simulation in the Gymnasium format. There is nothing to compile.">Une fonction make() suffit pour utiliser un jeu ou une simulation au format Gymnasium. Vous n’avez rien à compiler.</p>
+                <a class="more" href="manual.html?page=tutorials/python-games" data-en="Follow the Python tutorial">Suivre le tutoriel Python</a>
+              </li>
+              <li data-kind="sdk">
+                <button type="button" data-film="sdk-export"
+                  ><img src="tour/thumb-export.jpg" width="400" height="225" alt=""><strong data-en="Put the AI in your product">Mettre l’IA dans votre produit</strong></button
+                >
+                <p data-en="The trained AI becomes a C file with no dependency, compiled with your program. You can also export it to ONNX.">L’IA entraînée devient un fichier C sans dépendance, à compiler avec votre programme. L’export au format ONNX est aussi possible.</p>
+                <a class="more" href="api.html#export" data-en="Read the export documentation">Lire la documentation de l’export</a>
+              </li>
+              </ol>
+            </div>
           </div>
-          <dl class="loads">
-            <div>
-              <dt data-en="Library to ship on Windows">Bibliothèque à distribuer sous Windows</dt>
-              <dd data-en="1.4 MB">1,4 Mo</dd>
-            </div>
-            <div>
-              <dt data-en="Library to ship on Linux">Bibliothèque à distribuer sous Linux</dt>
-              <dd data-en="2.4 MB">2,4 Mo</dd>
-            </div>
-            <div>
-              <dt data-en="Tools needed">Outils nécessaires</dt>
-              <dd data-en="CMake and a compiler">CMake et un compilateur</dd>
-            </div>
-            <div>
-              <dt data-en="Python, PyTorch, CUDA">Python, PyTorch, CUDA</dt>
-              <dd data-en="Not needed">Non nécessaires</dd>
-            </div>
-          </dl>
         </section>
         <section class="wrap block" id="gallery">
           <h2 data-en="Create your models">Créez vos modèles</h2>
           <p
             class="lead"
-            data-en="Here are models trained with PPOStudio, sorted by category. All of them learned by trial and error, in a simulator."
-          >Voici des modèles entraînés avec PPOStudio, classés par catégorie. Tous ont appris par essais et erreurs, dans un simulateur.</p>
+            data-en="All these models were trained with PPOStudio, in a simulator."
+          >Tous ces modèles ont été entraînés avec PPOStudio, dans un simulateur.</p>
+          <div class="kinds"></div>
           <div class="field" id="advanced">
-            <h3 data-en="Spaceflight and aviation">Vol spatial et aviation</h3>
-            <p data-en="AIs control a rocket booster, a training aircraft and a team of jets.">Des IA pilotent un booster de fusée, un avion d’école et une équipe de jets.</p>
+            <h3 data-en="Spaceflight and aviation">Espace et aviation</h3>
             <div class="showroom">
               <a href="booster.html"
                 ><video
@@ -251,14 +201,9 @@ agent.Learn(game.Rewards().data(),
                 >
                   <source src="replays/booster.webm" type="video/webm" />
                   <source src="replays/booster.mp4" type="video/mp4" /></video
-                ><strong data-en="Catching a booster in mid-air"
-                  >Rattraper un booster en plein vol</strong
-                ><span
-                  data-en="The AI brings the booster back between the arms of a tower, after 18 seconds of training. You can watch it in 3D, fly it yourself or build the project with the tutorial."
-                  >L’IA ramène le booster entre les bras d’une tour, après 18 secondes d’entraînement. Vous pouvez la regarder en 3D, piloter vous-même ou refaire le projet avec le tutoriel.</span
-                ><u data-en="Try it in your browser"
-                  >Essayer dans le navigateur</u
-                ></a
+                ><strong data-en="Catching a booster in mid-air">Rattraper un booster en plein vol</strong
+                ><span data-en="The AI brings it back between the arms of a tower. You can also try to fly it yourself.">L’IA le ramène entre les bras d’une tour. Vous pouvez aussi essayer de le piloter vous-même.</span
+                ><u data-en="Try it in your browser">Essayer dans le navigateur</u></a
               >
               <a href="flight.html"
                 ><video
@@ -270,28 +215,11 @@ agent.Learn(game.Rewards().data(),
                 >
                   <source src="tour/show-flight.webm" type="video/webm" />
                   <source src="tour/show-flight.mp4" type="video/mp4" /></video
-                ><strong data-en="Landing an aircraft">Poser un avion</strong
-                ><span
-                  data-en="The AI controls the aircraft alone, from approach to stop, even from a new starting point."
-                  >L’IA contrôle seule l’avion, de l’approche à l’arrêt, même depuis un point de départ nouveau.</span
-                ><u data-en="See the demo"
-                  >Voir la démo</u
-                ></a
-              ><a href="cloudbreak.html#pilot"
-                ><video
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  data-poster="tour/show-pilot.jpg"
-                >
-                  <source src="tour/show-pilot.webm" type="video/webm" />
-                  <source src="tour/show-pilot.mp4" type="video/mp4" /></video
-                ><strong data-en="Flying an aircraft on command">Piloter un avion à la consigne</strong
-                ><span data-en="A first AI works the controls to hold the heading, the climb and the speed it is given."
-                  >Une première IA manie les commandes pour tenir le cap, la pente et la vitesse demandés.</span
-                ><u data-en="Watch the pilot fly">Voir voler le pilote</u></a
-              ><a href="cloudbreak.html#copilot"
+                ><strong data-en="Landing six aircraft with one model">Poser six avions avec un seul modèle</strong
+                ><span data-en="The same network lands a small trainer, a propeller aircraft or a jet, without changing a single setting.">Le même réseau pose un petit avion d’école, un avion à hélices ou un jet, sans changer un seul réglage.</span
+                ><u data-en="See the six landings">Voir les six atterrissages</u></a
+              >
+              <a href="cloudbreak.html"
                 ><video
                   muted
                   loop
@@ -302,21 +230,28 @@ agent.Learn(game.Rewards().data(),
                   <source src="tour/show-cloudbreak.webm" type="video/webm" />
                   <source src="tour/show-cloudbreak.mp4" type="video/mp4" /></video
                 ><strong data-en="Coordinating a team of aircraft">Coordonner une équipe d’avions</strong
-                ><span data-en="A second AI leads the team: it flies its circuit, leaves it to face three opponents, then comes back."
-                  >Une seconde IA dirige l’équipe : elle suit son circuit, le quitte pour affronter trois adversaires, puis y revient.</span
+                ><span data-en="Two AIs work together: the first leads the team, the second flies each aircraft.">Deux IA travaillent ensemble : la première dirige l’équipe, la seconde pilote chaque avion.</span
                 ><u data-en="Discover Cloudbreak">Découvrir Cloudbreak</u></a
               >
             </div>
           </div>
-          <div class="field" id="robotics">
-            <h3 data-en="Robotics">Robotique</h3>
-            <p data-en="Robots learn to walk, to find their way and to cooperate.">Des robots apprennent à marcher, à trouver leur chemin et à coopérer.</p>
-            <div class="gallery" data-field="robotics"></div>
-          </div>
           <div class="field" id="industry">
             <h3 data-en="Industry">Industrie</h3>
-            <p data-en="AIs sort parts, control a plant and position a cart.">Des IA trient des pièces, règlent une installation et positionnent un wagonnet.</p>
             <div class="showroom">
+              <a href="plates.html"
+                ><video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-poster="replays/plates.jpg"
+                >
+                  <source src="replays/plates.webm" type="video/webm" />
+                  <source src="replays/plates.mp4" type="video/mp4" /></video
+                ><strong data-en="Reading a number plate">Lire une plaque d’immatriculation</strong
+                ><span data-en="The AI receives a picture and gives the seven characters in a single decision. Write a plate and watch it read.">L’IA reçoit une image et donne les sept caractères en une seule décision. Écrivez une plaque et regardez-la lire.</span
+                ><u data-en="Try it in your browser">Essayer dans le navigateur</u></a
+              >
               <a href="manual.html?page=tutorials/sort-parts"
                 ><video
                   muted
@@ -327,11 +262,8 @@ agent.Learn(game.Rewards().data(),
                 >
                   <source src="replays/conveyor.webm" type="video/webm" />
                   <source src="replays/conveyor.mp4" type="video/mp4" /></video
-                ><strong data-en="Sorting parts from a video"
-                  >Trier des pièces en vidéo</strong
-                ><span
-                  data-en="A simulated camera films a conveyor. The AI learns to recognise screws, nuts, washers and gears, and to remove defective parts."
-                  >Une caméra simulée filme un convoyeur. L’IA apprend à reconnaître les vis, les écrous, les rondelles et les engrenages, et à écarter les pièces défectueuses.</span
+                ><strong data-en="Sorting parts from a video">Trier des pièces en vidéo</strong
+                ><span data-en="The AI recognises screws, nuts and washers on a conveyor, and removes defective parts.">L’IA reconnaît les vis, les écrous et les rondelles sur un convoyeur, et écarte les pièces défectueuses.</span
                 ><u data-en="Follow the tutorial">Suivre le tutoriel</u></a
               >
               <a href="manual.html?page=tutorials/four-tanks"
@@ -344,11 +276,8 @@ agent.Learn(game.Rewards().data(),
                 >
                   <source src="replays/tanks.webm" type="video/webm" />
                   <source src="replays/tanks.mp4" type="video/mp4" /></video
-                ><strong data-en="Holding the levels of four tanks"
-                  >Réguler le niveau de quatre cuves</strong
-                ><span
-                  data-en="In this simulated plant, the AI sets the power of two pumps. It holds the levels slightly more accurately than a well-tuned PID controller."
-                  >Dans cette installation simulée, l’IA règle la puissance de deux pompes. Elle maintient les niveaux un peu plus précisément qu’un régulateur PID bien réglé.</span
+                ><strong data-en="Holding the levels of four tanks">Réguler le niveau de quatre cuves</strong
+                ><span data-en="The AI sets two pumps slightly more accurately than a well-tuned PID controller.">L’IA règle deux pompes un peu plus précisément qu’un régulateur PID bien réglé.</span
                 ><u data-en="Follow the tutorial">Suivre le tutoriel</u></a
               >
               <a href="example.html?game=cart"
@@ -361,37 +290,23 @@ agent.Learn(game.Rewards().data(),
                 >
                   <source src="replays/cart.webm" type="video/webm" />
                   <source src="replays/cart.mp4" type="video/mp4" /></video
-                ><strong data-en="Stopping a cart on a mark"
-                  >Arrêter un wagonnet sur un repère</strong
-                ><span
-                  data-en="The AI sets the push to accelerate, then to brake in time. Exported to C, it takes 4,744 bytes."
-                  >L’IA règle la poussée pour accélérer, puis pour freiner à temps. Exportée en C, elle occupe 4 744 octets.</span
+                ><strong data-en="Stopping a cart on a mark">Arrêter un wagonnet sur un repère</strong
+                ><span data-en="The AI speeds up, then brakes in time. Exported to C, it takes 4,744 bytes.">L’IA accélère, puis freine à temps. Exportée en C, elle occupe 4 744 octets.</span
                 ><u data-en="See the example">Voir l’exemple</u></a
               >
             </div>
           </div>
+          <div class="field" id="robotics">
+            <h3 data-en="Robotics">Robotique</h3>
+            <div class="gallery" data-field="robotics"></div>
+          </div>
           <div class="field" id="games">
             <h3 data-en="Video games">Jeux vidéo</h3>
-            <p data-en="AIs learn to play, alone or as a team.">Des IA apprennent à jouer, seules ou en équipe.</p>
             <div class="gallery" data-field="games"></div>
           </div>
           <div class="actions">
-            <a
-              class="outline"
-              href="models.html"
-              data-en="See the training curves"
-              >Voir les courbes d’entraînement</a
-            ><a
-              class="more"
-              href="example.html"
-              data-en="See all the examples"
-              >Voir tous les exemples</a
-            ><a
-              class="more"
-              href="learn.html#tutorials"
-              data-en="Follow a tutorial"
-              >Suivre un tutoriel</a
-            >
+            <a class="outline" href="example.html" data-en="See all the examples">Voir tous les exemples</a
+            ><a class="more" href="models.html" data-en="See the training curves">Voir les courbes d’entraînement</a>
           </div>
         </section>
         <section class="wrap block" id="path">
@@ -575,8 +490,8 @@ agent.Learn(game.Rewards().data(),
             <details>
               <summary data-en="Do I need a graphics card?">Faut-il une carte graphique ?</summary>
               <p
-                data-en="No. All the examples on this site were trained on a processor. It took a few seconds for Pong and about 11 hours for Cloudbreak. <a href=&quot;models.html&quot;>See the training times</a>"
-              >Non. Tous les exemples du site ont été entraînés sur un processeur. Il a fallu quelques secondes pour Pong et environ 11 heures pour Cloudbreak. <a href="models.html">Voir les durées</a></p>
+                data-en="No. All the examples on this site were trained on a processor. It took a few seconds for Pong and about 7 hours for Cloudbreak. <a href=&quot;models.html&quot;>See the training times</a>"
+              >Non. Tous les exemples du site ont été entraînés sur un processeur. Il a fallu quelques secondes pour Pong et environ 7 heures pour Cloudbreak. <a href="models.html">Voir les durées</a></p>
             </details>
             <details>
               <summary data-en="Does my data leave my computer?">Mes données quittent-elles mon ordinateur ?</summary>

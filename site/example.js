@@ -3,8 +3,18 @@
 const french = lang === "fr";
 const root = document.querySelector("main");
 const game = (id) => at("example", "&game=" + id);
-// These two have a complete guide instead of a page of this one.
+// These have a page or a complete guide of their own instead of a page of this one.
 const guided = {
+  plates: {
+    name: "Plates",
+    tech: "C++ · Imitation + PPO",
+    film: "replays/plates",
+    lead: t(
+      "Lire les sept caractères d’une plaque en une seule décision.",
+      "Read the seven characters of a plate in a single decision.",
+    ),
+    page: "plates",
+  },
   conveyor: {
     name: t("Convoyeur", "Conveyor"),
     tech: t("C++ · DQN", "C++ · DQN"),
@@ -50,8 +60,8 @@ const tasks = {
     "Follow the copilot’s flight commands.",
   ),
   flight: t(
-    "Poser un T-6 et l’arrêter sur la piste.",
-    "Land a T-6 and bring it to a stop on the runway.",
+    "Poser six avions différents avec un seul modèle.",
+    "Land six different aircraft with a single model.",
   ),
   starteam: t(
     "Maintenir une porte ouverte pour le second robot.",
@@ -115,11 +125,11 @@ function wall() {
   const normalise = (s) =>
     s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const entries = [...order, ...Object.keys(guided)].map((id) => {
-    const { name, tech, film, lead, guide } = examples[id] ?? guided[id];
+    const { name, tech, film, lead, guide, page } = examples[id] ?? guided[id];
     const card = link(
       list,
       "",
-      guide ? at("manual", "&page=tutorials/" + guide) : game(id),
+      page ? at(page) : guide ? at("manual", "&page=tutorials/" + guide) : game(id),
     );
     const preview = moving(card, film, name);
     preview.setAttribute("aria-hidden", "true");
@@ -195,6 +205,18 @@ const roles = {
   "LSTM (memory)": t(
     "Sert de mémoire. Ce bloc conserve des nombres d’un pas à l’autre et apprend ce qu’il faut retenir ou oublier.",
     "Acts as a memory. This block keeps numbers from one step to the next and learns what to keep and what to forget.",
+  ),
+  Select: t(
+    "Garde seulement certaines valeurs d’un groupe.",
+    "Keeps only some values of a group.",
+  ),
+  "Conv 2D": t(
+    "Cherche le même motif partout dans une image.",
+    "Looks for the same pattern everywhere in an image.",
+  ),
+  "Dynamic range": t(
+    "Place une valeur entre ses deux limites du moment. Le résultat va de −1 à +1, quelle que soit la machine.",
+    "Places a value between its two limits of the moment. The result goes from −1 to +1, whatever the machine.",
   ),
   "Categorical head": t(
     "Choisit une action parmi plusieurs.",
@@ -314,8 +336,8 @@ function drawing(id, it) {
     part,
     "div",
     t(
-      "Dessiné à la souris dans Studio 2.11.1, puis comparé : identique au réseau de l’exemple.",
-      "Drawn with the mouse in Studio 2.11.1, then compared: identical to the network of the example.",
+      "Dessiné à la souris dans Studio, puis comparé au réseau de l’exemple : les blocs, les réglages et les liens sont les mêmes.",
+      "Drawn with the mouse in Studio, then compared with the network of the example: the blocks, settings and wires are the same.",
     ),
     "proof",
   );

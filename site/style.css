@@ -144,24 +144,28 @@ small {
   background: var(--night);
 }
 .hero .wrap {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 38% minmax(0, 1fr);
-  gap: 28px 5%;
-  padding: clamp(36px, 4vw, 60px) 0 26px;
+  padding: clamp(28px, 3.2vw, 46px) 0 34px;
 }
 .hero h1 {
-  margin: 0 0 24px;
-  font-size: clamp(38px, 4.2vw, 58px);
+  font-size: clamp(38px, 4.35vw, 57px);
   letter-spacing: -.03em;
   font-weight: 700;
 }
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px 48px;
+  margin: 18px 0 30px;
+}
 .intro > p {
-  max-width: 448px;
+  flex: 1 1 380px;
+  max-width: 560px;
   font-size: 18px;
 }
 .hero .actions {
-  gap: 10px 18px;
+  gap: 10px 14px;
+  margin-top: 0;
 }
 .hero .actions .big {
   font-size: 15px;
@@ -211,55 +215,148 @@ small {
   border-radius: 2px;
   background: var(--screen);
 }
-.product {
-  grid-column: 1 / -1;
+/* The reel: the film, its text beside it, and the thumbnails of the others below */
+.reel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 22px clamp(28px, 3.4vw, 48px);
+}
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.kinds {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 28px;
-  margin-top: 10px;
+  gap: 4px 26px;
+  align-self: stretch;
+  border-bottom: 1px solid var(--line);
 }
-.product h2 {
-  margin-right: auto;
-  font-size: 26px;
-}
-.product .more {
-  padding: 8px 0;
-}
-.tabs {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  align-self: start;
-}
-.tabs button {
-  align-self: start;
-  padding: 16px 0 0;
-  text-align: left;
-  border-top: 2px solid var(--line);
-}
-.tabs button:hover,
-.tabs button[aria-pressed="true"] {
-  border-color: var(--orange);
-}
-.tabs strong,
-.tabs span {
-  display: block;
-}
-.tabs strong {
+.kinds button {
+  min-height: 48px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: 18px;
   font-weight: 600;
 }
-.tabs span {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.45;
+.kinds button:hover,
+.kinds button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.told {
+  overflow: hidden;
+}
+.told h2 {
+  margin: 30px 0 14px;
+  font-size: clamp(26px, 2.5vw, 34px);
+}
+.told p {
+  font-size: 18px;
+}
+.told .more {
+  display: inline-block;
+  margin-top: 12px;
+}
+.told > * {
+  animation: arrive 0.5s both cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.told > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.told > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
 }
 .hero .films {
-  grid-column: 1 / -1;
-  justify-self: start;
+  margin-top: auto;
   color: var(--muted);
+}
+.strip {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar {
+  display: none;
+}
+.strip li {
+  flex: 0 0 clamp(150px, 15.2vw, 192px);
+}
+.strip p,
+.strip .more {
+  display: none;
+}
+.strip button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding-top: 12px;
+  text-align: left;
+}
+.strip button::before,
+.strip button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+}
+.strip button::after {
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.strip .on button::after {
+  transform: none;
+}
+.reel:not(.chosen, .still) .on button::after {
+  animation: fill 9s linear both;
+}
+.reel.away .on button::after,
+.reel:has(.caption:hover) .on button::after {
+  animation-play-state: paused;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.strip img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  opacity: 0.8;
+}
+.strip .on img,
+.strip button:hover img {
+  opacity: 1;
+}
+.strip strong {
+  display: block;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.strip .on strong {
+  color: var(--ink);
 }
 .trail {
   padding: 26px 0 18px;
@@ -408,26 +505,23 @@ small {
   border: 1px solid var(--line);
   border-radius: 2px;
 }
-/* The models, by category: each one is a row of large thumbnails that scrolls sideways */
+/* The models, one category at a time: a row of thumbnails that scrolls sideways */
+#gallery .kinds {
+  margin-top: 30px;
+}
 .field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px 24px;
-  margin-top: 44px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 90px;
+  position: relative;
+  scroll-margin-top: 150px;
 }
-.field > h3,
-.field > p {
-  grid-column: 1;
-}
-.field > p {
-  font-size: 16px;
+/* The button of the category already says its name. */
+.field > h3 {
+  position: absolute;
+  clip-path: inset(50%);
 }
 .steps {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: end;
+  position: absolute;
+  top: -56px;
+  right: 0;
   display: flex;
   gap: 8px;
 }
@@ -449,10 +543,9 @@ small {
 }
 .showroom,
 .gallery {
-  grid-column: 1 / -1;
   display: flex;
   gap: 22px;
-  margin: 12px -6px 0;
+  margin: 18px -6px 0;
   padding: 6px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
@@ -466,7 +559,7 @@ small {
 }
 .showroom a,
 .gallery button {
-  flex: 0 0 calc((100% - 22px) / 2.15);
+  flex: 0 0 calc((100% - 44px) / 3);
   display: flex;
   flex-direction: column;
   text-align: left;
@@ -674,32 +767,6 @@ small {
 .split .codebox {
   margin: 0;
 }
-.loads {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 56px;
-  border: solid var(--line);
-  border-width: 1px 0;
-}
-.loads div {
-  padding: 24px 24px 26px 0;
-}
-.loads div + div {
-  padding-left: 24px;
-  border-left: 1px solid var(--line);
-}
-.loads dt {
-  color: var(--muted);
-  font-size: 16px;
-}
-.loads dd {
-  margin-top: 6px;
-  font-size: clamp(20px, 2vw, 25px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
 /* The licence */
 .plans {
   display: grid;
@@ -887,82 +954,47 @@ dialog .close {
     grid-template-columns: 190px minmax(0, 1fr) 112px;
     gap: 4px 22px;
   }
-  .loads {
-    grid-template-columns: 1fr 1fr;
-  }
-  .loads div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .loads div:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
 }
 @media (max-width: 850px) {
-  .hero .wrap, .split, .ask, #versions {
+  .reel, .split, .ask, #versions {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
   }
   .hero .wrap {
-    padding: 36px 0 22px;
+    padding: 30px 0 26px;
   }
   .hero h1 {
-    font-size: clamp(32px, 9.6vw, 52px);
-    margin: 0 0 16px;
+    font-size: clamp(32px, 9.2vw, 52px);
   }
-  .hero .actions {
-    margin-top: 20px;
-    gap: 10px;
+  .intro {
+    margin: 14px 0 26px;
   }
   .hero .actions .big {
-    font-size: 14px;
-    padding: 10px;
+    font-size: 15px;
+    padding: 10px 13px;
   }
-  /* On a phone the title comes first, then the film with its tabs right under it, then the links. */
-  .product {
-    display: contents;
+  .reel {
+    gap: 14px;
   }
-  .hero .intro {
-    order: -2;
+  /* The longest text sets the height: the page does not move when the film changes. */
+  .told {
+    min-height: 232px;
   }
-  .product h2 {
-    order: -1;
+  .told h2 {
+    margin: 18px 0 8px;
   }
-  .product .more,
-  .hero .films {
-    order: 1;
+  .told p {
+    font-size: 17px;
   }
   /* A row made only of links is a plain list there: one link per line, between hairlines. */
   .lead + .actions:not(:has(.outline, .button)) {
     display: block;
     border-bottom: 1px solid var(--line);
   }
-  .lead + .actions:not(:has(.outline, .button)) .more,
-  .product .more {
+  .lead + .actions:not(:has(.outline, .button)) .more {
     display: block;
     padding: 12px 0;
     border-top: 1px solid var(--line);
-  }
-  /* The rows of the opening screen are 26px apart: its links touch. */
-  .product .more + .more {
-    margin-top: -26px;
-  }
-  .product .more:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .tabs {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .tabs button {
-    padding: 12px 0;
-    border-top-width: 1px;
-  }
-  .tabs button[aria-pressed="true"] strong {
-    color: var(--orange);
-  }
-  .tabs button:not([aria-pressed="true"]) span {
-    display: none;
   }
   .steps {
     display: none;
@@ -1011,16 +1043,12 @@ dialog .close {
   .score .line {
     grid-area: auto/1/auto/3;
   }
-  .loads div,
-  .loads div + div {
-    padding: 18px 12px 18px 0;
-  }
-  .loads div:nth-child(even) {
-    padding-left: 16px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .told > * {
+    animation: none;
   }
 }

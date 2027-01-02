@@ -27,7 +27,7 @@ ppokit-run <command> --project DIR [options]
 | [`bench`](#bench) | mesure la vitesse de la collecte, de la mise à jour et de l'inférence |
 | [`computers`](#computers) | ajoute d'autres PC, qui prennent une partie du travail |
 
-Codes de sortie : 0, succès ; 1, erreur (le message commence par `ppokit-run:`) ; 2, ligne de commande incorrecte (le mode d'emploi suit) ; 3, un seuil d'évaluation n'est pas atteint (`eval`), ou `--until-passed` n'a pas été atteint (`train`, y compris quand l'entraînement a été arrêté avant).
+Codes de sortie : 0, succès ; 1, erreur (le message commence par `ppokit-run:`) ; 2, ligne de commande incorrecte (une ligne de plus renvoie à `ppokit-run --help`) ; 3, un seuil d'évaluation n'est pas atteint (`eval`), ou `--until-passed` n'a pas été atteint (`train`, y compris quand l'entraînement a été arrêté avant).
 
 Pendant `train`, Ctrl+C (ou SIGTERM) affiche aussitôt `Stopping after this update (Ctrl+C again to kill)...`. L'entraînement s'arrête alors à la fin de la mise à jour en cours, ou à l'étape suivante d'une campagne d'évaluation, en enregistrant une sauvegarde, et se termine avec le code 0 (3 avec `--until-passed`, dont la suite n'a pas été réussie). Une campagne coupée par cet arrêt n'est pas perdue : le prochain `train` la joue en premier. Un second Ctrl+C tue l'entraînement sans sauvegarde. Sous Windows, fermer la fenêtre de la console tue l'entraînement sans sauvegarde : utilisez Ctrl+C ou Ctrl+Break. `bench` s'arrête de la même façon et supprime sa copie temporaire du projet.
 

@@ -58,7 +58,9 @@ function learningCurve(parent, data, onmark) {
     const gap = nice(high - low, [power, 2 * power, 5 * power, 10 * power]);
     low = Math.floor(low / gap) * gap;
     high = Math.ceil(high / gap) * gap;
-    const end = data.curve[data.curve.length - 1][0];
+    // Another training of the same network, drawn in grey to compare.
+    const other = data.against?.curve || [];
+    const end = Math.max(...[data.curve, other].map((c) => c.at(-1)?.[0] || 0));
     const [left, right, top, bottom] = [48, 16, 34, 30];
     const x = (s) => left + (s / end) * (width - left - right);
     const y = (v) =>
@@ -112,6 +114,13 @@ function learningCurve(parent, data, onmark) {
       d: `M${x(data.curve[0][0])} ${y(low)}L${path.join("L")}V${y(low)}Z`,
     });
     shape(svg, "path", { class: "line", d: "M" + path.join("L") });
+    if (other.length) {
+      const name = (one, [s, v], cls, dy, anchor) =>
+        shape(svg, "text", { class: cls, x: x(s), y: y(v) + dy, "text-anchor": anchor }, curveText(...one.name));
+      shape(svg, "path", { class: "other", d: "M" + other.map(([s, v]) => `${x(s).toFixed(1)} ${y(v).toFixed(1)}`).join("L") });
+      name(data.against, other.at(-1), "", 22, "end");
+      name(data, [data.curve.at(-1)[0] + end * 0.025, data.curve.at(-1)[1]], "name", 5, "start");
+    }
     const cross = shape(svg, "line", { class: "cross", y1: top, y2: y(low) });
     const spot = shape(svg, "circle", { class: "spot", r: 4 });
     data.marks.forEach(([s, v], i) => {

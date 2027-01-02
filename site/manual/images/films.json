@@ -215,6 +215,18 @@
   460,
   260
  ],
+ "one-model-several-vehicles/circuits": [
+  640,
+  360
+ ],
+ "one-model-several-vehicles/relative-speed": [
+  640,
+  360
+ ],
+ "one-model-several-vehicles/six-aircraft": [
+  480,
+  270
+ ],
  "python-games/flappy-learning": [
   880,
   404
@@ -226,6 +238,14 @@
  "python-games/flappy-two-birds": [
   588,
   546
+ ],
+ "read-plates/learning": [
+  640,
+  360
+ ],
+ "read-plates/reading": [
+  640,
+  360
  ],
  "sort-parts/line": [
   640,

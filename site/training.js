@@ -32,7 +32,7 @@ async function trainingCurve(parent, id) {
   const box = document.createElement("div");
   box.className = "training";
   parent.append(box);
-  const advanced = ["pilot", "copilot", "flight"].includes(id);
+  const advanced = ["pilot", "copilot", "flight", "plates"].includes(id);
   const add = (tag, text) => {
     const e = document.createElement(tag);
     e.textContent = text;

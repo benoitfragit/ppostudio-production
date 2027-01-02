@@ -312,8 +312,8 @@ const goals = [
   ],
   [
     t("Donner une nouvelle capacité à l’IA", "Give the AI a new ability"),
-    t("Se souvenir, coopérer, reconnaître des images ou imiter un régulateur.", "Remember, cooperate, recognise pictures or imitate a controller."),
-    ["storm", "starteam", "sort-parts", "copy-a-controller"],
+    t("Se souvenir, coopérer, reconnaître des images, piloter plusieurs machines ou imiter un régulateur.", "Remember, cooperate, recognise pictures, control several machines or imitate a controller."),
+    ["storm", "starteam", "sort-parts", "read-plates", "one-model-several-vehicles", "copy-a-controller"],
   ],
   [
     t("Déboguer et améliorer une IA", "Debug and improve an AI"),
@@ -441,6 +441,24 @@ const guides = {
       "A camera films a conveyor. The AI recognises screws, nuts, washers, gears and defective parts, then sends them to the right bin.",
     ),
     "replays/conveyor.jpg",
+  ],
+  "read-plates": [
+    t("Plates  ·  C++ · Imitation + PPO  ·  guide complet", "Plates  ·  C++ · Imitation + PPO  ·  complete guide"),
+    t("Lire une plaque", "Read a plate"),
+    t(
+      "L’IA reçoit une image entière et écrit sept caractères en une seule décision. Elle copie d’abord les bonnes réponses, puis s’améliore avec PPO.",
+      "The AI receives a whole image and writes seven characters in a single decision. It first copies the right answers, then improves with PPO.",
+    ),
+    "replays/plates.jpg",
+  ],
+  "one-model-several-vehicles": [
+    t("FlightControl3D  ·  Studio + C++ · PPO  ·  guide complet", "FlightControl3D  ·  Studio + C++ · PPO  ·  complete guide"),
+    t("Un seul modèle pour plusieurs machines", "One model for several machines"),
+    t(
+      "Le même réseau pose six avions très différents. Vous découvrez ce qui le permet, puis vous l’appliquez à vos voitures, drones ou robots.",
+      "The same network lands six very different aircraft. You discover what makes it possible, then apply it to your cars, drones or robots.",
+    ),
+    "tour/flight-together.jpg",
   ],
   "four-tanks": [
     t(
